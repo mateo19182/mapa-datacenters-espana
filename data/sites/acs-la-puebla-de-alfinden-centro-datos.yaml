@@ -27,12 +27,17 @@ estado_detalle: >-
   FOM/1698/2025, de 1 de diciembre, y se modificó por Orden VFL/1184/2026, de 31 de julio,
   para incorporar nuevos proyectos eléctricos sometidos a información pública en agosto de
   2026. El punto de acceso y conexión a la red de transporte fue otorgado por Red Eléctrica
-  de España en la SET "Peñaflor 400 kV" el 5 de septiembre de 2024.
+  de España en la SET "Peñaflor 400 kV" el 5 de septiembre de 2024. REE denegó el 10 de abril
+  de 2026 la ampliación de 150 MW adicionales solicitada el 6 de diciembre de 2024; la CNMC
+  dejó sin efecto esa denegación el 5 de noviembre de 2026 (CFT/DE/130/26) y ordenó a REE
+  evaluarla de nuevo con los criterios vigentes al entrar en vigor la Circular 1/2024. La
+  resolución no reconoce los 150 MW adicionales.
 estado_fuentes:
   - src-1
   - src-2
   - src-4
   - src-piga-modificacion-20260902
+  - src-cnmc-cft-de-130-26
 
 potencia:
   - tipo: conexion_red
@@ -41,7 +46,7 @@ potencia:
     referencia: "Potencia eléctrica máxima del acceso concedido por REE en la SET Peñaflor 400 kV"
     estado_asociado: permisos_concedidos
     fecha_dato: "2024-09-05"
-    fuentes: [src-1]
+    fuentes: [src-1, src-cnmc-cft-de-130-26]
     nota: >-
       "cuenta con permiso de acceso asegurado y conexión otorgado por Red Eléctrica de
       España en la SET «Peñaflor 400 kV», otorgada el 5 de septiembre de 2024".
@@ -61,12 +66,15 @@ potencia:
     ambito: campus
     referencia: "Ampliación del punto de acceso solicitada a REE para una posible segunda fase"
     estado_asociado: anunciado
-    fecha_dato: "2025-12-09"
-    fuentes: [src-1]
+    fecha_dato: "2026-11-05"
+    fuentes: [src-1, src-cnmc-cft-de-130-26]
     nota: >-
       "se ha solicitado una ampliación del punto de acceso ya concedido en la subestación
       Peñaflor 400 de 150MW adicionales (100MW IT), la cual se encuentra pendiente de
-      respuesta por parte de REE". No sumar con la potencia ya concedida sin advertirlo.
+      respuesta por parte de REE". REE la denegó el 10 de abril de 2026 por falta de
+      capacidad con el criterio dinámico zonal; la CNMC anuló la denegación el 5 de noviembre
+      de 2026 y REE debe dictar una nueva resolución. Sigue sin concederse. No sumar con la
+      potencia ya concedida sin advertirlo.
 
 fases:
   - nombre: "Fase 1"
@@ -88,12 +96,14 @@ conexion_electrica:
   titular_red: "Red Eléctrica de España — SET Peñaflor 400 kV"
   mw_solicitados: 150
   mw_concedidos: 150
-  fuentes: [src-1]
+  fuentes: [src-1, src-cnmc-cft-de-130-26]
   nota: >-
     Línea eléctrica subterránea de 13,451 km desde la SET Peñaflor hasta la parcela y línea
     subterránea de 456,09 m entre la SET Peñaflor 400 kV y la nueva subestación remota. Los
-    mw_solicitados registrados son los ya concedidos; la ampliación de 150 MW adicionales
-    seguía pendiente de respuesta de REE.
+    mw_solicitados registrados son los ya concedidos. La ampliación de 150 MW adicionales
+    (expediente DEA-AC3-35775-24) fue denegada por REE el 10 de abril de 2026; la CNMC dejó
+    sin efecto la denegación el 5 de noviembre de 2026 y ordenó retrotraer la tramitación,
+    sin prejuzgar que haya capacidad.
 
 superficie_parcela_m2: 255505
 inversion_anunciada_eur: 1090106216
@@ -162,7 +172,7 @@ incertidumbres:
     fuentes: [src-1, src-3]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -226,3 +236,11 @@ fuentes:
     tipo: oficial
     fecha_consulta: 2026-10-17
     cita: Información Pública de la modificación de la aprobación inicial del PIGA
+  - id: src-cnmc-cft-de-130-26
+    url: "https://www.cnmc.es/sites/default/files/6933335.pdf"
+    titulo: "Resolución del conflicto de acceso a la red de transporte planteado por ACS DC Infra La Puebla, S.L. frente a Red Eléctrica de España, S.A.U., en relación con la denegación de la solicitud de actualización del permiso de acceso y conexión para demanda en el nudo Peñaflor 400 kV (CFT/DE/130/26)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-11-05"
+    fecha_consulta: "2026-11-30"
+    cita: "obtuvo el 5 de septiembre de 2024 permiso para 150 MW; que el 6 de diciembre de 2024 solicitó otros 150 MW [...] el 10 de abril de 2026 denegó la actualización por falta de capacidad, siendo el criterio limitante el dinámico zonal. [...] Esta conclusión no prejuzga la existencia de capacidad ni comporta el reconocimiento de los 150 MW adicionales solicitados [...] RESUELVE PRIMERO. Estimar parcialmente el conflicto de acceso planteado por ACS DC INFRA LA PUEBLA, S.L. frente a RED ELÉCTRICA DE ESPAÑA, S.A.U. y dejar sin efecto la comunicación de 10 de abril de 2026 por la que se denegó la solicitud de actualización del permiso de acceso y conexión para demanda correspondiente al expediente DEA-AC3-35775-24, relativa al nudo PEÑAFLOR 400 kV."

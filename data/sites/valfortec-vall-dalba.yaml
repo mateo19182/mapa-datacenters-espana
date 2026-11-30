@@ -1,0 +1,86 @@
+id: valfortec-vall-dalba
+nombre: "Centro de datos de Valfortec y SGS — Vall d'Alba"
+alias:
+  - "Data Center de Valfortec en Vall d'Alba"
+  - "Primer Data Center de Castellón"
+tipo: edificio
+operador: "Valfortec"
+modelo: edge
+
+ubicacion:
+  municipio: "Vall d'Alba"
+  provincia: "Castellón"
+  ccaa: "Comunitat Valenciana"
+  direccion: null
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-valfortec-20261119]
+
+estado: anunciado
+estado_detalle: >-
+  Valfortec anunció el 19/11/2026 una alianza con la consultora SGS para poner en marcha un centro
+  de datos en Vall d'Alba (Castellón), con una inversión prevista de 100 millones de euros y
+  dedicado a edge computing y cargas de inteligencia artificial. La promotora lo vincula a sus
+  plantas fotovoltaicas del municipio, en servicio (Juncosa, Juncosa II, Chinestra y Mas de Catalá)
+  y en desarrollo (l'Arc, Mas de Fasil y Les Oliveres). No se ha publicado potencia, parcela,
+  calendario ni trámite administrativo.
+estado_fuentes: [src-valfortec-20261119, src-eleconomista-20261119]
+
+potencia: []
+
+inversion_anunciada_eur: 100000000
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      Ni la nota de Valfortec ni la prensa publican MW IT, potencia de acceso o consumo previsto;
+      elEconomista señala expresamente que la empresa «no ha desvelado la potencia». La referencia a
+      plantas renovables de hasta 5 MW a menos de 5 km describe el marco de suministro que invoca la
+      promotora, no la capacidad del centro.
+    fuentes: [src-valfortec-20261119, src-eleconomista-20261119]
+  - campo: ubicacion
+    descripcion: >-
+      Las fuentes sitúan el proyecto en el término de Vall d'Alba, donde Valfortec tiene
+      instalaciones industriales, y publican un mapa del enclave sin dirección ni referencia de
+      parcela. Se registra a nivel de municipio.
+    fuentes: [src-valfortec-20261119, src-mediterraneo-20261123]
+  - campo: conexion_electrica
+    descripcion: >-
+      elEconomista afirma que casi todos los nudos de transporte de Castellón están saturados. No
+      consta solicitud de acceso a la red de distribución ni de transporte para este proyecto.
+    fuentes: [src-eleconomista-20261119]
+  - campo: operador
+    descripcion: >-
+      Valfortec presenta el proyecto y lo lidera desde su área de almacenamiento; SGS aparece como
+      socio de la alianza sin que conste su participación societaria ni quién explotará el centro.
+    fuentes: [src-valfortec-20261119, src-eleconomista-20261119]
+
+confianza: baja
+ultima_verificacion: "2026-11-30"
+
+fuentes:
+  - id: src-valfortec-20261119
+    url: "https://www.valfortec.com/valfortec-y-sgs-se-alian-para-crear-el-primer-data-center-de-castellon/"
+    titulo: "Valfortec y SGS se alían para crear el primer Data Center de Castellón"
+    editor: "Valfortec"
+    tipo: empresa
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: "Con una inversión prevista de 100 millones de euros, este centro de datos prevé ubicarse en la localidad de Vall d’Alba (Castellón), donde Valfortec posee varias instalaciones industriales [...] que estará dedicada a edge computing y cargas de inteligencia artificial"
+  - id: src-eleconomista-20261119
+    url: "https://www.eleconomista.es/energia/noticias/14029153/11/26/valfortec-se-une-a-la-multinacional-sgs-para-su-segundo-data-center-con-100-millones-de-inversion.html"
+    titulo: "Valfortec se une a la multinacional SGS para su segundo data center con 100 millones de inversión"
+    editor: "elEconomista"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: "En el caso de Castellón se da la circunstancia que prácticamente el 100% de sus nodos de transporte de la red eléctrica están saturados y no permiten nuevas conexiones [...] Valfortec, que en este caso no ha desvelado la potencia del centro de datos"
+  - id: src-mediterraneo-20261123
+    url: "https://www.elperiodicomediterraneo.com/castello-provincia/2026/11/23/futuro-centros-datos-castellon-pasa-136675621.html"
+    titulo: "El futuro de los centros de datos de Castellón pasa por las renovables: de Wallhalla a Valfortec 15 años después"
+    editor: "Mediterráneo"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-11-30"
+    cita: "Mapa del enclave elegido en Vall d'Alba por Valfortec para desarrollar un gran centro de datos alimentado con energías renovables de siete parques fotovoltaicos."
