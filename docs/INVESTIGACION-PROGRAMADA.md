@@ -2,7 +2,12 @@
 
 El temporizador local `ops/mapa-research.timer` ejecuta la investigación los lunes
 a las 09:00 de Europe/Madrid. Requiere el equipo encendido, el gestor de usuario,
-Node.js, OpenCode y la sesión de `gh` vigentes. El agente (OpenCode, `.opencode/agents/mapa-research.md`) tiene un límite de 45 minutos: prueba Opus, reintenta a los dos minutos y después usa `gpt-6.1-sol`. Solo puede leer el repositorio, buscar y leer la web y escribir bajo `research/`; no tiene shell.
+Node.js, OpenCode, la sesión de `gh` y `EXA_API_KEY` en el entorno del servicio (por ejemplo con
+`EnvironmentFile=` en la unidad); sin clave el ejecutor falla en lugar de entregar una semana sin búsquedas.
+El coordinador (`.opencode/agents/mapa-research.md`) reparte el trabajo en subagentes
+`mapa-research-explorador`, que buscan con Exa (servidor MCP en `opencode.json`) y solo leen;
+el coordinador verifica, deduplica y es el único que escribe, solo bajo `research/`. Ninguno tiene shell.
+Límite de 90 minutos: prueba Opus, reintenta a los dos minutos y después usa `gpt-6.1-sol`.
 El ejecutor usa un worktree aislado y una única propuesta abierta en
 `research/semanal`. Si sigue pendiente un PR anterior, recupera su material de
 investigación y lo actualiza. Conserva las decisiones factuales de `main`.
@@ -23,6 +28,24 @@ systemctl --user list-timers mapa-research.timer
 ```
 
 ## Trabajo semanal
+
+### Reparto en subagentes
+
+Un explorador por ámbito, lanzados en paralelo:
+
+1. Comunidad de Madrid.
+2. Cataluña.
+3. Aragón.
+4. Andalucía, Extremadura, Canarias, Ceuta y Melilla.
+5. Comunitat Valenciana, Región de Murcia e Illes Balears.
+6. Castilla-La Mancha, Castilla y León, La Rioja y Navarra.
+7. Galicia, Asturias, Cantabria y País Vasco.
+8. Normativa y red: BOE, normas estatales, autonómicas y europeas, CNMC, REE y planificación.
+9. Operadores y cómputo: compras, cambios de titular, nuevos operadores, supercomputación y clústeres de IA.
+
+Cada explorador recibe el periodo, su ámbito y sus pendientes vencidos, y devuelve hallazgos con
+fuente primaria, pistas sin confirmar y búsquedas sin resultado. El coordinador comprueba cada hecho
+antes de registrarlo y resuelve los duplicados entre ámbitos.
 
 Revisa publicaciones de los últimos siete días sobre centros de datos en España.
 Empieza por BOE y boletines autonómicos, operadores, ayuntamientos y Red Eléctrica.
