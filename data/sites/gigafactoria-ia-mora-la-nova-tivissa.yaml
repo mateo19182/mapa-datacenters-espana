@@ -12,17 +12,21 @@ ubicacion:
   ccaa: "Cataluña"
   direccion: "Sector de actividad El Molló, términos municipales de Móra la Nova y Tivissa (Ribera d'Ebre)"
   precision: municipio
-  fuentes: [src-1]
+  fuentes: [src-1, src-govern-20261118]
 
 estado: en_tramitacion
 estado_detalle: >-
   Candidatura española multisede al programa europeo de gigafactorías de IA, con emplazamiento
-  propuesto en Móra la Nova/Tivissa y otra sede en San Fernando de Henares. El portal oficial del
-  PRTR sitúa la convocatoria de EuroHPC entre 30 de julio y 12 de noviembre de 2026, con selección
-  prevista a comienzos de 2027. La candidatura no equivale a adjudicación ni a centro construido. La
-  Generalitat declaró estratégico el proyecto y ratificó la compra por Incasòl de 20 MW adicionales
-  para el sector El Molló.
-estado_fuentes: [ src-1, src-5, src-6, src-prtr ]
+  principal en el polígono El Molló (Móra la Nova y Tivissa) y una segunda sede en la Comunidad de
+  Madrid. El 17 de noviembre de 2026 el Govern ordenó al Incasòl la venta directa de más de 132.000
+  m² del sector a Gigafactoría Española de Inteligencia Artificial SL, la sociedad
+  publicoprivada que presenta la candidatura y ejecutaría el proyecto. El 18 de noviembre la
+  Comissió Territorial d'Urbanisme de les Terres de l'Ebre aprobó definitivamente la modificación
+  puntual del Pla parcial del SAE El Molló, que agrupa las parcelas industriales en una de
+  132.865 m². El Govern situaba la entrega de la candidatura antes del 3 de diciembre; la prensa
+  informa de una nueva prórroga hasta el 30 de diciembre. La selección europea se prevé a
+  principios de 2027. La candidatura no equivale a adjudicación ni a centro construido.
+estado_fuentes: [ src-govern-20261117, src-govern-20261118, src-prorroga-20261127, src-6, src-prtr ]
 
 potencia:
   - tipo: no_especificado
@@ -83,19 +87,31 @@ potencia:
       acreditado un permiso de acceso concedido directamente al CPD. No se suma como capacidad
       propia del emplazamiento.
 
+  - tipo: conexion_red
+    valor_mw: 54
+    ambito: campus
+    referencia: "Potencia ya asignada al sector desde la subestación de Aubals para las primeras fases"
+    estado_asociado: desconocido
+    fecha_dato: "2026-11-18"
+    fuentes: [src-govern-20261118]
+    nota: >-
+      La nota del Govern dice que el suministro de las primeras fases «queda garantit per la potència
+      ja assignada al sector de la subestació Aubals (54MW)». Es potencia asignada al sector
+      industrial, no un permiso de acceso acreditado a nombre del CPD; no es carga TI.
 conexion_electrica:
   subestacion: "Subestación eléctrica dels Aubals"
   mw_solicitados: null
-  nota: Los estudios técnicos del Incasòl cifran en 54 MW la potencia que necesita la implantación
+  nota: La nota del Govern del 18 de noviembre de 2026 da por asignados al sector 54 MW desde la
+    subestación de Aubals para las primeras fases. Los estudios técnicos del Incasòl cifran en 54 MW la potencia que necesita la implantación
     inicial. El sector El Molló disponía de 34 MW y el Incasòl adquirió 20 MW más a la empresa
     Cetenis SL, operación ratificada por el Govern el 21 de julio de 2026. No consta el titular de
     la red ni la tensión del punto de conexión. Los 34 MW existentes y 20 MW adquiridos son
     magnitudes del sector industrial; no se registran como permiso de acceso concedido al CPD. Los
     54 MW son una necesidad de implantación, no una solicitud formal de acceso contrastada;
     mw_solicitados queda vacío.
-  fuentes: [src-1, src-5]
+  fuentes: [src-1, src-5, src-govern-20261118]
 
-superficie_parcela_m2: 40000
+superficie_parcela_m2: 132865
 inversion_anunciada_eur: 719000000
 refrigeracion: >-
   Sistema de refrigeración por aire en circuito cerrado con consumo de agua
@@ -111,8 +127,8 @@ computo:
     fuentes: [src-prtr]
     nota: >-
       Ninguna fuente publica hardware de este emplazamiento, porque la candidatura no está
-      resuelta: el plazo de la convocatoria de EuroHPC cierra el 12 de noviembre de 2026 y los
-      proyectos seleccionados se conocerán a comienzos de 2027. La única magnitud de cómputo
+      resuelta: el plazo de la convocatoria de EuroHPC, fijado al principio en el 12 de noviembre
+      de 2026, se ha prorrogado y los proyectos seleccionados se conocerán a comienzos de 2027. La única magnitud de cómputo
       publicada es el umbral del programa, no una cifra de este sitio: el Reglamento EuroHPC
       modificado exige que una gigafactoría cuente con «más de 100.000 chips avanzados de IA»,
       frente a los 25.000 de los mayores superordenadores de las fábricas de IA. Se registra
@@ -163,18 +179,22 @@ incertidumbres:
     fuentes: [src-1]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La fuente habla de "unes quatre hectàrees del polígon del Molló"; se
-      registra como 40.000 m² con esa imprecisión.
-    fuentes: [src-1]
+      Los 132.865 m² son la parcela única que resulta de la modificación del plan parcial aprobada
+      el 18 de noviembre de 2026. El Govern advierte que la edificación ocupará inicialmente solo
+      una parte de los más de 132.000 m² vendidos; Canal 21 Ebre hablaba antes de «unes quatre
+      hectàrees» ocupadas por las instalaciones. No se ha publicado la superficie construida.
+    fuentes: [src-1, src-govern-20261117, src-govern-20261118]
   - campo: estado
-    descripcion: La fecha inicial de selección europea, primer trimestre de 2026, ha quedado superada
-      por la convocatoria oficial cuyo plazo acaba el 12 de noviembre de 2026. Las previsiones de
-      obras 2027 y operación 2028 publicadas antes de esa convocatoria no constituyen una
-      adjudicación ni una puesta en marcha.
-    fuentes: [ src-6, src-prtr ]
+    descripcion: La fecha inicial de selección europea, primer trimestre de 2026, quedó superada por
+      la convocatoria oficial. Su plazo, del 12 de noviembre de 2026, pasó al 3 de diciembre según el
+      Govern y al 30 de diciembre según Europa Press; no se ha localizado el aviso oficial de esta
+      última prórroga. La venta del suelo y la aprobación urbanística no son adjudicación europea
+      ni licencia de obras. Las previsiones de obras 2027 y operación 2028 no constituyen una
+      puesta en marcha.
+    fuentes: [ src-6, src-prtr, src-govern-20261117, src-prorroga-20261127 ]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -255,3 +275,39 @@ fuentes:
       las fábricas de IA. [...] La candidatura es multisede e incluye las ubicaciones de Móra la
       Nova (Tarragona) y San Fernando de Henares (Madrid) para alojar la infraestructura
       tecnológica.
+  - id: src-govern-20261117
+    url: "https://govern.cat/gov/notes-premsa/893080/govern-pas-definitiu-implantar-gigafactoria-europea-dia-mora-nova"
+    titulo: "El Govern fa el pas definitiu per implantar la gigafactoria europea d'IA a Móra la Nova"
+    editor: "Generalitat de Catalunya — Govern"
+    tipo: oficial
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El Consell Executiu ha ordenat a l'INCASÒL la venda directa dels terrenys del polígon
+      industrial del Molló a Gigafactoria Española de Inteligencia Artificial SL, la societat
+      publicoprivada que està preparant la candidatura que s'ha de presentar abans del 3 de
+      desembre [...] el Govern mobilitza més de 132.000 metres quadrats de sòl al sector El Molló
+      [...] per bé que inicialment l'edificació ocuparà una part de la superfície.
+  - id: src-govern-20261118
+    url: "https://govern.cat/gov/notes-premsa/893776/aprovat-planejament-urbanistic-gigafactoria-dia-mora-nova-tivissa"
+    titulo: "Aprovat el planejament urbanístic per a la gigafactoria d'IA de Móra la Nova i Tivissa"
+    editor: "Generalitat de Catalunya — Departament de Territori, Habitatge i Transició Ecològica"
+    tipo: oficial
+    fecha_publicacion: "2026-11-18"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La Comissió territorial d'urbanisme de les Terres de l'Ebre ha aprovat definitivament avui el
+      planejament urbanístic necessari [...] una gran parcel·la industrial de 132.865 m² [...] El
+      subministrament elèctric en les primeres fases de la implantació de la gigafactoria queda
+      garantit per la potència ja assignada al sector de la subestació Aubals (54MW).
+  - id: src-prorroga-20261127
+    url: "https://forbes.es/ultima-hora/1075385/bruselas-vuelve-a-ampliar-hasta-el-30-de-diciembre-la-convocatoria-para-las-gigafactorias-de-ia-de-la-ue/"
+    titulo: "Bruselas vuelve a ampliar hasta el 30 de diciembre la convocatoria para las gigafactorías de IA de la UE"
+    editor: "Forbes España / Europa Press"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-27"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La Comisión Europea ha vuelto a ampliar el plazo hasta el próximo 30 de diciembre para la
+      presentación de solicitudes [...] previsto inicialmente para el 12 de noviembre y pospuesto
+      por primera vez hasta el 3 de diciembre, según fuentes consultadas por Europa Press.

@@ -25,11 +25,13 @@ estado_detalle: >-
   Centro inaugurado el 13 de mayo de 2025, con 15 MW IT según MERLIN y 22 MW de capacidad eléctrica
   total según CoreWeave. El anuncio prevé 10.224 H200 y una ampliación Blackwell en 2026. La
   documentación vigente de CoreWeave confirma servicio H200 en Barcelona, sin inventario completo
-  por edificio.
+  por edificio. El informe semestral de MERLIN de julio de 2026 le asigna 22 MW IT equipados y
+  alquilados, y el de noviembre lo da por plenamente operativo tras su repotenciación.
 estado_fuentes:
   - src-2
   - src-5
   - src-regiones-20261014
+  - src-merlin-9m26
 fecha_puesta_en_servicio: "2025-05"
 
 potencia:
@@ -55,6 +57,19 @@ potencia:
       La fuente dice 'capacidad eléctrica total de 22 megavatios'. La agencia EFE la recoge como
       "una capacidad eléctrica de 22 megavatios" y la nota de CoreWeave habla de "The 22 MW
       facility".
+
+  - tipo: it
+    valor_mw: 22
+    ambito: edificio
+    referencia: "BCN-PLZF, capacidad IT equipada y alquilada según el informe de resultados 6M26"
+    estado_asociado: operativo
+    fecha_dato: "2026-06-30"
+    fuentes: [ src-merlin-6m26, src-merlin-9m26 ]
+    nota: >-
+      El informe 6M26 de MERLIN atribuye a Barcelona-PLZF 22 MW de «IT capacity», equipados y 100%
+      alquilados, dentro de los 64 MW IT de la fase I del Plan MEGA. El 12 de noviembre de 2026 la
+      compañía dio Barcelona por plenamente operativo, «incluida la repotenciación», sin cifra nueva.
+      Es una lectura rival de los 15 MW IT de 2025, no una suma.
 
 fases:
   - nombre: "Puesta en servicio inicial (CoreWeave H200)"
@@ -111,13 +126,18 @@ computo:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      La página vigente de MERLIN tipifica 15 MW como IT; CoreWeave mantiene 22 MW para la
-      instalación completa. Los 24 MW de anuncios anteriores quedan sin reconciliar. La inauguración
-      no acredita por sí sola entrega completa del inventario de 10.224 GPU.
+      La página vigente de MERLIN y la nota de inauguración tipifican 15 MW como IT; el informe de
+      resultados 6M26 de la misma compañía asigna 22 MW de capacidad IT al edificio, la misma cifra
+      que CoreWeave y la prensa daban como capacidad eléctrica total. El informe 9M26 menciona una
+      repotenciación de Barcelona ya operativa sin cuantificarla, y no aclara si explica el paso de
+      15 a 22 MW. Los 24 MW de anuncios anteriores quedan sin reconciliar. La inauguración no
+      acredita por sí sola entrega completa del inventario de 10.224 GPU.
     fuentes:
       - src-2
       - src-3
       - src-5
+      - src-merlin-6m26
+      - src-merlin-9m26
   - campo: cliente_ancla
     descripcion: >-
       Según prensa económica CoreWeave tenía arrendado el 68% de la capacidad total en el momento de
@@ -133,7 +153,7 @@ incertidumbres:
       - src-regiones-20261014
 
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -209,3 +229,23 @@ fuentes:
     cita: EU-SOUTH-03B [...] General Access [...] Barcelona, Spain [...] H200 (InfiniBand)
     nota: La página indica Last modified on May 1, 2026; es fecha de actualización documental, no de
       apertura del centro.
+  - id: src-merlin-6m26
+    url: https://www.cnmv.es/webservices/verdocumento/ver?t=%7B5e11756a-f13c-4928-91cf-cc6f01589e61%7D
+    titulo: MERLIN Properties · resultados 6M26, 27 de julio de 2026, Data Centers, capacidad de la fase I
+    editor: MERLIN Properties SOCIMI
+    tipo: empresa
+    fecha_publicacion: "2026-07-27"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Barcelona - PLZF [...] In operation [...] IT capacity 22 MW [...] Equiped at 6M26 22 MW [...]
+      Leasing 100% let
+  - id: src-merlin-9m26
+    url: https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/
+    titulo: MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones y eleva su previsión para 2026
+    editor: MERLIN Properties SOCIMI
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La Fase I (64 MW IT) se encuentra completamente equipada y alquilada. Barcelona y
+      Bilbao-Arasur ya están plenamente operativos, incluida la repotenciación de Barcelona
