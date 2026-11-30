@@ -1,3 +1,135 @@
+# Revisión semanal y mensual — 30 de noviembre de 2026
+
+Periodo semanal: **23–29 de noviembre de 2026**, ambos inclusive, Europe/Madrid. Se excluyen las publicaciones del día 30. Ámbito: España, incluidas islas, Ceuta y Melilla.
+
+Las cuatro ejecuciones del 2, 9, 16 y 23 de noviembre fallaron en la fase de investigación, sin resultados. Por eso se revisan también los **seguimientos vencidos de alto impacto** con hechos publicados después de la última ejecución satisfactoria, del 26 de octubre. Así entran el Consejo de Ministros del 20 de noviembre y el BOE del 21, aunque sean anteriores a la ventana semanal. Esta es la primera ejecución del mes, así que incluye también el trabajo mensual.
+
+**Resultado: diez asuntos relevantes, seis candidatas nuevas y ninguna propuesta de ficha.**
+
+- **Decreto de centros de datos:** publicado como Real Decreto 1032/2026, vigente desde el 22 de noviembre. Resuelve el seguimiento `prd-cpd-publicacion-definitiva`.
+- **Planificación eléctrica:** el BOE del 26 de noviembre publica la planificación de la red de transporte H2030.
+- **Capacidad de REE:** REE da por no vigentes las capacidades de acceso calculadas con H2026 y suspende permisos hasta el 27 de enero de 2027.
+
+Estos tres hechos tienen fuente primaria y afectan a fichas normativas y de red. El flujo de propuestas solo integra emplazamientos, así que no hay YAML de ficha. El resto son pistas de prensa o comprobaciones sin cambios.
+
+## Límites de esta ejecución
+
+- **Búsqueda web:** el buscador integrado devolvió **HTTP 402** en todas las consultas. No hubo búsqueda general ni por dominios autonómicos o municipales. El descubrimiento se limitó a lo siguiente:
+  - descarga directa de fuentes canónicas: BOE, Moncloa, MITECO, REE, registro de actos delegados de la UE, OEIL y web de NxN;
+  - índice de noticias de DCD en español.
+- **API de sumarios del BOE:** devolvió HTTP 400, y el buscador del BOE rechazó los parámetros directos. Se leyó la sección I del sumario del sábado 21. El sumario completo del lunes 23 se truncó en la sección III. Los sumarios del 24 al 28 no se leyeron completos; el BOE del 26 se localizó por el enlace de REE.
+- **Cobertura:** no se certifica ausencia de novedades en boletines autonómicos, anexos ni sedes municipales.
+- **Copia de trabajo:** por un fallo del ejecutor, el agente trabajó sobre el checkout principal en lugar del worktree recuperado del PR #18, y no vio sus candidatas. Las seis candidatas nuevas se han añadido después a las cuatro del PR, sin cambiarlas.
+
+## Pendientes vencidos de alto impacto
+
+| Seguimiento | Motivo concreto de la comprobación | Resultado y decisión pendiente |
+|---|---|---|
+| `prd-cpd-publicacion-definitiva` | Revisión vencida el 31 de octubre. La promesa política «antes del 29N» venció el 29 de noviembre. | **Resuelto como hecho:** Consejo de Ministros de 20 de noviembre, BOE de 21 de noviembre, en vigor el 22 según el texto consolidado. Véase el hallazgo 1 y la candidata `rd-1032-2026-publicado-20261121`. No se cambia el estado del seguimiento existente; eso corresponde a la revisión. |
+| `etiquetado-ue-control-publicacion` | Revisión vencida el 31 de octubre. La fecha de aplicación de agosto de 2027 se cita en el preámbulo del RD 1032. | Sigue sin publicarse. Véase el hallazgo 4. |
+| `rd731-apertura-solicitudes` | Revisión vencida el 21 de octubre. | No se repite: no hay documento de desarrollo nuevo identificado y el buscador no estaba disponible. La sección I del BOE del 21 no contiene la orden. El RD 1032 no la sustituye. |
+| `colliers-20261008-fases` | Revisión vencida el 21 de octubre. NxN Madrid tenía apertura prevista para septiembre de 2026. | La web del operador mantiene «Próxima inauguración en 2026» para Madrid. DCD del 27 de noviembre repite que su puesta en marcha «estaba prevista para septiembre de 2026», sin confirmar apertura. No hay datos nuevos de DATA4, BCN1 ni MD5. Sin cambios. |
+| `mentrida-venero-con09`, `copiapo-san-mateo-consultas-20261015` y `krolmap-belchite-identidad-20261019` | Revisiones vencidas. | No se repiten: falta un documento nuevo y el buscador no estaba disponible. La suspensión de REE afecta a los nudos de transporte, pero no identifica estos campus. |
+| `arquimea-inventario-ubicacion`, `arsys-gpu-ubicacion`, `gradiant-cesga-ubicacion` e `idoven-telefonica-ubicacion` | Revisiones vencidas el 29 de octubre. | No se repiten por la misma razón. NxN compra Occentus (hallazgo 10), pero eso no resuelve la ubicación de GPU de terceros. |
+| `upm-iqm-spark-ubicacion-20261023` | La fecha prometida, «antes de que finalice 2026», no ha vencido. | No se repite. Retomar en enero de 2027 o ante un acta de recepción. |
+
+El vencimiento de `revisar_antes` es una prioridad de trabajo. No acredita cambios en los proyectos y no se ha renovado ninguna fecha.
+
+## Hallazgos con fuente primaria
+
+| Nº | Fecha del hecho / publicación | URL primaria | Identificador | Campo afectado | Dato anterior | Dato propuesto para revisión | Fragmento de evidencia | Decisión pendiente |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Aprobación 2026-11-20; BOE 2026-11-21; entrada en vigor 2026-11-22 | [BOE-A-2026-24439](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439); [texto consolidado](https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439&tn=2); [referencia del Consejo](https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261120-referencia-rueda-de-prensa-ministros.aspx) | `prd-centros-datos-sostenibles`; candidata `rd-1032-2026-publicado-20261121` | `estado`, `rango`, `boletin`, `referencia`, `fecha_aprobacion`, `fecha_publicacion`, `obligaciones`, `hitos`, `incertidumbres` | Proyecto `en_tramitacion` con requisitos del borrador de agosto: 1 MW de acceso, PUE ≤ 1,15 y adicionalidad de 18 meses. | Real Decreto 1032/2026 vigente. Umbral general ≥ 10 MW de potencia de acceso; artículo 13 ≥ 500 kW IT; régimen transitorio PUE ≤ 1,25 y WUE ≤ 0,1; 80 % renovable con correlación horaria y adicionalidad de hasta 36 meses; vía alternativa de cinco años con reducción automática de potencia. Según la referencia, seis meses de adaptación para proyectos en tramitación y tres si esperan concurso. | Artículo 2: «cuya potencia de acceso sea igual o superior a 10 MW». Consolidado: «Entrada en vigor: 22/11/2026». Referencia: «un máximo de 36 meses antes de la entrada en funcionamiento». | Reescribir la ficha solo tras leer íntegras las transitorias tercera a octava y la final primera, que modifica el RD 1183/2020. El texto se truncó antes de esas disposiciones; los plazos de 6 y 3 meses proceden de la referencia oficial. No calcular aún caducidades de permisos de fichas concretas. |
+| 2 | Acuerdo 2026-11-20; resolución 2026-11-24; BOE 2026-11-26 | [BOE-A-2026-24895](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895) | `data/red/actuaciones.yaml`; candidata `planificacion-h2030-aprobada-20261126` | Planificación vigente y estado de las actuaciones H2030 | La cabecera de `actuaciones.yaml` dice que la H2030 «NO vigente todavía» y considera vigente la H2026 con tres MAP. | Planificación H2030 aprobada y vinculante: 17.143 M€, de ellos 2.010 M€ en interconexiones. El documento completo está en la web de MITECO. | «Aprobar la Planificación de la Red de Transporte de Energía Eléctrica Horizonte 2030.» | Descargar el documento aprobado y contrastar cada actuación. No dar por aprobada una actuación de la propuesta sin localizarla en el texto definitivo ni atribuirla a centros de datos. |
+| 3 | Aviso posterior al BOE de 2026-11-26; reanudación prevista el 2027-01-27 | [REE, capacidad de acceso](https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso) | `data/red/capacidad.yaml`; candidata `ree-capacidad-h2026-sin-vigencia-20261126` | Vigencia de la capa de capacidad | `fecha_publicacion_dato: 2026-10-01`, calculada sobre H2026. | Advertir que las capacidades H2026 no están vigentes y que REE suspende la admisión de solicitudes y permisos en los nudos afectados durante dos meses. | «dejan de estar vigentes las capacidades de acceso de generación y demanda de los nudos de la red de transporte calculadas sobre los escenarios de la anterior planificación con Horizonte H2026». «el día 27 de enero de 2027 se reanudará el análisis». | No modificar cifras ni fechas del YAML. La página ya no enlaza un CSV mensual, así que no hay edición posterior que reconciliar. Importar la primera publicación calculada con H2030. |
+| 4 | Ampliación del control por el Parlamento Europeo, evento fechado 2026-10-06; observación 2026-11-30 | [JSON oficial de fases, acto 2983](https://webgate.ec.europa.eu/regdel/web/delegatedActs/2983/phasesEvents) | `etiquetado-ue-control-publicacion`; `reglamento-etiquetado-centros-datos-2026` | Calendario de control y publicación | El 19 de octubre se registraron `SCRUTINY_FINISHED` y `PUBLISHED` pendientes, sin evento. | La fase `SCRUTINY` (`ADOPTED`, inicio el 21 de septiembre) incluye un evento `DA_EXTENSION` del Parlamento con `deadlineRaw: 2.0`. `SCRUTINY_FINISHED` y `PUBLISHED` siguen con `phasePending: true` y fecha nula. | `"eventType":"DA_EXTENSION"` … `"deadlineRaw":2.0,"deadlineInstitution":"INSTITUTION_PARLIAMENT"` | Inferencia, no comprobada: el control ampliado no terminaría antes de mediados o finales de enero de 2027. No se sabe si el evento ya existía el 19 de octubre. Sigue sin publicarse en el DOUE. Mantener el seguimiento sin renovar fechas. |
+| 5 | Proyecto de informe de comisión 2026-11-17 | [OEIL 2026/0138(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0138(COD)) | `propuesta-cada-2026` | `hitos` | «Awaiting committee decision»; última remisión, 17 de septiembre. | Añadir el proyecto de informe PE797.430, de 17 de noviembre, y la ponencia de LIBE para opinión, nombrada el 19 de octubre. El estado sigue siendo «Awaiting committee decision». | «Committee draft report PE797.430 17/11/2026». | Sigue siendo una propuesta sin votación de comisión. No crea obligaciones. |
+| 6 | Web del operador observada el 2026-11-30, sin fecha | [NxN Datacenters](https://nxndata.com/) | `nxn-madrid-juan-carlos-i`; `nxn-valencia-vara-de-quart-nx01`; `colliers-20261008-fases` | `estado` | Madrid `anunciado`; Valencia `en_construccion`, prevista para marzo o el primer semestre de 2027. | Sin cambio. Madrid: «Próxima inauguración en 2026». Valencia: «Próxima inauguración en 2027», con más de 6 MVA. Aparece NX03 en Évora (Portugal, fuera de ámbito). | «Próxima inauguración en 2026 … primer centro operativo en Madrid». | No declarar abierto Madrid por haber pasado septiembre. Los MVA no se convierten en MW IT. |
+
+### Obligaciones del RD 1032 que conviene leer antes de integrar
+
+El índice consolidado identifica las disposiciones que cambian la aplicación a fichas concretas:
+
+- transitoria tercera: solicitudes en tramitación;
+- cuarta: solicitudes suspendidas por concurso;
+- quinta: permisos otorgados sin conexión;
+- sexta: acreditación de eficiencia hasta el etiquetado europeo;
+- séptima: plazo inicial de adicionalidad;
+- octava: eficiencia para centros conectados antes de 2029;
+- transitoria segunda: proyectos europeos de soberanía digital, como factorías de IA y supercomputadores.
+
+El preámbulo cifra en más de 15 GW los permisos de acceso concedidos a centros de datos. Es un agregado de acceso: no es carga IT y no se asigna a fichas.
+
+## Resultados sin fuente primaria suficiente
+
+| Nº | Fecha del hecho / publicación | Fuente y URL primaria disponible | Identificador | Campo afectado | Dato anterior | Dato propuesto para revisión | Evidencia y límite | Decisión pendiente |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Noticia 2026-11-26 | [DCD](https://www.datacenterdynamics.com/es/noticias/spaindc-recurre-el-decreto-de-centros-de-datos-y-pide-suspenderlo/); primaria no localizada | Candidata `spaindc-recurso-rd-1032-20261126` | `actores`, `incertidumbres` del decreto | La ficha recoge las alegaciones de SpainDC al borrador. | Seguimiento del recurso y de la petición de suspensión cautelar. | Titular: «SpainDC recurre el decreto de centros de datos y pide suspenderlo». | Un recurso no suspende la norma. Hace falta un auto de medidas cautelares o un documento de la asociación. |
+| 8 | Resolución de Ignis 2026-11-05; noticia 2026-11-23 | [DCD](https://www.datacenterdynamics.com/es/noticias/acs-e-ignis-reabren-la-pugna-por-360-mw-de-red-para-centros-de-datos/); resoluciones de la CNMC no recuperadas | Candidata `cnmc-conflictos-acs-ignis-20261123`; `acs-la-puebla-de-alfinden-centro-datos`; `acciona-ignis-segovia` | `conexion_electrica`, `estado_detalle` | Sin estas resoluciones registradas. | REE debe retomar 210 MW de ACS en Cártama y reevaluar 150 MW adicionales en La Puebla y 126,6 MW adicionales de Ignis en Segovia 400 kV. | «Las resoluciones no equivalen a permisos definitivos ni a potencia disponible para consumo.» | Recuperar las resoluciones. Comprobar si Cártama tiene ficha antes de crear otra. Considerar la suspensión de REE y el RD 1032. |
+| 9 | Noticia 2026-11-23 | [DCD](https://www.datacenterdynamics.com/es/noticias/granada-invierte-70-millones-en-red-para-habilitar-100-mw-de-ia/); sin nota de Cuerva | Candidata `alto-sp01-red-cuerva-20261123`; `alto-infrastructure-escuzar-sp01` | `conexion_electrica`, calendario | Operador: 10 MW IT en octubre de 2027. | Unos 70 M€ en red de Cuerva (Escúzar, Saleres 220/132 kV), conexión inicial de hasta 40 MW y primera fase en el segundo trimestre de 2027, según DCD. | «prevé iniciar su primera fase operativa en el segundo trimestre de 2027». | Discrepancia de calendario sin fuente primaria. Conservar el del operador. Los MW de conexión no son MW IT. |
+| 10 | Noticia 2026-11-27; asiento de BORME citado, no comprobado | [DCD](https://www.datacenterdynamics.com/es/noticias/nxn-compra-occentus-y-ampl%C3%ADa-sus-servicios-para-centros-de-datos/) | Seguimiento existente `occentus-nixval-gpu-instalacion`; sin candidata nueva | `operador` o titular de Occentus | Occentus con GPU pendientes de instalación identificada. | Occentus Network pasa a NxN Data Centers Holdco y se renombrará NxN Datacenter Services Iberia. | «identifica a NxN Data Centers Holdco como socio único de Occentus Network». | Comprobar el BORME. El cambio societario no ubica GPU ni crea instalación nueva. Enlazado aquí; no se duplica la candidata. |
+
+## Hallazgos descartados como novedades de ficha
+
+| Pista | Fuente / fecha | Motivo |
+|---|---|---|
+| IBM y Cajamar, plataforma híbrida de IA y cuántica | DCD, 26 de noviembre | Plataforma de servicios sin instalación física ni cómputo ubicado identificados. |
+| NetApp Novus, Vodafone (nuevo responsable de centros de datos), AMETIC, declaraciones de SpainDC y del PP | DCD, 20–26 de noviembre | Producto, nombramiento o posiciones políticas. No acreditan cambios de emplazamientos ni de normas. El anuncio de derogación del PP es una intención electoral. |
+| Fortitude Capital en Sines, Proxity en Loures, NX03 en Évora y CTS Group | DCD, 20–27 de noviembre; web de NxN | Portugal, fuera del ámbito. |
+| OVHcloud, 60.000 GPU Blackwell | DCD, 27 de noviembre | Agregado europeo sin instalación española identificada. |
+
+## Trabajo mensual: REE, normas en tramitación y fechas prometidas
+
+| Asunto y seguimiento | Evidencia y comprobación del 30 de noviembre | Resultado y siguiente condición |
+|---|---|---|
+| Capacidad REE — `data/red/capacidad.yaml` | [Página oficial](https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso) y `research/informe-ree.md`, edición de 1 de octubre. | La página ya no muestra enlace a un CSV posterior; publica el aviso de H2030 (hallazgo 3). No hay reconciliación posible ni se cambia la fecha del YAML. Retomar con la primera edición calculada sobre H2030, prevista a partir del 27 de enero de 2027, conciliando por código y revisando columnas y unidades. |
+| Planificación H2030 | BOE del 26 de noviembre y referencia del 20 (hallazgo 2). | Aprobada. El informe de la CNMC tiene fecha de 19 de noviembre y la declaración ambiental estratégica de 3 de noviembre, según el propio acuerdo. Documento completo pendiente de descarga. |
+| Decreto CPD — `prd-cpd-publicacion-definitiva` | BOE del 21 de noviembre, sección I (hallazgo 1). [Página MITECO](https://www.miteco.gob.es/es/energia/eficiencia/centros-de-datos.html): aún lista solo las audiencias. | Publicado y vigente. La promesa de aprobación en octubre se cumplió con retraso, el 20 de noviembre. Lo que sigue abierto es su aplicación y el recurso. |
+| Etiquetado UE — `etiquetado-ue-control-publicacion` | JSON oficial (hallazgo 4). | Control ampliado; no publicado. |
+| Estándares mínimos UE — `consulta-estandares-minimos-centros-datos-2026` | La página de MITECO conserva la consulta del 21 de septiembre al 14 de diciembre de 2026. | La fecha no ha vencido. Comprobar el cierre después del 14 de diciembre. |
+| CADA — `propuesta-cada-2026` | OEIL (hallazgo 5). | Proyecto de informe de comisión; sigue en tramitación. |
+| RD 731 — `rd731-apertura-solicitudes` | Sección I del BOE del 21 sin orden de apertura. Sin búsqueda general por el fallo 402. | Sin cambio acreditado. Retomar con buscador o con una orden identificada. |
+| Calor residual — `prd-calor-residual-2026`; acceso flexible — `acceso-flexible-apertura-gestores` | No se volvieron a consultar este mes. | Pendientes. La planificación H2030 y la suspensión de REE pueden afectar al acceso flexible; comprobar el aviso de cada gestor en la próxima revisión. |
+| NxN Madrid, hito vencido 2026-09 | Web del operador (hallazgo 6). | Sigue sin apertura confirmada. |
+| CESGA, hito vencido 2026-06-12 | No se volvió a consultar. | Sin cambios conocidos. Retomar con acta de recepción o inventario fechado. |
+| IQM Spark UPM, «antes de que finalice 2026» | No ha vencido. | Comprobar en enero de 2027. |
+
+## Candidatas a Últimos cambios
+
+La fecha del hecho es la que figura en cada fila. La fecha de incorporación al mapa la fijará la revisión humana.
+
+| Título breve | Fecha del hecho | Identificador afectado | Fuente primaria |
+|---|---|---|---|
+| Publicado el decreto de centros de datos | 2026-11-21 (aprobado el 20; vigente el 22) | `prd-centros-datos-sostenibles` | [BOE-A-2026-24439](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439) |
+| Aprobada la planificación eléctrica H2030 | 2026-11-26 (acuerdo del 20) | `/red-electrica`, `data/red/actuaciones.yaml` | [BOE-A-2026-24895](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895) |
+| REE suspende permisos y deja sin vigencia las capacidades H2026 | 2026-11-26 | `/red-electrica`, `data/red/capacidad.yaml` | [REE](https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso) |
+
+## Búsquedas sin resultado suficiente, fallos y condiciones para retomarlas
+
+Todas las comprobaciones son del **2026-11-30**.
+
+| Identificador / ámbito | Fecha | Consulta o URL | Resultado y límite | Motivo de ejecución / condición para retomarla |
+|---|---|---|---|---|
+| `websearch-20261130` | 2026-11-30 | Consultas sobre el real decreto aprobado, «centro de datos» en el BOE de noviembre y «centros de datos España» | **HTTP 402** en todas: la integración de búsqueda no tiene servicio. | Fallo técnico, no ausencia de resultados. Retomar las búsquedas autonómicas, municipales y de operadores cuando funcione la integración. |
+| `boe-semana-20261130` | 2026-11-30 | `/datosabiertos/api/boe/sumario/20261123` (HTTP 400); `/buscar/boe.php` con texto «centro de datos» (parámetros rechazados); `/boe/dias/2026/11/23/` (truncado en la sección III); `/boe/dias/2026/11/21/index.php?s=1` | Sección I del 21 leída: RD 1032/2026, RDL 40 y 41/2026. Sumario del 23 parcial, sin coincidencias en lo visible. Los del 24 al 28 no se leyeron completos. | Nueva semana. Retomar con la API y la cabecera adecuadas o leyendo las secciones I, III y V de cada día por separado. No se infiere ausencia de anuncios. |
+| `autonomicas-territorios-20261130` | 2026-11-30 | No ejecutadas | Dependían del buscador. | Retomar con búsqueda disponible o mediante boletín o expediente concreto. |
+| `rd731-apertura-solicitudes` | 2026-11-30 | Sección I del BOE del 21 | Sin orden de apertura. No se repitió la búsqueda por número, que el 26 de octubre ya devolvía la Orden APA/731/2026. | Retomar con un documento de desarrollo identificado. |
+| Seguimientos de ubicación (`mentrida-venero-con09`, `copiapo-…`, `krolmap-…`, `arquimea-…`, `arsys-…`, `gradiant-…`, `idoven-…`) | 2026-11-30 | No repetidas | Sin evidencia nueva y sin buscador. | Retomar con anuncio, proyecto o inventario nuevo, sin repetir las consultas fallidas del 26 de octubre. |
+| `etiquetado-ue-control-publicacion` | 2026-11-30 | JSON `phasesEvents` del acto 2983 | Ampliación del control; publicación pendiente. | Retomar cuando `PUBLISHED` tenga un evento fechado y contrastar con DOUE y CELEX. |
+| `prd-calor-residual-2026` y `acceso-flexible-apertura-gestores` | 2026-11-30 | No consultadas | Tiempo dedicado a las publicaciones de mayor impacto. | Próxima revisión mensual o ante publicación definitiva o aviso de un gestor. |
+
+## Propuestas y validación
+
+No se crean archivos en `research/propuestas-revision/`:
+
+- Los tres hechos con fuente primaria afectan a `data/normativa/` y `data/red/`. `scripts/apply-proposals.mjs` solo integra emplazamientos.
+- Los cambios de normativa y de red reescriben campos existentes, como `estado`, obligaciones o la cabecera de vigencia, y serían conflictos.
+- Las pistas sobre emplazamientos (ACS, Ignis, ALTO, Occentus) no tienen fuente primaria recuperada.
+
+Se añaden seis candidatas en `research/hallazgos.yaml` (tres `proposed`, tres `awaiting_primary`). No se ha ejecutado el validador: el agente no tiene shell. No se modifican datos publicados, fechas factuales ni huellas. No se ha contactado con nadie ni hecho commits.
+
+---
+
 > Informe original del 12 de octubre, conservado como antecedente. La revisión e integración del 14 de octubre figura al final. Las propuestas enlazan ahora a las fichas revisadas.
 
 # Revisión semanal de centros de datos en España
