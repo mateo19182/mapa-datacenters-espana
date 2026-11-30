@@ -26,8 +26,12 @@ estado_detalle: >-
   ambiental del proyecto de urbanización. La documentación de urbanización de julio 2026 describe
   cinco edificios de 57,6 MW y 288 MW por emplazamiento, sin tipificar. El procedimiento sigue
   siendo de aprobación inicial e información pública; no se ha localizado autorización ambiental
-  definitiva ni inicio de obra del CPD.
-estado_fuentes: [ src-1, src-2, src-esia-urbanizacion-202607, src-piga-actual-20261017 ]
+  definitiva ni inicio de obra del CPD. En octubre de 2026 Microsoft solicitó la autorización del
+  seccionamiento Puerto Venecia 132 kV y de la línea hasta la SET Campus Microsoft 132/33 kV. Según
+  la empresa, citada por la prensa el 29 de octubre, el desescombro de la parcela tiene licencia
+  municipal y va al 35 %, y el grueso de la obra civil empezará cuando se apruebe
+  definitivamente el PIGA.
+estado_fuentes: [ src-1, src-2, src-esia-urbanizacion-202607, src-piga-actual-20261017, src-boa-20261021, src-periodico-20261029 ]
 
 potencia:
   - tipo: conexion_red
@@ -65,16 +69,20 @@ fases:
     fuentes: [src-3]
 
 conexion_electrica:
-  subestacion: "Subestación propia en el campus (132 kV, previsto paso a 220 kV en segunda fase); dos conexiones a la subestación de Torrero-Valdeconsejo"
+  subestacion: "SET Campus Microsoft 132/33 kV (previsto paso a 220 kV en segunda fase), alimentada desde el nuevo seccionamiento Puerto Venecia 132 kV en la línea Torrero-Valdeconsejo"
   tension_kv: 132
-  titular_red: null
+  titular_red: "Edistribución Redes Digitales (cesionaria del seccionamiento Puerto Venecia 132 kV)"
   mw_solicitados: null
   mw_concedidos: null
-  fuentes: [src-1, src-3]
+  fuentes: [src-1, src-3, src-boa-20261021, src-boa-20261027]
   nota: >-
     El PIGA describe la conexión de infraestructura eléctrica exterior de alta tensión en
     dos tramos dentro del término municipal de Zaragoza: uno subterráneo de 1.715 m y otro
-    aéreo de unos 16 m.
+    aéreo de unos 16 m. En octubre de 2026 Microsoft 7724 Spain sometió a información pública
+    el seccionamiento GIS Puerto Venecia 132 kV (posiciones Torrero, ZAZ85-1, Valdeconsejo y
+    ZAZ85-2; presupuesto de 10.123.179,02 €), que se cederá a Edistribución, y una línea
+    subterránea de dos circuitos y unos 105 m hasta la SET Campus Microsoft 132/33 kV. Ninguno
+    de los anuncios publica potencia de acceso.
 
 superficie_parcela_m2: 552700
 inversion_anunciada_eur: 1443329286
@@ -258,3 +266,27 @@ fuentes:
     tipo: oficial
     fecha_consulta: 2026-10-17
     cita: Estudio Impacto Ambiental del Proyecto de Urbanización MSFT
+  - id: src-boa-20261021
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1471223340808"
+    titulo: "ANUNCIO del Servicio Provincial de Zaragoza, por el que se somete al trámite de información pública la solicitud de autorización administrativa previa y de construcción de una instalación eléctrica (ZA-SP-ENE-AT-2026 266)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-10-21"
+    fecha_consulta: "2026-11-30"
+    cita: "Peticionario: Microsoft 7724 Spain, SL. [...] Seccionamiento Puerto Venecia 132 kV. Ubicación: parcelas 55 y 75 del polígono 88, del término municipal de Zaragoza. Características: seccionamiento tipo GIS con: 4 posiciones de línea a 132 kV (Torrero, ZAZ85-1, Valdeconsejo y ZAZ85-2). [...] Esta instalación se cederá en su totalidad a Edistribución Redes Digitales, SLU. Finalidad: suministro a nuevo centro de datos a ubicar en Zaragoza. Presupuesto: 10.123.179,02 euros."
+  - id: src-boa-20261027
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1472113070909"
+    titulo: "ANUNCIO del Servicio Provincial de Zaragoza, por el que se somete al trámite de información pública la solicitud de autorización administrativa previa y de construcción de una instalación eléctrica (ZA-SP-ENE-AT-2026 276)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-10-27"
+    fecha_consulta: "2026-11-30"
+    cita: "Peticionario: Microsoft 7724 Spain, SL. [...] LAST seccionamiento Puerto Venecia - SET Campus Microsoft: Origen: seccionamiento Puerto Venecia 132 kV. Final: SET Campus Microsoft 132/33 kV. Longitud: 105 metros soterrados aproximadamente. [...] Finalidad: suministro a nuevo centro de datos a ubicar en Zaragoza."
+  - id: src-periodico-20261029
+    url: "https://www.elperiodicodearagon.com/aragon/2026/10/29/microsoft-terminara-desescombro-centro-datos-135883116.html"
+    titulo: "Microsoft terminará el desescombro para su centro de datos en Puerto Venecia (Zaragoza) en verano de 2027"
+    editor: "El Periódico de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-29"
+    fecha_consulta: "2026-11-30"
+    cita: "prevé iniciar el grueso de la obra civil a principios del año que viene, una vez el Gobierno de Aragón apruebe la la declaración de sus centros de datos en Zaragoza, La Muela y Villamayor de Gállego con un Proyecto de Interés General de Aragón (PIGA) [...] cuyos trabajos de desescombro y limpieza gozan de una licencia municipal y ya se han ejecutado al 35%, con el objetivo de finalizar durante el verano de 2027."

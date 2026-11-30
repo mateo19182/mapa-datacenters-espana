@@ -25,8 +25,10 @@ estado_detalle: >-
   de julio de 2020. INAGA modificó puntualmente esa AAI el 28 de octubre de 2025. En 2025 se tramitó
   además una evaluación de impacto ambiental simplificada por modificación del centro de datos. La
   documentación del Gobierno de Aragón de 2025 lo denomina "el centro de datos existente BDE0",
-  frente al nuevo BDE del PIGA de ampliación.
-estado_fuentes: [ src-1, src-2, src-3, src-4 ]
+  frente al nuevo BDE del PIGA de ampliación. Por Resolución de 23 de octubre de 2026, publicada en
+  el BOA el 9 de noviembre, INAGA decidió no someter a evaluación de impacto ambiental el
+  incremento del consumo de agua para refrigeración y del vertido de este centro.
+estado_fuentes: [ src-1, src-2, src-3, src-4, src-boa-20261109 ]
 fecha_puesta_en_servicio: "2022-11"
 
 potencia:
@@ -76,11 +78,18 @@ agua:
     agua; en El Burgo de Ebro creó además nuevos puntos de conexión en el vial oeste de la parcela
     por la ubicación de la nueva depuradora. La modificación de la AAI de 28 de octubre de 2025
     mantiene 36.461 m³/año y añade nanofiltración para recircular cinco ciclos frente a tres. Son
-    previsiones declaradas en la autorización, no consumo medido.
+    previsiones declaradas en la autorización, no consumo medido. INAGA decidió el 23 de octubre
+    de 2026 no someter a evaluación de impacto ambiental el incremento de consumo de agua para
+    refrigeración; el texto de la resolución no se ha podido consultar. Según la prensa, que
+    cita la documentación del expediente, el máximo pasa a 53.961 m³/año (un 48 % más) al elevar
+    de 555 a 900 las horas anuales de refrigeración con agua. La cifra del campo se mantiene
+    hasta que conste la modificación de la autorización ambiental integrada.
   fuentes:
     - src-6
     - src-8
     - src-agua-aai-2025
+    - src-boa-20261109
+    - src-periodico-20261029
 
 energia:
   - consumo_gwh_ano: 739.9
@@ -252,3 +261,19 @@ fuentes:
     fecha_publicacion: 2025-11-21
     fecha_consulta: 2026-10-14
     cita: 5 ciclos frente a los 3 actuales [...] Se prevé un consumo de agua total de 36.461 m³/año
+  - id: src-boa-20261109
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1473900250707"
+    titulo: "ANUNCIO del Instituto Aragonés de Gestión Ambiental, por el que se da publicidad a la Resolución de 23 de octubre de 2026 [...] del proyecto de incremento de consumo de agua para refrigeración y vertido de aguas residuales del centro de datos existente promovido por Amazon Data Services Spain, SL, ubicado en el sector I9 del polígono industrial El Espartal II de El Burgo de Ebro (Zaragoza). (Número de Expediente: INAGA 500301/01B/2025/121)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-11-09"
+    fecha_consulta: "2026-11-30"
+    cita: "Resolución de 23 de octubre de 2026, del Instituto Aragonés de Gestión Ambiental, por la que se decide no someter al procedimiento de evaluación de impacto ambiental y se emite informe de impacto ambiental del proyecto de incremento de consumo de agua para refrigeración y vertido de aguas residuales del centro de datos existente promovido por Amazon Data Services Spain, SL"
+  - id: src-periodico-20261029
+    url: "https://www.elperiodicodearagon.com/aragon/2026/10/29/medio-ambiente-autoriza-amazon-gastar-135860245.html"
+    titulo: "Medio Ambiente autoriza a Amazon a gastar un 48% más de agua en su centro de datos de El Burgo de Ebro (Zaragoza)"
+    editor: "El Periódico de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-29"
+    fecha_consulta: "2026-11-30"
+    cita: "la multinacional tecnológica pasaría de contar con un consumo máximo de 36.461 metros cúbicos al año a 53.961 m 3 al año en estas instalaciones [...] este diseño estimó inicialmente que se requería el uso de agua durante 555 horas al año para usos relacionados con la refrigeración [...] donde se marca ahora un máximo de 900 horas al año para usos de refrigeración."

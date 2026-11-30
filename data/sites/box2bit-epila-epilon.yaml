@@ -18,21 +18,26 @@ ubicacion:
   precision: municipio
   fuentes: [src-1, src-3]
 
-estado: anunciado
+estado: cancelado
 estado_detalle: >-
   Declarado inversión de interés autonómico con interés general de Aragón por Acuerdo del
   Gobierno de Aragón de 28 de enero de 2026, a solicitud presentada el 11 de diciembre de
-  2025. El proyecto sustituye al campus que la misma promotora tramitaba en Cariñena, que
-  quedó sin conexión eléctrica. A la fecha de verificación no consta aprobación inicial del
-  Plan de Interés General de Aragón correspondiente.
-estado_fuentes: [src-1, src-2]
+  2025. El proyecto sustituía al campus que la misma promotora tramitaba en Cariñena, que
+  quedó sin conexión eléctrica. No llegó a tener aprobación inicial de Plan de Interés
+  General. A comienzos de noviembre de 2026 la prensa aragonesa informó de que Box2Bit
+  renuncia a Épila y vende a Blackstone, para su campus de Calatorao, los 150 MW de acceso
+  en el nudo Calatorao 220 kV; el alcalde de Épila confirmó la retirada y que los derechos
+  de reserva de unas 100 hectáreas decayeron en mayo por falta del primer pago. Se marca
+  cancelado, y no paralizado, porque esa capacidad pasa a otro proyecto ya registrado; no
+  consta acto en el BOA que revoque la declaración de enero.
+estado_fuentes: [src-1, src-2, src-heraldo-20261101, src-eldiario-20261103]
 
 potencia:
   - tipo: conexion_red
     valor_mw: 150
     ambito: fase
     referencia: "Suministro energético de la primera fase"
-    estado_asociado: anunciado
+    estado_asociado: cancelado
     fecha_dato: "2026-01-28"
     fuentes: [src-1, src-6]
     nota: >-
@@ -42,7 +47,7 @@ potencia:
     valor_mw: 520
     ambito: campus
     referencia: "Suministro energético del campus completo tras las fases posteriores"
-    estado_asociado: anunciado
+    estado_asociado: cancelado
     fecha_dato: "2026-01-28"
     fuentes: [src-1, src-6]
     nota: >-
@@ -51,7 +56,7 @@ potencia:
 
 fases:
   - nombre: "Fase 1"
-    estado: anunciado
+    estado: cancelado
     superficie_m2: 330000
     fuentes: [src-1]
     nota: Urbanización, edificio 1 (37.100 m² construidos, 8 módulos en 2 plantas), edificio 2 (29.000
@@ -59,7 +64,7 @@ fases:
       y fibra. Inversión 1.125 millones de euros. El calendario del Acuerdo prevé terminar esta fase a
       finales de 2029; no publica fecha de puesta en servicio.
   - nombre: "Fases 2 y 3"
-    estado: anunciado
+    estado: cancelado
     fuentes: [src-1]
     nota: >-
       Edificios 3 a 7 y hasta 2 edificios adicionales de control de accesos, asumiendo la
@@ -122,6 +127,14 @@ empleo:
 enlaces_proyecto: []
 
 incertidumbres:
+  - campo: estado
+    descripcion: >-
+      La cancelación descansa en prensa (Heraldo de Aragón y elDiario.es, que cita al alcalde
+      de Épila), sin nota de Box2Bit ni acto administrativo publicado. Las cifras de esta ficha
+      se conservan como lectura histórica y no se suman a ningún agregado. Los 150 MW vendidos
+      no se trasladan como potencia concedida a la ficha de Calatorao mientras no conste el
+      cambio de titular del permiso.
+    fuentes: [src-heraldo-20261101, src-eldiario-20261103]
   - campo: superficie_parcela_m2
     descripcion: >-
       El Acuerdo indica "aproximadamente 33 ha en su primera fase y pudiendo alcanzar hasta
@@ -191,3 +204,19 @@ fuentes:
     fecha_publicacion: "2026-02-06"
     fecha_consulta: "2026-10-17"
     cita: "El proyecto incluirá infraestructuras eléctricas necesarias para asegurar un suministro energético, que durante la primera fase será de 150 MW, y en las fases posteriores alcanzaría hasta 520 MW."
+  - id: src-heraldo-20261101
+    url: "https://www.heraldo.es/noticias/aragon/2026/11/01/box2bit-renuncia-su-segundo-centro-datos-aragon-se-pierden-7-800-millones-inversion-2064555.html"
+    titulo: "Box2bit renuncia a su segundo centro de datos en Aragón y se pierden 7.800 millones de inversión"
+    editor: "Heraldo de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-01"
+    fecha_consulta: "2026-11-30"
+    cita: "La compañía española Box2bit, del mismo propietario de la promotora energética Capital Energy, ha renunciado a construir su segundo centro de datos en Aragón. [...] ahora ha decidido vender el enchufe de 150 megavatios de potencia que tenía concedido para su complejo tecnológico de Épila"
+  - id: src-eldiario-20261103
+    url: "https://www.eldiario.es/aragon/economia/especulacion-aragon-centros-datos-box2bit-renuncia-epila-vende-enchufe-blackstone_1_13632639.html"
+    titulo: "Especulación en Aragón con los centros de datos: Box2Bit renuncia también a Épila y vende su 'enchufe' a Blackstone"
+    editor: "elDiario.es"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-03"
+    fecha_consulta: "2026-11-30"
+    cita: "la compañía ha desistido también de levantar en Épila el complejo tecnológico Epilon, que contemplaba una inversión de hasta 3.900 millones de euros. En esta ocasión, la empresa disponía de derechos de conexión eléctrica por 150 megavatios (MW), que ha vendido al fondo estadounidense Blackstone para su complejo de Calatorao. [...] Box2Bit no llegó a efectuar el primer pago necesario para que la reserva fuera efectiva, por lo que sus derechos sobre los terrenos decayeron en mayo"
