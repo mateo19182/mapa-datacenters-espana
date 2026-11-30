@@ -24,12 +24,16 @@ ubicacion:
 estado: operativo
 estado_detalle: La UIB documentó en julio de 2026 la instalación de los equipos de TalaIA durante el
   primer semestre. El BSAI ofrece acceso por proyectos y ejecución de trabajos con Slurm; la RES
-  publica sus recursos HPC. No se conoce una fecha exacta de apertura del servicio. Se incluye como
-  infraestructura pública de cómputo, sin capacidad eléctrica publicada.
+  publica sus recursos HPC. El Govern sitúa en julio de 2026 la puesta en marcha oficial del BSAI,
+  sin precisar el día, y en noviembre abrió a las empresas un canal de acceso a través de las
+  cámaras de comercio. Se incluye como infraestructura pública de cómputo, sin capacidad
+  eléctrica publicada.
 estado_fuentes:
   - src-uib
   - src-acceso
   - src-res
+  - src-caib-20261101
+fecha_puesta_en_servicio: "2026-07"
 potencia: []
 computo:
   - tipo: cpu_hpc
@@ -72,11 +76,12 @@ incertidumbres:
       - src-goib
   - campo: estado
     descripcion: La instalación durante el primer semestre de 2026 y la guía de acceso del operador
-      respaldan la existencia y el servicio. No se registra un día de inauguración o puesta en
-      servicio que las fuentes no precisan.
+      respaldan la existencia y el servicio. El Govern fecha en julio de 2026 la puesta en marcha
+      oficial del centro, pero no da el día; se registra solo el mes.
     fuentes:
       - src-uib
       - src-acceso
+      - src-caib-20261101
   - campo: computo
     descripcion: Hay recursos GPGPU, pero faltan modelo, número de GPU y fecha de corte del inventario.
       Los 52 nodos de la ficha RES corresponden al apartado HPC; no se atribuyen al conjunto de
@@ -92,7 +97,7 @@ incertidumbres:
       - src-res
       - src-uib
 confianza: media
-ultima_verificacion: 2026-10-14
+ultima_verificacion: 2026-11-30
 fuentes:
   - id: src-uib
     url: https://www.uib.cat/w/supercomputador?redirect=%2F&title_redirect=UIB
@@ -133,3 +138,17 @@ fuentes:
     fecha_publicacion: 2026-03-03
     fecha_consulta: 2026-10-14
     cita: El supercomputador Talaia se situarà al Complex de Recerca del ParcBit
+  - id: src-caib-20261101
+    url: https://www.caib.es/pidip2front/jsp/es/ficha-convocatoria/el-parcbit-acoge-la-jornada-de-presentacion-del-centro-de-supercomputacion-e-inteligencia-artificial-de-las-islas-baleares-bsai
+    titulo: El ParcBit acoge la jornada de presentación del Centro de Supercomputación e Inteligencia
+      Artificial de las Islas Baleares (BSAI)
+    editor: Govern de les Illes Balears, Conselleria de Economía, Hacienda e Innovación
+    tipo: oficial
+    fecha_publicacion: 2026-11-01
+    fecha_consulta: 2026-11-30
+    cita: El Auditorio del ParcBit ha acogido este jueves una jornada para dar a conocer las capacidades
+      del Centro de Supercomputación e Inteligencia Artificial de las Islas Baleares (BSAI), un
+      organismo clave que se puso en marcha oficialmente el pasado mes de julio en el Complejo Balear
+      de Investigación del ParcBIT. [...] Mediante un nuevo marco de colaboración institucional que
+      incluye las cámaras de comercio de Mallorca, Menorca, e Ibiza y Formentera, las organizaciones
+      empresariales tendrán un canal directo y simplificado

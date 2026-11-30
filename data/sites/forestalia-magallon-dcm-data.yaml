@@ -1,10 +1,12 @@
 id: forestalia-magallon-dcm-data
-nombre: "Forestalia — Centro de datos «DCM Data» (Magallón), proyecto Búfalo"
+nombre: "MERLIN Zaragoza-MAGA — antiguo «DCM Data» de Forestalia (Magallón)"
 alias:
   - "DCM Data"
   - "Proyecto Búfalo"
+  - "Zaragoza-MAGA"
+  - "Forestalia — Centro de datos «DCM Data» (Magallón)"
 tipo: campus
-operador: "Grupo Forestalia"
+operador: "MERLIN Properties SOCIMI, S.A."
 propietario: "Energía Inagotable de Kaysa, S.L."
 modelo: desconocido
 
@@ -125,15 +127,24 @@ incertidumbres:
     fuentes: [src-3]
   - campo: estado
     descripcion: >-
-      Es el único de los tres centros del proyecto "Búfalo" que sigue en manos de Forestalia.
-      A finales de febrero de 2026 el grupo vendió a MERLIN Properties los derechos de acceso
-      y conexión de los otros dos nudos —María 220 kV y Los Vientos 220 kV, 227 MW de los
-      300 MW iniciales—, que MERLIN ha refundido en su campus «Zaragoza-WIND» de Botorrita;
-      el nudo de Magallón quedó fuera de la operación. Fuentes del sector citadas por la
-      prensa consideran probable que este activo acabe también en manos de MERLIN, que no lo
-      ha confirmado. Los 70 MW de esta ficha son, por tanto, la única potencia del proyecto
-      "Búfalo" que no está duplicada con la del campus de MERLIN.
+      A finales de febrero de 2026 Forestalia vendió a MERLIN Properties los derechos de acceso
+      y conexión de los otros dos nudos de "Búfalo" —María 220 kV y Los Vientos 220 kV, 227 MW
+      de los 300 MW iniciales—, que MERLIN refundió en su campus «Zaragoza-WIND» de Botorrita;
+      el nudo de Magallón quedó entonces fuera de la operación. Los 70 MW de esta ficha siguen
+      siendo la única potencia del proyecto "Búfalo" que no está duplicada con la del campus de
+      Botorrita.
     fuentes: [src-5, src-6, src-7]
+  - campo: operador
+    descripcion: >-
+      MERLIN incorporó en sus resultados del 12 de noviembre de 2026 un nuevo proyecto en Aragón,
+      «Zaragoza-MAGA», de 96 MW, con la DIGA solicitada. Su nota no nombra el municipio ni a
+      Forestalia; la identificación con este emplazamiento procede de la prensa aragonesa, que
+      sitúa el proyecto en terrenos adquiridos a Forestalia en Magallón y vinculado al acceso de
+      la subestación de Magallón, con declaraciones del alcalde. No se ha publicado la
+      transmisión del permiso de acceso ni de la sociedad titular: el último acto conocido en el
+      BOA sigue a nombre de Energía Inagotable de Kaysa, S.L., que se conserva como propietario.
+      Los 96 MW de MERLIN no se han incorporado a potencia[].
+    fuentes: [src-merlin-9m26, src-heraldo-20261119, src-epa-20261121]
   - campo: ubicacion
     descripcion: >-
       No se publican coordenadas ni referencias catastrales; solo la proximidad al nudo
@@ -199,3 +210,27 @@ fuentes:
     fecha_publicacion: "2026-03-19"
     fecha_consulta: "2026-08-31"
     cita: "Merlin asumirá 227 megavatios de acceso y conexión a la red eléctrica de los 300 con los que contaba inicialmente el proyecto. La compañía se queda con dos tercios del proyecto de Forestalia. Solo queda fuera el centro de Magallón"
+  - id: src-merlin-9m26
+    url: "https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/"
+    titulo: "MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones y eleva su previsión para 2026"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: "Se añade un nuevo proyecto en Aragón, Zaragoza-MAGA de 96 MW, que ha solicitado la Declaración de Interés General de Aragón (DIGA)"
+  - id: src-heraldo-20261119
+    url: "https://www.heraldo.es/noticias/economia/2026/11/19/merlin-instalara-magallon-centro-datos-aragon-2069950.html"
+    titulo: "El gigante inmobiliario Merlin instalará en Magallón su segundo centro de datos de Aragón"
+    editor: "Heraldo de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: "La infraestructura tendrá una capacidad de 96 megavatios y utilizará de nuevo un acceso a la red proveniente de Forestalia, con lo que los tres enchufes del denominado proyecto Búfalo irán a parar así a la socimi española."
+  - id: src-epa-20261121
+    url: "https://www.elperiodicodearagon.com/aragon/2026/11/21/merlin-levantara-centro-datos-magallon-136677787.html"
+    titulo: "Merlin levantará su centro de datos de Magallón en terrenos adquiridos a Forestalia en el polígono Montecillo"
+    editor: "El Periódico de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: "A principios de año, Merlin adquirió dos de esas posiciones, las correspondientes a los nudos de Los Vientos y María, que sustentan el centro de procesamiento de datos que ha proyectado en Botorrita. La tercera, vinculada a la subestación de Magallón, ha sido traspasada ahora a la socimi."

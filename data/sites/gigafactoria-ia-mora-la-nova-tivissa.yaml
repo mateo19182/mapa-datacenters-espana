@@ -4,6 +4,7 @@ alias:
   - "Gigafactoria d'Intel·ligència Artificial de Móra la Nova"
   - "AI Gigafactory InvestAI Ribera d'Ebre"
 tipo: campus
+operador: "Gigafactoría Española de Inteligencia Artificial, S.L."
 modelo: hyperscale
 
 ubicacion:
@@ -16,13 +17,17 @@ ubicacion:
 
 estado: en_tramitacion
 estado_detalle: >-
-  Candidatura española multisede al programa europeo de gigafactorías de IA, con emplazamiento
-  propuesto en Móra la Nova/Tivissa y otra sede en San Fernando de Henares. El portal oficial del
-  PRTR sitúa la convocatoria de EuroHPC entre 30 de julio y 12 de noviembre de 2026, con selección
-  prevista a comienzos de 2027. La candidatura no equivale a adjudicación ni a centro construido. La
-  Generalitat declaró estratégico el proyecto y ratificó la compra por Incasòl de 20 MW adicionales
-  para el sector El Molló.
-estado_fuentes: [ src-1, src-5, src-6, src-prtr ]
+  Emplazamiento principal de la candidatura española multisede al programa europeo de
+  gigafactorías de IA; la segunda sede está en la Comunidad de Madrid. El 17 de noviembre de 2026
+  el Govern ordenó al Incasòl vender directamente los terrenos de El Molló a Gigafactoría Española
+  de Inteligencia Artificial, S.L., la sociedad público-privada que prepara la candidatura y debe
+  ejecutar el proyecto. Al día siguiente la Comisión Territorial de Urbanismo de Terres de l'Ebre
+  aprobó definitivamente la modificación del plan parcial, que agrupa las parcelas industriales en
+  una sola de 132.865 m². EuroHPC amplió el 25 de noviembre hasta el 30 de diciembre de 2026 el
+  plazo del lote 2 de la convocatoria; a 30 de noviembre la candidatura no se había presentado y la
+  selección se espera a comienzos de 2027. Ninguno de estos actos es una adjudicación ni una
+  licencia de obras.
+estado_fuentes: [ src-1, src-5, src-6, src-prtr, src-govern-20261117, src-govern-20261118, src-eurohpc-aigf ]
 
 potencia:
   - tipo: no_especificado
@@ -95,7 +100,7 @@ conexion_electrica:
     mw_solicitados queda vacío.
   fuentes: [src-1, src-5]
 
-superficie_parcela_m2: 40000
+superficie_parcela_m2: 132865
 inversion_anunciada_eur: 719000000
 refrigeracion: >-
   Sistema de refrigeración por aire en circuito cerrado con consumo de agua
@@ -111,8 +116,8 @@ computo:
     fuentes: [src-prtr]
     nota: >-
       Ninguna fuente publica hardware de este emplazamiento, porque la candidatura no está
-      resuelta: el plazo de la convocatoria de EuroHPC cierra el 12 de noviembre de 2026 y los
-      proyectos seleccionados se conocerán a comienzos de 2027. La única magnitud de cómputo
+      resuelta: EuroHPC amplió hasta el 30 de diciembre de 2026 el plazo del lote 2 y la selección
+      se espera a comienzos de 2027. La única magnitud de cómputo
       publicada es el umbral del programa, no una cifra de este sitio: el Reglamento EuroHPC
       modificado exige que una gigafactoría cuente con «más de 100.000 chips avanzados de IA»,
       frente a los 25.000 de los mayores superordenadores de las fábricas de IA. Se registra
@@ -149,13 +154,14 @@ incertidumbres:
     fuentes: [src-1, src-3]
   - campo: operador
     descripcion: >-
-      No consta operador único adjudicado. La candidatura la lidera Telefónica
-      junto con la SETT (Sociedad Española para la Transformación Tecnológica),
-      ACS, MasOrange, Nvidia, Submer y Multiverse Computing según El Crític y La
-      Directa; CGT describe un reparto accionarial de 48% Estado, 1% Generalitat
-      y 51% privado (Banco Santander, Telefónica, ACS). Ambas descripciones no
-      coinciden.
-    fuentes: [src-2, src-3, src-4]
+      El Govern identifica como promotora a Gigafactoría Española de Inteligencia Artificial,
+      S.L., la sociedad que debe presentar la candidatura y ejecutar el proyecto. Su accionariado
+      solo consta en prensa: Expansión y ABC lo reparten entre la SETT (47,99 % o 48 %),
+      Telefónica, ACS y Banco Santander (15,67 % cada una), Multiverse Computing (4 %) y la
+      Generalitat (1 %), en línea con el 48/1/51 que citaba CGT. El Crític y La Directa nombraban
+      además a MasOrange, Nvidia y Submer, que no figuran en ese reparto. No hay operador técnico
+      adjudicado.
+    fuentes: [src-2, src-3, src-4, src-govern-20261117, src-expansion-20261125, src-abc-20261128]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Los 719 millones de euros se describen como inversión del Estado para
@@ -163,18 +169,36 @@ incertidumbres:
     fuentes: [src-1]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La fuente habla de "unes quatre hectàrees del polígon del Molló"; se
-      registra como 40.000 m² con esa imprecisión.
-    fuentes: [src-1]
+      Los 132.865 m² son la parcela única que crea la modificación del plan parcial aprobada el
+      18 de noviembre de 2026; el Govern advierte de que inicialmente la edificación ocupará solo
+      una parte. Canal 21 Ebre hablaba antes de "unes quatre hectàrees del polígon del Molló"
+      para las instalaciones.
+    fuentes: [src-1, src-govern-20261117, src-govern-20261118]
+  - campo: ubicacion
+    descripcion: >-
+      La segunda sede de la candidatura está en duda. El PRTR y la Comunidad de Madrid nombraban
+      San Fernando de Henares, en el centro de Iron Mountain; según Expansión, MERLIN ha reservado
+      20 MW de su centro de Tres Cantos y es la opción favorita, y ABC añade que el Gobierno ya solo
+      habla de una candidatura «multisede Cataluña-Madrid». No hay confirmación oficial.
+    fuentes: [src-prtr, src-expansion-20261125, src-abc-20261128]
+  - campo: agua
+    descripcion: >-
+      El BOE de 13 de noviembre de 2026 somete a información pública la petición del Ayuntamiento
+      de Móra la Nova de ampliar en 77.671 m³ su concesión de aguas subterráneas, hasta 300.000 m³
+      anuales, con un pozo nuevo de 320 m. El anuncio no menciona El Molló ni la gigafactoría;
+      Ecologistes en Acció los relaciona y lo contrapone al consumo «pràcticament nul» que
+      defienden el Govern y los promotores. No se atribuye ese volumen al centro.
+    fuentes: [src-boe-che-20261113, src-ecologistes-20261120]
   - campo: estado
     descripcion: La fecha inicial de selección europea, primer trimestre de 2026, ha quedado superada
-      por la convocatoria oficial cuyo plazo acaba el 12 de noviembre de 2026. Las previsiones de
+      por la convocatoria oficial cuyo plazo acababa el 12 de noviembre de 2026 y que EuroHPC ha
+      ampliado para el lote 2 hasta el 30 de diciembre de 2026. Las previsiones de
       obras 2027 y operación 2028 publicadas antes de esa convocatoria no constituyen una
       adjudicación ni una puesta en marcha.
-    fuentes: [ src-6, src-prtr ]
+    fuentes: [ src-6, src-prtr, src-eurohpc-aigf ]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -255,3 +279,89 @@ fuentes:
       las fábricas de IA. [...] La candidatura es multisede e incluye las ubicaciones de Móra la
       Nova (Tarragona) y San Fernando de Henares (Madrid) para alojar la infraestructura
       tecnológica.
+  - id: src-govern-20261117
+    url: "https://govern.cat/gov/notes-premsa/893080/govern-pas-definitiu-implantar-gigafactoria-europea-dia-mora-nova"
+    titulo: "El Govern fa el pas definitiu per implantar la gigafactoria europea d'IA a Móra la Nova"
+    editor: "Generalitat de Catalunya"
+    tipo: oficial
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El Consell Executiu ha acordat ordenar a l'Institut Català del Sòl (INCASÒL) la venda directa
+      dels terrenys necessaris perquè la societat Gigafactoría Española de Inteligencia Artificial,
+      SL, que és el consorci publicoprivat que ha de presentar la candidatura abans del 3 de
+      desembre i executar el projecte, pugui desenvolupar aquesta infraestructura digital
+      estratègica. Amb la venda d'aquestes parcel·les el Govern mobilitza més de 132.000 metres
+      quadrats de sòl al sector El Molló [...] per bé que inicialment l'edificació ocuparà una part
+      de la superfície.
+  - id: src-govern-20261118
+    url: "https://govern.cat/salapremsa/notes-premsa/893776/aprovat-planejament-urbanistic-gigafactoria-dia-mora-nova-tivissa"
+    titulo: "Aprovat el planejament urbanístic per a la gigafactoria d'IA de Móra la Nova i Tivissa"
+    editor: "Generalitat de Catalunya"
+    tipo: oficial
+    fecha_publicacion: "2026-11-18"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La Comissió territorial d'urbanisme de les Terres de l'Ebre ha aprovat definitivament avui el
+      planejament urbanístic necessari, impulsat per l'Institut Català del Sòl (INCASÒL), per a
+      construir una gigafactoria d'IA al polígon El Molló, a cavall entre els termes municipals de
+      Móra la Nova i Tivissa. Així, es disposarà d'una gran parcel·la industrial de 132.865 m²
+  - id: src-eurohpc-aigf
+    url: "https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en"
+    titulo: "Call for tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI Gigafactories (EUROHPC-2026-CEI-AIGF-01)"
+    editor: "EuroHPC Joint Undertaking"
+    tipo: oficial
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Important announcement (Updated on 25.11.2026) The Contracting Authority has decided to extend
+      the deadline for the receipt of tenders under Lot 2 in order to give tenderers the necessary
+      time to prepare their proposals. [...] The new deadline for receipt of tenders for Lot 2 remains
+      set on 30 December 2026 at 17h00 (Europe/Luxembourg). The deadline for receipt of tenders for
+      Lot 1 is set on 4 February 2027 at 17h00
+  - id: src-expansion-20261125
+    url: "https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html"
+    titulo: "El Gobierno recurre a Merlin para salvar la gigafactoría de Madrid"
+    editor: "Expansión"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Merlin ha reservado 20 MW de su centro de datos en la población madrileña de Tres Cantos para
+      la sede en Madrid que forma parte del proyecto y que se sumará a la sede principal situada en
+      Móra la Nova (Tarragona). [...] El Gobierno, a través de la SETT, es el mayor accionista, con el
+      47,99%. Telefónica, ACS y Santander tienen un 15,67% cada una, Multiverse posee un 4% y la
+      Generalitat de Cataluña, un 1%.
+  - id: src-abc-20261128
+    url: "https://www.abc.es/economia/gobierno-preve-cambiar-ultima-hora-proyecto-gigafactoria-20261128023435-nt.html"
+    titulo: "El Gobierno prevé cambiar a última hora el proyecto de gigafactoría de IA"
+    editor: "ABC"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-28"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Desde el Ministerio de Transformación Digital evitan explicar los problemas que están
+      existiendo en el proyecto. Se limitan a pedir tranquilidad y ya solo hablan de candidatura
+      «multisede Cataluña-Madrid», sin referencia a municipios concretos.
+  - id: src-boe-che-20261113
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-37178"
+    titulo: "Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Ebro sobre información pública de una solicitud de modificación de concesión de aguas subterráneas en Mora la Nova (BOE-B-2026-37178)"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-11-13"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El Ayuntamiento de Mora la Nova ha solicitado la modificación de características de la
+      concesión [...] se aumenta el volumen máximo anual en 77.671 m³, pasando a ser de 300.000 m³
+      [...] Las obras ligadas a la captación consisten en un pozo de 0,508 m de diámetro y 320 m de
+      profundidad
+  - id: src-ecologistes-20261120
+    url: "https://www.ecologistasenaccion.org/380858/la-gigafactoria-dia-que-es-vol-construir-a-mora-la-nova-si-consumira-aigua-encontra-del-que-informa-el-govern/"
+    titulo: "La gigafactoria d'IA que es vol construir a Móra la Nova sí consumirà aigua, en contra del que informa el govern"
+    editor: "Ecologistas en Acción"
+    tipo: otro
+    fecha_publicacion: "2026-11-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      L'Ajuntament del municipi ha demanat ampliar la concessió d'aigua al polígon industrial del
+      Molló, on està previst instal·lar-hi la gigafactoria d'IA.

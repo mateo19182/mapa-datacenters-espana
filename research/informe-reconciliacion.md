@@ -1,6 +1,6 @@
 # Informe de reconciliación
 
-Generado el 2026-10-17 por `npm run reconcile` sobre 216 emplazamientos.
+Generado el 2026-11-30 por `npm run reconcile` sobre 216 emplazamientos.
 
 Nada de lo que sigue se corrige automáticamente: son propuestas para decidir a mano.
 
@@ -9,7 +9,7 @@ Nada de lo que sigue se corrige automáticamente: son propuestas para decidir a 
 - Potencias de fase que superan la cifra global: **0**
 - Estados en conflicto con sus fases: **0**
 - Fechas posteriores a hoy: **0**
-- Editores que no cuadran con el dominio: **14**
+- Editores que no cuadran con el dominio: **19**
 
 ## Variantes del nombre de operador
 
@@ -40,8 +40,13 @@ Suele ser una cita de segunda mano: el contenido es de un medio pero el enlace a
 | `cluster-tic-galicia-a-coruna-csa` | src-dosier | Clúster TIC Galicia / Centro de Servicios Avanzados | media.timtul.com |
 | `cluster-tic-galicia-a-coruna-csa` | src-catalogo | Clúster TIC Galicia / Centro de Servicios Avanzados | drive.google.com |
 | `dc-estate-caceres` | src-edgemode-20260904 | EdgeMode | globenewswire.com |
+| `dc-estate-caceres` | src-blackai-20261116 | BLACK AI Group | linkedin.com |
+| `dc-estate-vianos-albacete` | src-blackai-20261116 | BLACK AI Group | linkedin.com |
+| `edgemode-cordoba-green-dc` | src-blackai-20261116 | BLACK AI Group | linkedin.com |
 | `edgemode-mora-malpica-ai` | src-edgemode-20260904 | EdgeMode | globenewswire.com |
+| `edgemode-mora-malpica-ai` | src-blackai-20261116 | BLACK AI Group | linkedin.com |
 | `edgemode-torrecampo-green-dc` | src-edgemode-20260904 | EdgeMode | globenewswire.com |
+| `edgemode-torrecampo-green-dc` | src-blackai-20261116 | BLACK AI Group | linkedin.com |
 | `edgnex-madrid-vicalvaro` | src-1 | EDGNEX Data Centers by DAMAC (nota de prensa) | zawya.com |
 | `ibercom-madrid-maria-tubau` | src-folleto-2012 | World Wide Web Ibercom / BME | apiweb.bolsasymercados.es |
 | `merlin-edged-getafe-2` | src-spec-mad02 | Edged (MERLIN Edged) | cdn.prod.website-files.com |
