@@ -644,11 +644,13 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2027-02-28
     motivo: La cronología corporativa actual indica traslado de sus servidores a Aire Networks Madrid en 2025. Las
       referencias a Interxion y Global Switch son históricas. Ni esa cronología ni el catálogo A2 identifican el
-      edificio que aloja hoy las GPU.
+      edificio que aloja hoy las GPU. El caso de éxito de Aire del 27 de noviembre de 2026 da la migración por
+      terminada, con 200 kW iniciales en 200 m² y CPD en Madrid, sin nombrar el edificio ni las GPU; el registro
+      no tiene ficha de un centro de Aire en Madrid.
     siguiente_paso: Vincular el servicio A2 actual a un centro físico de Aire con inventario fechado; no repetir
       el antiguo reparto entre anfitriones como situación vigente.
     enlaces:
@@ -666,6 +668,9 @@ hallazgos:
         primaria: true
       - url: https://dinahosting.com/blog/atencion-al-cliente-dinahosting-2023/
         titulo: Dinahosting, infraestructura de 2023, antecedente histórico
+        primaria: true
+      - url: https://airetech.es/casos-de-exito/aire-infraestructura-acompanar-crecimiento-dinahosting/
+        titulo: Aire, caso de éxito de la migración de Dinahosting, 27 de noviembre de 2026
         primaria: true
   - id: stackscale-aire-gpu-reparto
     titulo: Localizar por centro las GPU de Stackscale y Aire
@@ -742,11 +747,15 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2027-01-15
     motivo: La documentación actual ofrece B200 InfiniBand y RTX PRO 6000 Blackwell Server Edition High Memory en
       EU-SOUTH-04A, Álava. No publica el edificio ni la cantidad física. El catálogo regional no prueba
-      instalación en un edificio concreto de Arasur.
+      instalación en un edificio concreto de Arasur. En la conferencia de resultados del 13 de noviembre de
+      2026, el consejero delegado de MERLIN dijo que CoreWeave ya había descargado 2.000 millones de euros en
+      equipos en el País Vasco y tomaría posesión el 20 de diciembre. Eso vincula a CoreWeave con el campus de
+      Arasur, pero no con un edificio, un modelo ni una cantidad de GPU, y los equipos descargados no son
+      cómputo en servicio.
     siguiente_paso: Obtener vínculo explícito con un centro; no asignar al BIL03 de Arasur por coincidencia provincial.
     enlaces:
       - href: /proyecto/merlin-edged-ribera-baja-arasur
@@ -755,6 +764,12 @@ hallazgos:
       - url: https://docs.coreweave.com/platform/regions/eu-south
         titulo: CoreWeave, modelos y zonas EU-SOUTH
         primaria: true
+      - url: https://exa.ai/library/organization/sfly71k9r7s/earnings/f1jm15f4hws/transcript
+        titulo: Transcripción de la conferencia de resultados de MERLIN del tercer trimestre de 2026
+        primaria: false
+      - url: https://bilbaohiria.com/euskal-herria/coreweave-2000-millones-centro-datos-bilbao-arasur-merlin/
+        titulo: CoreWeave invierte 2.000 millones en el centro de datos Bilbao-Arasur de Álava, 14 de noviembre de 2026
+        primaria: false
   - id: trevenque-gpu-instalacion
     titulo: GPU de Trevenque documentadas en Cloud Center Andalucía
     tipo: calidad
@@ -793,6 +808,14 @@ hallazgos:
       cambio de nombre a NxN Datacenter Services Iberia; la nota no ubica GPU ni cambia el anfitrión.
     siguiente_paso: Buscar prueba de hardware efectivamente instalado y vinculado al centro; comprobar si la
       integración en NxN traslada servicios de NIXVAL a Nx01. Evitar un duplicado del anfitrión.
+    revisar_antes: 2027-02-28
+    motivo: Occentus ofrece GPU como opción y documenta presencia en NIXVAL Paterna. La oferta no publica modelo,
+      inventario ni entrega. El BORME de 26 de noviembre de 2026 inscribe a NxN Data Centers Holdco como socio
+      único de Occentus Network, que pasará a llamarse NxN Datacenter Services Iberia y mantiene su dirección en
+      Fuente del Jarro. El cambio de titular no ubica GPU, no altera al operador de NIXVAL y no crea instalación
+      nueva.
+    siguiente_paso: Buscar prueba de hardware efectivamente instalado y vinculado al centro; evitar un duplicado del
+      anfitrión. Comprobar si NxN traslada los servidores de Occentus a sus centros de Valencia o Madrid.
     enlaces:
       - href: /proyecto/nixval-paterna-fuente-del-jarro
         texto: NIXVAL Paterna
@@ -805,6 +828,11 @@ hallazgos:
         primaria: true
       - url: https://www.occentus.net/blog/2026/11/27/occentus-network-integra-en-nxn-data-centers/
         titulo: Occentus Network se incorpora a NxN Data Centers
+      - url: https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-227-46
+        titulo: BORME de 26 de noviembre de 2026, Valencia, asiento 536056 de Occentus Network
+        primaria: true
+      - url: https://www.occentus.net/blog/2026/11/27/occentus-network-integra-en-nxn-data-centers/
+        titulo: Occentus Network se incorpora a NxN Data Centers, 27 de noviembre de 2026
         primaria: true
   - id: towinia-zamora-gpu-traslado
     titulo: Confirmar apertura y traslado de GPU a TOWINIA Zamora
@@ -930,6 +958,11 @@ hallazgos:
     revisar_antes: 2026-12-31
     motivo: El anuncio del 30 de septiembre identifica BCN1 y MI355X. El blog de AMD del 5 de noviembre sigue
       describiendo el despliegue en futuro, sin cantidad publicada ni fecha de entrada en producción.
+    revisar_antes: 2027-01-15
+    motivo: El anuncio del 30 de septiembre identifica BCN1 y MI355X. El despliegue sigue documentado como entrega
+      y puesta en servicio prevista en 2026, sin cantidad publicada. El blog de AMD del 5 de noviembre sigue
+      hablando en futuro («will combine»); las notas de prensa que titulan una apertura no aportan un hito de
+      operación.
     siguiente_paso: Buscar un hito posterior de operación en BCN1 antes de cambiar la modalidad prevista a instalada.
     enlaces:
       - href: /proyecto/digital-realty-sant-adria-bcn1
@@ -943,6 +976,7 @@ hallazgos:
         primaria: true
       - url: https://www.amd.com/en/blogs/2026/strengthening-signature-verification/blackfuel--building-a-global-cloud-for-ai-inference.html
         titulo: AMD, Blackfuel construye una nube global de inferencia, 5 de noviembre de 2026
+        titulo: AMD, Blackfuel y su primer despliegue en Barcelona, 5 de noviembre de 2026
         primaria: true
   - id: hostealo-cogent-20261015
     titulo: "Hostealo: ocho GPU documentadas en Cogent Madrid"
@@ -1836,6 +1870,119 @@ hallazgos:
   - id: rdl41-centros-datos-20261130
     titulo: El RDL 41/2026 fija sanciones y compensaciones para los centros de datos
     tipo: normativa
+  - id: edgemode-black-ai-20261130
+    titulo: Black AI sustituye a EdgeMode en cinco proyectos
+    tipo: proyecto
+    estado: published
+    prioridad: alta
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: El 8-K de EdgeMode de 19 de noviembre recoge la rescisión de su sociedad conjunta con Blackberry AIF y
+      la recuperación de las cinco sociedades de proyecto. Black AI declara que esos proyectos le pertenecen. Se
+      cambia el operador de las cinco fichas y se conserva la disputa como incertidumbre.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/edgemode-mora-malpica-ai
+        texto: Malpica AI 300MW — Mora (Toledo)
+      - href: /proyecto/edgemode-cordoba-green-dc
+        texto: Green DC Córdoba — Black AI
+      - href: /proyecto/edgemode-torrecampo-green-dc
+        texto: Green DC Torrecampo — Black AI
+      - href: /proyecto/dc-estate-caceres
+        texto: DC Estate Cáceres
+      - href: /proyecto/dc-estate-vianos-albacete
+        texto: DC Estate Vianos
+    fuentes:
+      - url: https://www.sec.gov/Archives/edgar/data/1652958/000168316826008961/edgemode_8k.htm
+        titulo: Edgemode, Inc., Form 8-K de 19 de noviembre de 2026, Item 1.02
+        primaria: true
+      - url: https://www.linkedin.com/posts/black-a-i_blackai-datacentres-aiinfrastructure-activity-7528046183869612033-mLwr
+        titulo: BLACK AI consolidates its data centre platform and advances towards Nasdaq, 16 de noviembre de 2026
+        primaria: true
+  - id: edgemode-black-ai-titularidad
+    titulo: Confirmar la titularidad de las sociedades DC Estate
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: Blackberry AIF afirma haber recuperado las cinco sociedades DC Estate y EdgeMode negocia sin dar por
+      perdida su participación. No se ha comprobado en el BORME ni consta un acuerdo entre las partes.
+    siguiente_paso: Buscar asientos del BORME de DC Estate Córdoba, Cáceres, Vianos, Malpica y Torrecampo, y un
+      8-K posterior de EdgeMode. Comprobar si Black AI mantiene los acuerdos con Pure DC y Spark AI Foundry.
+    enlaces:
+      - href: /proyecto/edgemode-mora-malpica-ai
+        texto: Malpica AI 300MW — Mora (Toledo)
+    fuentes:
+      - url: https://www.sec.gov/Archives/edgar/data/1652958/000168316826008961/edgemode_8k.htm
+        titulo: Edgemode, Inc., Form 8-K de 19 de noviembre de 2026, Item 1.02
+        primaria: true
+  - id: merlin-magallon-20261130
+    titulo: MERLIN toma el proyecto de Forestalia en Magallón
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: MERLIN añade Zaragoza-MAGA, de 96 MW y con la DIGA solicitada, y la prensa aragonesa lo sitúa en los
+      terrenos y el acceso de Forestalia en Magallón. Se cambia el operador de la ficha; la sociedad titular del
+      permiso se conserva hasta que se publique la transmisión.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/forestalia-magallon-dcm-data
+        texto: MERLIN Zaragoza-MAGA — Magallón
+    fuentes:
+      - url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+        titulo: MERLIN, resultados de los nueve primeros meses de 2026
+        primaria: true
+      - url: https://www.heraldo.es/noticias/economia/2026/11/19/merlin-instalara-magallon-centro-datos-aragon-2069950.html
+        titulo: Heraldo, Merlin instalará en Magallón su segundo centro de datos de Aragón
+        primaria: false
+      - url: https://www.elperiodicodearagon.com/aragon/2026/11/21/merlin-levantara-centro-datos-magallon-136677787.html
+        titulo: El Periódico de Aragón, Merlin levantará su centro de datos de Magallón
+        primaria: false
+  - id: merlin-magallon-diga
+    titulo: Confirmar la DIGA y la transmisión del acceso de Magallón
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: La nota de MERLIN no nombra Magallón y no hay acto publicado que transmita el permiso de acceso en
+      Magallón 220 kV ni la sociedad Energía Inagotable de Kaysa. El alcalde anuncia una presentación a los
+      vecinos a mediados de diciembre.
+    siguiente_paso: Buscar en el BOA la DIGA de Zaragoza-MAGA y en el BORME cambios en Energía Inagotable de Kaysa;
+      revisar potencia, calendario y superficie con la documentación de MERLIN.
+    enlaces:
+      - href: /proyecto/forestalia-magallon-dcm-data
+        texto: MERLIN Zaragoza-MAGA — Magallón
+    fuentes:
+      - url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+        titulo: MERLIN, resultados de los nueve primeros meses de 2026
+        primaria: true
+  - id: iren-badajoz-operador-20261130
+    titulo: IREN pasa a operar el campus de Badajoz
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: IREN presentó el 21 de octubre Badajoz como primer proyecto de IREN Europe y afirmó que opera
+      directamente sus emplazamientos. La ficha cambia el operador de Nostrum Data Centers a IREN. La licencia de
+      obra civil anunciada queda para la revisión regional.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/ingenostrum-badajoz-nostrum-evergreen
+        texto: Nostrum Evergreen — Badajoz
+    fuentes:
+      - url: https://iren.gcs-web.com/news-releases/news-release-details/iren-advance-europes-sovereign-ai-ambitions-300mw-spanish-campus
+        titulo: IREN to Advance Europe's Sovereign AI Ambitions with 300MW Spanish Campus
+        primaria: true
   - id: gigafactoria-mora-planeamiento-20261130
     titulo: Aprobado el planeamiento de la gigafactoría de Móra la Nova
     tipo: proyecto
@@ -1907,6 +2054,13 @@ hallazgos:
     enlaces:
       - href: /proyecto/gigafactoria-ia-mora-la-nova-tivissa
         texto: Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa)
+    motivo: El Govern ordenó el 17 de noviembre vender los terrenos de El Molló a la sociedad de la candidatura y
+      el 18 se aprobó definitivamente la parcela única de 132.865 m². EuroHPC amplió el plazo del lote 2 hasta el
+      30 de diciembre.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/gigafactoria-ia-mora-la-nova-tivissa
+        texto: Gigafactoria de IA — polígono El Molló
     fuentes:
       - url: https://govern.cat/gov/notes-premsa/893080/govern-pas-definitiu-implantar-gigafactoria-europea-dia-mora-nova
         titulo: El Govern fa el pas definitiu per implantar la gigafactoria europea d'IA a Móra la Nova
@@ -2038,4 +2192,35 @@ hallazgos:
     fuentes:
       - url: https://www.laplanaradio.cat/news/gimeno-demana-prudencia-davant-linteres-del-centre-de-dades-i-valora-el-seu-impacte-economic-per-al-municipi/
         titulo: La Plana Ràdio, Gimeno demana prudència davant l'interès del centre de dades
+      - url: https://govern.cat/salapremsa/notes-premsa/893776/aprovat-planejament-urbanistic-gigafactoria-dia-mora-nova-tivissa
+        titulo: Aprovat el planejament urbanístic per a la gigafactoria d'IA de Móra la Nova i Tivissa
+        primaria: true
+      - url: https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en
+        titulo: EuroHPC, convocatoria EUROHPC-2026-CEI-AIGF-01, aviso de 25 de noviembre de 2026
+        primaria: true
+  - id: gigafactoria-candidatura-sedes
+    titulo: Comprobar la candidatura española y su sede madrileña
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: alta
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2027-01-08
+    motivo: El plazo del lote 2 vence el 30 de diciembre de 2026. La prensa sitúa la sede de Madrid en el centro
+      de MERLIN en Tres Cantos en lugar del de Iron Mountain en San Fernando de Henares, sin confirmación oficial.
+    siguiente_paso: Confirmar la presentación de la candidatura, sus sedes y su potencia en una nota del Gobierno
+      o de EuroHPC antes de cambiar las fichas de San Fernando de Henares o Tres Cantos.
+    enlaces:
+      - href: /proyecto/gigafactoria-ia-mora-la-nova-tivissa
+        texto: Gigafactoria de IA — polígono El Molló
+      - href: /proyecto/iron-mountain-san-fernando-de-henares-mad
+        texto: Iron Mountain San Fernando de Henares
+      - href: /proyecto/merlin-edged-tres-cantos
+        texto: MERLIN Edged Tres Cantos
+    fuentes:
+      - url: https://www.eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en
+        titulo: EuroHPC, convocatoria EUROHPC-2026-CEI-AIGF-01
+        primaria: true
+      - url: https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html
+        titulo: Expansión, el Gobierno recurre a Merlin para salvar la gigafactoría de Madrid
         primaria: false
