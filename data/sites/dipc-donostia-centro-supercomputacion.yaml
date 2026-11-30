@@ -1,0 +1,148 @@
+id: dipc-donostia-centro-supercomputacion
+nombre: "DIPC — Centro de Supercomputación de Euskadi (Donostia-San Sebastián)"
+alias:
+  - "DIPC Supercomputing Center"
+  - "Centro de Supercomputación del DIPC"
+  - "Hyperion y Atlas"
+tipo: edificio
+operador: "Fundación Donostia International Physics Center (DIPC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Donostia-San Sebastián"
+  provincia: "Gipuzkoa"
+  ccaa: "País Vasco"
+  direccion: "Paseo Manuel de Lardizabal 4, 20018 Donostia-San Sebastián"
+  lat: 43.305822
+  lon: -2.010172
+  precision: aproximada
+  fuentes: [src-scc]
+
+estado: operativo
+estado_detalle: >-
+  Se incluye por su condición de infraestructura de cómputo público, no como centro de datos
+  comercial. El Centro de Supercomputación del DIPC da servicio a la Red Vasca de Ciencia,
+  Tecnología e Innovación desde 2019 con dos superordenadores, Atlas e Hyperion, instalados en las
+  dependencias del DIPC, y gestiona el acceso local al IBM Quantum System Two del edificio
+  Ikerbasque vecino (ficha ibm-euskadi-donostia-computacion-cuantica). El 27 de octubre de 2026 el
+  Gobierno Vasco aprobó una ayuda de 900.000 euros para poner en marcha un nuevo superordenador,
+  Atenea, conectado directamente con el ordenador cuántico. El DIPC licitó en septiembre de 2026 el
+  suministro de su infraestructura de refrigeración y comunicaciones, ya en fase de adjudicación.
+  Atenea no consta instalado.
+estado_fuentes: [src-scc, src-gv-atenea-20261027, src-licitacion-atenea]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Hyperion"
+    modelo: "NVIDIA Tesla A100"
+    unidades: 72
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-scc]
+    nota: >-
+      El DIPC dice que Hyperion tiene «nearly 100 GPUs of various types», de las que 72 son A100. Solo
+      se registra el recuento publicado; el resto de GPU no tiene modelo ni cantidad exacta. Hyperion
+      suma «más de 17.000» núcleos, cifra aproximada que no se registra como recuento. La página no
+      fecha el inventario.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Atlas"
+    unidades: 12212
+    tipo_unidad: nucleo
+    estado: operativo
+    fuentes: [src-scc]
+    nota: "Inventario sin fecha de corte."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Atlas"
+    modelo: "NVIDIA P40"
+    unidades: 40
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-scc]
+    nota: "La fuente añade «several NVIDIA RTX 3090» sin número; no se registran."
+  - tipo: no_especificado
+    modalidad: previsto
+    ambito: sistema
+    sistema: "Atenea"
+    estado: anunciado
+    fecha_dato: "2026-10-27"
+    fuentes: [src-gv-atenea-20261027, src-licitacion-atenea]
+    nota: >-
+      Superordenador en preparación. El Gobierno Vasco y la licitación de refrigeración y
+      comunicaciones no publican arquitectura, número de aceleradores ni rendimiento.
+
+enlaces_proyecto:
+  - "https://dipc.ehu.eus/en/supercomputing-center"
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      Ni el DIPC ni el Gobierno Vasco publican potencia eléctrica, carga TI ni consumo de la sala.
+      La prensa atribuye a Atenea un consumo de hasta 1 MW, unos 200 GPU de NVIDIA y más de 100.000
+      núcleos si completa su financiación; son previsiones sin fuente primaria y no se registran
+      en potencia ni en cómputo.
+    fuentes: [src-scc, src-gananzia-20261020]
+  - campo: ubicacion
+    descripcion: >-
+      Las coordenadas son las que publica el DIPC para su sede de Manuel Lardizabal 4. Identifican el
+      edificio, no la sala de los superordenadores.
+    fuentes: [src-scc]
+
+confianza: media
+ultima_verificacion: "2026-11-30"
+
+fuentes:
+  - id: src-scc
+    url: "https://dipc.ehu.eus/en/supercomputing-center"
+    titulo: "Supercomputing Center — DIPC"
+    editor: "Donostia International Physics Center"
+    tipo: oficial
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      the supercomputers Atlas and Hyperion, located in the DIPC facilities. With more than 17,000
+      cores and 200 TeraBytes of RAM, Hyperion [...] Hyperion has nearly 100 GPUs of various types,
+      including 72 NVIDIA Tesla A100 GPUs [...] Atlas is a supercomputer consisting of 12,212 cores
+      and 85 TeraBytes of RAM [...] powered by 40 NVIDIA P40 graphics cards as well as several
+      NVIDIA RTX 3090 [...] Manuel Lardizabal 4 E20018 Donostia / San Sebastián SPAIN N 43.305822,
+      W 2.010172
+  - id: src-gv-atenea-20261027
+    url: "https://www.irekia.euskadi.eus/es/news/113765-gobierno-vasco-destina-900-000-euros-para-impulsar-supercomputador-atenea"
+    titulo: "El Gobierno Vasco destina 900.000 euros para impulsar el supercomputador Atenea (Consejo de Gobierno 27-10-2026)"
+    editor: "Gobierno Vasco — Irekia"
+    tipo: oficial
+    fecha_publicacion: "2026-10-27"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      ha aprobado la concesión de una ayuda de 900.000 euros a la Fundación Donostia International
+      Physics Center (DIPC) para impulsar la puesta en marcha del supercomputador Atenea [...] Desde
+      2019, el Centro de Supercomputación funciona como una infraestructura vasca abierta [...]
+      aprovechando la conexión directa con el ordenador IBM Quantum System Two.
+  - id: src-licitacion-atenea
+    url: "https://www.euskadi.eus/anuncio_contratacion/suministro-infraestructura-refrigeracion-y-comunicaciones-del-nuevo-supercomputador-atenea/web01-tramite/es/"
+    titulo: "CC2026/09 — Suministro de la infraestructura de refrigeración y comunicaciones del nuevo supercomputador ATENEA"
+    editor: "Fundación Donostia International Physics Center, perfil de contratante en Euskadi.eus"
+    tipo: oficial
+    fecha_publicacion: "2026-09-02"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Fecha de la primera publicación : 02/09/2026 [...] Fecha de la última publicación :
+      11/11/2026 [...] Estado de la tramitación : Adjudicación Presupuesto del contrato sin IVA :
+      1.072.727,27 Poder adjudicador : Fundación Donostia International Physics Center
+  - id: src-gananzia-20261020
+    url: "https://gananzia.com/atenea-asi-sera-el-supercomputador-vasco-de-100-000-nucleos-que-trabajara-conectado-al-ordenador-cuantico-de-ibm/"
+    titulo: "Atenea: así será el supercomputador vasco de 100.000 núcleos que trabajará conectado al ordenador cuántico de IBM"
+    editor: "Gananzia"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-10-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      si consigue la financiación necesaria para completar su desarrollo, superará ampliamente los
+      100.000 núcleos, incorporará cerca de 200 de las GPU más avanzadas de Nvidia y podrá consumir
+      hasta 1 MW de electricidad

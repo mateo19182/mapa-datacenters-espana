@@ -576,10 +576,11 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2027-02-28
     motivo: ASAC confirma el clúster alojado en Llanera y el CTO de Genei identifica L40S. ASAC tiene dos centros
-      allí; no está cerrado si corresponde al Data Center 1 del registro.
+      allí; no está cerrado si corresponde al Data Center 1 del registro. Las notas de ASAC de octubre y
+      noviembre de 2026 hablan de sus centros del Parque Tecnológico en conjunto, sin asignar clientes.
     siguiente_paso: Identificar el centro concreto antes de incorporar hardware a la ficha de Data Center 1.
     enlaces:
       - href: /proyecto/asac-llanera-data-center-1
@@ -597,11 +598,12 @@ hallazgos:
     estado: awaiting_primary
     prioridad: alta
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-10-29
+    revisado: 2026-11-30
+    revisar_antes: 2027-01-15
     motivo: El catálogo CDTI describe siete GPU en dos nodos propiedad de Gradiant alojados por CESGA. No
       identifica el edificio. La dirección corporativa de Gradiant en Vigo y el listado de convenios de CESGA no
-      resuelven la ubicación física.
+      resuelven la ubicación física. El 30 de noviembre tampoco lo resuelven el informe anual 2025 de Gradiant,
+      publicado en octubre de 2026, ni las noticias de CESGA posteriores al 19 de octubre.
     siguiente_paso: Localizar alojamiento o inventario fechado con edificio CESGA identificado; no situar las GPU
       en la sede de Gradiant ni en A Sionlla sin confirmar su instalación.
     enlaces:
@@ -741,11 +743,14 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2027-01-15
     motivo: La documentación actual ofrece B200 InfiniBand y RTX PRO 6000 Blackwell Server Edition High Memory en
       EU-SOUTH-04A, Álava. No publica el edificio ni la cantidad física. El catálogo regional no prueba
-      instalación en un edificio concreto de Arasur.
+      instalación en un edificio concreto de Arasur. Según la prensa, el consejero delegado de MERLIN dijo en la
+      presentación de resultados de noviembre que CoreWeave tomará posesión del campus Bilbao-Arasur el 20 de
+      diciembre y ya ha descargado equipos por 2.000 millones de euros; no identifica edificio ni modelos. MERLIN
+      prevé entregar Bilbao-Arasur 02 en diciembre sin nombrar inquilino.
     siguiente_paso: Obtener vínculo explícito con un centro; no asignar al BIL03 de Arasur por coincidencia provincial.
     enlaces:
       - href: /proyecto/merlin-edged-ribera-baja-arasur
@@ -754,6 +759,12 @@ hallazgos:
       - url: https://docs.coreweave.com/platform/regions/eu-south
         titulo: CoreWeave, modelos y zonas EU-SOUTH
         primaria: true
+      - url: https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/
+        titulo: MERLIN, resultados de los nueve primeros meses de 2026
+        primaria: true
+      - url: https://www.economiadigital.es/empresas/inversion-gigante-coreweave-equipos-mayor-centro-datos-bilbao-suma-2-000-millones.html
+        titulo: La inversión del gigante CoreWeave en los equipos del mayor centro de datos de Bilbao suma 2.000 millones
+        primaria: false
   - id: trevenque-gpu-instalacion
     titulo: GPU de Trevenque documentadas en Cloud Center Andalucía
     tipo: calidad
@@ -872,10 +883,11 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2027-02-28
     motivo: Las versiones española e inglesa declaran 13 GPU, pero discrepan en GTX 1080 Ti y GTX Titan X CC5.2.
-      Las fuentes y lecturas se conservan sin calcular otro total ni presentarlas como ampliaciones.
+      Las fuentes y lecturas se conservan sin calcular otro total ni presentarlas como ampliaciones. La página
+      española consultada el 30 de noviembre no ha cambiado.
     siguiente_paso: Localizar inventario fechado o corrección pública del catálogo; conservar las lecturas
       anteriores con su alcance.
     enlaces:
@@ -1145,10 +1157,13 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-17
-    revisado: 2026-10-17
-    revisar_antes: 2026-10-31
+    revisado: 2026-11-30
+    revisar_antes: 2027-01-15
     motivo: Campus Sur es la última sede documentada de FTIII y Qmio. No se ha confirmado su permanencia actual ni
-      un traslado a A Sionlla. FTIV tiene contrato formalizado, sin recepción o servicio acreditados.
+      un traslado a A Sionlla. FTIV tiene contrato formalizado, sin recepción o servicio acreditados; a 30 de
+      noviembre la ficha del contrato sigue sin recepción. La presentación del 12 de junio se celebró y la Xunta
+      describió los equipos como pendientes de adquisición. La prensa sitúa la apertura del nuevo edificio antes de
+      la Navidad de 2026, lo que es una previsión.
     siguiente_paso: Buscar confirmación física actual de FTIII/Qmio y documentos de recepción y servicio de la
       renovación; no duplicar equipos entre sedes.
     enlaces:
@@ -1166,6 +1181,12 @@ hallazgos:
       - url: https://www.contratosdegalicia.gal/licitacion?N=826006&lang=es
         titulo: CTS-2025-0021, FinisTerrae IV, formalización y modificaciones del contrato
         primaria: true
+      - url: https://www.xunta.gal/es/notas-de-prensa/-/nova/025602/nuevo-cesga-incorporara-segundo-ordenador-cuantico-enfocado-formacion-simulaciones
+        titulo: Xunta, presentación de los nuevos equipamientos del CESGA, 12 de junio de 2026
+        primaria: true
+      - url: https://www.elcorreogallego.es/galicia/2026/06/13/cesga-abrira-navidad-sumara-nuevo-computador-cuantico-131349537.html
+        titulo: El nuevo Cesga abrirá en Navidad y sumará un segundo computador cuántico
+        primaria: false
   - id: rd731-apertura-solicitudes
     titulo: Comprobar apertura de solicitudes de inversión estratégica
     tipo: normativa
@@ -1789,4 +1810,84 @@ hallazgos:
         primaria: true
       - url: https://templus.com/nota-de-prensa/templus-multiplicara-por-cuatro-la-potencia-de-su-centro-dedatos-de-valencia-hasta-los-4mw/
         titulo: Templus multiplicará por cuatro la potencia de Valencia hasta los 4 MW
+        primaria: true
+  - id: arasur-aai-aplazamiento-20261130
+    titulo: Arasur 4 y 5 obtienen la autorización ambiental y quedan aplazados
+    tipo: proyecto
+    estado: published
+    prioridad: alta
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: El Gobierno Vasco concedió el 17 de noviembre la DIA y la AAI00498 de ARA4 y ARA5, con 96 y 60 MW IT.
+      MERLIN había pasado el 12 de noviembre esos edificios y la repotenciación de Arasur 01, 162 MW, a proyectos
+      futuros. Las fases quedan paralizadas y Arasur 02 conserva su entrega prevista en diciembre.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/merlin-edged-ribera-baja-arasur
+        texto: MERLIN Edged — Bilbao-Arasur Data Center Campus (Rivabellosa)
+    fuentes:
+      - url: https://www.euskadi.eus/contenidos/anuncio_tablon/anu_20261120125651/eu_def/adjuntos/AAI00498_SOL_2026_001_MERLIN_firmado.pdf
+        titulo: Resolución de DIA y autorización ambiental integrada AAI00498
+        primaria: true
+      - url: https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/
+        titulo: MERLIN, resultados de los nueve primeros meses de 2026
+        primaria: true
+  - id: dipc-supercomputacion-20261130
+    titulo: El Centro de Supercomputación del DIPC entra en el mapa
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: Hyperion y Atlas funcionan en la sede del DIPC en Donostia. El Gobierno Vasco financia desde el 27 de
+      octubre el nuevo superordenador Atenea, todavía sin instalar; su licitación de refrigeración está en
+      adjudicación.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/dipc-donostia-centro-supercomputacion
+        texto: DIPC — Centro de Supercomputación de Euskadi (Donostia-San Sebastián)
+    fuentes:
+      - url: https://dipc.ehu.eus/en/supercomputing-center
+        titulo: Supercomputing Center — DIPC
+        primaria: true
+      - url: https://www.irekia.euskadi.eus/es/news/113765-gobierno-vasco-destina-900-000-euros-para-impulsar-supercomputador-atenea
+        titulo: El Gobierno Vasco destina 900.000 euros para impulsar el supercomputador Atenea
+        primaria: true
+  - id: cesga-presentacion-20261130
+    titulo: La presentación del nuevo CESGA se celebró sin equipos instalados
+    tipo: calidad
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: La Xunta confirma el acto del 12 de junio y habla de equipos que se van a adquirir. El hito deja de
+      figurar como previsión vencida; FinisTerrae IV, Radiance y Spark siguen sin recepción acreditada.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/cesga-santiago-a-sionlla
+        texto: CESGA — nuevo centro de datos de A Sionlla (Santiago de Compostela)
+    fuentes:
+      - url: https://www.xunta.gal/es/notas-de-prensa/-/nova/025602/nuevo-cesga-incorporara-segundo-ordenador-cuantico-enfocado-formacion-simulaciones
+        titulo: El nuevo Cesga incorporará un segundo ordenador cuántico enfocado a formación y simulaciones
+        primaria: true
+  - id: adi-arrasate-aau-20261130
+    titulo: ADI Arrasate tiene autorización ambiental única desde 2025
+    tipo: proyecto
+    estado: published
+    prioridad: baja
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: La resolución del expediente AAU01338, firmada el 15 de julio de 2025, concede la autorización al CPD
+      de Garaia. La ficha decía que no se había localizado.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/adi-arrasate-garaia
+        texto: ADI Data Center Euskadi — Parque Tecnológico Garaia (Arrasate-Mondragón)
+    fuentes:
+      - url: https://www.euskadi.eus/contenidos/anuncio_tablon/anu_20261023110913/es_def/adjuntos/AAU01338_SOL_2025_001_DATA-CENTER-EUSKADI_res.pdf
+        titulo: Resolución de autorización ambiental única AAU01338
         primaria: true
