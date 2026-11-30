@@ -13,12 +13,12 @@ ubicacion:
   municipio: "Puertollano"
   provincia: "Ciudad Real"
   ccaa: "Castilla-La Mancha"
-  direccion: "Instalaciones industriales de Solaria en el polígono La Nava — antiguas salas blancas de
-    fabricación de células fotovoltaicas"
+  direccion: "Polígono Industrial La Nava 2, parcela 7.1 (calle Alemania, 6): antiguas salas blancas de
+    fabricación de células fotovoltaicas de Solaria"
   lat: 38.6852161
   lon: -4.1111749
   precision: municipio
-  fuentes: [src-eldiario, src-solaria, src-osm]
+  fuentes: [src-eldiario, src-solaria, src-osm, src-miciudadreal-20261123]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -30,8 +30,13 @@ estado_detalle: >-
   empleos directos durante la operación. El anuncio previo situaba el posible inicio de actividad a
   finales de 2027 y mencionaba una segunda fase de 100 MW. La conformidad municipal no acredita por
   sí sola autorización ambiental integrada concedida ni inicio de obras. No consta el operador de
-  esta nueva propuesta ni un contrato con Alibaba.
-estado_fuentes: [src-eldiario, src-solaria, src-ser, src-ayto-20260921, src-ayto-20260924]
+  esta nueva propuesta ni un contrato con Alibaba. El DOCM de 30 de noviembre de 2026 publica el
+  anuncio de 17 de noviembre que abre treinta días de información pública de la solicitud de
+  autorización ambiental integrada (AAI-CR-120) y del estudio de impacto ambiental
+  (S478/2026/DG/00170) del «Proyecto de centro de datos de 40 MW (30 MW IT)», promovido por
+  Solaria Energía y Medio Ambiente. Es evaluación ordinaria en curso, sin AAI ni declaración de
+  impacto ambiental resueltas.
+estado_fuentes: [src-eldiario, src-solaria, src-ser, src-ayto-20260921, src-ayto-20260924, src-docm-20261130]
 
 potencia:
   - tipo: no_especificado
@@ -65,9 +70,31 @@ potencia:
     fecha_dato: 2026-09-24
     fuentes:
       - src-ayto-20260924
-    nota: El Ayuntamiento no distingue MW IT, conexión o potencia instalada. No se suma a los 40 y 200
-      MW del acuerdo de 2024 ni a la ampliación de 100 MW anunciada sin aclarar si es incremental o
-      acumulada.
+      - src-docm-20261130
+    nota: El Ayuntamiento no distingue MW IT, conexión o potencia instalada. El anuncio del DOCM de
+      noviembre repite los 40 MW junto a 30 MW IT, sin tipificar los 40; la prensa los llama potencia
+      eléctrica. No se suma a los 30 MW IT, a los 40 y 200 MW del acuerdo de 2024 ni a la ampliación
+      de 100 MW anunciada sin aclarar si es incremental o acumulada.
+  - tipo: it
+    valor_mw: 30
+    ambito: edificio
+    referencia: Proyecto de centro de datos sometido a AAI y evaluación de impacto ambiental
+    estado_asociado: en_tramitacion
+    fecha_dato: 2026-11-17
+    fuentes:
+      - src-docm-20261130
+    nota: El título oficial del expediente separa 40 MW de 30 MW IT. Según la prensa que resume el
+      estudio, son dos salas IT de 15 MW. Es capacidad de proyecto en evaluación, no instalada.
+  - tipo: termica_respaldo
+    valor_mw: 111.6
+    ambito: edificio
+    referencia: Potencia térmica nominal de los grupos electrógenos de emergencia
+    estado_asociado: en_tramitacion
+    fecha_dato: 2026-11-23
+    fuentes:
+      - src-miciudadreal-20261123
+    nota: Quince grupos diésel de 3.750 kVA y uno de 625 kVA, según la prensa. Son MW térmicos de
+      respaldo, no capacidad del centro.
 
 fases:
   - nombre: "Primera fase — reconversión de las salas blancas"
@@ -86,8 +113,9 @@ fases:
     fuentes:
       - src-ayto-20260921
       - src-ayto-20260924
+      - src-docm-20261130
 
-superficie_construida_m2: null
+superficie_construida_m2: 22302.05
 inversion_anunciada_eur: 150000000
 
 empleo:
@@ -106,6 +134,25 @@ empleo:
     fuentes:
       - src-ayto-20260924
     nota: Escenario distinto de los más de 100 empleos del anuncio de 2024. No se suman.
+
+energia:
+  - consumo_gwh_ano: 328.5
+    referencia: Demanda eléctrica anual prevista en operación, con PUE medio anual de 1,25
+    fecha_dato: 2026-11-23
+    fuentes:
+      - src-miciudadreal-20261123
+    nota: Cifra del documento ambiental resumida por la prensa; no se ha leído el estudio original.
+
+agua:
+  circuito: desconocido
+  sistema: null
+  origen: null
+  consumo_m3_ano: 1286.31
+  nota: Consumo anual previsto según la prensa que resume el documento ambiental, más 436 m³ iniciales
+    para llenar circuitos de climatización y protección contra incendios. No se ha leído el
+    estudio original ni consta el tipo de circuito.
+  fuentes:
+    - src-miciudadreal-20261123
 
 computo:
   - tipo: gpu
@@ -163,8 +210,17 @@ incertidumbres:
       - src-solaria
       - src-ayto-20260924
 
+  - campo: superficie_construida_m2
+    descripcion: Los 22.302,05 m² construidos tras la reforma proceden de la prensa que resume el
+      documento ambiental, igual que la parcela 7.1 y el presupuesto de ejecución material de 166
+      millones de euros. Ese presupuesto no es la inversión anunciada de 150 millones y no la
+      sustituye. El estudio de NEVIA no se ha podido descargar.
+    fuentes:
+      - src-miciudadreal-20261123
+      - src-docm-20261130
+
 confianza: baja
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-solaria
@@ -241,4 +297,31 @@ fuentes:
     fecha_consulta: 2026-10-14
     cita: 40 megawatios [...] 41.456 metros cuadrados [...] 150 millones de euros [...] 90 puestos de
       trabajo directos durante la fase de operación
+  - id: src-docm-20261130
+    url: https://docm.jccm.es/docm/descargarArchivo.do?ruta=2026/11/30/pdf/2026_8489.pdf&tipo=rutaDocm
+    titulo: "Anuncio de 17/11/2026, de la Dirección General de Calidad Ambiental, información pública de
+      la AAI y del estudio de impacto ambiental del Proyecto de centro de datos de 40 MW (30 MW IT) en
+      Puertollano"
+    editor: Diario Oficial de Castilla-La Mancha, núm. 229
+    tipo: oficial
+    fecha_publicacion: 2026-11-30
+    fecha_consulta: 2026-11-30
+    cita: se somete a información pública durante treinta (30) días, el expediente de solicitud de
+      autorización ambiental integrada (expediente AAI-CR-120), junto con el estudio de impacto
+      ambiental (expediente S478/2026/DG/00170) del proyecto titulado "Proyecto de centro de datos de
+      40 MW (30 MW IT)", en el término municipal de Puertollano (Ciudad Real), cuyo promotor es Solaria
+      Energía y Medioambiente SA.
+  - id: src-miciudadreal-20261123
+    url: https://www.miciudadreal.es/2026/11/23/a-informacion-publica-el-centro-de-datos-de-solaria-en-puertollano-con-una-inversion-de-166-millones-de-euros/
+    titulo: A información pública el centro de datos de Solaria en Puertollano, con una inversión de 166
+      millones de euros
+    editor: MiCiudadReal.es
+    tipo: prensa_general
+    fecha_publicacion: 2026-11-23
+    fecha_consulta: 2026-11-30
+    cita: dos salas IT de 15 MW cada una y una potencia eléctrica de 40 megavatios [...] Polígono
+      Industrial La Nava 2, concretamente en la parcela 7.1 (calle Alemania, 6) [...] una superficie
+      construida total de 22.302,05 metros cuadrados [...] se estima una demanda eléctrica anual de
+      328.500 MWh —con un coeficiente de eficiencia energética (PUE) medio anual de 1,25—, un consumo de
+      agua de 1.286,31 metros cúbicos al año [...] (111,60 MWt en total)
 superficie_parcela_m2: 41456
