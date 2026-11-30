@@ -27,10 +27,13 @@ estado_detalle: >-
   Integrado en la Unidad Aceleradora de Proyectos de la Junta. La vigencia de la declaración se
   extiende hasta el 31 de diciembre de 2031. El pleno municipal aprobó definitivamente el
   plan parcial del sector SUS-CA.23 el 25 de junio de 2026; ese acuerdo no es una licencia
-  de obra del CPD. Sin licencia de obra acreditada a
+  de obra del CPD. El 10 de noviembre de 2026 la Gerencia Municipal de Urbanismo asignó a su
+  Unidad Aceleradora de Proyectos el seguimiento e impulso del proyecto, en la Manzana C (Fase 3)
+  del sector, a petición de Saltburn de 13 de octubre; es impulso administrativo, no licencia.
+  Sin licencia de obra acreditada a
   la fecha de verificación; la prensa especializada sitúa el inicio de obras en 2027 y el 30 de
   agosto de 2026 la prensa económica andaluza seguía sin constatar el inicio de las obras.
-estado_fuentes: [src-1, src-2, src-3, src-5, src-7, src-8, src-plan-parcial-20260625]
+estado_fuentes: [src-1, src-2, src-3, src-5, src-7, src-8, src-plan-parcial-20260625, src-uap-20261110]
 
 potencia:
   - tipo: it
@@ -104,6 +107,23 @@ incertidumbres:
       no se ha localizado el expediente de acceso y conexión ni una resolución de Red Eléctrica.
       DCNN Magazine señala la restricción de red como «critical dependency» del proyecto.
     fuentes: [src-3, src-4, src-5]
+  - campo: estado_detalle
+    descripcion: >-
+      El oficio municipal de 10 de noviembre de 2026 fecha la resolución de interés estratégico el
+      8 de mayo de 2026 en un párrafo y el 13 de mayo en otro; el BOJA, fuente de la ficha, la fecha
+      el 6 de mayo. Se mantiene la fecha del BOJA.
+    fuentes: [src-1, src-uap-20261110]
+  - campo: conexion_electrica
+    descripcion: >-
+      La CNMC resolvió el 22 de octubre de 2026 (CFT/DE/074/26) el conflicto de ACS DC Infra La
+      Puebla, S.L., sociedad antes llamada Benbros DC según El Confidencial, por la suspensión de dos
+      solicitudes de acceso para demanda en el nudo Cártama 220 kV: «DC CARTAMA BENDC», de 60 MW, y
+      «DATA CENTER CARTAMA 220», de 150 MW, para un «centro de datos en Málaga». Ordena a REE
+      levantar la suspensión y evaluarlas. Ninguna fuente vincula esas solicitudes con este proyecto
+      de Saltburn: comparten nudo y grupo promotor de origen, pero no se ha acreditado que sean el
+      mismo centro, así que no se trasladan a esta ficha. Son potencias de acceso solicitadas, no
+      concedidas.
+    fuentes: [src-cnmc-cartama-20261022, src-elconfidencial-20261119]
 
   - campo: agua
     descripcion: >-
@@ -112,9 +132,39 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: alta
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-uap-20261110
+    url: "https://urbanismo.malaga.eu/export/sites/urbanismo/.galleries/Unidad-Aceleradora/261110_Oficio-asignacion-Centro-Datos-BEMBROS-a-UAP-firmado.pdf"
+    titulo: "Relación de planes y proyectos a impulsar por la Unidad Aceleradora de Proyectos: asignación del Centro de Datos de Saltburn Holding"
+    editor: "Gerencia Municipal de Urbanismo, Ayuntamiento de Málaga"
+    tipo: oficial
+    fecha_publicacion: "2026-11-10"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      asignar a la Unidad Aceleradora de Proyectos el seguimiento e impulso en la tramitación del
+      proyecto para el desarrollo de un centro de procesamiento de datos que se ubicará en la Manzana
+      C (Fase 3) del Sector SUS-CA-23 “Extensión del PTA”
+  - id: src-cnmc-cartama-20261022
+    url: "https://www.cnmc.es/sites/default/files/6899933.pdf"
+    titulo: "Resolución del conflicto de acceso planteado por ACS DC Infra La Puebla, S.L. en el nudo Cártama 220 kV (CFT/DE/074/26)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-10-22"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      ACS DC solicita acceso a red para centro de datos en Málaga con fechas 1 de septiembre y 22 de
+      diciembre de 2023 en el nudo CÁRTAMA 220 kV [...] “DC CARTAMA BENDC” de 60 MW de consumo [...]
+      “DATA CENTER CARTAMA 220” de 150 MW de consumo
+  - id: src-elconfidencial-20261119
+    url: "https://www.elconfidencial.com/empresas/2026-11-19/acs-ignis-red-electrica-batalla-ampliar-centros-datos_4467856/"
+    titulo: "ACS e Ignis ganan a Red Eléctrica la batalla por ampliar sus centros de datos"
+    editor: "El Confidencial"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: "ACS DC Infra La Puebla, sociedad anteriormente denominada Benbros DC y vinculada al grupo que preside Florentino Pérez"
   - id: src-plan-parcial-20260625
     url: "https://urbanismo.malaga.eu/anuncios-de-planeamiento/planificacion/planes-parciales/detalle-del-anuncio/TOMA-DE-CONOCIMIENTO-Y-APROBACION-DEL-TEXTO-REFUNDIDO-DE-PLAN-PARCIAL-DE-ORDENACION-DEL-SECTOR-DE-SUELO-URBANIZABLE-SECTORIZADO-SUS-CA.23-EXTENSION-DEL-PTA/"
     titulo: "Aprobación definitiva del Plan Parcial SUS-CA.23 Extensión del PTA, PL5/2019"

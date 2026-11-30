@@ -1,6 +1,6 @@
 # Informe de reconciliación
 
-Generado el 2026-10-17 por `npm run reconcile` sobre 216 emplazamientos.
+Generado el 2026-11-30 por `npm run reconcile` sobre 217 emplazamientos.
 
 Nada de lo que sigue se corrige automáticamente: son propuestas para decidir a mano.
 
@@ -9,7 +9,7 @@ Nada de lo que sigue se corrige automáticamente: son propuestas para decidir a 
 - Potencias de fase que superan la cifra global: **0**
 - Estados en conflicto con sus fases: **0**
 - Fechas posteriores a hoy: **0**
-- Editores que no cuadran con el dominio: **14**
+- Editores que no cuadran con el dominio: **15**
 
 ## Variantes del nombre de operador
 
@@ -50,3 +50,4 @@ Suele ser una cita de segunda mano: el contenido es de un medio pero el enlace a
 | `oxigen-barcelona-22-odc2` | src-oxigen-linkedin | Oxigen Data Center | es.linkedin.com |
 | `oxigen-barcelona-22-odc2` | src-oneconomia-20260407 | ON Economia | elnacional.cat |
 | `oxigen-sant-fruitos-de-bages` | src-oneconomia-20260407 | ON Economia | elnacional.cat |
+| `templus-ceuta-ceu01` | src-linkedin-20261016 | Templus | linkedin.com |

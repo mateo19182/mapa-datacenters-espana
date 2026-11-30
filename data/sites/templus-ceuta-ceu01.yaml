@@ -1,0 +1,155 @@
+id: templus-ceuta-ceu01
+nombre: "Templus CEU01 — Ceuta, Muelle de la Puntilla"
+alias:
+  - "CEU01"
+  - "Templus Ceuta"
+  - "Centro de Procesos de Datos del Muelle de la Puntilla"
+tipo: edificio
+operador: "Templus"
+propietario: "Templus Ceuta"
+modelo: colocation
+
+ubicacion:
+  municipio: "Ceuta"
+  provincia: "Ceuta"
+  ccaa: "Ceuta"
+  direccion: "Muelle de la Puntilla, puerto de Ceuta"
+  lat: 35.8981
+  lon: -5.3184
+  precision: aproximada
+  fuentes: [src-pueblo-20260728, src-osm]
+
+estado: en_construccion
+estado_detalle: >-
+  Primer centro de datos de Ceuta y primer desarrollo greenfield de Templus. La compañía anunció el
+  inicio de obras el 5 de noviembre de 2025 en el puerto de Ceuta, con 2.500 m² y 800 m² de sala IT,
+  y preveía abrirlo a final del primer semestre de 2026. El 28 de julio de 2026 el Consejo de
+  Gobierno de Ceuta aprobó la solicitud de licencia de implantación de actividad del centro del
+  Muelle de la Puntilla, que ejecuta Templus Ceuta, tramitada por el reglamento de actividades
+  molestas, insalubres y peligrosas. El 16 de octubre de 2026 Templus anunció que lo pondrá en
+  marcha el 15 de diciembre de 2026. Es una fecha prevista, no una apertura acreditada.
+estado_fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016, src-me-20261021]
+
+potencia:
+  - tipo: no_especificado
+    valor_mw: 0.7
+    ambito: edificio
+    referencia: "«Total power» de CEU01 en la página del centro"
+    estado_asociado: en_construccion
+    fecha_dato: null
+    fuentes: [src-ceu01, src-me-20261021]
+    nota: >-
+      La página del centro da «Total power 0,7 MW» sin tipificarla. Material Eléctrico publica en
+      su ficha técnica «POTENCIA IT 0,7 MW Escalable a 1,2 MW». No consta qué parte está instalada.
+  - tipo: it
+    valor_mw: 1.2
+    ambito: edificio
+    referencia: "«Potencia IT» de CEU01 en el listado de la red Templus"
+    estado_asociado: en_construccion
+    fecha_dato: null
+    fuentes: [src-red, src-nota-20251105]
+    nota: >-
+      El listado de la red da «Potencia IT 1,2MW» para CEU01 y la nota de inicio de obras hablaba de
+      arrancar con 1,2 MW y duplicarlos en una segunda fase. Es una lectura rival de la cifra de
+      0,7 MW, no una capacidad adicional.
+
+superficie_construida_m2: 2500
+refrigeracion: >-
+  Tier III Ready, densidades de 4 a 15 kW por rack y PUE estimado de 1,2, según el operador.
+
+agua:
+  circuito: sin_agua
+  sistema: null
+  origen: null
+  nota: >-
+    El operador afirma que el consumo de agua «será cero». Es una afirmación de diseño de un centro
+    aún no abierto, no una medición.
+  fuentes: [src-nota-20251105]
+
+enlaces_proyecto:
+  - "https://templus.com/data-centers/ceuta-ceu01/"
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      El mismo operador publica 0,7 MW de «Total power» en la página del centro y 1,2 MW de
+      «Potencia IT» en el listado de la red; la nota de 2025 hablaba de arrancar con 1,2 MW y
+      duplicarlos en una segunda fase, y la prensa especializada presenta 0,7 MW IT ampliables a
+      1,2 MW. No se suman ni se elige una.
+    fuentes: [src-ceu01, src-red, src-nota-20251105, src-me-20261021]
+  - campo: estado
+    descripcion: >-
+      La apertura se ha retrasado desde el final del primer semestre de 2026 previsto al iniciar las
+      obras hasta el 15 de diciembre de 2026 anunciado en octubre. No se ha localizado licencia de
+      actividad concedida ni acta de puesta en servicio.
+    fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016]
+  - campo: ubicacion
+    descripcion: >-
+      El punto se sitúa en el vial del Muelle de la Puntilla de OpenStreetMap, no en la parcela del
+      edificio, que no se ha localizado.
+    fuentes: [src-pueblo-20260728, src-osm]
+
+confianza: media
+ultima_verificacion: "2026-11-30"
+
+fuentes:
+  - id: src-nota-20251105
+    url: "https://templus.com/nota-de-prensa/templus-inicia-las-obras-del-primer-centro-de-datos-de-ceuta-que-estara-operativo-en-verano-de-2026/"
+    titulo: "Templus inicia las obras del primer centro de datos de Ceuta que estará operativo en verano de 2026"
+    editor: "Templus"
+    tipo: empresa
+    fecha_publicacion: "2025-11-05"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La infraestructura estará ubicada en el puerto de Ceuta y contará con 2.500 m2, de los que 800
+      serán de espacio IT. La previsión es que esté operativo a final del primer semestre de 2026 y
+      arranque con una potencia de 1,2MW, que se duplicará en una segunda fase. [...] PUE estimado de
+      1,2. Su consumo de agua será cero
+  - id: src-ceu01
+    url: "https://templus.com/data-centers/ceuta-ceu01/"
+    titulo: "Data Center en Ceuta | Infraestructura Tier III — Templus"
+    editor: "Templus"
+    tipo: empresa
+    fecha_consulta: "2026-11-30"
+    cita: "Densidad por rack 4 kW – 15 kW ### Superficie IT 800 m² ### Total power 0,7 MW"
+  - id: src-red
+    url: "https://templus.com/data-centers/"
+    titulo: "Data Centers en Europa | Red de Infraestructura | Templus"
+    editor: "Templus"
+    tipo: empresa
+    fecha_consulta: "2026-11-30"
+    cita: "Ceuta 01 - CEU01 - Potencia IT 1,2MW - m² IT 800m²"
+  - id: src-pueblo-20260728
+    url: "https://www.elpueblodeceuta.es/sec/politica/ceuta-da-nuevo-paso-implantacion_1_1183562.html"
+    titulo: "Ceuta da un nuevo paso para la implantación del Centro de Procesos de Datos en La Puntilla"
+    editor: "El Pueblo de Ceuta"
+    tipo: prensa_general
+    fecha_publicacion: "2026-07-28"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El Consejo de Gobierno de Ceuta ha aprobado este martes la solicitud de licencia de
+      implantación de actividad del Centro de Procesos de Datos previsto en el Muelle de la Puntilla,
+      una actuación que está siendo ejecutada por la empresa Templus Ceuta
+  - id: src-linkedin-20261016
+    url: "https://www.linkedin.com/posts/templus-data-centers_ceuta-ceuta-templus-activity-7516818591900430336-XEQf"
+    titulo: "Templus anuncia la puesta en marcha de su centro de datos de Ceuta el 15 de diciembre"
+    editor: "Templus"
+    tipo: empresa
+    fecha_publicacion: "2026-10-16"
+    fecha_consulta: "2026-11-30"
+    cita: "el próximo 15 de diciembre pondremos en marcha nuestro centro de datos, el primero de la Ciudad"
+  - id: src-me-20261021
+    url: "https://material-electrico.cdecomunicacion.es/centros-de-datos/211141/templus-ultima-la-puesta-en-marcha-de-su-primer-centro-de-datos-de-ceuta"
+    titulo: "Templus ultima la puesta en marcha de su primer centro de datos de Ceuta"
+    editor: "Material Eléctrico — C de Comunicación"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-10-21"
+    fecha_consulta: "2026-11-30"
+    cita: "POTENCIA IT 0,7 MW Escalable a 1,2 MW DENSIDAD RACK 4 – 15 kW"
+  - id: src-osm
+    url: "https://nominatim.openstreetmap.org/search?q=Muelle+de+la+Puntilla%2C+Ceuta&format=json&limit=1"
+    titulo: "Nominatim — Muelle de la Puntilla, Ceuta"
+    editor: "OpenStreetMap / Nominatim"
+    tipo: otro
+    fecha_consulta: "2026-11-30"
+    cita: "Muelle de la Puntilla, La Puntilla, Manzanera - Otero, Ceuta, 51002, España — lat 35.8980883, lon -5.3183750"

@@ -1,12 +1,12 @@
 # Parte de validación del dataset
 
-Generado el 2026-10-19 por `npm run validate`.
+Generado el 2026-11-30 por `npm run validate`.
 
-- Emplazamientos cargados: **216**
+- Emplazamientos cargados: **217**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
 - Normas registradas: **17**
-- Errores: **0** · Avisos: **334**
+- Errores: **0** · Avisos: **335**
 
 ## Incidencias por fichero
 
@@ -810,6 +810,10 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[1] (««Total power» del edificio según la ficha de producto de Templus») no distingue el tipo de MW
 - aviso: potencia[2] («Potencia del edificio en el momento de su compra por Principal Real Estate») no distingue el tipo de MW
 - aviso: posible duplicado de templus-alcala-de-henares-mad01: comparten el nombre «Templus Data Centers»
+
+### `templus-ceuta-ceu01.yaml`
+
+- aviso: potencia[0] (««Total power» de CEU01 en la página del centro») no distingue el tipo de MW
 
 ### `templus-hospitalet-bcn01.yaml`
 
