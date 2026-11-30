@@ -172,11 +172,13 @@ hallazgos:
     estado: awaiting_primary
     prioridad: alta
     detectado: 2026-10-12
-    revisado: 2026-10-17
-    revisar_antes: 2026-10-21
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-14
     motivo: Contrastadas ocho fichas con operadores y documentación técnica. Se tipifican 20 MW IT de Getafe 1 y
-      2,25/5,7 MW IT de Templus; Getafe 2 conserva capacidad futura. Quedan sin cerrar los MW entregados por
-      edificio de DATA4, los 14 MW de BCN1, el tipo de los 4 MW iniciales de MD5 y la apertura de NxN.
+      2,25/5,7 MW IT de Templus; Getafe 2 conserva capacidad futura. El 30 de noviembre MERLIN da la Fase I por
+      equipada y Getafe con flujo de caja desde noviembre, y NxN sigue sin fecha de apertura en Madrid. Quedan
+      sin cerrar los MW entregados por edificio de DATA4, los 14 MW de BCN1, el tipo de los 4 MW iniciales de
+      MD5 y la apertura de NxN.
     siguiente_paso: Confirmar recepción por edificio de DATA4, incluidos los dos STEP de DC03; entrega y tipo de
       los 14 MW de BCN1; tipo de los 4 MW de MD5 y apertura de NxN. No identificar incrementos semestrales con
       edificios por coincidencia numérica.
@@ -196,6 +198,9 @@ hallazgos:
         primaria: true
       - url: https://templus.com/data-centers/
         titulo: Data centers actualmente operativos · inventario de potencia IT
+        primaria: true
+      - url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+        titulo: MERLIN Properties · resultados 9M26, 12 de noviembre de 2026
         primaria: true
   - id: aws-iae-municipios-20261008
     titulo: Verificar el compromiso fiscal atribuido a AWS
@@ -718,11 +723,12 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-30
     motivo: La matriz actual ofrece RTX PRO 6000 en Madrid eu-south1 y marca B300 como no disponible allí. MERLIN
       identifica un contrato de 18 MW en Getafe, pero ninguna fuente vincula un modelo con MAD01. Se conserva
-      acceso contratado con modelo desconocido.
+      acceso contratado con modelo desconocido. El 30 de noviembre la matriz no ha cambiado y MERLIN solo añade
+      que Getafe genera flujo de caja desde noviembre.
     siguiente_paso: Confirmar el vínculo modelo-edificio para Getafe MAD01; no convertir la disponibilidad
       regional o el arrendamiento en inventario instalado.
     enlaces:
@@ -1790,3 +1796,132 @@ hallazgos:
       - url: https://templus.com/nota-de-prensa/templus-multiplicara-por-cuatro-la-potencia-de-su-centro-dedatos-de-valencia-hasta-los-4mw/
         titulo: Templus multiplicará por cuatro la potencia de Valencia hasta los 4 MW
         primaria: true
+  - id: goodman-mad01-obra-20261130
+    titulo: Goodman empieza la obra de MAD01 en San Blas-Canillejas
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: El consejero de Digitalización asistió el 10 de noviembre a la instalación del primer pilar. La ficha
+      pasa a en construcción; los 200 millones iniciales y los 11,7 MW en 2028 proceden de prensa.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/goodman-madrid-mad01-pegaso
+        texto: Goodman MAD01
+    fuentes:
+      - url: https://www.linkedin.com/feed/update/urn:li:activity:7525960058829160448
+        titulo: Miguel López-Valverde, instalación del primer pilar de MAD01, 10 de noviembre de 2026
+        primaria: true
+      - url: https://www.cadenadesuministro.es/inmologistica/goodman-inicia-construccion-centro-datos-en-distrito-madrileno-san-blas-canillejas_1519577_102.html
+        titulo: Goodman inicia la construcción de un centro de datos en San Blas-Canillejas
+        primaria: false
+  - id: merlin-madrid-9m26-20261130
+    titulo: MERLIN actualiza Getafe y Tres Cantos en sus resultados 9M26
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: Getafe 1 queda equipado y con flujo de caja desde noviembre, más una repotenciación anunciada de 6 MW
+      IT. Tres Cantos vuelve a tramitación porque las obras son de urbanización y la licencia de construcción se
+      espera en el primer trimestre de 2027, igual que en Getafe 2.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/merlin-edged-getafe-mad01
+        texto: MERLIN Edged Getafe 1
+      - href: /proyecto/merlin-edged-getafe-2
+        texto: MERLIN Edged Getafe 2
+      - href: /proyecto/merlin-edged-tres-cantos
+        texto: MERLIN Edged Tres Cantos
+    fuentes:
+      - url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+        titulo: MERLIN Properties · resultados 9M26, 12 de noviembre de 2026
+        primaria: true
+  - id: iron-mountain-ardoz-132kv-20261130
+    titulo: Iron Mountain tramita dos líneas de 132 kV hacia ST Ardoz
+    tipo: proyecto
+    estado: published
+    prioridad: baja
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: null
+    motivo: El BOCM del 23 de octubre abre información pública para ocupar una vía pecuaria de Torrejón de Ardoz
+      con dos líneas de 132 kV entre la ST Iron Mountain y la ST Ardoz. Se registra en la conexión del campus de
+      San Fernando sin potencia asociada.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/iron-mountain-san-fernando-de-henares-mad
+        texto: Iron Mountain San Fernando de Henares
+    fuentes:
+      - url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/23/BOCM-20261023-38.PDF
+        titulo: BOCM núm. 253, 23 de octubre de 2026, expediente de vías pecuarias 0179/26
+        primaria: true
+  - id: acs-alcala-puesta-servicio
+    titulo: Confirmar la puesta en servicio del primer edificio de ACS en Alcalá
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-31
+    motivo: ACS dijo el 12 de noviembre que el centro de Madrid está en puesta en marcha tras la energización y
+      prevé la primera entrega en los próximos meses. La prensa habla de 50 MW sin tipo. No hay acta ni nota de
+      entrega.
+    siguiente_paso: Buscar nota de ACS o del cliente que confirme la entrega y los MW IT del primer edificio. No
+      convertir el commissioning en operación.
+    enlaces:
+      - href: /proyecto/acs-alcala-de-henares-campus
+        texto: ACS Alcalá de Henares
+    fuentes:
+      - url: https://stockanalysis.com/quote/bme/ACS/transcripts/805436-cmd-2026/
+        titulo: ACS, transcripción del Capital Markets Day 2026
+        primaria: false
+      - url: https://www.expansion.com/empresas/2026/11/12/acs-preve-operar-1-3-gw-data-center-2027.html
+        titulo: Expansión, ACS prevé operar 1,3 GW de data center en 2027
+        primaria: false
+  - id: swi-templus-alcala-ubicacion
+    titulo: Identificar el centro de Templus que alojará los 13 MW de SWI
+    tipo: calidad
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-30
+    motivo: SWI anunció 13 MW de infraestructura de IA con Templus en España. Solo la prensa lo sitúa en Alcalá,
+      con operación en abril de 2027 y chips de NVIDIA sin modelo.
+    siguiente_paso: Obtener nota de Templus o SWI que nombre el centro, el hardware y la fecha. No crear fila de
+      cómputo ni sumar los 13 MW a la potencia del centro con la información actual.
+    enlaces:
+      - href: /proyecto/templus-alcala-de-henares-mad01
+        texto: Templus Alcalá de Henares
+    fuentes:
+      - url: https://swi.com/swi-group-announces-templus-as-spanish-partner-to-deploy-13-mw-of-ai-capacity/
+        titulo: SWI Group, acuerdo con Templus para 13 MW de capacidad de IA
+        primaria: true
+      - url: https://www.expansion.com/inmobiliario/2026/10/20/swi-invertira-500-millones-chips-nvidia-data-center-madrid.html
+        titulo: Expansión, SWI invertirá 500 millones en chips de Nvidia en Madrid
+        primaria: false
+  - id: gigafactoria-sede-madrid
+    titulo: Seguir la sede madrileña de la candidatura a gigafactoría de IA
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: baja
+    detectado: 2026-11-30
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: Según Expansión, MERLIN reservó 20 MW de Tres Cantos para la sede de Madrid, frente al campus de Iron
+      Mountain en San Fernando, con decisión pendiente y oferta a la UE hasta el 3 de diciembre.
+    siguiente_paso: Buscar la candidatura presentada o una nota de la SETT, MERLIN o Iron Mountain que fije sede y
+      potencia. No registrar los 20 MW como potencia de Tres Cantos sin esa fuente.
+    enlaces:
+      - href: /proyecto/merlin-edged-tres-cantos
+        texto: MERLIN Edged Tres Cantos
+      - href: /proyecto/iron-mountain-san-fernando-de-henares-mad
+        texto: Iron Mountain San Fernando de Henares
+    fuentes:
+      - url: https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html
+        titulo: Expansión, el Gobierno recurre a Merlin para salvar la gigafactoría de Madrid
+        primaria: false
