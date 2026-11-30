@@ -1,17 +1,15 @@
 id: prd-centros-datos-sostenibles
-titulo: "Proyecto de Real Decreto de sostenibilidad, resiliencia y soberanía digital de los centros
-  de datos"
+titulo: "Proyecto de real decreto de centros de datos (borrador de agosto de 2026)"
 titulo_oficial: "Proyecto de Real Decreto por el que se regulan los requisitos de sostenibilidad
   energética, medioambiental y de resiliencia y soberanía digital aplicables a los centros de datos"
 ambito: estatal
 rango: proyecto_real_decreto
-estado: en_tramitacion
+estado: superado
 estado_detalle: >-
-  Audiencia cerrada el 10 de septiembre de 2026 a las 17:00, tras la ampliación acordada el día 2.
-  El Pleno de la CNMC emitió su informe el 22 de septiembre. La revisión de MITECO, CNMC, Moncloa y
-  BOE a 17 de octubre no ha localizado aprobación ni publicación de un texto definitivo. El Plan
-  IA360 anunciaba su aprobación en octubre; es una previsión política, no una entrada en vigor. Los
-  requisitos registrados corresponden al borrador de agosto.
+  El Consejo de Ministros aprobó el texto definitivo el 20 de noviembre de 2026 como Real Decreto
+  1032/2026, publicado en el BOE del 21 y vigente desde el 22, con requisitos distintos. Esta ficha
+  conserva como antecedente el borrador de agosto, su audiencia, cerrada el 10 de septiembre, el
+  informe de la CNMC del 22 de septiembre y las posiciones de los alegantes.
 boletin: null
 referencia: null
 url_oficial: "https://www.miteco.gob.es/es/energia/participacion/2026/detalle-participacion-publica-k-851.html"
@@ -19,16 +17,16 @@ fecha_aprobacion: null
 fecha_publicacion: null
 materias: [acceso_a_red, renovables, eficiencia, agua, soberania_digital, transparencia]
 resumen: >-
-  El borrador condicionaría el permiso de acceso a la red de los centros de datos de 1 MW o más a
+  El borrador condicionaba el permiso de acceso a la red de los centros de datos de 1 MW o más a
   requisitos de soberanía digital, eficiencia energética e hídrica y cobertura renovable con
-  adicionalidad y correlación horaria. Prevé recargos y pérdida de permisos. La CNMC respalda
-  ordenar el despliegue, pero recomienda ajustar los requisitos y su aplicación transitoria. No hay
-  un texto definitivo aprobado identificado.
+  adicionalidad y correlación horaria, con recargos y pérdida de permisos. La CNMC respaldó ordenar
+  el despliegue, pero recomendó ajustar los requisitos y su aplicación transitoria. El texto aprobado
+  es el RD 1032/2026.
 por_que_importa: >-
-  El texto que finalmente se apruebe podría condicionar proyectos con permiso de acceso todavía sin
-  conexión y solicitudes pendientes. Los porcentajes renovables, los plazos de adaptación y las
-  reglas de eficiencia del borrador siguen sujetos a revisión. El informe de la CNMC es una
-  aportación consultiva, no una modificación ya incorporada ni una norma vigente.
+  Sirve para comparar: el RD 1032/2026 eleva el umbral general a 10 MW de potencia de acceso, fija un
+  PUE transitorio de 1,25 en lugar de 1,15 y amplía la ventana de adicionalidad de dieciocho a treinta
+  y seis meses. El informe de la CNMC y las alegaciones se refieren a este borrador, no al texto
+  aprobado; los requisitos de esta ficha no obligan.
 obligaciones:
   - quien: "Entidad operadora o titular de un centro de datos"
     que: >-
@@ -141,6 +139,12 @@ hitos:
     hito: El Plan IA360 anuncia como objetivo aprobar el decreto en octubre; no acredita aprobación
     fuentes:
       - src-plan-ia360
+  - fecha: "2026-11-20"
+    hito: "El Consejo de Ministros aprueba el texto definitivo como Real Decreto 1032/2026"
+    fuentes: [src-rd1032]
+  - fecha: "2026-11-21"
+    hito: "Publicación del RD 1032/2026 en el BOE; entra en vigor al día siguiente"
+    fuentes: [src-rd1032]
 actores:
   - nombre: "Ministerio para la Transición Ecológica y el Reto Demográfico"
     rol: promotor
@@ -272,6 +276,7 @@ afecta:
       que la valoración estatal de madurez decida su suministro.
     fuentes: [src-extremadura]
 relacionadas:
+  - rd-1032-2026
   - rdl-7-2026
   - reglamento-delegado-2024-1364
   - directiva-2023-1791
@@ -282,15 +287,15 @@ relacionadas:
 incertidumbres:
   - campo: estado
     descripcion: >-
-      No se ha localizado texto definitivo aprobado a 17 de octubre. El 80 %, los dieciocho meses y
-      los plazos de tres y seis meses siguen siendo propuestas del borrador. El informe de la CNMC
-      no las modifica por sí mismo. Los plazos de adaptación empezarían con la eventual entrada en
-      vigor, prevista en el borrador a los veinte días de publicarse.
+      A 17 de octubre no constaba texto aprobado en la Moncloa ni en el BOE. El definitivo se publicó
+      el 21 de noviembre como RD 1032/2026. El 1 MW, el PUE de 1,15, los dieciocho meses y los plazos de
+      esta ficha son del borrador; los vigentes están en la ficha del real decreto.
     fuentes:
       - src-prd
       - src-cnmc-expediente
       - src-consejo-20261013
       - src-boe-sumario-20261017
+      - src-rd1032
   - campo: obligaciones
     descripcion: >-
       El umbral general de 1 MW es de acceso e incluye grupos de centros en una misma ubicación y
@@ -311,8 +316,18 @@ incertidumbres:
       asignan a fichas ni se restan automáticamente del CSV de REE.
     fuentes:
       - src-cnmc-informe
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 fuentes:
+  - id: src-rd1032
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439"
+    titulo: "Real Decreto 1032/2026, de 20 de noviembre, BOE núm. 290, de 21 de noviembre de 2026"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      En aplicación del criterio de proporcionalidad, las obligaciones de este real decreto se aplican a
+      los centros de datos cuya potencia de acceso sea igual o superior a 10 MW
   - id: src-prd
     url: "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/es-ES/Participacion/Documents\
       /anexos/aeip-rd-cpds-sostenibles/PRD%20CPDs%20audiencia%20publica.pdf"

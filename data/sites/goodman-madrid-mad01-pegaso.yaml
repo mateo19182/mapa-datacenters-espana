@@ -18,21 +18,21 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 
-estado: anunciado
+estado: en_construccion
 estado_detalle: >-
   MAD01 es el proyecto de Goodman sobre suelo de la antigua fábrica de Iveco-Pegaso, en Madrid Gate.
-  La cartera actual mantiene 6 MW IT y la dirección C/Provisional Iveco-Pegaso Cinco,2. El informe
-  Q1 FY26 lo incluyó en un conjunto de proyectos en obra o con trabajos previos para iniciarse antes
-  de junio 2026, sin individualizar el avance de Madrid. No se ha localizado confirmación de inicio
-  de construcción del CPD ni de apertura.
-estado_fuentes: [ src-1, src-2, src-cartera-20261017, src-q1-fy26 ]
+  El 10 de noviembre de 2026 se celebró el acto de primera piedra, con la instalación del primer
+  pilar, al que asistió el consejero de Digitalización de la Comunidad de Madrid. Según la prensa,
+  la primera fase es de 6 MW con una inversión inicial de 200 millones de euros, y el objetivo es
+  llegar a 11,7 MW en 2028; esa fecha es una previsión. No consta apertura.
+estado_fuentes: [ src-1, src-cartera-20261017, src-pilar-20261110, src-obra-20261111 ]
 
 potencia:
   - tipo: it
     valor_mw: 6
     ambito: fase
     referencia: "Primera fase — «6 MW IT power»"
-    estado_asociado: anunciado
+    estado_asociado: en_construccion
     fecha_dato: "2026-08-31"
     fuentes: [ src-1, src-2, src-cartera-20261017 ]
   - tipo: it
@@ -59,6 +59,7 @@ potencia:
     fuentes: [src-1]
 
 superficie_construida_m2: 5240
+inversion_anunciada_eur: 200000000
 refrigeracion: "Diseño con refrigeración sin agua («waterless cooling»), según la ficha de la compañía."
 
 agua:
@@ -82,11 +83,13 @@ incertidumbres:
       (San Blas-Canillejas). No se ha fijado un punto exacto.
     fuentes: [src-1]
   - campo: estado
-    descripcion: La inclusión en una cartera mixta de obra y preconstrucción no permite marcar MAD01
-      individualmente comoen_construccion. Tampoco el paso del plazo objetivo de junio 2026 acredita
-      inicio o entrega. Se conserva el proyecto anunciado y la capacidad prevista, hasta una
-      licencia, parte de obra o comunicación individualizada.
-    fuentes: [ src-q1-fy26, src-cartera-20261017 ]
+    descripcion: >-
+      El inicio de obra se acredita por el acto del 10 de noviembre de 2026, no por la cartera mixta
+      de obra y preconstrucción del informe Q1 FY26. No se ha localizado nota de Goodman ni licencia
+      municipal; la inversión de 200 millones y el objetivo de 11,7 MW en 2028 proceden de prensa
+      especializada. Los 11,7 MW coinciden con la suma de las dos fases de la ficha de Goodman, pero
+      no se registran como cifra aparte.
+    fuentes: [ src-q1-fy26, src-pilar-20261110, src-obra-20261111 ]
   - campo: potencia
     descripcion: La cartera actual vuelve a publicar 6 MW IT, pero no confirma la entrega de esos MW ni
       las ampliaciones 5,7 MW IT y 8,6 MW eléctricos de la ficha histórica. Los enlaces históricos
@@ -98,7 +101,7 @@ enlaces_proyecto:
   - "https://es.goodman.com/en/our-properties/properties-for-lease/mad-01"
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -137,3 +140,25 @@ fuentes:
     fecha_consulta: "2026-10-17"
     cita: Projects are either under construction or with substantially progressed site infrastructure
       and pre-construction works enabling FY26 starts.
+  - id: src-pilar-20261110
+    url: https://www.linkedin.com/feed/update/urn:li:activity:7525960058829160448
+    titulo: "Hoy he asistido a la instalación del primer pilar de MAD01, el proyecto de Goodman en San Blas-Canillejas"
+    editor: Miguel López-Valverde Argüeso, consejero de Digitalización de la Comunidad de Madrid (LinkedIn)
+    tipo: oficial
+    fecha_publicacion: "2026-11-10"
+    fecha_consulta: "2026-11-30"
+    cita: Hoy he asistido a la instalación del primer pilar de MAD01, el proyecto de Goodman en
+      San Blas-Canillejas, una nueva infraestructura que contribuirá a dar respuesta a las crecientes
+      necesidades de la economía digital.
+  - id: src-obra-20261111
+    url: https://www.cadenadesuministro.es/inmologistica/goodman-inicia-construccion-centro-datos-en-distrito-madrileno-san-blas-canillejas_1519577_102.html
+    titulo: Goodman inicia la construcción de un centro de datos en el distrito madrileño de San Blas-Canillejas
+    editor: Cadena de Suministro
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-11-11"
+    fecha_consulta: "2026-11-30"
+    cita: Goodman ha celebrado el acto de colocación de la primera piedra de su centro de datos MAD01,
+      que se instalará en el distrito de San Blas Canillejas de la capital española. El nuevo centro
+      de procesamiento de datos de la multinacional en Madrid contará con una inversión de 200
+      millones de euros en una primera fase de 6 MW, pero con el objetivo de que el proyecto crezca
+      hasta los 11,7 MW en el año 2028.

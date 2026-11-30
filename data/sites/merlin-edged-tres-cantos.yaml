@@ -17,12 +17,15 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 
-estado: en_construccion
+estado: en_tramitacion
 estado_detalle: >-
-  Emplazamiento incluido en la Fase II del Plan MEGA de MERLIN Properties. En su informe de
-  resultados del primer semestre de 2026 la compañía sitúa las obras de Madrid-Tres Cantos en
-  marcha, junto a las de Lisboa y Madrid-Getafe II.
-estado_fuentes: [src-1]
+  Emplazamiento incluido en la Fase II del Plan MEGA de MERLIN Properties. En noviembre de 2026 la
+  compañía precisa que en Tres Cantos avanzan las obras de urbanización y que la licencia de
+  construcción está prevista para el primer trimestre de 2027. No consta inicio de obra del
+  edificio del centro de datos. Según la prensa económica, MERLIN ha reservado 20 MW
+  de este centro para la sede madrileña de la candidatura española a gigafactoría de IA de la UE,
+  sin decisión final.
+estado_fuentes: [src-1, src-merlin-9m26, src-gigafactoria-20261125]
 
 potencia: []
 
@@ -34,6 +37,19 @@ incertidumbres:
       desglosa las tres primeras. No consta ninguna cifra atribuible a Tres Cantos, y deducirla
       por resta sería inventarla.
     fuentes: [src-1]
+  - campo: potencia
+    descripcion: >-
+      Los 20 MW reservados para la candidatura de gigafactoría proceden de fuentes de mercado citadas
+      por la prensa y no dicen si son carga TI ni qué parte del edificio ocupan. MERLIN no los ha
+      confirmado y la elección de la sede madrileña, frente al campus de Iron Mountain, sigue
+      abierta. No se registran como potencia del centro.
+    fuentes: [src-gigafactoria-20261125]
+  - campo: estado
+    descripcion: >-
+      La ficha pasó a en construcción por la frase de julio «avanzan las obras», sin precisar de qué
+      obras se trataba. El informe de noviembre identifica obras de urbanización y una licencia de
+      construcción prevista para 2027, así que el centro de datos queda en tramitación.
+    fuentes: [src-1, src-merlin-9m26]
   - campo: ubicacion
     descripcion: >-
       No consta dirección, parcela ni licencia municipal. El Ayuntamiento de Tres Cantos anunció
@@ -41,7 +57,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -67,3 +83,24 @@ fuentes:
       el anuncio que ha hecho el alcalde de la ciudad, Jesús Moreno, sobre la puesta en marcha de
       un Plan Especial de Data Centers con el objetivo de atraer nuevas inversiones y consolidar
       la presencia de infraestructuras digitales en el municipio
+  - id: src-merlin-9m26
+    url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+    titulo: MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones
+      y eleva su previsión para 2026
+    editor: MERLIN Properties
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: En Madrid-Getafe II y Madrid-Tres Cantos progresan las obras de demolición y urbanización,
+      respectivamente, con las licencias de construcción previstas para el primer trimestre de 2027.
+  - id: src-gigafactoria-20261125
+    url: https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html
+    titulo: El Gobierno recurre a Merlin para salvar la gigafactoría de Madrid
+    editor: Expansión
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-11-30"
+    cita: Merlin ha reservado 20 MW de su centro de datos en la población madrileña de Tres Cantos para
+      la sede en Madrid que forma parte del proyecto [...] este data center de Tres Cantos es el
+      favorito para convertirse en la sede de Madrid, frente al de la estadounidense Iron Mountain en
+      San Fernando de Henares, que es el otro candidato, aunque la decisión final no está tomada.

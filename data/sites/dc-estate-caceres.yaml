@@ -1,11 +1,12 @@
 id: dc-estate-caceres
-nombre: "DC Estate Cáceres — campus de centro de datos de EdgeMode en Cáceres"
+nombre: "DC Estate Cáceres — campus de centro de datos en Cáceres"
 alias:
   - "EdgeMode DC Cáceres"
+  - "DC Estate Cáceres — campus de centro de datos de EdgeMode en Cáceres"
   - "Pure DC Cáceres"
 tipo: campus
-operador: null
-propietario: "DC Estate Cáceres, S.L. (socio único Blackberry AIF, S.L.; sociedad conjunta con EdgeMode)"
+operador: "Black AI (Blackberry AIF)"
+propietario: "DC Estate Cáceres, S.L. Blackberry AIF afirma haber recuperado sus participaciones el 16 de septiembre de 2026, tras terminar la sociedad conjunta con EdgeMode."
 cliente_ancla: null
 modelo: mayorista
 
@@ -28,8 +29,14 @@ estado_detalle: >-
   Cáceres, con 60 días de exclusividad y condicionado a obtener permisos, autorizaciones
   energéticas y un contrato de arrendamiento de capacidad con un hiperescalador. Expansión
   señala que Pure DC prevé desarrollar solo dos de los cuatro, previsiblemente Cáceres y
-  Vianos. No consta expediente urbanístico ni ambiental abierto en Cáceres para este proyecto.
-estado_fuentes: [src-1, src-2, src-3]
+  Vianos. No consta expediente urbanístico ni ambiental abierto en Cáceres para este proyecto. El
+  19 de noviembre de 2026 EdgeMode comunicó a la SEC que BAIF le notificó el 18 de septiembre la
+  terminación de la sociedad conjunta por impago, que el plazo de subsanación venció el 17 de
+  noviembre sin pagos y que BAIF afirma haber recuperado el 16 de septiembre las cinco sociedades
+  vehículo, entre ellas DC Estate Cáceres. EdgeMode, con sus operaciones suspendidas por falta de
+  fondos según su 10-Q de 13 de noviembre, negocia con BAIF sin garantía de conservar interés
+  alguno. No consta cerrado el preacuerdo con Pure DC.
+estado_fuentes: [src-1, src-2, src-3, src-sec-8k-20261119, src-sec-10q-20261113]
 
 potencia:
   - tipo: no_especificado
@@ -96,10 +103,42 @@ incertidumbres:
     fuentes:
       - src-sec-10q-20260814
       - src-1
+  - campo: propietario
+    descripcion: >-
+      La recuperación de DC Estate Cáceres por Blackberry AIF descansa en lo que BAIF afirma según el
+      8-K de EdgeMode de 19 de noviembre de 2026. EdgeMode no lo discute en ese documento, pero sigue
+      negociando con BAIF. No consta inscripción registral del cambio ni operador del centro.
+    fuentes: [src-sec-8k-20261119, src-sec-10q-20261113]
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-sec-8k-20261119
+    url: "https://www.sec.gov/Archives/edgar/data/1652958/000168316826008961/edgemode_8k.htm"
+    titulo: "Edgemode, Inc. Form 8-K de 19 de noviembre de 2026: terminación del acuerdo con Blackberry AIF"
+    editor: "Edgemode, Inc. / U.S. Securities and Exchange Commission"
+    tipo: empresa
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      The Company failed to make the make the required payments within the 60-day cure period, which
+      expired on November 17, 2026. [...] BAIF also states that, on September 16, 2026, it reclaimed
+      all special purpose vehicle interests previously transferred to DC Cayman, including the
+      interests in DC Estate Córdoba SL, DC Estate Cáceres SL, DC Estate Vianos SL, DC Estate Malpica
+      SL and DC Estate Torrecampo SL. [...] There can be no assurance that these discussions will
+      result in an agreement [...] or that the Company will retain or recover any interest in the
+      projects.
+  - id: src-sec-10q-20261113
+    url: "https://www.sec.gov/Archives/edgar/data/1652958/000168316826008710/edgemode_i10q-093026.htm"
+    titulo: "Edgemode, Inc. Form 10-Q a 30 de septiembre de 2026"
+    editor: "Edgemode, Inc. / U.S. Securities and Exchange Commission"
+    tipo: empresa
+    fecha_publicacion: "2026-11-13"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      it has suspended its operations until such time, if any, that the Company receives adequate
+      funding [...] the Company is approximately four months past due on the monthly installments
+      payable under the JVA and the Addendum in the aggregate amount of $ 900,000
   - id: src-1
     url: "https://www.expansion.com/empresas/2026/07/13/6a538798e5fdea2b078b456e.html"
     titulo: "Brookfield atiza la batalla de los grandes fondos por los centros de datos en España"
@@ -167,3 +206,11 @@ fuentes:
     tipo: empresa
     fecha_publicacion: 2026-09-04
     fecha_consulta: 2026-10-17
+  - id: src-blackai-20261116
+    url: "https://www.linkedin.com/posts/black-a-i_blackai-datacentres-aiinfrastructure-activity-7528046183869612033-mLwr"
+    titulo: "BLACK AI consolidates its data centre platform and advances towards Nasdaq"
+    editor: "BLACK AI Group"
+    tipo: empresa
+    fecha_publicacion: "2026-11-16"
+    fecha_consulta: "2026-11-30"
+    cita: "BLACK AI has formalised its corporate restructuring, bringing its projects in Spain and Panama under unified Group ownership, control and leadership. [...] This new phase proceeds independently of EdgeMode Inc. Following due diligence, BLACK AI decided not to proceed with the proposed merger and communicated its decision on 18 September 2026. The projects within BLACK AI’s platform belong to the Group and do not form part of EdgeMode’s portfolio."

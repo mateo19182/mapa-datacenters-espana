@@ -20,9 +20,13 @@ estado: anunciado
 estado_detalle: >-
   Proyecto atribuido a la promotora inmobiliaria Adequa dentro de la lista de 26 iniciativas que
   la Generalitat estudia declarar estratégicas o de interés general superior para acelerar su
-  tramitación, avanzada por SER Catalunya el 25 de marzo de 2026. No consta expediente
-  urbanístico, ambiental ni municipal identificable, ni parcela, ni operador.
-estado_fuentes: [src-1, src-2, src-3]
+  tramitación, avanzada por SER Catalunya el 25 de marzo de 2026. En octubre de 2026 el alcalde,
+  Lluís Gimeno, confirmó que Adequa solicitó a principios de agosto un certificado de
+  compatibilidad urbanística, una consulta sobre la normativa municipal, y afirmó que «no hi ha cap
+  projecte damunt la taula». Añadió que el municipio no dispone del suelo industrial necesario para
+  una instalación de 200 MW. No consta expediente urbanístico, ambiental ni de licencia, ni
+  parcela, ni operador.
+estado_fuentes: [src-1, src-2, src-3, src-alcalde-20261028]
 
 potencia:
   - tipo: no_especificado
@@ -54,11 +58,19 @@ incertidumbres:
   - campo: estado
     descripcion: >-
       Figurar en la lista de proyectos que aspiran a la declaración de estratégico es una
-      solicitud en estudio, no una autorización. No se ha localizado ningún trámite abierto.
-    fuentes: [src-1]
+      solicitud en estudio, no una autorización. La única gestión municipal confirmada es un
+      certificado de compatibilidad urbanística, que según el alcalde no es un proyecto. La
+      entidad AMEVESABA sostiene que el expediente sigue activo, sin citar documento.
+    fuentes: [src-1, src-alcalde-20261028, src-amevesaba-20261020]
+  - campo: ubicacion
+    descripcion: >-
+      AMEVESABA sitúa el proyecto cerca de la zona de la Toar, sin documento que lo respalde. El
+      alcalde no identifica terrenos y apunta que Adequa pudo hacer la misma consulta en otros
+      municipios del Montsià.
+    fuentes: [src-alcalde-20261028, src-amevesaba-20261020]
 
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-11-30
 
 fuentes:
   - id: src-1
@@ -94,3 +106,25 @@ fuentes:
       el municipi del Montsià figura entre les ubicacions previstes per a la implantació de nous
       centres de dades dins del pla del Govern per impulsar aquest sector. En concret, el projecte
       estaria promogut per l'empresa immobiliària Adequa i tindria una potència de 200 megawatts.
+  - id: src-alcalde-20261028
+    url: "https://www.laplanaradio.cat/news/gimeno-demana-prudencia-davant-linteres-del-centre-de-dades-i-valora-el-seu-impacte-economic-per-al-municipi/"
+    titulo: "Gimeno demana prudència davant l'interès del centre de dades i valora el seu impacte econòmic per al municipi"
+    editor: "La Plana Ràdio"
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-28"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Gimeno aclareix que la promotora només va sol·licitar un certificat de compatibilitat
+      urbanística per comprovar la normativa local, i remarca que actualment «no hi ha cap projecte
+      damunt la taula» [...] Santa Bàrbara no disposa actualment de la quantitat de sòl industrial
+      necessari per a una instal·lació de 200 MW
+  - id: src-amevesaba-20261020
+    url: "https://www.laplanaradio.cat/news/amevesaba-alerta-del-que-suposaria-acollir-un-centre-de-dades-de-200-mw-a-santa-barbara/"
+    titulo: "AMEVESABA alerta del que suposaria acollir un centre de dades de 200 MW a Santa Bàrbara"
+    editor: "La Plana Ràdio"
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      coordinadores i associacions ecologistes de Catalunya confirmen que l'expedient continua actiu
+      i en fase de tramitació [...] el projecte se situaria en terrenys propers a la zona de la Toar
