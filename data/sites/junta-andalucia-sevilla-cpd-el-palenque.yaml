@@ -86,6 +86,15 @@ fases:
     estado: en_construccion
     fuentes: [src-1, src-3]
 
+conexion_electrica:
+  titular_red: "Endesa Distribución Eléctrica"
+  nota: >-
+    Sandetel adjudicó a Endesa Distribución, en un anuncio de 23 de octubre de 2026, el contrato
+    «Reserva Capacidad de Potencia CPD Tarfia y Palenque» (expediente EXPT26-00097, 46.158,59 euros).
+    El anuncio no publica la potencia reservada ni el punto de conexión, y abarca también el CPD
+    actual de Tarfia.
+  fuentes: [src-reserva-potencia-20261023]
+
 superficie_parcela_m2: 5150
 superficie_construida_m2: 6240
 inversion_anunciada_eur: 34100000
@@ -113,9 +122,9 @@ incertidumbres:
       La Junta y Data Center Market cifran el presupuesto en 34,1 millones de euros cofinanciados
       con fondos Next Generation; la nota de Sevilla TechPark y la nota de la Junta del acto de la
       primera piedra hablan de 35 millones, y el subdelegado del Gobierno situó en unos 23 millones
-      la aportación del Plan de Recuperación «de los 34 que son necesarios aproximadamente». Se
-      mantiene la cifra de 34,1 millones.
-    fuentes: [src-1, src-2, src-3, src-5]
+      la aportación del Plan de Recuperación «de los 34 que son necesarios aproximadamente». La
+      Consejería cita 36 millones el 24 de noviembre de 2026. Se mantiene la cifra de 34,1 millones.
+    fuentes: [src-1, src-2, src-3, src-5, src-junta-20261124]
   - campo: superficie_construida_m2
     descripcion: >-
       Sevilla TechPark da 5.150 m² de superficie con 6.240 m² de edificabilidad. La nota de la Junta
@@ -154,7 +163,7 @@ incertidumbres:
       - src-dcd-20260907
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -219,6 +228,27 @@ fuentes:
     cita: >-
       Por ahora, solo están en obras el SP01 de Escúzar, en Granada, y El Palenque, en Sevilla. Los
       demás siguen en fase de preparación.
+  - id: src-junta-20261124
+    url: "https://www.juntadeandalucia.es/organismos/inteligenciaartificialdesarrollodigitalyadministracionpublica/servicios/actualidad/noticias/detalle/697633.html"
+    titulo: "Andalucía refuerza el ecosistema tecnológico de Sevilla para atraer inversiones, generar empleo y liderar la transformación digital"
+    editor: "Consejería de Inteligencia Artificial, Desarrollo Digital y Administración Pública, Junta de Andalucía"
+    tipo: oficial
+    fecha_publicacion: "2026-11-24"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      a finales de 2025 comenzó en la Cartuja la construcción del nuevo Centro de Procesamiento de
+      Datos corporativo de la Junta, con una inversión de 36 millones de euros, que albergará la
+      futura nube híbrida
+  - id: src-reserva-potencia-20261023
+    url: "https://www.alicitar.es/licitacion/25788611/reserva-capacidad-de-potencia-cpd-tarfia-y-palenque"
+    titulo: "Reserva Capacidad de Potencia CPD Tarfia y Palenque, expediente EXPT26-00097 (Sandetel), anuncio de adjudicación en PLACSP"
+    editor: "Alicitar, a partir de la Plataforma de Contratación del Sector Público"
+    tipo: otro
+    fecha_publicacion: "2026-10-23"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Reserva Capacidad de Potencia CPD Tarfia y Palenque [...] Adjudicatario Endesa Distribución
+      Elect. SL Importe adjudicado 46.158,59 €
   - id: src-dcd-20260907
     url: https://www.datacenterdynamics.com/es/noticias/el-nuevo-cpd-de-la-junta-en-sevilla-alcanza-el-33-de-ejecuci%C3%B3n/
     titulo: El nuevo CPD de la Junta en Sevilla alcanza el 33% de ejecución

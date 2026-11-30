@@ -29,8 +29,10 @@ estado_detalle: >-
   32.000 m² construidos entre zonas técnicas y oficinas y una nueva sala IT en construcción
   para duplicar hasta 20 MW. La ficha comercial actual anuncia 20 MW sin acreditar su entrega.
   En octubre de 2025 el operador documentó un rack Lenovo con NVIDIA B200 instalado para
-  GPU Solutions; no publica número de aceleradores.
-estado_fuentes: [src-2, src-ampliacion-20250917, src-gpu-solutions-20251009]
+  GPU Solutions; no publica número de aceleradores. El 26 de octubre de 2026 SWI Group anunció un
+  acuerdo con Templus para desplegar 13 MW de infraestructura de IA en España; la prensa económica
+  lo sitúa en este centro, con operación prevista en abril de 2027.
+estado_fuentes: [src-2, src-ampliacion-20250917, src-gpu-solutions-20251009, src-swi-20261026, src-swi-expansion-20261020]
 fecha_puesta_en_servicio: "2024"
 
 potencia:
@@ -122,6 +124,15 @@ incertidumbres:
       - src-2
       - src-red-actual
 
+  - campo: computo
+    descripcion: >-
+      La nota de SWI Group sobre los 13 MW de capacidad de IA con Templus solo dice «en España». La
+      ubicación en Alcalá, la operación en abril de 2027 y los 500 millones en chips de NVIDIA proceden
+      de fuentes de mercado citadas por Expansión, que llama a los 13 MW «capacidad IT». No se crea
+      fila de cómputo ni se suman estos MW a la potencia del centro hasta que Templus o SWI
+      identifiquen el edificio y el hardware.
+    fuentes: [src-swi-20261026, src-swi-expansion-20261020]
+
 confianza: media
 ultima_verificacion: "2026-10-17"
 
@@ -201,3 +212,23 @@ fuentes:
     tipo: otro
     fecha_consulta: 2026-10-17
     cita: Templus MAD01. Centro de datos. C. Tales de Mileto, 1, Alcalá de Henares. templus.com.
+  - id: src-swi-20261026
+    url: https://swi.com/swi-group-announces-templus-as-spanish-partner-to-deploy-13-mw-of-ai-capacity/
+    titulo: SWI Group announces Templus as Spanish Partner to deploy 13 MW of AI Capacity
+    editor: SWI Group
+    tipo: empresa
+    fecha_publicacion: "2026-10-26"
+    fecha_consulta: "2026-11-30"
+    cita: Today, Templus, Europe’s leading platform of regional and interconnected data centers,
+      announced a strategic agreement with SWI Group to deploy 13 MW of AI infrastructure in Spain
+  - id: src-swi-expansion-20261020
+    url: https://www.expansion.com/inmobiliario/2026/10/20/swi-invertira-500-millones-chips-nvidia-data-center-madrid.html
+    titulo: SWI invertirá 500 millones en chips de Nvidia para un ‘data center’ en Madrid
+    editor: Expansión
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-20"
+    fecha_consulta: "2026-11-30"
+    cita: la firma de un acuerdo con Templus para contratar 13 MW de capacidad IT a la plataforma
+      paneuropea de data center de proximidad en su centro de Alcalá de Henares (Madrid) e instalar en
+      ella tecnología de Nvidia, según informan a EXPANSIÓN fuentes del mercado. [...] Se prevé que la
+      infraestructura esté totalmente adaptada y operativa para abril del próximo año.

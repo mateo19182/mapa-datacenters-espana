@@ -537,6 +537,7 @@ escribir('capacidad-procedencia.json', {
   fecha_publicacion_dato: procedenciaCapacidad.fecha_publicacion_dato,
   archivo_original_ree: archivoCapacidad,
   sha256_csv_ree: procedenciaCapacidad.sha256_csv_ree,
+  vigencia: procedenciaCapacidad.vigencia ?? null,
 })
 escribir('pendientes.json', pendientes)
 escribir('sitios.geojson', sitiosGeo)

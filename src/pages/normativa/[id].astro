@@ -47,13 +47,14 @@ const vinculo = (v) => {
     {bajoControl && <p class="nota pequeno"><strong>Acto adoptado, sin entrar en vigor.</strong> Bajo control de Parlamento y Consejo; requisitos todavía no aplicables.</p>}
     {n.estado === 'aprobada_no_aplicable' && <p class="nota pequeno">Aprobada y publicada, con aplicación diferida. Consulta la fecha y el ámbito de cada requisito.</p>}
     {n.estado === 'en_vigor_en_tramitacion' && <p class="nota pequeno">La norma está en vigor. Su tramitación parlamentaria puede modificar el texto.</p>}
+    {n.estado === 'superado' && <p class="nota pequeno"><strong>Borrador superado.</strong> Se aprobó con otro texto, que tiene ficha propia; estos requisitos no obligan.</p>}
 
     <div class="resumen-actual">
       {ultimo && <div><h2>Última novedad</h2><p class="pequeno"><time datetime={ultimo.fecha}>{fechaLegible(ultimo.fecha)}</time> · {ultimo.hito}{refs(ultimo.fuentes).length > 0 && <sup>{refs(ultimo.fuentes).map((r, i) => <>{i > 0 && ','}<a href={`#fuente-${n.fuentes[r - 1].id}`}>{r}</a></>)}</sup>}</p></div>}
       {n.por_que_importa && <div><h2>Efecto práctico</h2><p class="pequeno"><Glosa texto={primero(n.por_que_importa)} /></p></div>}
     </div>
     <nav class="secciones" aria-label="En esta ficha">
-      {n.obligaciones.length > 0 && <a href="#dice">{pendiente ? 'Requisitos propuestos' : bajoControl ? 'Texto adoptado' : 'Requisitos'}</a>}
+      {n.obligaciones.length > 0 && <a href="#dice">{pendiente ? 'Requisitos propuestos' : bajoControl ? 'Texto adoptado' : n.estado === 'superado' ? 'Requisitos del borrador' : 'Requisitos'}</a>}
       {hitos.length > 0 && <a href="#hitos">Cronología</a>}
       {n.incertidumbres.length > 0 && <a href="#incertidumbres">Incertidumbres</a>}
       <a href="#fuentes">Fuentes</a>
@@ -75,7 +76,7 @@ const vinculo = (v) => {
       {n.estado_detalle && <p class="pequeno"><Glosa texto={n.estado_detalle} /></p>}
     </details>
 
-    {n.obligaciones.length > 0 && <section id="dice"><h2>{pendiente ? 'Requisitos propuestos' : bajoControl ? 'Contenido del acto adoptado' : 'Requisitos y ámbito'}</h2>
+    {n.obligaciones.length > 0 && <section id="dice"><h2>{pendiente ? 'Requisitos propuestos' : bajoControl ? 'Contenido del acto adoptado' : n.estado === 'superado' ? 'Requisitos del borrador' : 'Requisitos y ámbito'}</h2>
       <div class="tabla-envoltorio"><table class="tabla-fichas requisitos">
         <thead><tr><th>Destinatario</th><th>Requisito</th><th>Umbral</th><th>Plazo</th><th>Fuente</th></tr></thead>
         <tbody>{n.obligaciones.map((o) => <tr>

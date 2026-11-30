@@ -4,8 +4,9 @@ alias:
   - "Data Riocaya Badajoz"
   - "DC Badajoz"
   - "BAZ01"
+  - "IREN Badajoz"
 tipo: campus
-operador: "Nostrum Data Centers"
+operador: "IREN (IREN Europe)"
 propietario: "Data Riocaya, S.L.U. (Nostrum Group, adquirido por IREN)"
 modelo: mayorista
 
@@ -31,8 +32,14 @@ estado_detalle: >-
   La declaración PREMIA sitúa el fin de la construcción en 2031. La resolución de 26 de agosto,
   publicada el 7 de septiembre de 2026, concede autorización administrativa previa a las
   infraestructuras autonómicas de 220 kV. El BOE de 15 de septiembre abre información pública de la
-  solicitud estatal para la SET de enlace 400/220 kV y la línea 400 kV, expediente CON-01. Ninguno
-  de esos actos acredita obra terminada, energización ni apertura.
+  solicitud estatal para la SET de enlace 400/220 kV y la línea 400 kV, expediente CON-01. El 6 de
+  noviembre de 2026 Data Riocaya firmó con Extremadura Avante la compraventa de cuatro parcelas de
+  198.605 m² para el centro BAZ-01, según la Junta, y prevé empezar el movimiento de tierras. El BOE
+  de 17 de noviembre abre información pública de la autorización previa y la declaración de utilidad
+  pública de las infraestructuras eléctricas de consumo de competencia autonómica (expediente
+  27-26906-2025), con relación de bienes afectados. El 27 de noviembre la empresa mantenía el objetivo
+  de obtener este año la licencia de la primera fase. Ninguno de esos actos acredita licencia de
+  obra, energización ni apertura.
 estado_fuentes:
   [
     src-dcm,
@@ -41,7 +48,10 @@ estado_fuentes:
     src-doe-sumario,
     src-hoy,
     src-doe-aap-20260907,
-    src-boe-con01-20260915
+    src-boe-con01-20260915,
+    src-parcelas-20261114,
+    src-boe-dup-20261117,
+    src-hoy-20261127
   ]
 
 potencia:
@@ -110,13 +120,17 @@ conexion_electrica:
   tension_kv: 220
   nota: El PREMIA describía una SET 220/30 kV. La autorización previa de 26 de agosto de 2026 describe
     una SET 220/20 kV y las dos líneas 220 kV desde la SET de enlace. La parte estatal 400 kV fue
-    sometida a información pública el 15 de septiembre. No consta autorización de explotación ni
-    puesta en tensión. Los transformadores se publican en MVA y no se convierten a MW.
+    sometida a información pública el 15 de septiembre. El anuncio del BOE de 17 de noviembre de 2026
+    describe ocho transformadores 400/220 kV y ocho 220/20/20 kV, dos de ellos a equipar a futuro,
+    todos de 110/150 MVA, y dos líneas subterráneas de 220 kV de unos 3,3 km. No consta autorización
+    de explotación ni puesta en tensión. Los transformadores se publican en MVA y no se convierten a
+    MW.
   fuentes:
     - src-premia
     - src-hoy
     - src-doe-aap-20260907
     - src-boe-con01-20260915
+    - src-boe-dup-20261117
 
 superficie_parcela_m2: 222735
 inversion_anunciada_eur: 1913000000
@@ -149,15 +163,20 @@ incertidumbres:
     descripcion: IREN confirma la adquisición de Ingenostrum/Nostrum. El 20-F fecha la compra del 100%
       el 12 de junio de 2026 y el comunicado del 15 de junio confirma la operación. Es una operación
       corporativa, no puesta en servicio de este emplazamiento. Los 490 MW corporativos de acceso no
-      se reparten entre campus.
-    fuentes: [ src-iren, src-iren-cierre-20260615, src-iren-fy2026 ]
+      se reparten entre campus. El 21 de octubre de 2026 IREN presentó Badajoz como su primer
+      proyecto europeo, gestionado desde la nueva sociedad IREN Europe, y afirmó que desarrolla
+      sus emplazamientos y los opera directamente; por eso figura IREN como operador en lugar de
+      la marca Nostrum Data Centers. El comunicado no menciona a Data Riocaya, S.L.U., que se
+      conserva como sociedad titular de las autorizaciones.
+    fuentes: [ src-iren, src-iren-cierre-20260615, src-iren-fy2026, src-iren-europe-20261021 ]
   - campo: superficie_parcela_m2
     descripcion: >-
       La declaración PREMIA recogida por prensa cifra la ocupación en 222.735 m² en la Plataforma
       Logística del Suroeste Europeo; la fuente sectorial habla de «algo más de 22 hectáreas» en
       cinco parcelas. Las dos cifras son compatibles pero proceden de fuentes distintas y no se ha
-      consultado el expediente.
-    fuentes: [src-dcm, src-hibridos]
+      consultado el expediente. La compraventa de noviembre de 2026 suma 198.605 m² en cuatro
+      parcelas; no se explica si el resto ya era de la promotora o queda fuera del proyecto.
+    fuentes: [src-dcm, src-hibridos, src-parcelas-20261114]
   - campo: agua
     descripcion: >-
       No se ha localizado ninguna cifra de consumo de agua del proyecto. La consejera de Industria
@@ -166,9 +185,40 @@ incertidumbres:
     fuentes: [src-hoy]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-boe-dup-20261117
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-37878"
+    titulo: "BOE-B-2026-37878: información pública de la autorización administrativa previa y utilidad pública de las infraestructuras eléctricas de consumo del Data Center Nostrum Evergreen (DC Badajoz)"
+    editor: "Dirección General de Industria, Energía y Minas, Junta de Extremadura / BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      se somete al trámite de información pública la petición de autorización administrativa previa
+      y reconocimiento en concreto de la utilidad pública [...] Peticionario: Data Riocaya, S.L.U.
+      [...] Ocho (8) Transformadores de potencia 400/220 kV; 110/150 MVA [...] Seis (6)
+      Transformadores de potencia 220/20/20 kV; 110/150 MVA
+  - id: src-parcelas-20261114
+    url: "https://www.europapress.es/extremadura/noticia-junta-extremadura-formaliza-venta-cuatro-parcelas-centro-datos-badajoz-20261114165907.html"
+    titulo: "La Junta de Extremadura formaliza la venta de cuatro parcelas para un centro de datos en Badajoz"
+    editor: "Europa Press"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-14"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La escritura de compraventa se firmó el pasado viernes, 6 de noviembre, con Data Riocaya. Los
+      terrenos adquiridos suman una superficie de 198.605 metros cuadrados. [...] Tras la compraventa,
+      tiene previsto iniciar los trabajos de movimiento de tierras
+  - id: src-hoy-20261127
+    url: "https://www.hoy.es/extremadura/centros-datos-badajoz-navalmoral-siguen-adelante-pese-20261127071616-nt.html"
+    titulo: "Los centros de datos de Badajoz y Navalmoral siguen adelante pese a los nuevos requisitos del Gobierno"
+    editor: "Hoy"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-27"
+    fecha_consulta: "2026-11-30"
+    cita: "su objetivo es que la primera fase cuente con licencia para poder iniciar las obras este mismo año"
   - id: src-dcm
     url: "https://www.datacentermarket.es/datacenter-infrastructure/ingenostrum-presenta-un-nuevo-data-center-en-extremadura-ubicado-en-badajoz/"
     titulo: "Ingenostrum presenta un nuevo data center en Extremadura, ubicado en Badajoz"
@@ -314,3 +364,11 @@ fuentes:
     fecha_consulta: 2026-10-17
     cita: Conexión de las instalaciones del futuro Data Center (DC) Nostrum Evergreen de 300 MW de
       potencia con la red de transporte.
+  - id: src-iren-europe-20261021
+    url: "https://iren.gcs-web.com/news-releases/news-release-details/iren-advance-europes-sovereign-ai-ambitions-300mw-spanish-campus"
+    titulo: "IREN to Advance Europe's Sovereign AI Ambitions with 300MW Spanish Campus"
+    editor: "IREN"
+    tipo: empresa
+    fecha_publicacion: "2026-10-21"
+    fecha_consulta: "2026-11-30"
+    cita: "IREN today announced that it has established IREN Europe and secured the civil works license for its planned AI data center in Badajoz, Extremadura, Spain. [...] “Badajoz is where IREN Europe begins,” said Purcaro. “IREN develops its own sites and operates them directly, and that’s how we’ll work in Europe.”"

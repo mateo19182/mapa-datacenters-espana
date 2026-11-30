@@ -1,3 +1,12 @@
+## Texto aprobado
+
+El Gobierno aprobó el texto definitivo el 20 de noviembre de 2026 como Real Decreto
+1032/2026, vigente desde el día 22. Cambia los valores clave del borrador: el umbral
+general pasa de 1 MW a 10 MW de potencia de acceso, el PUE transitorio de 1,15 a 1,25 y
+la ventana de adicionalidad de dieciocho a treinta y seis meses. Lo que sigue analiza el
+borrador y se conserva como antecedente; los requisitos vigentes están en la ficha del
+real decreto.
+
 ## Situación a 17 de octubre de 2026
 
 La audiencia está cerrada y el proyecto sigue en tramitación. La resolución de 2 de

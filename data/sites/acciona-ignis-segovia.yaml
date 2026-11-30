@@ -27,8 +27,11 @@ estado_detalle: >-
   fotovoltaica adyacente destinada a cubrir su consumo eléctrico. No se ha hecho
   público el municipio, la potencia, la inversión ni el calendario, y no se ha
   localizado ningún expediente ambiental ni urbanístico en la Junta de Castilla y
-  León que corresponda al proyecto.
-estado_fuentes: [src-pvmag, src-cloud, src-ignis, src-eleconomista]
+  León que corresponda al proyecto. El 28 de octubre de 2026 la Comisión Europea recibió la
+  notificación de la toma de control conjunto por Acciona e Ignis P2X de dos sociedades: Ignis
+  Data Epta, S.L.U., para el centro de datos, y Estribo Solar, S.L.U., para la fotovoltaica que lo
+  abastecerá. La notificación sigue sin dar municipio ni potencia.
+estado_fuentes: [src-pvmag, src-cloud, src-ignis, src-eleconomista, src-ce-m12588]
 
 potencia: []
 
@@ -43,9 +46,15 @@ conexion_electrica:
   nota: >-
     IGNIS confirma que "la tramitación de los permisos de acceso y conexión se
     realizó a través de dos sociedades de IGNIS", pero no publica el nudo, la
-    tensión ni los MW solicitados o concedidos. No se ha localizado ninguna
-    resolución de acceso ni conflicto ante la CNMC que permita identificarlos.
-  fuentes: [src-ignis]
+    tensión ni los MW solicitados o concedidos. La CNMC ha resuelto dos conflictos de
+    otra sociedad del grupo, Ignis Data Sigma, S.L., por la instalación de demanda en
+    autoconsumo «Ignis Data Sigma Segovia», en la subestación Segovia 400 kV. En octubre de
+    2025 anuló la suspensión de su solicitud de 25 MW, que después obtuvo permiso. El 5 de
+    noviembre de 2026 dejó sin efecto la denegación de REE de una ampliación de 126,6 MW, hasta
+    151,6 MW, ligada a dos fotovoltaicas, y ordenó evaluarla de nuevo en quince días hábiles.
+    Ninguna fuente vincula expresamente esa instalación con Ignis Data Epta, así que sus MW no
+    se asignan a este registro.
+  fuentes: [src-ignis, src-cnmc-20251009, src-cnmc-20261105]
 
 inversion_anunciada_eur: null
 
@@ -73,9 +82,18 @@ incertidumbres:
       Epta ni con Acciona, y sin que conste que vaya a desarrollar allí un centro
       de datos.
     fuentes: [src-abc-sociedades]
+  - campo: conexion_electrica
+    descripcion: >-
+      «Ignis Data Sigma Segovia» coincide con este proyecto en provincia, grupo promotor y
+      autoconsumo fotovoltaico, y la resolución de 2026 menciona un cambio de titular de la
+      solicitud en marzo. Pero ni la CNMC ni las notas de IGNIS, Acciona o la Comisión Europea
+      dicen que sea el centro de Ignis Data Epta. Hasta que una fuente lo vincule, los 25 MW
+      concedidos y los 126,6 MW pendientes de reevaluación no se registran aquí. Tampoco serían
+      MW IT: son potencia de acceso de demanda.
+    fuentes: [src-ignis, src-cnmc-20251009, src-cnmc-20261105, src-ce-m12588]
 
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-11-30
 
 fuentes:
   - id: src-ignis
@@ -142,3 +160,44 @@ fuentes:
       de sistemas informáticos». Se trata de CPD4Green Segovia y CPD4Green Cádiz.
       La creación de estas empresas no supone explícitamente que en esas provincias
       Iberdrola vaya a desarrollar un centro de datos.
+  - id: src-ce-m12588
+    url: https://ec.europa.eu/competition/mergers/cases1/202644/M_12588_56.pdf
+    titulo: "M.12588 – IGNIS P2X / ACCIONA DATA CENTERS / ACCIONA DESARROLLOS Y PROYECTOS RENOVABLES /
+      IGNIS DATA EPTA AND ESTRIBO SOLAR, sección 4 del formulario CO abreviado"
+    editor: Comisión Europea, DG Competencia
+    tipo: oficial
+    fecha_publicacion: 2026-11-09
+    fecha_consulta: 2026-11-30
+    cita: The SPV DC, incorporated in Spain, is established for the development, construction,
+      promotion, commercialisation and operation of a data centre in Segovia, Spain, while the SPV PV,
+      incorporated in Spain, is established for the development, construction and operation of a
+      photovoltaic plant which will supply the energy required by the data centre in Segovia, Spain
+  - id: src-cnmc-20261105
+    url: https://www.cnmc.es/sites/default/files/6933342.pdf
+    titulo: "Resolución CFT/DE/148/26: conflicto de Ignis Data Sigma frente a REE por la denegación de la
+      ampliación en Segovia 400 kV"
+    editor: CNMC
+    tipo: oficial
+    fecha_publicacion: 2026-11-05
+    fecha_consulta: 2026-11-30
+    cita: la denegación de la actualización de consumo- hasta un valor total de 151,60 MW- para la
+      instalación de demanda denominada "IGNIS DATA SIGMA SEGOVIA" asociada en régimen de autoconsumo
+      con excedentes y con conexión a la red de transporte en la subestación Segovia 400kV. [...] La
+      solicitante es titular de un permiso de acceso y conexión para una instalación de demanda en
+      régimen de autoconsumo denominada "IGNIS DATA SIGMA SEGOVIA" de 25 MW. [...] SEGUNDO. Dejar sin
+      efecto la comunicación de RED ELÉCTRICA DE ESPAÑA, S.A.U., de 24 de abril de 2026, por la que
+      deniega la solicitud de actualización de acceso y conexión para demanda de la instalación
+      "IGNIS DATA SIGMA SEGOVIA" por una potencia de 126, 6 MW.
+  - id: src-cnmc-20251009
+    url: https://www.cnmc.es/sites/default/files/6200949.pdf
+    titulo: "Resolución CFT/DE/067/25: conflicto de Ignis Data Sigma frente a REE por la suspensión de su
+      solicitud de 25 MW en Segovia 400 kV"
+    editor: CNMC
+    tipo: oficial
+    fecha_publicacion: 2025-10-09
+    fecha_consulta: 2026-11-30
+    cita: PRIMERO. Estimar el conflicto de acceso a la red de transporte de energía eléctrica planteado
+      por IGNIS DATA SIGMA, S.L. en relación con la suspensión de la tramitación de la solicitud de
+      acceso y conexión presentada para la instalación de demanda denominada "Ignis Data Sigma Segovia"
+      de 25 MW, con conexión a la red de transporte a través de una posición planificada en la
+      subestación Segovia 400 KV, con el objetivo de realizar autoconsumo.

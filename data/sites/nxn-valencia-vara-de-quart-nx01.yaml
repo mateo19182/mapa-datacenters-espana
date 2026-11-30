@@ -24,11 +24,12 @@ estado_detalle: >-
   Licencia municipal de obras y actividad concedida el 28/02/2025 por el Ayuntamiento de
   València. InfraRed ya declaraba obras iniciadas el 16/12/2025; la primera piedra
   se colocó el 02/02/2026 y Economía 3 volvió a informar de construcción en abril de 2026.
-  Apertura anunciada para marzo de 2027 (Levante-EMV) o primer semestre de 2027 (Economía 3).
+  Apertura anunciada para marzo de 2027 (Levante-EMV) o primer semestre de 2027 (Economía 3);
+  la web del operador, consultada el 30/11/2026, mantiene la inauguración en 2027 sin mes.
   El 16/12/2025 el gestor de infraestructuras InfraRed Capital Partners adquirió la mayoría
   accionarial de NxN, plataforma constituida en 2023 como sociedad conjunta de Nethits
   Telecom Group y Adequita Capital.
-estado_fuentes: [src-1, src-2, src-3, src-7]
+estado_fuentes: [src-1, src-2, src-3, src-7, src-web-20261130]
 fecha_puesta_en_servicio: "2027-03"
 
 potencia:
@@ -63,6 +64,17 @@ potencia:
       Data Center Market: «Cuenta con permisos de acceso y conexión a la red por hasta 6MW
       de energía». Es potencia de acceso, no carga TI: no se suma a los 5 MW ni los
       sustituye.
+  - tipo: conexion_red
+    valor_mw: null
+    valor_mva: 6
+    ambito: edificio
+    referencia: "Potencia de la red nacional publicada por el operador"
+    estado_asociado: en_construccion
+    fecha_dato: "2026-11-30"
+    fuentes: [src-web-20261130]
+    nota: >-
+      El operador publica «6 MVA de la red nacional» y, en el titular, «más de 6 MVA de
+      potencia». Se registra en MVA sin convertir a MW ni sumar a las lecturas anteriores.
 
 fases:
   - nombre: "Nx01 (fase única anunciada)"
@@ -107,19 +119,21 @@ incertidumbres:
   - campo: fecha_puesta_en_servicio
     descripcion: >-
       Levante-EMV (02/02/2026) fija la apertura en marzo de 2027; Economía 3 (30/04/2026)
-      la sitúa en el primer semestre de 2027 sin concretar mes.
-    fuentes: [src-2, src-3]
+      la sitúa en el primer semestre de 2027 sin concretar mes. La web del operador
+      (consultada el 30/11/2026) solo dice «inauguración en 2027».
+    fuentes: [src-2, src-3, src-web-20261130]
   - campo: potencia
     descripcion: >-
       Las fuentes generalistas dan «5 MW» sin tipo. DatacenterDynamics (02/02/2026) los
       llama «5 MW de potencia IT» y Data Center Market (03/03/2025) y El Confidencial hablan
       de «6MW de potencia» y de «permisos de acceso y conexión a la red por hasta 6MW». Se
       registran las tres lecturas por separado: 5 MW sin tipo, 5 MW IT y 6 MW de acceso. No
-      se ha localizado el expediente de acceso y conexión que fije los MW concedidos.
-    fuentes: [src-2, src-3, src-4, src-5, src-6]
+      se ha localizado el expediente de acceso y conexión que fije los MW concedidos. La web
+      del operador da la potencia de red en MVA («6 MVA»), que no se convierte a MW.
+    fuentes: [src-2, src-3, src-4, src-5, src-6, src-web-20261130]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -177,3 +191,10 @@ fuentes:
     fecha_publicacion: "2025-12-16"
     fecha_consulta: "2026-10-17"
     cita: "InfraRed Capital Partners (\"InfraRed\"), a leading international infrastructure asset manager, is pleased to announce its majority investment in NxN Data Centers (\"NxN\"). NxN is a next-generation data centre platform based in Spain and formed in 2023, as a joint venture between Nethits Telecom Group (\"Nethits\") and asset manager Adequita Capital (\"Adequita\")."
+  - id: src-web-20261130
+    url: "https://nxndata.com/"
+    titulo: "NxN Datacenters, Nx01 Valencia"
+    editor: "NxN Data Centers"
+    tipo: empresa
+    fecha_consulta: "2026-11-30"
+    cita: "El nuevo Datacenter Nx01 en Valencia dispondrá de 6.500 metros cuadrados y más de 6 MVA de potencia. [...] 6 MVA de la red nacional con 100% de energía verde [...] Las obras de nuestro nuevo datacenter en Valencia avanzan rápidamente para su inauguración en 2027"

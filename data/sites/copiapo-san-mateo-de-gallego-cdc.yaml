@@ -1,0 +1,157 @@
+id: copiapo-san-mateo-de-gallego-cdc
+nombre: "Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo»)"
+alias:
+  - "CDC San Mateo"
+  - "Campus Data Center San Mateo de Gállego"
+tipo: campus
+operador: "Copiapo Renovables, S.L. (promotora)"
+propietario: "Copiapo Renovables, S.L."
+cliente_ancla: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "San Mateo de Gállego"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  direccion: "Unas 122 hectáreas al sur del polígono industrial Río Gállego 1"
+  lat: 41.831366
+  lon: -0.766154
+  precision: municipio
+  fuentes: [src-boa-20261015, src-wikidata, src-dcd-20261020]
+
+estado: en_tramitacion
+estado_detalle: >-
+  El BOA de 15 de octubre de 2026 abre las consultas previas para el documento de alcance del
+  estudio ambiental estratégico del «Campus Data Center San Mateo de Gállego», promovido por
+  Copiapo Renovables, S.L., en los términos de San Mateo de Gállego, Villanueva de Gállego,
+  Zaragoza, Zuera y Villamayor de Gállego (expediente INAGA 500201/71/2026/08944). Según la
+  prensa, la declaración de inversión de interés autonómico está pendiente; Copiapo agrupa a
+  Atalaya Generación Eólica y Posidonia Inversiones, el campus cuenta con financiación de
+  O-Green, vinculada a Omán, y sustituye al proyecto que Vantage y Desarrollos Ecoindustriales
+  La Cartuja planteaban en Villanueva de Gállego.
+estado_fuentes: [src-boa-20261015, src-eleconomista-20261019, src-dcd-20261020]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 90
+    ambito: campus
+    referencia: "Permisos de acceso a la red de distribución para la primera fase: 80 MW en Peñaflor y 10 MW en Villanueva de Gállego"
+    estado_asociado: permisos_concedidos
+    fecha_dato: "2026-10-20"
+    fuentes: [src-dcd-20261020]
+    nota: >-
+      Dato de prensa que cita la documentación del proyecto. No se ha localizado la
+      resolución de acceso. Es potencia de acceso, no carga TI.
+  - tipo: no_especificado
+    valor_mw: 570
+    ambito: campus
+    referencia: "Potencia máxima prevista en diez años, en siete edificios y cuatro fases"
+    estado_asociado: anunciado
+    fecha_dato: "2026-10-19"
+    fuentes: [src-eleconomista-20261019, src-dcd-20261020]
+    nota: >-
+      Suma de edificios de 90 y 60 MW sin tipificar. Solo la primera fase tiene energía
+      asegurada; el resto depende de capacidad no concedida.
+
+fases:
+  - nombre: "Fase 1"
+    estado: en_tramitacion
+    fuentes: [src-eleconomista-20261019]
+    nota: >-
+      Urbanización y un edificio de 90 MW con tres módulos independientes de 30 MW, en el
+      periodo 2026-2029, con una inversión de 1.195 millones de euros según la prensa.
+  - nombre: "Fases 2 a 4"
+    estado: anunciado
+    fuentes: [src-eleconomista-20261019]
+    nota: >-
+      Seis edificios más, de 90 y 60 MW, hasta 570 MW; sin energía asegurada.
+
+conexion_electrica:
+  subestacion: "Peñaflor y Villanueva de Gállego, según la prensa"
+  tension_kv: null
+  titular_red: null
+  mw_solicitados: null
+  mw_concedidos: null
+  fuentes: [src-boa-20261015, src-dcd-20261020]
+  nota: >-
+    Las consultas previas abarcan las conexiones eléctricas y de fibra en cinco municipios.
+    La prensa cita permisos de 80 MW en Peñaflor y 10 MW en Villanueva de Gállego en la red de
+    distribución y solicitudes adicionales pendientes; no se registran como concedidos hasta
+    localizar las resoluciones.
+
+superficie_parcela_m2: 1220000
+inversion_anunciada_eur: 7446000000
+refrigeracion: >-
+  Según la prensa, la solución definitiva se elegirá en el diseño de detalle: refrigeración
+  líquida directa para los equipos y disipación seca, híbrida o evaporativa según los clientes.
+
+agua:
+  circuito: desconocido
+  sistema: >-
+    Refrigeración líquida directa en los equipos; disipación seca, híbrida o evaporativa aún
+    por decidir.
+  origen: "Captación en el río Gállego y posibles pozos; red de abastecimiento solo para uso humano"
+  consumo_m3_dia: 225
+  nota: >-
+    Cifra de prensa para la primera fase. Otra noticia cita 15 m³ al día de abastecimiento
+    para uso humano con 50 empleados; son usos distintos. No consta el consumo del campus
+    completo.
+  fuentes: [src-dcd-20261020, src-eleconomista-20261019]
+
+enlaces_proyecto: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      La única fuente oficial localizada, el anuncio de consultas previas, no publica
+      potencia, inversión ni superficie. Esas cifras proceden de prensa que cita el documento
+      inicial del expediente, que no se ha podido consultar.
+    fuentes: [src-boa-20261015, src-eleconomista-20261019, src-dcd-20261020]
+  - campo: operador
+    descripcion: >-
+      No consta operador del centro de datos. Copiapo es la promotora en el BOA; la prensa
+      atribuye la financiación a O-Green. No se confunde con el campus «El Boyal» de AWS en el
+      mismo municipio ni con el antiguo proyecto de Vantage en Villanueva de Gállego, que
+      conserva su propia ficha.
+    fuentes: [src-boa-20261015, src-eleconomista-20261019]
+  - campo: ubicacion
+    descripcion: >-
+      Las coordenadas son el centroide municipal de San Mateo de Gállego (Wikidata), el mismo
+      punto que usa la ficha de AWS El Boyal.
+    fuentes: [src-wikidata]
+
+confianza: baja
+ultima_verificacion: "2026-11-30"
+
+fuentes:
+  - id: src-boa-20261015
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1470394820808"
+    titulo: "ANUNCIO del Instituto Aragonés de Gestión Ambiental, por el que se pone en público conocimiento la tramitación del procedimiento administrativo de consultas previas, para la elaboración del documento de alcance del estudio ambiental estratégico, del Campus Data Center San Mateo de Gállego [...] (Número de Expediente INAGA 500201/71/2026/08944)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-10-15"
+    fecha_consulta: "2026-11-30"
+    cita: "consultas previas para la elaboración del documento de alcance del estudio ambiental estratégico, del Campus Data Center San Mateo de Gállego, en los términos municipales de San Mateo de Gállego, Villanueva de Gállego, Zaragoza, Zuera y Villamayor de Gállego (Zaragoza), promovido por Copiapo Renovables, SL."
+  - id: src-wikidata
+    url: "https://query.wikidata.org/sparql"
+    titulo: "Wikidata Query Service — coordenadas del municipio de San Mateo de Gállego (propiedad P625)"
+    editor: "Wikidata"
+    tipo: otro
+    fecha_consulta: "2026-08-29"
+    cita: "San Mateo de Gállego 41.8313659 -0.7661536"
+  - id: src-eleconomista-20261019
+    url: "https://www.eleconomista.es/tecnologia/noticias/14022078/10/26/asi-sera-el-centro-de-datos-del-fondo-de-inversion-de-oman-con-inversion-de-casi-7500-millones-en-zaragoza.html"
+    titulo: "Así será el centro de datos del fondo de inversión de Omán con inversión de casi 7.500 millones en Zaragoza"
+    editor: "elEconomista"
+    tipo: prensa_general
+    fecha_publicacion: "2026-10-19"
+    fecha_consulta: "2026-11-30"
+    cita: "se proyecta sobre una superficie de alrededor de 1.220.000 metros cuadrados y se contempla una inversión de casi 7.446 millones de euros en el caso de ejecutarse todo el proyecto completo, que comprende cuatro fases. Inicialmente sólo se dispone de energía para la primera fase, que conllevaría una inversión de 1.195 millones de euros. [...] La fase 1 comprende un edificio de 90 MW para albergar tres módulos independientes de 30 MW [...] se alcanzará una potencia prevista máxima de 570 MW en 10 años. [...] el agua necesaria se captará del río Gállego y se analizará la posibilidad de captaciones subterráneas mediante pozos. [...] estimándose unos 15 m3 al día, teniendo en cuenta una plantilla de 50 personas en la fase 1."
+  - id: src-dcd-20261020
+    url: "https://www.datacenterdynamics.com/es/noticias/o-green-sustituye-a-vantage-en-el-campus-de-centros-de-datos-de-zaragoza/"
+    titulo: "O-Green sustituye a Vantage en el campus de centros de datos de Zaragoza"
+    editor: "DatacenterDynamics"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-10-20"
+    fecha_consulta: "2026-11-30"
+    cita: "El complejo ocupará unas 122 hectáreas al sur del polígono industrial Río Gállego 1. [...] Aunque el campus aspira a alcanzar 570 MW, de momento solo dispone de 90 MW para su primera fase. Según la documentación del proyecto, cuenta con permisos de acceso a la red de distribución de 80 MW en la subestación de Peñaflor y de 10 MW en la de Villanueva de Gállego. [...] la cifra publicada para la primera fase es de 225 metros cúbicos diarios."

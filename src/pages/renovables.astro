@@ -24,7 +24,7 @@ const ordenes = [
 ]
 const fechaVerificacion = [...new Set(renovables.map((r) => r.ultima_verificacion).filter(Boolean))].sort().at(-1)
 const contrapartes = opciones('contraparte_ppa').map(({ valor: nombre }) => ({ nombre, contratos: renovables.filter((r) => r.contraparte_ppa === nombre && r.tipo_vinculo === 'ppa').length }))
-const decreto = normativa.find((n) => n.id === 'prd-centros-datos-sostenibles')
+const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
 ---
 
 <Base titulo="Renovables y almacenamiento" descripcion="Consulta activos renovables y baterías con vínculos documentados a centros de datos en España, con sus fuentes y fecha de verificación.">

@@ -1,0 +1,112 @@
+id: rd-1064-2026
+titulo: "Real Decreto 1064/2026, de requisitos técnicos de conexión a la red"
+titulo_oficial: "Real Decreto 1064/2026, de 26 de noviembre, por el que se establecen requisitos mínimos de diseño, equipamiento, funcionamiento y seguridad de las instalaciones que se conecten a las redes de transporte y distribución de energía eléctrica"
+ambito: estatal
+rango: real_decreto
+estado: aprobada_no_aplicable
+estado_detalle: >-
+  Aprobado por el Consejo de Ministros el 24 de noviembre y publicado el 27 de noviembre de 2026.
+  Entra en vigor el 1 de enero de 2027 y se aplica a las instalaciones conectadas y puestas en
+  servicio desde esa fecha, a las existentes con modificación sustancial y, para algunos requisitos,
+  solo a las que se conecten dos años después de su entrada en vigor.
+boletin: BOE
+referencia: "BOE-A-2026-24926"
+url_oficial: "https://www.boe.es/eli/es/rd/2026/11/26/1064"
+fecha_aprobacion: "2026-11-24"
+fecha_publicacion: "2026-11-27"
+fecha_entrada_vigor: "2027-01-01"
+materias: [acceso_a_red, energia]
+resumen: >-
+  Actualiza los requisitos técnicos de conexión de generación, demanda, almacenamiento y otras
+  instalaciones. Clasifica los centros de datos como nueva tipología de demanda (NTD), con tipos I
+  y II según su capacidad máxima de importación, e introduce para la demanda exigencias como la
+  robustez frente a huecos de tensión.
+por_que_importa: >-
+  MITECO sostiene que estos requisitos reducen las zonas de capacidad compartida del criterio
+  dinámico de la CNMC y aumentan los nudos con capacidad para nueva demanda. Es una estimación
+  del ministerio: la capacidad disponible de cada nudo solo cambia cuando la publiquen los gestores.
+obligaciones:
+  - quien: "Titulares de nuevas instalaciones de demanda, incluidos los centros de datos"
+    que: >-
+      Cumplir los requisitos mínimos del anexo III. Los centros de datos son NTD; en el sistema
+      peninsular son tipo I con capacidad máxima de importación de 20 MW a menos de 50 MW y tipo II
+      desde 50 MW; en los sistemas no peninsulares, de 5 a menos de 10 MW y desde 10 MW.
+    umbral: "Capacidad máxima de importación (Pmax-C); no equivale a potencia IT"
+    plazo: "Instalaciones conectadas y puestas en servicio desde el 1 de enero de 2027"
+    fuentes: [src-boe]
+  - quien: "Instalaciones de demanda NTD-II"
+    que: "Disponer del modo de regulación potencia-frecuencia limitado en subfrecuencia en consumo (MRPFL-UC)."
+    umbral: "NTD-II"
+    plazo: "Solo las conectadas y puestas en servicio dos años después de la entrada en vigor"
+    fuentes: [src-boe]
+  - quien: "Titulares de instalaciones de demanda sujetas al real decreto"
+    que: >-
+      Acreditar el cumplimiento ante el gestor de la red. Mientras no exista norma técnica de
+      supervisión, el gestor puede expedir notificaciones operacionales limitadas durante veinticuatro
+      meses, prorrogables; si no se acredita, la instalación no puede seguir operando.
+    umbral: null
+    plazo: "Veinticuatro meses desde la entrada en vigor, ampliables por orden ministerial"
+    fuentes: [src-boe]
+hitos:
+  - fecha: "2026-11-24"
+    hito: "Aprobado por el Consejo de Ministros, según MITECO"
+    fuentes: [src-miteco]
+  - fecha: "2026-11-26"
+    hito: "Fecha formal del Real Decreto 1064/2026"
+    fuentes: [src-boe]
+  - fecha: "2026-11-27"
+    hito: "Publicación en el BOE"
+    fuentes: [src-boe]
+  - fecha: "2027-01-01"
+    previsto: true
+    hito: "Entrada en vigor y fecha desde la que una instalación conectada se considera nueva"
+    fuentes: [src-boe]
+actores:
+  - nombre: "Ministerio para la Transición Ecológica y el Reto Demográfico"
+    rol: promotor
+    postura: favorable
+    resumen: "Propone el decreto y le atribuye un aumento de la capacidad de acceso para nuevas demandas."
+    cita: >-
+      el número de nudos con capacidad superior a 1.000 MW se duplicará, pasando de 231 a 485 para
+      consumos de tipo centro de datos e hidrógeno
+    fuentes: [src-miteco]
+  - nombre: "Red Eléctrica de España"
+    rol: competente
+    postura: sin_constar
+    resumen: "Como operador del sistema, propuso los requisitos adicionales y coordina los ajustes de protecciones."
+    fuentes: [src-boe]
+afecta:
+  - tipo: registro
+    ref: null
+    como: >-
+      Los centros de datos que se conecten desde 2027 deberán cumplir requisitos técnicos propios de
+      las NTD. Su clasificación usa capacidad de importación, que no se convierte a MW IT.
+    fuentes: [src-boe]
+relacionadas: [rd-1183-2020, circular-1-2024-cnmc, resolucion-acceso-flexible-demanda-2026]
+incertidumbres:
+  - campo: por_que_importa
+    descripcion: >-
+      El paso del 60 % al 96 % de nudos con capacidad procede de la nota del Consejo de Ministros y
+      solo considera el criterio dinámico; el propio ministerio advierte de las limitaciones de los
+      criterios estático y de cortocircuito. No se aplica a la capa de capacidad del mapa.
+    fuentes: [src-miteco]
+ultima_verificacion: "2026-11-30"
+fuentes:
+  - id: src-boe
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24926"
+    titulo: "Real Decreto 1064/2026, artículos 2 y 6, anexo III, transitoria única y final tercera"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-27"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      a) Nuevas tipologías de demanda (NTD): centros de datos, producción de H2 y derivados,
+      vehículos eléctricos e infraestructura de recarga de vehículos eléctricos.
+  - id: src-miteco
+    url: "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/noviembre/el-gobierno-aprueba-requisitos-minimos-para-las-instalaciones-qu.html"
+    titulo: "El Gobierno aprueba requisitos mínimos para las instalaciones que se conecten a las redes eléctricas"
+    editor: "MITECO"
+    tipo: oficial
+    fecha_publicacion: "2026-11-24"
+    fecha_consulta: "2026-11-30"
+    cita: "Ampliará la capacidad de acceso disponible para nuevas demandas en la red eléctrica desde el actual 60% de los nudos hasta el 96%"

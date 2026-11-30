@@ -142,8 +142,15 @@ fases:
     fuentes: [src-1]
 
 conexion_electrica:
-  subestacion: "Dos subestaciones propias previstas dentro del campus"
-  fuentes: [src-1]
+  subestacion: "Dos subestaciones propias previstas dentro del campus; enlace con ST Ardoz 132 kV en tramitación"
+  tension_kv: 132
+  nota: >-
+    Iron Mountain Data Centers (España) solicitó ocupar temporalmente dos tramos de la Colada del
+    Camino de Galapagar, en Torrejón de Ardoz, para dos líneas de 132 kV en simple circuito entre una
+    «ST Iron Mountain» y la ST Ardoz. El anuncio abrió un mes de información pública el 23 de octubre
+    de 2026. No da potencia ni identifica el edificio servido; se asigna a este campus por ser el
+    único de la compañía en la zona.
+  fuentes: [src-1, src-bocm-20261023]
 
 superficie_parcela_m2: 60000
 inversion_anunciada_eur: 1100000000
@@ -192,6 +199,12 @@ incertidumbres:
     fuentes:
       - src-7
       - src-campana-20261017
+  - campo: estado
+    descripcion: >-
+      La prensa económica sitúa este campus como alternativa a Tres Cantos para la sede madrileña de
+      la candidatura española a gigafactoría de IA, con decisión pendiente. No cambia el calendario
+      de fases publicado por el operador.
+    fuentes: [src-gigafactoria-20261125]
   - campo: fases
     descripcion: Las páginas actuales consultadas el 17 de octubre sitúan MAD-2 en Q3 de 2027 y MAD-3 en
       Q4 de 2027. Se conservan como antecedentes las previsiones de prensa de abril de 2026, Q4 de
@@ -283,3 +296,26 @@ fuentes:
     tipo: empresa
     fecha_consulta: 2026-10-17
     cita: Se prevé que MAD-2 entre en funcionamiento a Q3 de 2027, y que MAD-3 lo haga entre Q4 de 2027.
+  - id: src-bocm-20261023
+    url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/23/BOCM-20261023-38.PDF
+    titulo: "Resolución de 6 de octubre de 2026, del Director General de Agricultura, Ganadería y Alimentación
+      (BOCM núm. 253, 23 de octubre de 2026), expediente 0179/26"
+    editor: Comunidad de Madrid · BOCM
+    tipo: oficial
+    fecha_publicacion: "2026-10-23"
+    fecha_consulta: "2026-11-30"
+    cita: autorización de ocupación temporal de la vía pecuaria Colada del Camino de Galapagar. Tramo 1 y
+      Colada del Camino de Galapagar. Tramo 2, en el término municipal de Torrejón de Ardoz, para
+      “línea de evacuación 1 132 kv, simple circuito ST Iron Mountain - ST Ardoz 132 kv” y “línea de
+      evacuación 2 132 kv, simple circuito ST Iron Mountain - ST Ardoz 132 kv.”, actuación promovida
+      por Iron Mountain Data Centers (España), S. L. U.
+  - id: src-gigafactoria-20261125
+    url: https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html
+    titulo: El Gobierno recurre a Merlin para salvar la gigafactoría de Madrid
+    editor: Expansión
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-11-30"
+    cita: este data center de Tres Cantos es el favorito para convertirse en la sede de Madrid, frente
+      al de la estadounidense Iron Mountain en San Fernando de Henares, que es el otro candidato,
+      aunque la decisión final no está tomada.

@@ -27,14 +27,15 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   MAD01 está abierto y Edged lo clasifica como operativo, con 20 MW de carga crítica. MERLIN
-  identifica esa capacidad como 20 MW IT. Su informe de julio de 2026 preveía las conexiones finales
-  en octubre; no se ha recuperado un acta o anuncio fechado de su terminación. La previsión anterior
-  no se usa para negar la operación que el operador publica actualmente.
+  identifica esa capacidad como 20 MW IT. En sus resultados de los nueve primeros meses de 2026
+  declara la Fase I del Plan MEGA, de la que forma parte Getafe, completamente equipada y alquilada,
+  y señala que Madrid-Getafe empezó a generar flujo de caja en noviembre. Prevé además una
+  repotenciación de 6 MW en Getafe, en negociaciones de alquiler avanzadas.
 estado_fuentes:
   - src-1
   - src-3
   - src-spec-mad01
-  - src-merlin-6m26
+  - src-merlin-9m26
 
 potencia:
   - tipo: no_especificado
@@ -64,6 +65,17 @@ potencia:
     estado_asociado: anunciado
     fecha_dato: "2025-01-14"
     fuentes: [ src-3 ]
+  - tipo: it
+    valor_mw: 6
+    ambito: fase
+    referencia: "Repotenciación de Madrid-Getafe incluida en la Fase III del Plan MEGA"
+    estado_asociado: anunciado
+    fecha_dato: "2026-11-12"
+    fuentes: [ src-merlin-9m26 ]
+    nota: >-
+      MERLIN la presenta como oportunidad en negociaciones de alquiler avanzadas, dentro de una fase
+      expresada en MW IT. No acredita obra ni entrega. No se iguala con los 27 MW «ampliables» de
+      2025: 20 más 6 no son 27 y las fuentes no explican la diferencia.
   - tipo: it
     valor_mw: 20
     ambito: edificio
@@ -135,15 +147,15 @@ incertidumbres:
     fuentes: [ src-1, src-3, src-7 ]
   - campo: potencia.estado_asociado
     descripcion: La nota de MERLIN de enero de 2025 y las fichas de Edged presentan 20 MW en operación.
-      El informe 6M26 distingue 20 MW IT equipados y conexiones finales previstas para octubre. La
-      web y la ficha MAD01 mantienen el estado operativo, y Colliers publica un aumento operativo en
-      Getafe en octubre. Falta confirmación fechada de la energización completa; la previsión de
-      julio no demuestra que siguiera pendiente el 17 de octubre. No se inventa una cifra operativa
-      intermedia.
+      El informe 6M26 distinguía 20 MW IT equipados y conexiones finales previstas para octubre. El
+      informe 9M26 da la Fase I por completamente equipada y alquilada y sitúa en noviembre el
+      inicio del flujo de caja de Getafe; no publica el día de la energización completa. No se
+      inventa una cifra operativa intermedia.
     fuentes:
       - src-3
       - src-spec-mad01
       - src-merlin-6m26
+      - src-merlin-9m26
   - campo: potencia
     descripcion: Colliers publica 16 MW IT adicionales en Getafe sin identificar edificio ni hito
       eléctrico. No se añaden a los 20 MW de MAD01 ni a los 48 MW previstos de MAD02.
@@ -159,7 +171,7 @@ incertidumbres:
       - src-spec-mad01
 
 confianza: alta
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -287,3 +299,16 @@ fuentes:
     tipo: consultora
     fecha_publicacion: 2026-10-08
     fecha_consulta: 2026-10-17
+  - id: src-merlin-9m26
+    url: https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/
+    titulo: MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones
+      y eleva su previsión para 2026
+    editor: MERLIN Properties
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: La Fase I (64 MW IT) se encuentra completamente equipada y alquilada. Barcelona y
+      Bilbao-Arasur ya están plenamente operativos, incluida la repotenciación de Barcelona, y
+      Madrid-Getafe ha comenzado a generar flujo de caja en noviembre. [...] La Fase III (386 MW IT)
+      [...] Esta fase incluye además oportunidades de repotenciación de 20 MW en Lisboa y 6 MW en
+      Madrid-Getafe (ambos en negociaciones de alquiler avanzadas).

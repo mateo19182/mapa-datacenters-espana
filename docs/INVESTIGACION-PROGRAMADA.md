@@ -2,7 +2,12 @@
 
 El temporizador local `ops/mapa-research.timer` ejecuta la investigación los lunes
 a las 09:00 de Europe/Madrid. Requiere el equipo encendido, el gestor de usuario,
-Node.js y las sesiones de `codex` y `gh` vigentes. Codex tiene un límite de 45 minutos.
+Node.js, OpenCode, la sesión de `gh` y `EXA_API_KEY` en el entorno del servicio (por ejemplo con
+`EnvironmentFile=` en la unidad); sin clave el ejecutor falla en lugar de entregar una semana sin búsquedas.
+El coordinador (`.opencode/agents/mapa-research.md`) reparte el trabajo en subagentes
+`mapa-research-explorador`, que buscan con Exa (servidor MCP en `opencode.json`) y solo leen;
+el coordinador verifica, deduplica y es el único que escribe, solo bajo `research/`. Ninguno tiene shell.
+Límite de 90 minutos: prueba Opus, reintenta a los dos minutos y después usa `gpt-6.1-sol`.
 El ejecutor usa un worktree aislado y una única propuesta abierta en
 `research/semanal`. Si sigue pendiente un PR anterior, recupera su material de
 investigación y lo actualiza. Conserva las decisiones factuales de `main`.
@@ -14,7 +19,7 @@ anteriores y propuestas que no pasan el esquema. Las propuestas se comprueban en
 una copia temporal del conjunto de datos; los conflictos se dejan para revisión.
 No se trasladan automáticamente desde `research/` a `data/propuestas/`.
 
-Para instalarlo después de integrar estos archivos en `main`:
+Las unidades `ops/mapa-research.service` y `ops/mapa-research.timer` no se versionan porque contienen rutas del equipo: créalas en `ops/` (ignorado por Git), con `WorkingDirectory` y `ExecStart` apuntando a tu copia del repositorio y a `scripts/run-research-agent.sh`. Para instalarlas:
 
 ```bash
 systemctl --user link "$PWD/ops/mapa-research.service" "$PWD/ops/mapa-research.timer"
@@ -23,6 +28,24 @@ systemctl --user list-timers mapa-research.timer
 ```
 
 ## Trabajo semanal
+
+### Reparto en subagentes
+
+Un explorador por ámbito, lanzados en paralelo:
+
+1. Comunidad de Madrid.
+2. Cataluña.
+3. Aragón.
+4. Andalucía, Extremadura, Canarias, Ceuta y Melilla.
+5. Comunitat Valenciana, Región de Murcia e Illes Balears.
+6. Castilla-La Mancha, Castilla y León, La Rioja y Navarra.
+7. Galicia, Asturias, Cantabria y País Vasco.
+8. Normativa y red: BOE, normas estatales, autonómicas y europeas, CNMC, REE y planificación.
+9. Operadores y cómputo: compras, cambios de titular, nuevos operadores, supercomputación y clústeres de IA.
+
+Cada explorador recibe el periodo, su ámbito y sus pendientes vencidos, y devuelve hallazgos con
+fuente primaria, pistas sin confirmar y búsquedas sin resultado. El coordinador comprueba cada hecho
+antes de registrarlo y resuelve los duplicados entre ámbitos.
 
 Revisa publicaciones de los últimos siete días sobre centros de datos en España.
 Empieza por BOE y boletines autonómicos, operadores, ayuntamientos y Red Eléctrica.
@@ -73,7 +96,7 @@ nuevos del proyecto. Una cola menor tampoco demuestra una mayor exactitud factua
 
 El estado local vive en `~/.local/state/mapa-datacenters/research/`, con permisos
 privados y exclusión de ejecuciones simultáneas. `history.json` conserva 30 resultados.
-Cada directorio `run.*` guarda contexto, informe, diff, validación, salida de Codex
+Cada directorio `run.*` guarda contexto, informe, diff, validación, salida del agente (`agente.log`)
 y `ejecucion.json`. También se conservan fallos, tiempos agotados y publicaciones
 fallidas; los registros individuales se limitan a sus últimos 4 MiB. El worktree
 se elimina tras archivar la entrega. Si falla la conservación, el ejecutor termina
@@ -196,9 +219,9 @@ real de investigación ni escribir en remotos externos:
 node --test scripts/research-agent.test.mjs scripts/weekly-step.test.mjs
 ```
 
-`MAPA_RESEARCH_REPO`, `MAPA_RESEARCH_STATE_DIR`, `MAPA_RESEARCH_CODEX_BIN`,
+`MAPA_RESEARCH_REPO`, `MAPA_RESEARCH_STATE_DIR`, `MAPA_RESEARCH_AGENT_BIN`,
 `MAPA_RESEARCH_GH_BIN` y `MAPA_RESEARCH_GITHUB_REPO` permiten aislar esas pruebas.
-No cambian los límites de tiempo, el ámbito de escritura ni la política de Codex.
+No cambian los límites de tiempo, el ámbito de escritura ni los permisos del agente.
 
 Dependabot propone actualizaciones semanales de npm y acciones, con agrupación y
 límite de PRs abiertos, sin fusión automática. CI consulta `npm audit` y bloquea

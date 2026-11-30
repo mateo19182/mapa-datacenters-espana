@@ -704,7 +704,7 @@ export const TERMINOS = [
     alias: ['coincidencia horaria', 'casación horaria', 'correlación horaria'],
     categoria: 'energia',
     definicion: 'Correspondencia entre la hora de producción renovable y la del consumo.',
-    enlace: '/normativa/prd-centros-datos-sostenibles',
+    enlace: '/normativa/rd-1032-2026',
   },
   {
     id: 'adicionalidad',
@@ -1082,7 +1082,7 @@ export const TERMINOS = [
     categoria: 'norma',
     definicion: 'Documento en el que el interesado declara cumplir unos requisitos, sujetos a comprobación posterior.',
     matiz: 'No equivale a una autorización ni a una inspección.',
-    enlace: '/normativa/prd-centros-datos-sostenibles',
+    enlace: '/normativa/rd-1032-2026',
   },
   {
     id: 'piga',

@@ -157,7 +157,9 @@ test('los nuevos hitos separan adquisiciones, actos y previsiones vencidas de op
   assert.match(b200.detalle, /No publica fecha de puesta en producción/)
   const cesga = presentacionProyecto(ficha('cesga-santiago-a-sionlla')).cronologia
   assert.match(cesga.find((e) => e.fecha === '2026-03-03').titulo, /Adjudicación/)
-  assert.equal(cesga.find((e) => e.fecha === '2026-06-12').prevista, true)
+  const presentacion = cesga.find((e) => e.fecha === '2026-06-12')
+  assert.equal(presentacion.prevista, undefined)
+  assert.match(presentacion.detalle, /No acredita instalación/)
 })
 
 test('CESGA muestra primero los equipos de la nueva sede sin atribuirle el inventario anterior', () => {

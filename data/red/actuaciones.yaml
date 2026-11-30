@@ -2,53 +2,87 @@
 # ================================================================================
 # Qué es esto: obras de la red de transporte (nuevas subestaciones, ampliaciones,
 # nuevas líneas y ejes de 400/220 kV) que afectan a las zonas donde se concentran
-# los proyectos de CPD. Se recogen tal y como aparecen en los instrumentos de
-# planificación vinculante y en la propuesta en tramitación.
+# los proyectos de CPD, tal y como aparecen en la planificación vinculante.
 #
-# CUÁL ES EL DOCUMENTO VIGENTE A 29-08-2026
+# CUÁL ES EL DOCUMENTO VIGENTE A 30-11-2026
 # -----------------------------------------
 # Vigente y vinculante para Red Eléctrica: la "Planificación de la Red de
-# Transporte de Energía Eléctrica. Horizonte 2026" (periodo 2021-2026), aprobada
-# por Acuerdo de Consejo de Ministros de 22 de marzo de 2022, con TRES
-# modificaciones de aspectos puntuales (MAPs) ya aprobadas:
-#   - MAP 1: abril de 2024   (+489 M€) — incluye el capítulo MAP_CONSUM de nuevos
-#            consumidores conectados a la red de transporte.
-#   - MAP 2: julio de 2025   (+750 M€) — compensación de reactiva y control de
-#            tensión tras el cero del 28 de abril de 2025.
-#   - MAP 3: julio de 2026   (+615 M€) — 51 actuaciones de resiliencia
-#            (e-STATCOM, reactancias, MCSR). Acuerdo de Consejo de Ministros de
-#            28 de julio de 2026, publicado por Resolución de 3 de agosto de 2026.
-#   Inversión total de la planificación H2026 tras la tercera MAP: 8.818 M€.
+# Transporte de Energía Eléctrica Horizonte 2030" (Plan de desarrollo 2025-2030),
+# aprobada por Acuerdo del Consejo de Ministros de 20 de noviembre de 2026 y
+# publicada por Resolución de 24 de noviembre de 2026 de la Secretaría de Estado de
+# Energía (BOE núm. 294, de 26-11-2026, BOE-A-2026-24895). El BOE publica solo el
+# acuerdo; el documento completo (560 páginas, con el Anexo I de actuaciones) está
+# en la web de MITECO. Inversión total: 17.143 M€, de ellos 2.010 M€ en
+# interconexiones internacionales y 15.133 M€ en la red nacional, "tanto de la red
+# de partida como nuevas instalaciones".
 #
-# NO vigente todavía: la "Planificación de la Red de Transporte 2025-2030"
-# (horizonte 2030). Su Propuesta se sometió a audiencia e información pública del
-# 10 de octubre al 16 de diciembre de 2025. A 29-08-2026 el proceso está en la
-# FASE 4 (Estudios) de las seis fases del procedimiento: Red Eléctrica analiza las
-# alegaciones y elabora la Propuesta de Desarrollo de la Red de Transporte. No hay
-# aprobación por Consejo de Ministros y, por tanto, sus actuaciones NO son
-# vinculantes ni ejecutables. Cualquier cifra de la propuesta es indicativa.
+# Qué pasa con la planificación H2026 (2021-2026, con sus tres MAPs): el plan H2030
+# no la reproduce entera. Su Anexo I separa dos bloques:
+#   - "Red de partida" (fichas RdP_*): actuaciones de H2026 y de sus MAPs que, a
+#     30-06-2024, cumplían criterios de avance (en servicio, en construcción, con
+#     DIA, incluidas en MAPs aprobadas, posiciones para accesos concedidos...). El
+#     plan avisa de que la red de partida "no tiene por qué incluir todas las
+#     actuaciones de la planificación 2021-2026".
+#   - "Nuevas actuaciones" (fichas H2030_*).
+# Una actuación de H2026 que no aparece en ninguno de los dos bloques no figura en
+# el plan aprobado. Ningún texto consultado declara derogada expresamente la H2026.
 #
-# Vocabulario de los anexos de Red Eléctrica:
+# Cada actuación concreta lleva un bloque `h2030` con el resultado del cotejo
+# (localizada, localizada_con_cambios, en_servicio, no_localizada), la ficha y las
+# páginas del PDF aprobado, las filas literales de sus tablas (columnas separadas
+# por " | ", sin los números de nota) y lo que cambia respecto a H2026.
+#
+# Vocabulario de los anexos:
 #   E/S ......... entrada-salida (se abre una línea existente para entrar en una
 #                 subestación nueva o ampliada).
 #   DC / cto .... doble circuito / circuito.
-#   Motiv. ...... motivación de la actuación en el anexo:
-#                 Consum. = nuevo consumidor conectado a la red de transporte;
-#                 RdT = necesidad de la propia red de transporte;
-#                 ApD = apoyo a la red de distribución;
-#                 EjeFerr. = eje ferroviario.
-#   Prev. ....... año previsto de puesta en servicio (">2026" = fuera del horizonte
-#                 de la planificación vigente).
+#   Motiv. ...... motivación de cada activo. En H2026: Consum. (nuevo consumidor
+#                 conectado a la red de transporte), RdT (necesidad de la propia red),
+#                 ApD (apoyo a la distribución), EjeFerr. (eje ferroviario). En
+#                 H2030: CON (consumidores), RdT, ApD y sus variantes con uso
+#                 limitado durante 3 años (ApD-I industrial, ApD-R residencial,
+#                 ApD-R+I, ApD-AP puertos), AEF (ejes ferroviarios), G_A
+#                 (generación y almacenamiento), N_OS (necesidades del operador).
+#   Prev. ....... "mejor estimación del año para la puesta en servicio". En el plan
+#                 H2030 el valor "PES" corresponde a actuaciones que, según su
+#                 tabla 18, "han alcanzado su Puesta En Servicio (PES) durante 2025 y
+#                 2026".
+#   horizonte ... en cada registro, el año o rango de años "Prev." del plan H2030.
 #
 # ADVERTENCIA SOBRE LA MOTIVACIÓN: los anexos de planificación NO nombran empresas
-# ni tipos de instalación concretos. Donde abajo se dice que una actuación está
-# motivada por "nuevos consumidores", es literalmente lo que dice el documento; no
-# implica que el consumidor sea un centro de datos. Solo se afirma vínculo con CPD
-# cuando la fuente lo dice.
+# ni tipos de instalación concretos. El plan H2030 lo dice expresamente: "no refleja
+# reservas de posiciones o referencias a sujetos o instalaciones concretas". Donde
+# abajo se dice que una actuación está motivada por consumidores, es literalmente lo
+# que dice el documento; no implica que el consumidor sea un centro de datos. Solo
+# se afirma vínculo con CPD cuando la fuente lo dice.
 
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-h2030-boe-aprobacion
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895"
+    titulo: "Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Energía, por la que se publica el Acuerdo del Consejo de Ministros de 20 de noviembre de 2026, por el que se aprueba la planificación de la red de transporte de energía eléctrica Horizonte 2030"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-26"
+    fecha_consulta: "2026-11-30"
+    cita: "Primero. Aprobar la Planificación de la Red de Transporte de Energía Eléctrica Horizonte 2030. [...] El conjunto de actuaciones que se incluyen en el Plan de desarrollo de la red de transporte horizonte 2030 supone un coste de inversión total de 17.143 M€, de los cuales 2.010 M€ corresponden a actuaciones para reforzar las interconexiones internacionales con Francia, Portugal, Andorra y Marruecos, y 15.133 M€ a actuaciones de refuerzo de las redes de transporte que componen el sistema eléctrico nacional, tanto de la red de partida como nuevas instalaciones."
+  - id: src-h2030-aprobada
+    url: "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/planificacion/Planificacionelectricidadygas/h2030/Planificacion_H2030.pdf"
+    titulo: "Planificación de la Red de Transporte de Energía Eléctrica Horizonte 2030 (documento aprobado; Anexo I – Actuaciones del Plan, red de partida y nuevas actuaciones)"
+    editor: "MITECO"
+    tipo: oficial
+    fecha_publicacion: "2026-11"
+    fecha_consulta: "2026-11-30"
+    cita: "La red de partida es aquella que se considera que, con muy alta probabilidad, estará en servicio en el horizonte de planificación y no tiene por qué incluir todas las actuaciones de la planificación 2021-2026."
+  - id: src-h2030-web
+    url: "https://www.planificacionelectrica.es/planificacion-horizonte-2030"
+    titulo: "Planificación Horizonte 2030"
+    editor: "Red Eléctrica de España"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-11-30"
+    cita: "En noviembre de 2026, el Consejo de Ministros aprobó la Planificación con Horizonte 2030, vinculante para Red Eléctrica como transportista del sistema eléctrico."
   - id: src-plan2126
     url: "https://www.planificacionelectrica.es/sites/default/files/2026-08/planificacion-doc-completo-map26-jul26.pdf"
     titulo: "Plan de desarrollo de la Red de Transporte de Energía Eléctrica. Período 2021-2026 (documento completo consolidado tras las MAPs de julio de 2026)"
@@ -67,27 +101,19 @@ fuentes:
     cita: "Las necesidades asociadas a la transición energética y la electrificación y la digitalización de la economía están dando pie a la aparición de nuevos proyectos industriales de gran envergadura, de carácter estratégico [...] Muchos de ellos se caracterizan por conllevar unos consumos de electricidad significativos, razón por la cual se requiere su abastecimiento directamente desde la red de transporte eléctrica."
   - id: src-planificacion-vigente-web
     url: "https://www.planificacionelectrica.es/planificacion-vigente"
-    titulo: "Planificación vigente 2021-2026"
+    titulo: "Planificación 2021-2026"
     editor: "Red Eléctrica de España"
     tipo: oficial
     fecha_publicacion: null
-    fecha_consulta: "2026-08-29"
+    fecha_consulta: "2026-11-30"
     cita: "En marzo de 2022, el Consejo de ministros aprobó la Planificación vigente con horizonte 2026 y vinculante para Red Eléctrica. Tras las modificaciones aprobadas en abril de 2024 y julio de 2025, el Consejo de ministros ha aprobado las terceras MAPs en julio de 2026."
-  - id: src-proceso-2025-30
-    url: "https://www.planificacionelectrica.es/proceso-2025-30"
-    titulo: "Proceso 2025-30 — fases de la planificación"
-    editor: "Red Eléctrica de España"
-    tipo: oficial
-    fecha_publicacion: null
-    fecha_consulta: "2026-08-29"
-    cita: "Estado de fase: actual 4. Estudios. Tras la fase de alegaciones [...] Red Eléctrica, en su calidad de Operador del Sistema, analiza las alegaciones, realiza los estudios técnicos pertinentes y elabora la Propuesta de Desarrollo de la Red de Transporte."
   - id: src-maps3-miteco
     url: "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/infraestructuras/MAPs_3_H2026_Web%20MITERD%20Vfinal.pdf"
     titulo: "Tercera Modificación de Aspectos Puntuales del Plan de Desarrollo de la Red de Transporte de Energía Eléctrica 2021-2026"
     editor: "MITECO"
     tipo: oficial
     fecha_publicacion: "2026-07-28"
-    fecha_consulta: "2026-08-29"
+    fecha_consulta: "2026-11-30"
     cita: "La Modificación recoge 51 actuaciones [...] Ligada a una inversión de 615 millones de euros, aportará un ahorro de unos 450 millones anuales. [...] Tras esta tercera modificación, la inversión total correspondiente a la Planificación con horizonte 2026 asciende a 8.818 millones."
   - id: src-maps3-boe
     url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17368"
@@ -143,7 +169,54 @@ fuentes:
 # ---------------------------------------------------------------------------
 actuaciones:
 
-  - id: plan-h2026-vigente
+  - id: plan-h2030
+    nombre: "Planificación de la Red de Transporte de Energía Eléctrica Horizonte 2030 (Plan de desarrollo 2025-2030)"
+    tipo: plan
+    tension_kv: [400, 220]
+    municipios: null
+    ccaa: [nacional]
+    horizonte: "2030"
+    estado_tramitacion: aprobado
+    estado_detalle: >-
+      Aprobada por Acuerdo del Consejo de Ministros de 20 de noviembre de 2026, publicado por
+      Resolución de 24 de noviembre de 2026 de la Secretaría de Estado de Energía (BOE núm. 294,
+      de 26-11-2026). Vinculante para Red Eléctrica. Tramitación según el acuerdo: Orden
+      TED/1375/2023; propuesta inicial remitida por Red Eléctrica al MITECO el 8 de octubre de
+      2025; audiencia e información pública hasta el 16 de diciembre de 2025; informes de la CNMC
+      de 9 de junio y 19 de noviembre de 2026; declaración ambiental estratégica de 3 de noviembre
+      de 2026; remisión al Congreso el 12 de noviembre de 2026. El acuerdo pone fin a la vía
+      administrativa y admite recurso contencioso-administrativo ante el Tribunal Supremo en dos
+      meses. Cataloga además algunas actuaciones como "proyectos energéticos preferentes"
+      (artículo 21 del Real Decreto-ley 7/2026), con tramitación prioritaria.
+    motivacion: >-
+      El escenario de estudio incorpora cerca de 47 GW de nueva demanda, el 55 % conectada a la
+      red de transporte, y una partida de más de 3.300 M€ "en apoyo a la red de distribución y
+      conexión de nuevos consumos". Para los CPD, el documento aprobado dice que "la evolución
+      considerada es coherente con la Estrategia de IA 2024", que estima 2.500 MW de potencia de
+      computación en 2030, y que las propuestas recibidas de nuevos consumos de CPD "superan en
+      4 veces" ese volumen; la ubicación de los CPD del escenario "se ha basado en criterios de
+      madurez y firmeza", con la documentación de apoyo remitida por las comunidades autónomas.
+      El escenario recoge cerca del 25 % de la potencia solicitada en la fase de propuestas y en
+      torno al 20 % de la recibida en alegaciones, y el plan advierte de que eso "no implica
+      necesariamente la materialización de los proyectos concretos en las ubicaciones
+      consideradas". Antecedente: la Propuesta de 2025 cifraba 13.590 M€ y, según la nota de La
+      Moncloa de 12-09-2025, 3,8 GW para centros de datos; esa cifra no se ha localizado en el
+      texto del documento aprobado.
+    inversion_eur: 17143000000
+    inversion_nota: "17.143 M€ de coste de inversión total del plan aprobado: 2.010 M€ en interconexiones internacionales y 15.133 M€ en la red nacional, incluida la red de partida."
+    cpd_explicito: true
+    clusters_relacionados: [nacional, madrid, aragon, cataluna, valencia-sagunto, pais-vasco, andalucia, guadalajara-toledo]
+    incertidumbres:
+      - campo: reparto_cpd
+        descripcion: "La Figura 11 del documento aprobado (p. 42 del PDF) es un gráfico sin cifras en el texto. Leído en la imagen, asigna a CPD el 32 % de la nueva potencia conectada a la red de transporte y el 5 % de la conectada a distribución. No se convierte en GW porque el plan no publica esa cifra."
+        fuentes: [src-h2030-aprobada]
+      - campo: vigencia_h2026
+        descripcion: "Ni el acuerdo ni el documento aprobado declaran derogada la planificación H2026. Se considera superada como referencia porque el plan H2030 incorpora sus actuaciones pendientes como red de partida y Red Eléctrica presenta el H2030 como la planificación vinculante."
+        fuentes: [src-h2030-boe-aprobacion, src-h2030-web]
+    fuentes: [src-h2030-boe-aprobacion, src-h2030-aprobada, src-h2030-web, src-orden-ted1375, src-h2030-sumario, src-h2030-boe, src-moncloa-h2030]
+    ultima_verificacion: "2026-11-30"
+
+  - id: plan-h2026
     nombre: "Planificación de la Red de Transporte de Energía Eléctrica. Horizonte 2026 (periodo 2021-2026)"
     tipo: plan
     tension_kv: null
@@ -151,13 +224,18 @@ actuaciones:
     ccaa: [nacional]
     horizonte: "2026"
     estado_tramitacion: aprobado
-    estado_detalle: "Aprobada por Acuerdo de Consejo de Ministros de 22 de marzo de 2022. Vinculante para Red Eléctrica. Modificada por MAPs en abril de 2024, julio de 2025 y julio de 2026."
-    motivacion: "Instrumento vinculante que fija las actuaciones de la red de transporte del periodo. Es la única planificación en vigor a 29-08-2026."
+    estado_detalle: >-
+      Aprobada por Acuerdo de Consejo de Ministros de 22 de marzo de 2022 y modificada por MAPs en
+      abril de 2024, julio de 2025 y julio de 2026. Ya no es la referencia para las actuaciones
+      pendientes: el plan H2030 aprobado el 20-11-2026 incorpora como "red de partida" las
+      actuaciones de H2026 que cumplían sus criterios a 30-06-2024 y las de las MAPs aprobadas.
+      Las que no figuran en el plan H2030 no están en la planificación aprobada.
+    motivacion: "Instrumento vinculante del periodo 2021-2026. Las actuaciones de este fichero que procedían de H2026 se han cotejado una a una con el plan H2030 (ver plan-h2030 y el bloque h2030 de cada registro)."
     inversion_eur: 8818000000
     inversion_nota: "Inversión total de la planificación H2026 tras la tercera MAP (8.818 M€), según la nota de la tercera MAP."
     clusters_relacionados: [nacional]
-    fuentes: [src-planificacion-vigente-web, src-maps3-miteco]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-planificacion-vigente-web, src-maps3-miteco, src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   - id: map-abril-2024-consum
     nombre: "MAP de abril de 2024 — capítulo MAP_CONSUM, nuevos consumidores conectados a la red de transporte"
@@ -167,14 +245,21 @@ actuaciones:
     ccaa: [Andalucía, "Comunidad Valenciana", Aragón, Cataluña, "País Vasco", Cantabria, "Castilla-La Mancha", "Castilla y León", Extremadura, Galicia, "Principado de Asturias", "Comunidad de Madrid", "Illes Balears"]
     horizonte: "2026 y >2026"
     estado_tramitacion: aprobado
-    estado_detalle: "Primera modificación de aspectos puntuales de la planificación H2026, aprobada en abril de 2024 (+489 M€ en total, de los cuales 342,9 M€ corresponden al capítulo de nuevas demandas)."
+    estado_detalle: >-
+      Primera modificación de aspectos puntuales de la planificación H2026, aprobada en abril de
+      2024 (+489 M€ en total, de los cuales 342,9 M€ corresponden al capítulo de nuevas demandas).
+      El plan H2030 incluye en su red de partida las "actuaciones incluidas en la Planificación
+      2021-2026 en las diferentes Modificaciones de Aspectos Puntuales (MAPs) aprobadas"; las de
+      este capítulo situadas en zonas de CPD aparecen en las fichas RdP_ApD_CONSUM-* y, en algún
+      caso, en fichas nuevas H2030_*. Ver los registros individuales; no se ha cotejado el
+      capítulo completo.
     motivacion: "Atender nuevos suministros que, por motivos técnicos, solo pueden alimentarse desde la red de transporte. El documento vincula expresamente estas actuaciones a 'la transición energética y la electrificación y la digitalización de la economía'."
     inversion_eur: 342900000
     inversion_nota: "342,9 M€ es el sobrecoste del bloque 'Nuevas demandas' dentro de los +489 M€ de la MAP de abril de 2024."
     unidades_fisicas: "6 posiciones de 66 kV, 94 de 220 kV y 82 de 400 kV; 90 km de línea aérea de 220 kV y 208 km de 400 kV; 6 km de cable de 220 kV y 47 km de 400 kV; 6.000 MVA de transformación a 220 kV; 474 km de cambio de conductor en 220 kV y 29 km en 400 kV."
     clusters_relacionados: [aragon, cataluna, valencia-sagunto, pais-vasco, andalucia, madrid, guadalajara-toledo]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-plan2126, src-plan2126-motivacion, src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   - id: map-julio-2025
     nombre: "MAP de julio de 2025 — refuerzo del control de tensión y de la estabilidad"
@@ -184,12 +269,12 @@ actuaciones:
     ccaa: [nacional]
     horizonte: "2026"
     estado_tramitacion: aprobado
-    estado_detalle: "Aprobada el 8 de julio de 2025 en respuesta al cero eléctrico del 28 de abril de 2025. +750 M€."
+    estado_detalle: "Aprobada el 8 de julio de 2025 en respuesta al cero eléctrico del 28 de abril de 2025. +750 M€. Sus reactancias y el FACTS de Pierola figuran en la red de partida del plan H2030 (fichas RdP_NOS_TENSION_SEPE y RdP_NOS_ESTAB_SEPE); ver los registros individuales. No se ha cotejado la MAP completa."
     motivacion: "Control de tensión, compensación de reactiva y reposición del servicio. 10 reactancias (833 Mvar), 11 compensadores síncronos (2.135 Mvar), FACTS serie en Pierola 400 kV y relés de maniobra controlada. No está motivada por nueva demanda."
     inversion_eur: 750000000
     clusters_relacionados: [madrid, aragon, cataluna, valencia-sagunto]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-plan2126, src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   - id: map-julio-2026
     nombre: "Tercera MAP (julio de 2026) — resiliencia y control de tensión"
@@ -199,40 +284,12 @@ actuaciones:
     ccaa: [nacional]
     horizonte: "2026"
     estado_tramitacion: aprobado
-    estado_detalle: "Acuerdo de Consejo de Ministros de 28 de julio de 2026, publicado por Resolución de 3 de agosto de 2026 (BOE núm. 193 de 2026). 51 actuaciones: 4 e-STATCOM, 20 reactancias nuevas, 8 reactancias MCSR y 4 renovaciones totales de reactancia."
+    estado_detalle: "Acuerdo de Consejo de Ministros de 28 de julio de 2026, publicado por Resolución de 3 de agosto de 2026 (BOE núm. 193 de 2026). 51 actuaciones: 4 e-STATCOM, 20 reactancias nuevas, 8 reactancias MCSR y 4 renovaciones totales de reactancia. La ficha RdP_NOS_ESTAB_SEPE del plan H2030 recoge esos mismos grupos, con previsiones entre 2027 y 2030 y los e-STATCOM con 250 MVAr (la MAP daba 150 MVAr)."
     motivacion: "Sustituir el uso de ciclos combinados para control de tensión y amortiguación de oscilaciones. El grueso se concentra en Castilla y León, Andalucía y Extremadura, seguidas de Castilla-La Mancha y la Comunidad Valenciana. No está motivada por nueva demanda."
     inversion_eur: 615000000
     clusters_relacionados: [madrid, aragon, cataluna, valencia-sagunto, andalucia, pais-vasco]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
-
-  - id: propuesta-h2030
-    nombre: "Propuesta de Planificación de la Red de Transporte 2025-2030 (horizonte 2030)"
-    tipo: plan
-    tension_kv: [400, 220]
-    municipios: null
-    ccaa: [nacional]
-    horizonte: "2030"
-    estado_tramitacion: en_tramitacion
-    estado_detalle: "Procedimiento iniciado por la Orden TED/1375/2023. Propuesta inicial presentada el 12 de septiembre de 2025 y sometida a audiencia e información pública (también ambiental) desde el 10 de octubre hasta el 16 de diciembre de 2025 (BOE-B-2025-36444). A 29-08-2026 el proceso está en la fase 4 de 6 (Estudios): Red Eléctrica analiza las alegaciones y elabora la Propuesta de Desarrollo. NO aprobada; NO vinculante."
-    motivacion: >-
-      La demanda es el principal motor de la propuesta. Según la nota de La Moncloa
-      de 12-09-2025, la propuesta destina 13.590 M€ hasta 2030 para incorporar 27,7 GW
-      de nueva capacidad en la red de transporte y 5,3 GW en distribución, con un reparto
-      funcional que asigna 13,1 GW a hidrógeno verde, 9 GW a industria, 3,8 GW a CENTROS
-      DE DATOS, 1,8 GW a vivienda, 1,2 GW a puertos y 560 MW a ferrocarril, a través de
-      422 ampliaciones de conexión. El sumario ejecutivo añade que solo se ha incorporado
-      al escenario "aproximadamente un 25% de las propuestas de demanda recibidas".
-    inversion_eur: 13590000000
-    inversion_nota: "13.590 M€ es la cifra de la Propuesta (no aprobada). La planificación vigente H2026 asciende a 8.818 M€ tras la tercera MAP."
-    cpd_explicito: true
-    clusters_relacionados: [nacional, madrid, aragon, cataluna, valencia-sagunto, pais-vasco, andalucia, guadalajara-toledo]
-    incertidumbres:
-      - campo: actuaciones_detalladas
-        descripcion: "El listado individualizado de actuaciones de la Propuesta H2030 no se ha podido localizar en formato público accesible: solo se ha localizado el sumario ejecutivo. Las cifras funcionales (3,8 GW para centros de datos) proceden de la nota de prensa de La Moncloa y de la cobertura de la audiencia pública, no de un anexo tabulado consultado directamente."
-        fuentes: [src-moncloa-h2030, src-h2030-sumario]
-    fuentes: [src-h2030-sumario, src-h2030-boe, src-moncloa-h2030, src-orden-ted1375, src-proceso-2025-30]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-maps3-miteco, src-maps3-boe, src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   - id: rd-640-2026-planes-inversion
     nombre: "Real Decreto 640/2026, de 29 de julio, de planes de inversión de las redes de transporte y distribución"
@@ -243,16 +300,18 @@ actuaciones:
     horizonte: "2027-2030"
     estado_tramitacion: aprobado
     estado_detalle: "Aprobado por el Consejo de Ministros el 28 de julio de 2026 y publicado en el BOE el 31 de julio de 2026."
-    motivacion: "Habilita inversión adicional en redes hasta 2030 por 17.900 M€ (10.200 M€ en distribución: 1.020 M€ en 2027, 2.550 en 2028, 3.060 en 2029 y 3.570 en 2030; y 7.700 M€ adicionales en transporte), según la referencia del Consejo de Ministros de 28 de julio de 2026. No es una planificación de actuaciones concretas: regula los planes de inversión."
+    motivacion: "Habilita inversión adicional en redes hasta 2030 por 17.900 M€ (10.200 M€ en distribución: 1.020 M€ en 2027, 2.550 en 2028, 3.060 en 2029 y 3.570 en 2030; y 7.700 M€ adicionales en transporte), según la referencia del Consejo de Ministros de 28 de julio de 2026. No es una planificación de actuaciones concretas: regula los planes de inversión. El acuerdo que aprueba el plan H2030 recuerda que este debe cumplir el límite de inversión del artículo 13.1 (0,065 % del PIB nominal) más el incremento de 7.700 M€ de la disposición adicional tercera para 2027-2030."
     inversion_eur: 17900000000
     clusters_relacionados: [nacional]
-    fuentes: [src-rd640-2026]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-rd640-2026, src-h2030-boe-aprobacion]
+    ultima_verificacion: "2026-11-30"
 
 # ---------------------------------------------------------------------------
 # 2. ACTUACIONES CONCRETAS EN ZONAS DE CPD
-#    Todas proceden del Anexo II del plan consolidado (fuente src-plan2126) salvo
-#    indicación distinta. "motivacion_documento" reproduce la etiqueta Motiv. del anexo.
+#    Salvo indicación distinta, proceden del Anexo II del plan consolidado H2026
+#    (src-plan2126); "motivacion_documento" reproduce la etiqueta Motiv. de ese
+#    anexo. El bloque `h2030` recoge dónde y cómo aparecen en el plan aprobado
+#    (src-h2030-aprobada). Las dos últimas de Aragón y Madrid son nuevas del H2030.
 # ---------------------------------------------------------------------------
 
   # ---------- ARAGÓN (Zaragoza / corredor del Ebro) ----------
@@ -263,30 +322,42 @@ actuaciones:
     municipios: ["Zaragoza"]
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. (nuevo consumidor conectado a la red de transporte)"
     motivacion: "Atender nuevos suministros en la zona noreste que solo pueden alimentarse desde la red de transporte."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128"
+      cita: ["Ave Zaragoza 220 kV | 2 | Conv. | CON | 2029"]
+      cambios: "Mismas 2 posiciones, con motivación CON. La puesta en servicio prevista pasa de 2026 a 2029."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-esquedas-220-ampl
-    nombre: "Ampliación de la SE Esquedas 220 kV (2 posiciones) y repotenciación L/Esquedas-Sabiñánigo 220 kV cto 1 (43 km)"
+    nombre: "Ampliación de la SE Esquedas 220 kV (2 posiciones) y actuación en la línea Esquedas-Sabiñánigo 220 kV cto 1 (43 km)"
     tipo: ampliacion_subestacion
     tension_kv: [220]
     municipios: ["La Sotonera"]
     provincia: "Huesca"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2028"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. (ampliación) / RdT (repotenciación)"
     motivacion: "Nuevos suministros en la zona noreste."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128; H2030_ApD_CONSUM-ARA (nueva), pp. 309-312"
+      cita:
+        - "Esquedas 220 kV | 2 | Conv. | CON | 2028"
+        - "Cambios de conductor: Esquedas - Sabiñánigo 220 kV, cto 1 | 660 | 620 | 43 | Línea | RdT | 2028"
+      cambios: "La ampliación sigue en la red de partida con previsión 2028 (antes 2026). La actuación en Esquedas-Sabiñánigo 220 kV cto 1, que en H2026 era una repotenciación, figura en el H2030 como cambio de conductor dentro de una ficha nueva, marcado como Proyecto Energético Preferente para maximizar la interfaz transporte-distribución. Esquedas 220 kV tiene además 1 posición ApD ya en servicio (PES)."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-montetorrero-220-ampl
     nombre: "Ampliación de la SE Montetorrero 220 kV (2 posiciones)"
@@ -295,46 +366,69 @@ actuaciones:
     municipios: null
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2028"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum."
     motivacion: "Nuevos suministros en la zona noreste. El nudo MONTETORRERO 220 registra 700 MW de capacidad de demanda solicitada en curso y pendiente de resolver (REE, 03-08-2026) y está señalado como nudo de concurso."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128"
+      cita: ["Montetorrero 220 kV | 2 | Conv. | CON | 2028"]
+      cambios: "Previsión 2028 (antes 2026)."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-penaflor-ampl
-    nombre: "Ampliación de la SE Peñaflor 220 kV (4 pos. Consum. + 1 RdT) y 400 kV (2 pos.), y tercer transformador 400/220 kV de 600 MVA (TF3)"
+    nombre: "Ampliación de la SE Peñaflor 220 kV (4 pos. CON + 1 RdT) y 400 kV (2 pos. CON + 3 RdT), y tercer transformador 400/220 kV de 600 MVA (TF3)"
     tipo: ampliacion_subestacion
     tension_kv: [400, 220]
     municipios: ["Villamayor de Gállego"]
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2026-2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. (posiciones de 220 kV) / RdT (resto)"
     motivacion: "Nuevos suministros en la zona noreste. El nudo PEÑAFLOR 400 tiene 300 MW de acceso de demanda ya otorgado y PEÑAFLOR 220 registra 850 MW solicitados en curso (REE, 03-08-2026); es nudo de concurso."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128"
+      cita:
+        - "Peñaflor 220 kV | 4 | Conv. | CON | 2029"
+        - "Peñaflor 220 kV | 1 | Conv. | RdT | 2026"
+        - "Peñaflor 400 kV | 2 | Conv. | CON | 2026"
+        - "Peñaflor 400 kV | 3 | Conv. | RdT | 2026"
+        - "Peñaflor 400/220 kV, TF3 | 600 | B.Trif. | RdT | 2026"
+      cambios: "Las 4 posiciones de consumo de 220 kV pasan a 2029. Las 2 posiciones de 400 kV, que este registro trataba como RdT, figuran como CON, y se añaden 3 posiciones RdT de 400 kV; ambas, el TF3 y la posición RdT de 220 kV, en 2026. El TF3 y las posiciones RdT llevan la marca de Proyecto Energético Preferente para la vertebración de la red."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-plaza2-220-ampl
-    nombre: "Ampliación de la SE Plaza II 220 kV (2 posiciones)"
+    nombre: "Ampliación de la SE Plaza II 220 kV (2 posiciones), que el plan H2030 lista como Moncasi 220 kV"
     tipo: ampliacion_subestacion
     tension_kv: [220]
     municipios: null
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2028"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum."
     motivacion: "Nuevos suministros en la zona noreste. El nudo PLAZA II (MONCASI) 220 registra 450 MW solicitados en curso (REE, 03-08-2026) y es nudo de concurso. La MAP de abril de 2024 incluye además un bombeo en Plaza II 220 kV (26,5 M€)."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128; RdP_GEN_ALM; H2030_ApD_CONSUM-ARA, pp. 309-312"
+      cita:
+        - "Moncasi 220 kV | 2 | Conv. | CON | 2028"
+        - "RdP_GEN_ALM: Moncasi 220 kV | 1 | Conv. | Bombeo | 2028"
+        - "H2030_ApD_CONSUM-ARA: Moncasi 220 kV | 1 | Conv. | ApD-I | 2028"
+      cambios: "El plan H2030 no usa el nombre Plaza II. Las 2 posiciones de consumo figuran en Moncasi 220 kV, que RdP_GEN_ALM describe como nueva subestación con entrada-salida de Entrerríos-Plaza y Plaza-Montetorrero 220 kV (previsión 2029). La equivalencia Plaza II = Moncasi sale del nombre de nudo de REE 'PLAZA II (MONCASI) 220', no del plan. Previsión 2028 (antes 2026). El plan añade 1 posición ApD-I en Moncasi."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-villanueva-gallego-220-ampl
     nombre: "Ampliación de la SE Villanueva de Gállego 220 kV (2 posiciones) y renovación de componentes en posiciones existentes"
@@ -343,30 +437,49 @@ actuaciones:
     municipios: ["Villanueva de Gállego"]
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2028"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum."
     motivacion: "Nuevos suministros en la zona noreste. El nudo VILLANUEVA DE GALLEGO 220 registra 550 MW de demanda solicitada en curso (REE, 03-08-2026) y es nudo de concurso."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128; RdP_RENOVE, pp. 241-246"
+      cita:
+        - "Villanueva de Gállego 220 kV | 2 | Conv. | CON | 2028"
+        - "RdP_RENOVE: Villanueva de Gállego 220 kV | 4 | Conv. | RdT | PES"
+        - "RdP_RENOVE: Villanueva de Gállego 220 kV | 1 | Conv. | RdT | 2026"
+        - "RdP_RENOVE: Villanueva de Gállego 220 kV | 1 | Conv. | RdT | 2027"
+      cambios: "Las 2 posiciones de consumo pasan a 2028 (antes 2026). La ficha de renovación de la red de partida da 4 posiciones ya renovadas (PES) y otras 2 en 2026 y 2027; no se ha comprobado que coincidan una a una con la renovación de H2026."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-refuerzo-ejes-220-zaragoza
-    nombre: "Refuerzo de los ejes de 220 kV de Zaragoza: cambio de conductor a alta temperatura del DC Escatrón-Villanueva de Gállego (144 km) y del DC Gurrea de Gállego-Villanueva de Gállego (67 km), y variante en DC de los circuitos Escatrón-Villanueva (2 km)"
+    nombre: "Refuerzo de los ejes de 220 kV de Zaragoza: cambio de conductor a alta temperatura del DC Escatrón-Villanueva de Gállego (2 × 72 km) y del DC Gurrea de Gállego-Villanueva de Gállego (2 × 34 km), y variante en DC de los circuitos Escatrón-Villanueva (2 km)"
     tipo: refuerzo_linea
     tension_kv: [220]
     municipios: null
     provincia: "Zaragoza / Huesca / Teruel"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2026-2027"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT"
     motivacion: "Refuerzos de red asociados al bloque de nuevos consumidores del noreste."
+    h2030:
+      resultado: localizada
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128"
+      cita:
+        - "DC Escatrón - Villanueva de Gállego 220 kV | 660 | 620 | 2 | Línea | RdT | 2026"
+        - "DC Escatrón - Villanueva de Gállego 220 kV, cto 1 | 660 | 620 | 72 | Línea | RdT | 2027"
+        - "DC Escatrón - Villanueva de Gállego 220 kV, cto 2 | 660 | 620 | 72 | Línea | RdT | 2027"
+        - "DC Gurrea de Gállego - Villanueva de Gállego 220 kV, cto 1 | 660 | 620 | 34 | Línea | RdT | 2027"
+        - "DC Gurrea de Gállego - Villanueva de Gállego 220 kV, cto 2 | 660 | 620 | 34 | Línea | RdT | 2027"
+      cambios: "Misma actuación. Variante en 2026 y cambio de conductor en 2027. El plan da los kilómetros por circuito (34 km en cada circuito de Gurrea-Villanueva)."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-magallon-penalba-trafos
     nombre: "Tercer transformador 400/220 kV en Magallón (TF3, 600 MVA), segundo transformador 400/220 kV en Peñalba (TF2, 600 MVA) y ampliaciones asociadas"
@@ -375,14 +488,21 @@ actuaciones:
     municipios: ["Magallón"]
     provincia: "Zaragoza"
     ccaa: "Aragón"
-    horizonte: "2026"
+    horizonte: "2027-2030"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT"
     motivacion: "Refuerzo de transformación asociado al bloque de nuevos consumidores del noreste."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-ARA (red de partida), pp. 125-128"
+      cita:
+        - "Magallón 400/220 kV, TF3 | 600 | B.Trif. | RdT | 2027"
+        - "Peñalba 400/220 kV, TF2 | 600 | B.Trif. | RdT | 2030"
+      cambios: "Magallón TF3 en 2027 y Peñalba TF2 en 2030 (antes ambos en 2026). Peñalba TF2 lleva la marca de Proyecto Energético Preferente para la vertebración de la red."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-ar-maps3-aragon-gurrea
     nombre: "MCSR de 250 MVAr en SE Aragón 400 kV y reactancia de 100 MVAr en SE Gurrea 220 kV"
@@ -391,14 +511,58 @@ actuaciones:
     municipios: ["Castelnou"]
     provincia: "Teruel / Huesca"
     ccaa: "Aragón"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2029-2030"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "Tercera MAP (julio de 2026). No motivada por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220"
+      cita:
+        - "Aragón 400 kV, MCSR1 | 250 | - | N_OS | 2030"
+        - "Gurrea de Gállego 220 kV, REA1 | 100 | - | N_OS | 2029"
+      cambios: "Previsión 2030 para la MCSR y 2029 para la reactancia (la MAP las situaba en el horizonte 2026)."
     inversion_eur: null
     clusters_relacionados: [aragon]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-maps3-miteco, src-maps3-boe]
+    ultima_verificacion: "2026-11-30"
+
+  - id: act-ar-anillo-zaragoza-h2030
+    nombre: "Refuerzo de la red de transporte - Anillo de Zaragoza (H2030_RdT_N_ESTE_2): DC La Serna-Magallón 400 kV y nuevas SE Coderas 400 kV, Corona 400/220 kV, Cabizgordo 400/220 kV y Arraez 220 kV"
+    tipo: paquete_actuaciones
+    tension_kv: [400, 220]
+    municipios: null
+    provincia: null
+    ccaa: [Aragón, Navarra]
+    horizonte: "2027-2028"
+    estado_tramitacion: planificada_vigente
+    motivacion_documento: "RdT"
+    motivacion: >-
+      Actuación nueva del plan H2030, añadida a este fichero porque es el refuerzo estructural de
+      la red de Zaragoza, zona del cluster de Aragón. Motivación literal de la ficha: "Reducir las
+      restricciones técnicas por sobrecargas que conllevan energía renovable no integrable en el
+      sistema", "Aumentar la seguridad y la calidad del suministro eléctrico", "Permitir la
+      conexión de grandes consumidores y acoger los nuevos flujos de energía" y "Mejorar la
+      Integración de las energías renovables existentes y futuras en la zona". La ficha no
+      menciona centros de datos.
+    h2030:
+      resultado: nueva_en_h2030
+      ficha: "H2030_RdT_N_ESTE_2 (nueva), pp. 472-475"
+      cita:
+        - "Arraez 220 kV | Intemp. | 2027"
+        - "Cabizgordo 220 kV | Intemp. | 2028"
+        - "Cabizgordo 400 kV | Intemp. | 2028"
+        - "Coderas 400 kV | Intemp. | 2028"
+        - "Corona 220 kV | Intemp. | 2028"
+        - "Corona 400 kV | Intemp. | 2028"
+        - "DC La Serna - Magallón 400 kV | 2400 | 2000 | 45 | Línea | RdT | 2028"
+        - "DC Peñaflor - Corona 400 kV | 2380 | 1980 | 40 | Línea | RdT | 2028"
+      cambios: "Unidades físicas de la ficha: 3 parques de 220 kV y 3 de 400 kV, 19 posiciones de 220 kV y 38 de 400 kV, 132 km de línea de 220 kV y 348 km de 400 kV, 2.400 MVA de transformación y 300 Mvar de reactancia."
+    inversion_eur: 309980000
+    inversion_nota: "CAPEX de la ficha (309,98 M€), que según el plan incluye las actuaciones del proyecto previstas más allá del horizonte."
+    clusters_relacionados: [aragon]
+    fuentes: [src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- COMUNIDAD VALENCIANA (Sagunto / Castellón) ----------
   - id: act-cv-saguntum-nueva-se
@@ -408,7 +572,7 @@ actuaciones:
     municipios: null
     provincia: "Valencia"
     ccaa: "Comunidad Valenciana"
-    horizonte: "2026"
+    horizonte: "2026-2027"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. (4 posiciones de 220 kV) / RdT (resto)"
     motivacion: >-
@@ -417,11 +581,26 @@ actuaciones:
       topología de los DC Saguntum-Morvedre 220 kV y Saguntum-Eliana/Sagunto 220 kV,
       bypass de las líneas La Eliana-Gaussa y Gaussa-Morvedre 400 kV y ampliación de
       la SE Saguntum 220 kV (4 pos. Consum. + 6 RdT + 1 ApD) y 400 kV (5 pos. RdT).
+      La ficha H2030 recoge entre sus objetivos "Dar suministro a nuevas demandas
+      singulares de la zona del puerto de Sagunto, Morvedre y El Serrallo".
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CVA (red de partida), pp. 142-145"
+      cita:
+        - "Saguntum 220 kV | Intemp. | PES"
+        - "Saguntum 400 kV | Intemp. | 2027"
+        - "Saguntum 220 kV | 2 | Conv. | CON | 2026"
+        - "Saguntum 220 kV | 2 | Conv. | CON | PES"
+        - "Saguntum 220 kV | 6 | Conv. | RdT | PES"
+        - "Saguntum 400 kV | 5 | Conv. | RdT | 2027"
+        - "DC Gaussa - Saguntum 400 kV | 2330 | 2010 | 4 | Línea | RdT | 2027"
+        - "Saguntum 400/220 kV, TF1 | 600 | B.Trif. | RdT | 2027"
+      cambios: "El parque de 220 kV figura ya en servicio (PES) con 2 de las 4 posiciones de consumo; las otras 2, en 2026. El parque de 400 kV, el DC Gaussa-Saguntum y el transformador pasan a 2027."
     inversion_eur: 62100000
     inversion_nota: "62,1 M€ es el sobrecoste imputado en la MAP de abril de 2024 a la partida 'Nueva demanda en Sagunto 220/400 kV'."
     clusters_relacionados: [valencia-sagunto]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cv-el-serrallo-220-ampl
     nombre: "Ampliación de la SE El Serrallo 220 kV (2 posiciones) y transformador 400/220 kV de 600 MVA en Castellón C.T. (TF1)"
@@ -430,30 +609,49 @@ actuaciones:
     municipios: null
     provincia: "Castellón"
     ccaa: "Comunidad Valenciana"
-    horizonte: "2026"
+    horizonte: "2026-2029"
     estado_tramitacion: planificada_vigente
-    motivacion_documento: "Consum. (ampliación de 2026) / RdT (transformador)"
+    motivacion_documento: "Consum. (ampliación) / RdT (transformador)"
     motivacion: "Nuevos suministros en la zona este (9,4 M€ imputados a 'Nueva demanda en El Serrallo 220 kV' en la MAP de abril de 2024). El nudo EL SERRALLO 220 registra 558 MW de demanda solicitada en curso (REE, 03-08-2026) y es nudo de concurso."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CVA (red de partida), pp. 142-145; H2030_ApD_CONSUM-CVA (nueva), pp. 330-333"
+      cita:
+        - "El Serrallo 220 kV | 2 | Blind. | CON | 2029"
+        - "Castellón C.T. 400/220 kV, TF1 | 600 | B.Trif. | RdT | 2026"
+        - "H2030_ApD_CONSUM-CVA: El Serrallo 220 kV | 1 | Blind. | CON | 2029"
+      cambios: "Las 2 posiciones de consumo pasan de 2026 a 2029; el transformador de Castellón sigue en 2026. El plan añade 1 posición CON más en El Serrallo 220 kV (2029) y, en H2030_FFCC_PUERTOS, 1 posición ApD-AP para alimentación de puertos (2029)."
     inversion_eur: 9400000
     clusters_relacionados: [valencia-sagunto]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cv-eliana-godelleta-morvedre
-    nombre: "Nuevas líneas DC La Eliana-Godelleta 400 kV y DC La Eliana-Morvedre 220 kV, cambio de conductor La Eliana-Godelleta 400 kV (28 km) y renovación parcial La Eliana-Morvedre 220 kV cto 1 (25 km)"
+    nombre: "Ejes La Eliana-Godelleta 400 kV y La Eliana-Saguntum-Morvedre B 220 kV (en H2026, La Eliana-Morvedre 220 kV): nuevos tramos, cambio de conductor y renovación"
     tipo: nueva_linea
     tension_kv: [400, 220]
     municipios: ["l'Eliana"]
     provincia: "Valencia"
     ccaa: "Comunidad Valenciana"
-    horizonte: "2026"
+    horizonte: "2028-2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT"
-    motivacion: "Refuerzos del eje La Eliana-Sagunto asociados al bloque de nuevos consumidores de la zona este."
+    motivacion: "Refuerzos del eje La Eliana-Sagunto asociados al bloque de nuevos consumidores de la zona este. En H2026: nuevas líneas DC La Eliana-Godelleta 400 kV y DC La Eliana-Morvedre 220 kV, cambio de conductor La Eliana-Godelleta 400 kV (28 km) y renovación parcial La Eliana-Morvedre 220 kV cto 1 (25 km)."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CVA (red de partida), pp. 142-145"
+      cita:
+        - "DC La Eliana - Godelleta 400 kV | 2669 | 2560 | 2 | Línea | RdT | 2028"
+        - "La Eliana - Godelleta 400 kV | 2669 | 2560 | 8 | Línea | RdT | 2028"
+        - "Cambios de conductor: La Eliana - Godelleta 400 kV, cto 1 | 2669 | 2560 | 21 | Línea | RdT | 2028"
+        - "DC La Eliana - Saguntum 220 kV | 620 | 620 | 4 | Línea | RdT | 2029"
+        - "Cambios de conductor: DC La Eliana - Saguntum 220 kV | 620 | 620 | 16 | Línea | RdT | 2029"
+        - "Repotenciación de líneas: Saguntum - Morvedre B 220 kV, cto 1 | 620 | 620 | 2 | Línea | RdT | 2029"
+      cambios: "El plan H2030 no habla de La Eliana-Morvedre 220 kV: con la nueva SE Saguntum el eje figura como 'renovación de Eliana-Saguntum-Morvedre B 220 kV', con un DC La Eliana-Saguntum (4 km nuevos y 16 km de cambio de conductor) y la repotenciación de Saguntum-Morvedre B, todo en 2029. En 400 kV hay tramos nuevos de 2 y 8 km y 21 km de cambio de conductor La Eliana-Godelleta (H2026: 28 km), en 2028 y marcados como Proyecto Energético Preferente. No se ha comprobado que la suma de tramos equivalga a las longitudes de H2026. La ficha nueva H2030_RdT_ESTE_1 añade cambio de conductor en La Eliana-Morvedre 400 kV (2028) y un nuevo eje Fadrell-Gaussa-Eliana 400 kV (2030)."
     inversion_eur: null
     clusters_relacionados: [valencia-sagunto]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cv-maps3-ayora-morella
     nombre: "Reactancias de 150 MVAr en SE Ayora 400 kV y SE Morella 400 kV"
@@ -462,32 +660,53 @@ actuaciones:
     municipios: null
     provincia: "Valencia / Castellón"
     ccaa: "Comunidad Valenciana"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2028-2029"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "Tercera MAP (julio de 2026). No motivada por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220"
+      cita:
+        - "Ayora 400 kV, REA1 | 150 | - | N_OS | 2028"
+        - "Morella 400 kV, REA1 | 150 | - | N_OS | 2029"
+      cambios: "Previsión 2028 en Ayora y 2029 en Morella."
     inversion_eur: null
     clusters_relacionados: [valencia-sagunto]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-maps3-miteco, src-maps3-boe]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- CATALUÑA ----------
   - id: act-cat-farners-nueva-se
-    nombre: "Nueva SE Farners 400/220 kV con E/S de la línea Vic-Bescanó 400 kV, dos transformadores 400/220 kV de 600 MVA, nueva SE Riudarenes 220 kV y DC Farners-Riudarenes 220 kV (15 km)"
+    nombre: "Nueva SE Santa Coloma de Farners 400/220 kV con E/S de la línea Vic-Bescanó 400 kV, dos transformadores 400/220 kV de 600 MVA, nueva SE Riudarenes 220 kV y DC Farners-Riudarenes 220 kV"
     tipo: nueva_subestacion
     tension_kv: [400, 220]
     municipios: null
     provincia: "Girona"
     ccaa: "Cataluña"
-    horizonte: "2026"
+    horizonte: "2030"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT (Farners) / RdT, EjeFerr. y ApD (Riudarenes)"
     motivacion: "Bloque de nuevos suministros de la zona noreste. La MAP de abril de 2024 imputa 24,3 M€ a 'Nueva demanda en Riudarenes 220 kV'."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_FFCC_PUERTOS (red de partida, alimentación de ejes ferroviarios y puertos), pp. 175-180; RdP_ApD_CONSUM-CAT, pp. 135-138"
+      cita:
+        - "Santa Coloma de Farners 400 kV | Intemp. | 2030"
+        - "Santa Coloma de Farners 220 kV | Intemp. | 2030"
+        - "Riudarenes 220 kV | Intemp. | 2030"
+        - "E/S en Santa Coloma de Farners, de Vic - Bescanó 400 kV, cto 1 | 2380 | 2030 | 9 | Línea | RdT | 2030"
+        - "DC Santa Coloma de Farners - Riudarenes 220 kV | 850 | 720 | 20 | Línea | RdT | 2030"
+        - "Santa Coloma de Farners 400/220 kV, TF1 | 600 | B.Trif. | RdT | 2030"
+        - "Santa Coloma de Farners 400/220 kV, TF2 | 600 | B.Trif. | RdT | 2030"
+        - "Riudarenes 220 kV | 2 | Conv. | AEF | 2030"
+        - "RdP_ApD_CONSUM-CAT: Riudarenes 220 kV | 2 | Conv. | ApD | 2030"
+      cambios: "La subestación figura como Santa Coloma de Farners y está en la ficha de alimentación de ejes ferroviarios (Riudarenes tiene 2 posiciones AEF). Todo pasa a 2030 (antes 2026). El DC Farners-Riudarenes 220 kV figura con 20 km de traza estimada (H2026: 15 km)."
     inversion_eur: 24300000
-    inversion_nota: "24,3 M€ corresponden a la partida 'Nueva demanda en Riudarenes 220 kV'; no cubre la totalidad del conjunto Farners-Riudarenes."
+    inversion_nota: "24,3 M€ corresponden a la partida 'Nueva demanda en Riudarenes 220 kV' de la MAP de 2024; no cubre la totalidad del conjunto Farners-Riudarenes."
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cat-verneda-nueva-se
     nombre: "Nueva SE Verneda 220 kV (edificio) como E/S de la línea La Sagrera-Badalona 220 kV cto 3, y ampliación (3 pos. RdT + 2 ApD)"
@@ -496,14 +715,24 @@ actuaciones:
     municipios: ["Barcelona"]
     provincia: "Barcelona"
     ccaa: "Cataluña"
-    horizonte: "2026"
+    horizonte: "2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT / ApD"
     motivacion: "Nuevos suministros en Barcelona (10,0 M€ imputados a 'Nueva demanda en Verneda 220 kV'). Requiere la renovación previa de la línea Badalona-Sagrera."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CAT (red de partida), pp. 135-138"
+      cita:
+        - "Verneda 220 kV | Edif. | 2029"
+        - "Verneda 220 kV | 3 | Blind. | RdT | 2029"
+        - "Verneda 220 kV | 2 | Blind. | ApD | 2029"
+        - "E/S en Verneda, de La Sagrera - Badalona 220 kV, cto 3 | 415 | 415 | 2 | Cable | RdT | 2029"
+        - "Nota: Para ejecutar esta actuación es imprescindible la renovación de la línea Badalona Sagrera previamente"
+      cambios: "Mismo alcance; previsión 2029 (antes 2026)."
     inversion_eur: 10000000
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cat-secuita-perafort-constanti
     nombre: "Ampliación SE La Secuita 220 y 400 kV, segundo transformador 400/220 kV (TF2, 600 MVA) y cambio de conductor a alta temperatura de los ejes La Secuita-Constantí 220 kV (14 km), La Secuita-Perafort 220 kV (9 km) y Perafort-Francolí 220 kV (3 km)"
@@ -512,14 +741,26 @@ actuaciones:
     municipios: ["La Secuita", "Perafort", "Constantí"]
     provincia: "Tarragona"
     ccaa: "Cataluña"
-    horizonte: "2026"
+    horizonte: "2026-2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT"
     motivacion: "Refuerzo del área de Tarragona dentro del bloque de nuevos suministros de la zona noreste. El nudo FRANCOLI 220 fue uno de los ocho nudos convocados a concurso de capacidad de acceso de demanda en 2025."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CAT (red de partida), pp. 135-138; H2030_ApD_CONSUM-CAT (nueva)"
+      cita:
+        - "La Secuita 220 kV | 1 | Conv. | RdT | 2029"
+        - "La Secuita 400 kV | 2 | Conv. | RdT | 2029"
+        - "DC La Secuita - Constantí 220 kV | 660 | 620 | 14 | Línea | RdT | 2029"
+        - "DC La Secuita - Perafort 220 kV | 660 | 620 | 9 | Línea | RdT | 2029"
+        - "Perafort - Francolí 220 kV, cto 1 | 660 | 620 | 3 | Línea | RdT | 2026"
+        - "La Secuita 400/220 kV, TF2 | 600 | B.Trif. | RdT | 2029"
+        - "H2030_ApD_CONSUM-CAT: La Secuita 400 kV | 2 | Conv. | CON | 2029"
+      cambios: "Perafort-Francolí en 2026; el resto, en 2029. El plan añade 2 posiciones CON en La Secuita 400 kV (2029)."
     inversion_eur: null
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cat-vandellos-400-ampl
     nombre: "Ampliación de la SE Vandellós 400 kV (1 posición)"
@@ -528,14 +769,19 @@ actuaciones:
     municipios: ["Vandellòs i l'Hospitalet de l'Infant"]
     provincia: "Tarragona"
     ccaa: "Cataluña"
-    horizonte: "2026"
+    horizonte: "2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum."
     motivacion: "Nuevo consumidor conectado a la red de transporte. VANDELLOS 400 registra 125 MW de demanda solicitada en curso (REE, 03-08-2026) y es nudo de concurso."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CAT (red de partida), pp. 135-138"
+      cita: ["Vandellós 400 kV | 1 | Conv. | CON | 2029"]
+      cambios: "Previsión 2029 (antes 2026)."
     inversion_eur: null
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cat-pierola-facts
     nombre: "FACTS serie en SE Pierola 400 kV y renovación de la reactancia de Pierola 400 kV"
@@ -544,31 +790,46 @@ actuaciones:
     municipios: ["els Hostalets de Pierola"]
     provincia: "Barcelona"
     ccaa: "Cataluña"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2029"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión / amortiguación de oscilaciones"
     motivacion: "Incluido en la MAP de julio de 2025 (adelantado desde el horizonte posterior a 2026) y completado con una posición adicional en la tercera MAP de julio de 2026. No motivado por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220; RdP_RENOVE, pp. 241-246"
+      cita:
+        - "Nuevos FACTs: Pierola 400 kV | 1 | - | N_OS | 2029 (nota: Se instala sobre la salida a Vic)"
+        - "Pierola 400 kV | 3 | Conv. | RdT | 2029"
+        - "Renovación total de reactancias: Pierola 400 kV, REA1 | 150 | - | RdT | PES"
+      cambios: "El FACTS serie pasa a 2029. La renovación de la reactancia figura ya en servicio (PES)."
     inversion_eur: 41300000
     inversion_nota: "41,3 M€ es el sobrecoste del FACTS serie de Pierola en la MAP de julio de 2025."
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126, src-maps3-miteco]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-maps3-miteco]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-cat-reactancias-map2025
-    nombre: "Nuevas reactancias en SE Castellbisbal 220 kV y SE Sant Fost 220 kV"
+    nombre: "Nuevas reactancias de 100 MVAr en SE Castellbisbal 220 kV y SE Sant Fost 220 kV"
     tipo: compensacion_reactiva
     tension_kv: [220]
     municipios: ["Castellbisbal", "Sant Fost de Campsentelles"]
     provincia: "Barcelona"
     ccaa: "Cataluña"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2027"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "MAP de julio de 2025 (2,4 M€ cada una). No motivadas por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_TENSION_SEPE (red de partida), pp. 225-228"
+      cita:
+        - "Castellbisbal 220 kV, REA1 | 100 | - | N_OS | 2027"
+        - "Sant Fost 220 kV, REA1 | 100 | - | N_OS | 2027"
+      cambios: "Previsión 2027 para ambas."
     inversion_eur: null
     clusters_relacionados: [cataluna]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- COMUNIDAD DE MADRID Y CORREDOR DEL HENARES ----------
   - id: act-md-algete-220-ampl
@@ -578,14 +839,19 @@ actuaciones:
     municipios: ["Algete"]
     provincia: "Madrid"
     ccaa: "Comunidad de Madrid"
-    horizonte: "2024"
+    horizonte: "2026"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum."
-    motivacion: "Único nudo madrileño con ampliación motivada por 'nuevo consumidor' en la MAP de abril de 2024 ('Nueva demanda en Algete 220 kV', sobrecoste 0,0 M€). ALGETE 220 registra 465 MW de demanda solicitada en curso (REE, 03-08-2026) y es nudo de concurso."
+    motivacion: "Único nudo madrileño con ampliación motivada por 'nuevo consumidor' en la MAP de abril de 2024 ('Nueva demanda en Algete 220 kV', sobrecoste 0,0 M€). ALGETE 220 registra 465 MW de demanda solicitada en curso (REE, 03-08-2026) y es nudo de concurso. La ficha H2030 de Madrid tiene entre sus objetivos 'dar suministro a nuevas demandas singulares en la zona de Madrid, especialmente en Algete y el corredor del Henares'."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-MAD (red de partida), pp. 158-161"
+      cita: ["Algete 220 kV | 2 | Blind. | CON | 2026"]
+      cambios: "Previsión 2026 (en H2026, 2024)."
     inversion_eur: null
     clusters_relacionados: [madrid, corredor-henares]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-md-reactancias-map2025
     nombre: "Nuevas reactancias en SE Nueva Meco 220 kV y SE Torrejón de Velasco 400 kV"
@@ -594,96 +860,202 @@ actuaciones:
     municipios: ["Meco", "Torrejón de Velasco"]
     provincia: "Madrid"
     ccaa: "Comunidad de Madrid"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2026-2027"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "MAP de julio de 2025. La de Torrejón de Velasco 400 kV (3,7 M€) se adelantó del horizonte posterior a 2026. No motivadas por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_TENSION_SEPE (red de partida), pp. 225-228"
+      cita:
+        - "Nueva Meco 220 kV, REA1 | 100 | - | N_OS | 2027"
+        - "Torrejón de Velasco 400 kV, REA1 | 150 | - | N_OS | 2026"
+        - "Torrejón de Velasco 400 kV, REA2 | 150 | - | N_OS | 2026"
+      cambios: "Nueva Meco en 2027 y Torrejón de Velasco en 2026. La descripción de la ficha cita una reactancia de 150 MVAr en Torrejón de Velasco 400 kV, pero su tabla lista dos (REA1 y REA2)."
     inversion_eur: null
     clusters_relacionados: [madrid, corredor-henares]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-md-maps3-madrid
-    nombre: "Renovación de la reactancia de Loeches 400 kV (150 MVAr), reactancia en Villaviciosa 400 kV (150 MVAr) y MCSR de 250 MVAr en San Sebastián de los Reyes 400 kV"
+    nombre: "Renovación de la reactancia de Loeches 400 kV (150 MVAr), renovación de la reactancia de Villaviciosa 400 kV (150 MVAr) y MCSR de 250 MVAr en San Sebastián de los Reyes 400 kV"
     tipo: compensacion_reactiva
     tension_kv: [400]
     municipios: ["Loeches", "Villaviciosa de Odón"]
     provincia: "Madrid"
     ccaa: "Comunidad de Madrid"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2029"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "Tercera MAP (julio de 2026). No motivada por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220"
+      cita:
+        - "Renovación total de reactancias: Loeches 400 kV, REA1 | 150 | - | RdT | 2029"
+        - "Renovación total de reactancias: Villaviciosa 400 kV, REA1 | 150 | - | RdT | 2029"
+        - "San Sebastián de los Reyes 400 kV, MCSR1 | 250 | - | N_OS | 2029"
+      cambios: "Las tres en 2029. En Villaviciosa el plan habla de renovación total de la reactancia, no de una reactancia nueva."
     inversion_eur: null
     clusters_relacionados: [madrid, corredor-henares]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-maps3-miteco, src-maps3-boe]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-md-posteriores-2026
-    nombre: "Actuaciones madrileñas con puesta en servicio posterior a 2026 (POS51-POS57)"
+    nombre: "Actuaciones madrileñas que H2026 situaba después de 2026 (POS51-POS57)"
     tipo: paquete_actuaciones
     tension_kv: [220]
     municipios: null
     provincia: "Madrid"
     ccaa: "Comunidad de Madrid"
-    horizonte: ">2026"
-    estado_tramitacion: planificada_posterior_horizonte
+    horizonte: "2028-2030"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Seguridad de suministro (POS51-POS55) / Apoyo a la red de distribución (POS56-POS57)"
     motivacion: >-
-      Conjunto de actuaciones de 220 kV en la Comunidad de Madrid con puesta en servicio
-      prevista más allá de 2026: doble circuito Cisneros-Complutum 220 kV (POS51);
-      línea/cable Aena-Campo de las Naciones 220 kV (POS52); nuevo cable Begoña-Fuente
-      Hito 220 kV (POS53); bypass operable en Parque Ingenieros 220 kV (POS54);
-      incremento de capacidad con cambio de conductor en la línea Coslada-Villaverde
-      220 kV (POS55); nueva SE Cristo de Rivas 220 kV con E/S de la línea
-      Loeches-Vallecas 220 kV cto 1 (POS56); y ampliación de la SE de Morata 220 kV
-      (POS57).
+      Conjunto de actuaciones de 220 kV en la Comunidad de Madrid que H2026 dejaba más allá de
+      2026: doble circuito Cisneros-Complutum 220 kV (POS51); línea/cable Aena-Campo de las
+      Naciones 220 kV (POS52); nuevo cable Begoña-Fuente Hito 220 kV (POS53); bypass operable en
+      Parque Ingenieros 220 kV (POS54); incremento de capacidad con cambio de conductor en la
+      línea Coslada-Villaverde 220 kV (POS55); nueva SE Cristo de Rivas 220 kV con E/S de la línea
+      Loeches-Vallecas 220 kV cto 1 (POS56); y ampliación de la SE de Morata 220 kV (POS57). Seis
+      de las siete están en el plan H2030 dentro del horizonte; la ficha H2030_ApD_CONSUM-MAD
+      persigue "dar suministro tanto a crecimientos vegetativos como a nuevas demandas
+      específicas en la zona de Madrid".
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "H2030_ApD_CONSUM-MAD (nueva), pp. 353-358; H2030_ADECUACION, pp. 402-405; H2030_MAXIMIZACION, pp. 406-410"
+      elementos:
+        - pos: POS51
+          resultado: localizada
+          cita: "DC Cisneros - Complutum 220 kV | 428 | 428 | 6 | Cable | RdT | 2030"
+          cambios: "En cable, previsto en 2030. El plan añade la nueva SE Espinillos 220 kV con E/S en ese DC (2030)."
+        - pos: POS52
+          resultado: localizada
+          cita: "Aena (Madrid) - Campo Naciones 220 kV, cto 1 | 494,9 | 494,9 | 10 | Cable | RdT | 2030"
+          cambios: "Cable de 10 km previsto en 2030. El plan añade la nueva SE Valdebebas 220 kV con E/S en él (2030)."
+        - pos: POS53
+          resultado: no_localizada
+          cita: "Begoña - Las Tablas 220 kV | 512 | 512 | 4 | Cable | RdT | 2030"
+          cambios: "No figura un cable Begoña-Fuente Hito. El plan recoge la SE Begoña 220 kV en la red de partida (2030), la nueva SE Fuente Hito 220 kV (2026) con cable Alcobendas-Fuente Hito (2026) y línea-cable Arroyo de la Vega-Fuente Hito (2028), y un cable Begoña-Las Tablas 220 kV (2030). El plan no dice que este último sustituya al de H2026."
+        - pos: POS54
+          resultado: localizada
+          cita: "Parque Ingenieros 220 kV | 1 | Blind. | RdT | 2030 (nota: Ampliación para bypass operable de las líneas Aguacate-Parque Ingenieros 220 kV cto 1 y Parque Ingenieros-Villaverde Bajo B 220 kV cto 2)"
+          cambios: "Previsto en 2030, en la ficha H2030_ADECUACION."
+        - pos: POS55
+          resultado: localizada
+          cita: "Cambios de conductor: Coslada - Villaverde Bajo 220 kV, cto 1 | 429 | 429 | 8 | Línea | RdT | 2029; Coslada - Villaverde Bajo 220 kV, cto 1 | 429 | 429 | 7 | Cable | RdT | 2029"
+          cambios: "Cambio de conductor en 8 km de línea y 7 km de cable, en 2029, en la ficha H2030_MAXIMIZACION."
+        - pos: POS56
+          resultado: localizada
+          cita: "Cristo de Rivas 220 kV | Edif. | 2028; E/S en Cristo de Rivas, de Loeches - Vallecas 220 kV, cto 1 | 429 | 429 | 0,5 | Línea | RdT | 2028"
+          cambios: "Prevista en 2028, con 2 posiciones ApD y 3 RdT."
+        - pos: POS57
+          resultado: localizada
+          cita: "Morata 220 kV | 1 | Conv. | ApD | 2028"
+          cambios: "Prevista en 2028."
     inversion_eur: null
     clusters_relacionados: [madrid, corredor-henares]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
+
+  - id: act-md-anillo-madrid-h2030
+    nombre: "Refuerzo de la red de transporte - Anillo de Madrid (H2030_RdT_CENTRO_1): nuevas SE Mesa de Ocaña, Belcinia y Arriaca 400 kV y nuevos DC Camarena-Mesa de Ocaña-Belcinia-Arrieros, Belcinia-Belinchón y Arriaca-Torrelaguna 400 kV"
+    tipo: paquete_actuaciones
+    tension_kv: [400]
+    municipios: null
+    provincia: null
+    ccaa: ["Comunidad de Madrid", "Castilla-La Mancha"]
+    horizonte: "2028-2030"
+    estado_tramitacion: planificada_vigente
+    motivacion_documento: "RdT"
+    motivacion: >-
+      Actuación nueva del plan H2030, añadida a este fichero porque es el refuerzo estructural de
+      400 kV en torno a Madrid y su corredor del Henares. Motivación literal de la ficha:
+      "Creación de una nueva línea de 400 kV para evitar sobrecargas en la red de 220 kV de la
+      zona derivadas del transporte de flujos de energía" y "Reforzar el interfaz
+      transporte-distribución y mejorar las posibilidades de conexión de consumos directamente
+      conectados a la red de transporte para atender nuevos consumos en la zona". La ficha no
+      menciona centros de datos.
+    h2030:
+      resultado: nueva_en_h2030
+      ficha: "H2030_RdT_CENTRO_1 (nueva), pp. 449-451"
+      cita:
+        - "Arriaca 400 kV | Intemp. | 2028"
+        - "Belcinia 400 kV | Intemp. | 2028"
+        - "Mesa de Ocaña 400 kV | Intemp. | 2029"
+        - "DC Belcinia - Arrieros 400 kV | 2390 | 1930 | 100 | Línea | RdT | 2028"
+        - "DC Camarena - Mesa de Ocaña 400 kV | 2400 | 1940 | 85 | Línea | RdT | 2029"
+        - "DC Mesa de Ocaña - Belcinia 400 kV | 2400 | 1940 | 35 | Línea | RdT | 2030"
+        - "DC Torrelaguna - Arriaca 400 kV | 2400 | 1930 | 45 | Línea | RdT | 2030"
+        - "E/S en Arriaca, de Fuentes de la Alcarria - Loeches 400 kV, cto 1 | 1780 | 1460 | 15 | Línea | RdT | 2028"
+        - "E/S en Arrieros, de Anchuelo - Trillo 400 kV, cto 1 | 1730 | 1470 | 1 | Línea | RdT | 2029"
+      cambios: "Unidades físicas de la ficha: 3 parques, 40 posiciones y 576 km de línea aérea de 400 kV. Todos sus activos son Proyecto Energético Preferente para la vertebración de la red. La nueva SE Torrelaguna 400 kV a la que llega el DC desde Arriaca está en H2030_ApD_CONSUM-MAD (2028)."
+    inversion_eur: 254540000
+    inversion_nota: "CAPEX de la ficha (254,54 M€), que según el plan incluye las actuaciones del proyecto previstas más allá del horizonte."
+    clusters_relacionados: [madrid, corredor-henares, guadalajara-toledo]
+    fuentes: [src-h2030-aprobada]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- CASTILLA-LA MANCHA (Guadalajara / Toledo / Ciudad Real) ----------
   - id: act-clm-la-sagra-400-220
-    nombre: "Actuación La Sagra 400/220 kV (actualización en la MAP de abril de 2024)"
+    nombre: "Nuevas SE La Sagra 400 kV (E/S de Morata-Almaraz 400 kV cto 2) y La Sagra 220 kV, dos transformadores 400/220 kV y reactancia"
     tipo: nueva_subestacion
     tension_kv: [400, 220]
     municipios: null
     provincia: "Toledo"
     ccaa: "Castilla-La Mancha"
-    horizonte: "2026"
+    horizonte: "2026-2027"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Transición energética"
-    motivacion: "La MAP de abril de 2024 actualiza la actuación La Sagra 400/220 kV con un ajuste de coste de −8,7 M€. Los nudos LA SAGRA 400 y LA SAGRA 220 figuran ya en el fichero de capacidad de REE con capacidad disponible para demanda nula."
+    motivacion: "La MAP de abril de 2024 actualizó la actuación La Sagra 400/220 kV con un ajuste de coste de −8,7 M€. Los nudos LA SAGRA 400 y LA SAGRA 220 figuraban en el fichero de capacidad de REE con capacidad disponible para demanda nula. En el plan H2030 la ficha que la recoge está motivada por integración de renovables: 'Facilitar la evacuación de energía renovable a la Red de Transporte en la zona'."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "H2030_RES_EXT_CENTRO (nueva, 'Integración renovables eje Extremadura - Centro'), pp. 438-441; H2030_ApD_CONSUM-CLM, pp. 326-329"
+      cita:
+        - "La Sagra 220 kV | Intemp. | 2026"
+        - "La Sagra 400 kV | Intemp. | 2027"
+        - "La Sagra 400/220 kV, TF1 | 600 | B.Trif. | RdT | 2027"
+        - "La Sagra 400/220 kV, TF2 | 600 | B.Trif. | RdT | 2027"
+        - "La Sagra 400 kV, REA1 | 150 | - | RdT | 2027"
+        - "H2030_ApD_CONSUM-CLM: La Sagra 400 kV | 2 | Conv. | CON | 2027"
+      cambios: "No está en la red de partida sino en una ficha de nuevas actuaciones, con el parque de 220 kV en 2026 y el de 400 kV, dos transformadores y una reactancia en 2027, marcados como Proyecto Energético Preferente. La ficha H2030_ApD_CONSUM-CLM añade 2 posiciones CON en La Sagra 400 kV (2027) y 1 ApD-R+I en 220 kV."
     inversion_eur: null
     clusters_relacionados: [guadalajara-toledo]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-clm-calera-chozas-220
-    nombre: "Nueva E/S en Calera y Chozas 220 kV de la línea Ébora-Almaraz E.T. 220 kV cto 1 y ampliación de la SE (2 posiciones)"
+    nombre: "Nueva E/S en Calera y Chozas 220 kV de la línea Ébora-Almaraz E.T. 220 kV cto 1 y ampliación de la SE"
     tipo: nueva_linea
     tension_kv: [220]
     municipios: ["Calera y Chozas"]
     provincia: "Toledo"
     ccaa: "Castilla-La Mancha"
-    horizonte: "2024"
-    estado_tramitacion: planificada_vigente
+    horizonte: "PES"
+    estado_tramitacion: en_servicio
     motivacion_documento: "RdT"
     motivacion: "Refuerzo de la red para garantizar los consumos ('Nueva demanda en Calera y Chozas 220 kV', 2,7 M€ en la MAP de abril de 2024). CALERA Y CHOZAS 220 tiene 270 MW de acceso de demanda otorgado (REE, 03-08-2026)."
+    h2030:
+      resultado: en_servicio
+      ficha: "RdP_ApD_CONSUM-CLM (red de partida), pp. 139-141"
+      cita:
+        - "E/S en Calera y Chozas, de Ébora - Almaraz E.T. 220 kV, cto 1 | 770 | 630 | 1 | Línea | RdT | PES"
+        - "Calera y Chozas 220 kV | 4 | Conv. | CON | PES"
+        - "Calera y Chozas 220 kV | 2 | Conv. | RdT | PES"
+      cambios: "El plan da la entrada-salida y las posiciones como ya puestas en servicio (PES). Lista 4 posiciones CON y 2 RdT; este registro hablaba de 2 posiciones. La ficha H2030_ApD_CONSUM-CLM añade 1 posición ApD-R en 2028."
     inversion_eur: 2700000
     clusters_relacionados: [guadalajara-toledo]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-clm-brazatortas-400-ampl
-    nombre: "Ampliación de la SE Brazatortas 400 kV (1 posición RdT + 1 posición Consum.)"
+    nombre: "Ampliación de la SE Brazatortas 400 kV (1 posición RdT + 1 posición Consum. en H2026)"
     tipo: ampliacion_subestacion
     tension_kv: [400]
     municipios: null
     provincia: "Ciudad Real"
     ccaa: "Castilla-La Mancha"
-    horizonte: "2026"
+    horizonte: "2028-2030"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. / RdT"
     motivacion: >-
@@ -692,21 +1064,32 @@ actuaciones:
       acceso de demanda (Resolución de 11-07-2025) con 1.217 MW convocados; se adjudicaron
       500 MW a Hydnum Steel (Resolución de 24-02-2026). La solicitud de CPD4GREEN, SAU
       en ese nudo fue excluida. El nudo mantiene 1.800 MW de demanda solicitada en curso
-      y pendiente de resolver (REE, 03-08-2026).
+      y pendiente de resolver (REE, 03-08-2026). La ficha H2030 de Castilla-La Mancha
+      persigue "dar apoyo a la demandas conectadas a la red de transporte en la zona de
+      Brazatortas, Aceca y Puertollano".
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-CLM (red de partida), pp. 139-141; H2030_ApD_CONSUM-CLM (nueva), pp. 326-329; RdP_NOS_ESTAB_SEPE"
+      cita:
+        - "Brazatortas 400 kV | 1 | Conv. | CON | 2028"
+        - "H2030_ApD_CONSUM-CLM: Brazatortas 400 kV | 1 | Conv. | CON | 2030"
+        - "H2030_ApD_CONSUM-CLM: Brazatortas 400 kV | 1 | Conv. | RdT | 2030"
+        - "RdP_NOS_ESTAB_SEPE: Brazatortas 400 kV, REA2 | 150 | - | N_OS | 2028"
+      cambios: "La posición de consumo de H2026 sigue en la red de partida, prevista en 2028. La posición RdT de este registro no se ha localizado en RdP_ApD_CONSUM-CLM. El plan añade otra posición CON y una RdT en 2030, una reactancia de 150 MVAr (2028) y dos subestaciones nuevas 'para consumos directamente conectados a la red de transporte': Fuente Agria 400 kV, con E/S en Manzanares-Brazatortas (2029), y Saceruela 400 kV, con E/S en Brazatortas-Valdecaballeros (2028)."
     inversion_eur: 1100000
     clusters_relacionados: [castilla-la-mancha]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- PAÍS VASCO ----------
   - id: act-pv-arrigorriaga-400-nueva-se
-    nombre: "Nueva SE Arrigorriaga 400 kV como E/S de la línea Itxaso-Güeñes 400 kV cto 1, y ampliación (4 pos. RdT + 2 pos. Consum.)"
+    nombre: "Nueva SE Arrigorriaga 400 kV como E/S de la línea Itxaso-Güeñes 400 kV cto 1, y ampliación (4 pos. RdT + 2 pos. CON)"
     tipo: nueva_subestacion
     tension_kv: [400]
     municipios: ["Arrigorriaga"]
     provincia: "Bizkaia"
     ccaa: "País Vasco"
-    horizonte: "2026"
+    horizonte: "2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT y Consum."
     motivacion: >-
@@ -715,26 +1098,44 @@ actuaciones:
       (993 MW convocados en la Resolución de 11-07-2025); el concurso quedó sin
       adjudicatarios en ese nudo. A 03-08-2026 tiene 125 MW otorgados y 370 MW solicitados
       en curso, y sigue marcado como nudo de concurso.
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-PVA (red de partida), pp. 168-171"
+      cita:
+        - "Arrigorriaga 400 kV | Intemp. | 2029"
+        - "Arrigorriaga 400 kV | 4 | Conv. | RdT | 2029"
+        - "Arrigorriaga 400 kV | 2 | Conv. | CON | 2029"
+        - "E/S en Arrigorriaga, de Itxaso - Güeñes 400 kV, cto 1 | 2380 | 2120 | 2 | Línea | RdT | 2029"
+      cambios: "Mismo alcance; previsión 2029 (antes 2026)."
     inversion_eur: 6500000
     clusters_relacionados: [pais-vasco]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-pv-mercedes-benz-220
-    nombre: "Adecuación a procedimientos de operación y ampliación de la SE Mercedes Benz 220 kV (3 pos. RdT + 3 pos. Consum.), renovación total del parque y cables internos"
+    nombre: "Adecuación a procedimientos de operación y ampliación de la SE Mercedes Benz 220 kV (3 pos. RdT + 3 pos. CON), renovación total del parque y cables internos"
     tipo: ampliacion_subestacion
     tension_kv: [220]
     municipios: ["Vitoria-Gasteiz"]
     provincia: "Álava"
     ccaa: "País Vasco"
-    horizonte: "2025"
+    horizonte: "2027"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. / RdT"
     motivacion: "Bloque 'Nuevas demandas en Álava' (10,4 M€ en la MAP de abril de 2024). MERCEDES BENZ 220 fue uno de los ocho nudos convocados a concurso de capacidad de demanda en 2025 (387 MW)."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-PVA (red de partida), pp. 168-171"
+      cita:
+        - "Adecuación a P.O.: Mercedes Benz 220 kV | RdT | 2027"
+        - "Mercedes Benz 220 kV | 3 | Blind. | RdT | 2027"
+        - "Mercedes Benz 220 kV | 2 | Blind. | CON | 2027"
+        - "Mercedes Benz 220 kV | 1 | Blind. | CON | 2027"
+      cambios: "Mismo alcance; previsión 2027 (antes 2025)."
     inversion_eur: null
     clusters_relacionados: [pais-vasco]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-pv-gamarra-santurce
     nombre: "Renovación total de posición en SE Gamarra 220 kV y cambio de titularidad de posición en SE Santurce 220 kV con cable de conexión"
@@ -743,34 +1144,63 @@ actuaciones:
     municipios: ["Vitoria-Gasteiz", "Santurtzi"]
     provincia: "Álava / Bizkaia"
     ccaa: "País Vasco"
-    horizonte: "2026"
+    horizonte: "2026-2028"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. (Gamarra) / ApD (Santurce)"
     motivacion: "Bloques 'Nuevas demandas en Álava' y 'Nueva demanda en Santurce 220 kV' de la MAP de abril de 2024."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-PVA (red de partida), pp. 168-171; H2030_ApD_CONSUM-PVA (nueva), pp. 365-369"
+      cita:
+        - "Gamarra 220 kV | 1 | Conv. | CON | 2028 ('Renovación de una posición en Gamarra 220 kV')"
+        - "Santurce 220 kV | 1 | Blind. | ApD-I | 2026 ('Cambio de motivación de una posición en Santurce 220 kV')"
+        - "H2030_ApD_CONSUM-PVA, cambio de motivación de posiciones: Gamarra 220 kV | 1 | Conv. | ApD-I | 2027"
+      cambios: "Gamarra en 2028 y Santurce en 2026. La red de partida describe la actuación de Santurce como cambio de motivación, no de titularidad. La ficha nueva incluye un cambio de motivación de una posición de Gamarra a ApD-I (2027); el plan no aclara si es la misma posición."
     inversion_eur: null
     clusters_relacionados: [pais-vasco]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-pv-posteriores-2026
-    nombre: "Actuaciones vascas con puesta en servicio posterior a 2026 (POS64-POS67)"
+    nombre: "Actuaciones vascas que H2026 situaba después de 2026 (POS64-POS67)"
     tipo: paquete_actuaciones
     tension_kv: [400, 220]
     municipios: null
     provincia: null
     ccaa: "País Vasco"
-    horizonte: ">2026"
-    estado_tramitacion: planificada_posterior_horizonte
+    horizonte: "2028-2030"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Seguridad de suministro / apoyo a la red de distribución / interconexiones internacionales"
     motivacion: >-
       Nueva línea Tierra Estella-Laguardia 220 kV (POS64); nueva línea-cable Arkale-Irún
       220 kV cto 2 (POS65); ampliación de la SE de Jundiz 220 kV, motivada por apoyo a la
       red de distribución (POS66); y transformador ATP-2 400/220 kV de 600 MVA en la SE de
-      Gatica (POS67).
+      Gatica (POS67). Tres de las cuatro figuran en tablas del plan H2030 dentro del
+      horizonte.
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "H2030_ApD_CONSUM-NAV (nueva), pp. 362-364; H2030_ApD_CONSUM-PVA (nueva), pp. 365-369; H2030_GEN_ALM, pp. 376-381"
+      elementos:
+        - pos: POS64
+          resultado: localizada
+          cita: "DC Tierra Estella - Laguardia 220 kV | 60 | Línea | RdT | 2029"
+          cambios: "En la ficha de Navarra ('Nuevo circuito Tierra Estella-Laguardia 220 kV'), prevista en 2029."
+        - pos: POS65
+          resultado: localizada
+          cita: "Arkale - Irun 220 kV, cto 2 | 9 | Cable | RdT | 2030; Arkale - Irun 220 kV, cto 2 | 2 | Línea | RdT | 2030"
+          cambios: "Prevista en 2030."
+        - pos: POS66
+          resultado: no_localizada
+          cita: "Descripción de H2030_ApD_CONSUM-PVA: 'Ampliación de las subestaciones Abanto 400 kV, Santurce 220 kV, Jundiz 220 kV, Arkale 220 kV [...]'; H2030_GEN_ALM, nota de Zadorra 220 kV: 'Posición antes planificada en Jundiz 220 kV'"
+          cambios: "La descripción nombra la ampliación de Jundiz 220 kV, pero las tablas de la ficha no tienen ninguna fila de Jundiz. El plan crea la nueva SE Zadorra 220 kV como E/S de Puentelarrá-Jundiz (2028), con 1 posición ApD-I, y le asigna una posición de generación 'antes planificada en Jundiz'. No dice si la ampliación ApD de H2026 pasa a Zadorra."
+        - pos: POS67
+          resultado: localizada
+          cita: "Gatica 400/220 kV, TF2 | 600 | B.Trif. | RdT | 2028"
+          cambios: "Previsto en 2028. La descripción de la ficha lo llama 'Nuevo transformador Gatica 400/220 kV ATP1' y la tabla, TF2."
     inversion_eur: null
     clusters_relacionados: [pais-vasco]
-    fuentes: [src-plan2126]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-pv-maps3-vitoria
     nombre: "Renovación total de la reactancia de Vitoria 400 kV (150 MVAr)"
@@ -779,31 +1209,46 @@ actuaciones:
     municipios: null
     provincia: "Álava"
     ccaa: "País Vasco"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2029"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "Tercera MAP (julio de 2026). No motivada por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220"
+      cita: ["Renovación total de reactancias: Vitoria 400 kV, REA1 | 150 | - | RdT | 2029"]
+      cambios: "Prevista en 2029."
     inversion_eur: null
     clusters_relacionados: [pais-vasco]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-maps3-miteco, src-maps3-boe]
+    ultima_verificacion: "2026-11-30"
 
   # ---------- ANDALUCÍA ----------
   - id: act-an-algeciras-barrios
-    nombre: "Ampliación de las SE Algeciras 220 kV y Los Barrios 220 kV, cambio de configuración a GIS doble barra en Los Barrios y adecuación a procedimientos de operación"
+    nombre: "Ampliación de las SE Algeciras 220 kV y Los Barrios 220 kV y adecuación de Los Barrios a procedimientos de operación"
     tipo: ampliacion_subestacion
     tension_kv: [220]
     municipios: ["San Roque", "Los Barrios"]
     provincia: "Cádiz"
     ccaa: "Andalucía"
-    horizonte: "2026"
+    horizonte: "2028-2030"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. / RdT / ApD"
     motivacion: "'Nuevas demandas en zona Algeciras' (7,9 M€ en la MAP de abril de 2024). ALGECIRAS 220 y LOS BARRIOS 220 son nudos de concurso, con 765 y 1.122 MW respectivamente de demanda solicitada en curso (REE, 03-08-2026)."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-AND (red de partida), pp. 121-124"
+      cita:
+        - "Algeciras 220 kV | 1 | Blind. | CON | 2030"
+        - "Adecuación a P.O. de parques: Los Barrios 220 kV | RdT | 2028"
+        - "Los Barrios 220 kV | 2 | Blind. | CON | 2028"
+        - "Los Barrios 220 kV | 3 | Blind. | RdT | 2028"
+        - "Los Barrios 220 kV | 2 | Blind. | ApD | 2028"
+      cambios: "Algeciras en 2030 y Los Barrios en 2028 (antes 2026). El cambio a 'GIS doble barra' de H2026 no se nombra así en la ficha; las posiciones de Los Barrios figuran como blindadas. La ficha nueva H2030_CONSUM_SUR_2 ('Integración de nuevos consumos en zona de Cádiz') añade la línea-cable Los Barrios-El Cañuelo 220 kV cto 2 (2029)."
     inversion_eur: 7900000
     clusters_relacionados: [andalucia]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-an-huelva-colon-palos
     nombre: "Ampliación de las SE Cristóbal Colón 220 kV y Palos de la Frontera 220 kV y repotenciación de la línea Colón-Torrearenillas 220 kV cto 2"
@@ -812,7 +1257,7 @@ actuaciones:
     municipios: ["Huelva", "Palos de la Frontera"]
     provincia: "Huelva"
     ccaa: "Andalucía"
-    horizonte: "2026"
+    horizonte: "2028-2029"
     estado_tramitacion: planificada_vigente
     motivacion_documento: "Consum. / RdT"
     motivacion: >-
@@ -821,10 +1266,18 @@ actuaciones:
       (503 MW convocados) y Palos 220 (277 MW), con capacidad zonal compartida de 276 MW
       entre Cristóbal Colón, Palos y Torrearenillas. Se adjudicaron 18,7 MW a Atlantic
       Copper y 257,3 MW a Moeve (Resolución de 24-02-2026).
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_ApD_CONSUM-AND (red de partida), pp. 121-124; H2030_CONSUM_SUR_1 (nueva), pp. 429-431"
+      cita:
+        - "Colón 220 kV | 1 | Blind. | CON | 2029"
+        - "Palos de la Frontera 220 kV | 1 | Blind. | CON | 2028"
+        - "Repotenciación de líneas: Colón - Torrearenilla 220 kV, cto 2 | 420 | 350 | 5 | Línea | RdT | 2028"
+      cambios: "Colón en 2029 y Palos en 2028. La repotenciación Colón-Torrearenillas ya no está en la red de partida, sino en la ficha nueva de Huelva, prevista en 2028."
     inversion_eur: null
     clusters_relacionados: [andalucia]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-an-parrales-villarrasa-freson
     nombre: "Nuevas SE Parrales 400 kV, Villarrasa 400 kV y Fresón 400 kV con sus entradas-salidas en los ejes Guillena-Puebla de Guzmán 400 kV y Guillena-Palos de la Frontera 400 kV"
@@ -833,27 +1286,48 @@ actuaciones:
     municipios: null
     provincia: "Huelva / Sevilla"
     ccaa: "Andalucía"
-    horizonte: ">2026"
-    estado_tramitacion: planificada_posterior_horizonte
+    horizonte: "2028-2030"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "RdT y Consum."
-    motivacion: "Tres nuevas subestaciones de 400 kV en el eje Guillena-Huelva incorporadas por la MAP de abril de 2024 en el capítulo de nuevos consumidores, con puesta en servicio prevista más allá de 2026."
+    motivacion: "Tres nuevas subestaciones de 400 kV en el eje Guillena-Huelva que la MAP de abril de 2024 incorporó en el capítulo de nuevos consumidores, con puesta en servicio más allá de 2026. La ficha H2030 que las recoge repite la motivación de ese capítulo: consumos 'significativos, razón por la cual se requiere su abastecimiento directamente desde la red de transporte eléctrica'."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "H2030_CONSUM_SUR_1 (nueva, 'Integración de nuevos consumos en zona de Huelva'), pp. 429-431"
+      cita:
+        - "Fresón 400 kV | Edif. | 2028"
+        - "Villarrasa 400 kV | Intemp. | 2029"
+        - "Parrales 400 kV | Intemp. | 2030"
+        - "Fresón 400 kV | 2 | Blind. | CON | 2028"
+        - "Parrales 400 kV | 2 | Conv. | CON | 2030"
+        - "Villarrasa 400 kV | 12 | Conv. | RdT | 2029"
+      cambios: "En H2026 estaban fuera del horizonte; en el H2030 entran dentro, entre 2028 y 2030, en una ficha nueva y no en la red de partida. La ficha H2030_ApD_CONSUM-AND añade 1 posición CON en Parrales (2030) y 1 ApD-I en Fresón (2028), y H2030_FFCC_PUERTOS, 1 ApD-AP en Fresón (2028)."
     inversion_eur: null
     clusters_relacionados: [andalucia]
-    fuentes: [src-plan2126, src-plan2126-motivacion]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-plan2126, src-plan2126-motivacion]
+    ultima_verificacion: "2026-11-30"
 
   - id: act-an-maps3-andalucia
-    nombre: "e-STATCOM de 150 MVAr en SE Carmona 400 kV, MCSR de 250 MVAr en SE Baza 400 kV, reactancias de 150 MVAr en Guillena y Puebla de Guzmán 400 kV y renovación de la reactancia de Pinar del Rey 400 kV"
+    nombre: "e-STATCOM en SE Carmona 400 kV, MCSR de 250 MVAr en SE Baza 400 kV, reactancias de 150 MVAr en Guillena y Puebla de Guzmán 400 kV y renovación de la reactancia de Pinar del Rey 400 kV"
     tipo: compensacion_reactiva
     tension_kv: [400]
     municipios: ["Guillena", "San Roque"]
     provincia: "Sevilla / Granada / Huelva / Cádiz"
     ccaa: "Andalucía"
-    horizonte: "2026"
-    estado_tramitacion: aprobado
+    horizonte: "2027-2030"
+    estado_tramitacion: planificada_vigente
     motivacion_documento: "Control de tensión"
     motivacion: "Tercera MAP (julio de 2026). No motivada por nueva demanda."
+    h2030:
+      resultado: localizada_con_cambios
+      ficha: "RdP_NOS_ESTAB_SEPE (red de partida), pp. 216-220"
+      cita:
+        - "Nuevos E-STATCOM: Carmona 400 kV | 250 | - | N_OS | 2030"
+        - "Baza REE 400 kV, MCSR1 | 250 | - | N_OS | 2029"
+        - "Guillena 400 kV, REA3 | 150 | - | N_OS | 2028"
+        - "Puebla de Guzmán 400 kV, REA1 | 150 | - | N_OS | 2028"
+        - "Renovación total de reactancias: Pinar del Rey 400 kV, REA2 | 150 | - | RdT | 2027"
+      cambios: "El e-STATCOM de Carmona figura con 250 MVAr y previsión 2030; la tabla de la tercera MAP (src-maps3-miteco) lo daba con 150 MVAr y 2026. El plan describe los cuatro e-STATCOM como 'de 250 MVAr'. El resto, entre 2027 y 2029."
     inversion_eur: null
     clusters_relacionados: [andalucia]
-    fuentes: [src-maps3-miteco, src-maps3-boe]
-    ultima_verificacion: "2026-08-29"
+    fuentes: [src-h2030-aprobada, src-maps3-miteco, src-maps3-boe]
+    ultima_verificacion: "2026-11-30"

@@ -23,10 +23,15 @@ ubicacion:
 estado: parcialmente_operativo
 estado_detalle: >-
   Primer edificio (DC3 / BIL03) inaugurado el 3 de diciembre de 2024. El campus se compone de tres
-  edificios de centro de datos y uno administrativo. En agosto de 2026 el operador inició la
-  tramitación del permiso ambiental de un cuarto y un quinto edificio, con entrada en operación
-  prevista para 2030 y 2031.
-estado_fuentes: [ src-1, src-2, src-4, src-5 ]
+  edificios de centro de datos y uno administrativo. En sus resultados de los nueve primeros meses
+  de 2026, MERLIN da Bilbao-Arasur por plenamente operativo dentro de la fase I del Plan MEGA y
+  prevé entregar Bilbao-Arasur 02 (48 MW, alquilado por completo) en diciembre de 2026 y
+  Bilbao-Arasur 01 (48 MW) en diciembre de 2027; ambas entregas son previsiones. El Gobierno Vasco
+  concedió el 17 de noviembre de 2026 la declaración de impacto ambiental y la autorización
+  ambiental integrada AAI00498 de los edificios ARA4 y ARA5, pero MERLIN ya había pasado esos dos
+  edificios y la repotenciación de Arasur 01 (162 MW en conjunto) a su cartera de proyectos
+  futuros por retrasos administrativos en las infraestructuras eléctricas.
+estado_fuentes: [ src-1, src-2, src-4, src-5, src-merlin-9m26, src-aai00498 ]
 fecha_puesta_en_servicio: "2024-12"
 
 potencia:
@@ -74,25 +79,61 @@ potencia:
     ambito: edificio
     edificio: "BIO-ARA 04"
     referencia: "Cuarto edificio, orientado a cargas de IA"
-    estado_asociado: en_tramitacion
+    estado_asociado: paralizado
     fecha_dato: "2026-08-17"
     fuentes: [ src-8, src-9 ]
-    nota: "Entrada en servicio prevista en el primer semestre de 2030."
+    nota: >-
+      La hoja de ruta de abril de 2026 situaba su entrada en servicio en el primer semestre de 2030.
+      En noviembre de 2026 MERLIN lo pasó a proyectos futuros sin nueva fecha.
+  - tipo: it
+    valor_mw: 96
+    ambito: edificio
+    edificio: "BIO-ARA 04"
+    referencia: "Edificio ARA4 (tipología B96) según la autorización ambiental integrada"
+    estado_asociado: paralizado
+    fecha_dato: "2026-11-17"
+    fuentes: [ src-aai00498 ]
+    nota: >-
+      Ocho salas de datos de hasta 12 MW IT cada una. Lectura rival de los 80 MW de la hoja de ruta
+      de inversores para el mismo edificio; no se suman.
   - tipo: it
     valor_mw: 70
     ambito: edificio
     edificio: "BIO-ARA 05"
     referencia: "Quinto edificio, orientado a cargas de IA"
-    estado_asociado: en_tramitacion
+    estado_asociado: paralizado
     fecha_dato: "2026-08-17"
     fuentes: [ src-8, src-9 ]
-    nota: "Entrada en servicio prevista en el primer semestre de 2031."
+    nota: >-
+      La hoja de ruta de abril de 2026 situaba su entrada en servicio en el primer semestre de 2031.
+      En noviembre de 2026 MERLIN lo pasó a proyectos futuros sin nueva fecha.
+  - tipo: it
+    valor_mw: 60
+    ambito: edificio
+    edificio: "BIO-ARA 05"
+    referencia: "Edificio ARA5 (tipología B60) según la autorización ambiental integrada"
+    estado_asociado: paralizado
+    fecha_dato: "2026-11-17"
+    fuentes: [ src-aai00498 ]
+    nota: >-
+      Seis salas de datos de hasta 10 MW IT cada una. Lectura rival de los 70 MW de la hoja de ruta
+      de inversores para el mismo edificio; no se suman.
+  - tipo: termica_respaldo
+    valor_mw: 7.9
+    ambito: edificio
+    referencia: "Cada uno de los 92 grupos electrógenos de emergencia de ARA4 y ARA5"
+    estado_asociado: paralizado
+    fecha_dato: "2026-11-17"
+    fuentes: [ src-aai00498 ]
+    nota: >-
+      Potencia térmica nominal unitaria; la resolución da 726,8 MW térmicos en total. Es respaldo
+      diésel, no capacidad del centro de datos.
   - tipo: it
     valor_mw: 12
     ambito: edificio
     edificio: "BIO-ARA 01 (repotenciación)"
     referencia: "Repotenciación del edificio 1 prevista para principios de 2029"
-    estado_asociado: anunciado
+    estado_asociado: paralizado
     fecha_dato: "2026-04-29"
     fuentes: [ src-8 ]
     nota: >-
@@ -122,14 +163,12 @@ fases:
   - nombre: "Fase 3 — tres edificios más"
     estado: anunciado
     fuentes: [ src-1 ]
-  - nombre: "Edificio 4 — BIO-ARA 04 (80 MW IT)"
-    estado: en_tramitacion
-    fecha_puesta_en_servicio: "2030"
-    fuentes: [ src-5, src-8, src-9 ]
-  - nombre: "Edificio 5 — BIO-ARA 05 (70 MW IT)"
-    estado: en_tramitacion
-    fecha_puesta_en_servicio: "2031"
-    fuentes: [ src-5, src-8, src-9 ]
+  - nombre: "Edificio 4 — BIO-ARA 04 / ARA4"
+    estado: paralizado
+    fuentes: [ src-8, src-9, src-aai00498, src-merlin-9m26 ]
+  - nombre: "Edificio 5 — BIO-ARA 05 / ARA5"
+    estado: paralizado
+    fuentes: [ src-8, src-9, src-aai00498, src-merlin-9m26 ]
 
 superficie_parcela_m2: 150000
 inversion_anunciada_eur: 1700000000
@@ -151,9 +190,17 @@ agua:
     un WUE de 0,0 l/kWh, es decir, refrigeración sin consumo de agua. No se registra en el campo
     numérico porque ninguna fuente publica una medición, solo un objetivo de diseño. La declaración
     procede del operador (ficha comercial de Edged y planificación presentada por MERLIN a sus
-    inversores), no de una autorización ambiental. La documentación del expediente AAI00498 no se ha
-    podido consultar.
-  fuentes: [ src-3, src-8, src-9 ]
+    inversores). La autorización ambiental integrada de ARA4 y ARA5 recoge que su refrigeración no
+    consumirá agua durante el funcionamiento y limita el agua de red a 3.680 m³/año para usos
+    sanitarios; esa cifra solo cubre esos dos edificios y no se registra como consumo del campus.
+  fuentes: [ src-3, src-8, src-9, src-aai00498 ]
+
+energia:
+  - consumo_gwh_ano: 919.299
+    referencia: "Consumo eléctrico anual previsto de ARA4 y ARA5 en su configuración final"
+    fecha_dato: "2026-11-17"
+    fuentes: [ src-aai00498 ]
+    nota: "Previsión de la autorización ambiental para los dos edificios aplazados; no incluye BIL01, BIL02 ni BIL03."
 
 conexion_electrica:
   subestacion: null
@@ -162,10 +209,12 @@ conexion_electrica:
   mw_solicitados: null
   mw_concedidos: null
   nota: >-
-    MERLIN declara en su Capital Markets Day de 2026 que la fase III de Arasur cuenta con «la
+    MERLIN declaró en su Capital Markets Day de 2026 que la fase III de Arasur contaba con «la
     potencia eléctrica totalmente concedida (Granted)», pero no publica ni el nudo, ni la tensión,
-    ni los MW del permiso de acceso. No se ha localizado la resolución de acceso y conexión.
-  fuentes: [ src-8 ]
+    ni los MW del permiso de acceso. En noviembre de 2026 atribuyó el aplazamiento de Arasur 04-05
+    a «retrasos administrativos en las infraestructuras eléctricas». No se ha localizado la
+    resolución de acceso y conexión.
+  fuentes: [ src-8, src-merlin-9m26 ]
 
 empleo:
   - tipo: directo
@@ -184,6 +233,7 @@ enlaces_proyecto:
     biental-que-se-somete-informacion-publica-proyecto-tecnico-y-estudio-impacto-ambiental-presenta\
     do-empresa-merlin-edged-s-l-actividad-centro-procesamiento-datos-termino-municipal-ribabellosa-\
     ribera-baja-alava/web01-tramite/es/"
+  - "https://www.euskadi.eus/anuncio-administrativo/resolucion-del-viceconsejero-de-medio-ambiente-por-la-que-se-formula-la-declaracion-de-impacto-ambiental-y-se-concede-la-autorizacion-ambiental-integrada-con-codigo-aai00498-a-la-instalacion-de-centro-de-procesamiento-de-datos-promovida-por-merlin-edged/web01-tramite/es/"
 
 incertidumbres:
   - campo: potencia
@@ -217,6 +267,19 @@ incertidumbres:
       gigafactorías europeas de IA, opción que se había planteado en enero de 2026.
     fuentes: [ src-5 ]
   - campo: potencia
+    descripcion: >-
+      Para los edificios 4 y 5 conviven dos repartos: 80 y 70 MW IT en la hoja de ruta presentada a
+      inversores en abril de 2026, y 96 y 60 MW IT (156 MW en total) en la autorización ambiental
+      integrada de noviembre de 2026. MERLIN cifra en 162 MW lo aplazado, que incluye además la
+      repotenciación de Arasur 01; no se deduce de la diferencia el tamaño de esa repotenciación.
+    fuentes: [ src-8, src-9, src-aai00498, src-merlin-9m26 ]
+  - campo: estado
+    descripcion: >-
+      Las fases 4 y 5 figuran como paralizadas porque MERLIN las retiró de su calendario y las pasó a
+      proyectos futuros. Conservan la autorización ambiental integrada, que caduca si la actividad no
+      empieza en cinco años sin prórroga.
+    fuentes: [ src-aai00498, src-merlin-9m26 ]
+  - campo: potencia
     descripcion: La página de Edged consultada el 14 de octubre de 2026 contiene simultáneamente 118 MW
       y 100 MW como capacidad del campus, y dos fichas distintas de BIL01. Son bloques comerciales
       inconsistentes. Se conserva el desglose anterior con sus fuentes; no se deduce capacidad
@@ -225,7 +288,7 @@ incertidumbres:
       - src-3
 
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -336,3 +399,33 @@ fuentes:
       0.0 [...] cada uno de los dos nuevos edificios funcionará en tres turnos y requerirá alrededor
       de 80 trabajadores por turno. En conjunto, las instalaciones podrían generar unos 480 puestos
       de trabajo vinculados a su operación.
+  - id: src-merlin-9m26
+    url: "https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/"
+    titulo: "MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones y eleva su previsión para 2026"
+    editor: "MERLIN Properties SOCIMI"
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Barcelona y Bilbao-Arasur ya están plenamente operativos [...] Bilbao-Arasur 02 (48 MW),
+      completamente alquilado, se entregará en diciembre de 2026 [...] Bilbao-Arasur 01 (48 MW),
+      también íntegramente alquilado, se entregará en diciembre de 2027 [...] Los 162 MW de
+      Bilbao-Arasur 04-05 y la repotenciación de Bilbao-Arasur 01 pasan a la cartera de proyectos
+      futuros por retrasos administrativos en las infraestructuras eléctricas.
+  - id: src-aai00498
+    url: "https://www.euskadi.eus/contenidos/anuncio_tablon/anu_20261120125651/eu_def/adjuntos/AAI00498_SOL_2026_001_MERLIN_firmado.pdf"
+    titulo: "Resolución del Viceconsejero de Medio Ambiente por la que se formula la declaración de impacto ambiental y se concede la autorización ambiental integrada AAI00498 al centro de procesamiento de datos de Merlin Edged en Ribabellosa"
+    editor: "Gobierno Vasco — Viceconsejería de Medio Ambiente"
+    tipo: oficial
+    fecha_publicacion: "2026-11-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      SINATZAILE / FIRMANTE: JOSU BILBAO BEGOÑA | 2026/11/17 [...] Proyecto: Merlin Edged Data
+      Center Arasur 4 5 [...] El CPD dispondrá de una potencia total instalada de 156 MW IT. Dicha
+      potencia estará distribuida estratégicamente en dos edificios; ARA4 contará con una potencia
+      de 96 MW IT y ARA5 de 60 MW IT. [...] 92 generadores de emergencia de 7,9 MW cada uno [...]
+      una potencia térmica nominal total de 726,8 MW [...] El consumo eléctrico anual previsto
+      para el conjunto de los edificios ARA4 y ARA5 será de 919.299 MWh en su configuración final.
+      [...] El consumo máximo de agua de la red municipal será de 3.680 m³/año, destinado a usos
+      sanitarios. La refrigeración no consumirá agua durante su funcionamiento. [...] El no
+      iniciar la actividad autorizada en la presente Resolución en un plazo de cinco años

@@ -16,15 +16,19 @@ ubicacion:
   precision: municipio
   fuentes: [src-1, src-2]
 
-estado: anunciado
-estado_detalle: Anunciado el 11 de julio de 2026 por el president de la Generalitat, Salvador Illa,
-  dentro del grupo de trabajo de reindustrialización de la comarca tras el cierre de la actividad
-  química de Ercros y en el contexto de la transición nuclear (Ascó y Vandellòs). Submer prevé poner
-  en marcha el centro a partir de 2027 y desplegarlo en dos fases. El centro lo desarrollará y
+estado: en_construccion
+estado_detalle: >-
+  Anunciado el 11 de julio de 2026 por el president de la Generalitat, Salvador Illa, dentro del
+  grupo de trabajo de reindustrialización de la comarca tras el cierre de la actividad química de
+  Ercros y en el contexto de la transición nuclear (Ascó y Vandellòs). El centro lo desarrollará y
   operará Rubix Data Centers bajo un modelo «develop and operate» para un inquilino externo a largo
-  plazo. Ercros arrienda los terrenos y presta servicios necesarios para el proyecto.
+  plazo. Ercros arrienda los terrenos y presta servicios necesarios para el proyecto. En noviembre de
+  2026 La Vanguardia informó de que Submer está construyendo el centro, con dos edificios y 50 MW de
+  capacidad de computación, y situó su entrada en funcionamiento en 2028. La constructora Carbonell
+  Figueras buscaba en octubre un jefe de proyecto para «el Centro de Datos que estamos
+  desarrollando» en Flix.
 
-estado_fuentes: [src-1, src-2, src-4, src-5, src-6]
+estado_fuentes: [src-1, src-2, src-4, src-5, src-6, src-lv-20261115, src-obra-20261030]
 
 potencia:
   - tipo: no_especificado
@@ -52,8 +56,8 @@ potencia:
       Global.
 fases:
   - nombre: "Fase 1"
-    estado: anunciado
-    fuentes: [src-1, src-2]
+    estado: en_construccion
+    fuentes: [src-1, src-2, src-lv-20261115]
   - nombre: "Fase 2"
     estado: anunciado
     fuentes: [src-1]
@@ -110,8 +114,16 @@ incertidumbres:
   - campo: fecha_puesta_en_servicio
     descripcion: >-
       Ara habla de estar operativo "a finales de 2027"; el Ayuntamiento de Flix
-      habla de la fase 1 en dos años desde julio de 2026.
-    fuentes: [src-1, src-3]
+      habla de la fase 1 en dos años desde julio de 2026 y La Vanguardia, en
+      noviembre de 2026, sitúa el inicio de la operación en 2028.
+    fuentes: [src-1, src-3, src-lv-20261115]
+  - campo: estado
+    descripcion: >-
+      El paso a construcción se apoya en La Vanguardia, que describe la obra en
+      curso, y en una oferta de empleo de la constructora para el centro. No se ha
+      localizado licencia de obras, autorización ambiental ni nota de Submer o
+      Rubix que fije el inicio de los trabajos.
+    fuentes: [src-lv-20261115, src-obra-20261030]
 
   - campo: superficie_parcela_m2
     descripcion: Los 13.000 m² se han descrito como superficie de la planta que se reutilizará, sin
@@ -121,7 +133,7 @@ incertidumbres:
       - src-1
       - src-3
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-11-30
 
 fuentes:
   - id: src-1
@@ -194,3 +206,25 @@ fuentes:
       centro de datos de última generación en terrenos propiedad de la compañía
       en Flix ... En virtud del acuerdo, Ercros arrienda los terrenos y presta
       determinados servicios necesarios para el desarrollo del proyecto.
+  - id: src-lv-20261115
+    url: "https://www.lavanguardia.com/dinero/20261115/11683608/revolucion-industrial-ribera-d-ebre.html"
+    titulo: "Revolución industrial en la Ribera d'Ebre"
+    editor: "La Vanguardia"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-15"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Submer Group, compañía catalana especializada en infraestructuras para la IA, está llevando a
+      cabo la construcción de un primer gran centro de datos de última generación [...] el data
+      center de Flix, con dos edificios con una capacidad de computación de 50 megavatios, empezará
+      a gestionar enormes cantidades de datos en 2028.
+  - id: src-obra-20261030
+    url: "https://empleo24.es/project-manager_flix-c206565/2026-10-carbonell-figueras-s-a_i4266905072"
+    titulo: "Project Manager | Flix - Centro De Datos (Carbonell Figueras S.A.)"
+    editor: "Carbonell Figueras, oferta publicada en Empleo24"
+    tipo: otro
+    fecha_publicacion: "2026-10-30"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Estamos buscando un/a Project Manager para Flix (Tarragona) para el Centro de Datos que
+      estamos desarrollando.
