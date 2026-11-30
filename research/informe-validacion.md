@@ -1,12 +1,12 @@
 # Parte de validación del dataset
 
-Generado el 2026-10-19 por `npm run validate`.
+Generado el 2026-11-30 por `npm run validate`.
 
-- Emplazamientos cargados: **216**
+- Emplazamientos cargados: **217**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
 - Normas registradas: **17**
-- Errores: **0** · Avisos: **334**
+- Errores: **0** · Avisos: **336**
 
 ## Incidencias por fichero
 
@@ -772,6 +772,11 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[5] («Necesidad de potencia de la primera fase, según el consejero de Industria») no distingue el tipo de MW
 - aviso: potencia[6] («Necesidad de potencia de la segunda fase, según el consejero de Industria») no distingue el tipo de MW
 - aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
+### `substrate-ai-talavera-torrehierro.yaml`
+
+- aviso: potencia[0] («Capacidad máxima anunciada del centro de datos») no distingue el tipo de MW
+- aviso: empleo[0] no distingue entre empleo de obra y de explotación
 
 ### `sys4net-alcantarilla-magalia.yaml`
 

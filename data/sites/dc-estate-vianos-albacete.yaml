@@ -4,10 +4,10 @@ alias:
   - "Centro de datos de Vianos"
   - "EdgeMode Vianos"
   - "Pure DC Vianos"
+  - "DATA CENTER VIANOS AI 300 MW IT - 60 MW PV"
 tipo: campus
 operador: null
-propietario: DC Estate Solutions, JV de EdgeMode (50,1%) y Blackberry AIF (49,9%), a través de la
-  sociedad promotora local
+propietario: DC Estate Vianos, S.L. (BlackBerry AIF / BLACK AI)
 cliente_ancla: null
 modelo: mayorista
 
@@ -32,8 +32,13 @@ estado_detalle: >-
   del Segura y Ecologistas en Acción anunciaron alegaciones y califican el proyecto de
   inviable y especulativo. En julio de 2026 EdgeMode firmó con Pure Data Centres Group
   (Oaktree/Brookfield) un term sheet no vinculante para venderle su participación en este y
-  otros tres emplazamientos españoles.
-estado_fuentes: [src-1, src-2, src-3]
+  otros tres emplazamientos españoles. El portal NEVIA de Castilla-La Mancha lista el expediente
+  de evaluación ambiental ordinaria S478/2026/DG/00113, «DATA CENTER VIANOS AI 300 MW IT - 60 MW
+  PV», de DC Estate Vianos, S.L. Según el 8-K de EdgeMode de 19 de noviembre de 2026, BlackBerry
+  AIF recuperó el 16 de septiembre la participación en DC Estate Vianos y EdgeMode no pagó dentro
+  del plazo de subsanación, vencido el 17 de noviembre. BLACK AI afirma que sus proyectos no
+  forman parte de la cartera de EdgeMode.
+estado_fuentes: [src-1, src-2, src-3, src-nevia-20261130, src-sec-8k-20261119, src-blackai-202611]
 
 potencia:
   - tipo: it
@@ -74,6 +79,16 @@ potencia:
       No tipifica carga IT ni acredita capacidad entregada. Es una lectura distinta de los 300 MW
       del nombre de la sociedad y de la previsión separada de una instalación de generación de 360
       MW.
+  - tipo: it
+    valor_mw: 300
+    ambito: campus
+    referencia: Título del expediente de evaluación ambiental ordinaria S478/2026/DG/00113
+    estado_asociado: en_tramitacion
+    fecha_dato: 2026-11-30
+    fuentes:
+      - src-nevia-20261130
+    nota: Confirma en un registro oficial la denominación de 300 MW IT y 60 MW fotovoltaicos que daba
+      la prensa. Es el título presentado por el promotor, no una potencia evaluada.
 superficie_parcela_m2: 988000
 superficie_construida_m2: null
 inversion_anunciada_eur: null
@@ -112,6 +127,15 @@ incertidumbres:
       - src-3
       - src-4
       - src-sec-jv-20260630
+  - campo: propietario
+    descripcion: El 8-K de 19 de noviembre de 2026 recoge que BlackBerry AIF afirma haber recuperado el
+      16 de septiembre las participaciones de DC Estate Vianos y de las otras sociedades aportadas a
+      DC Estate Solutions. EdgeMode dice negociar sin garantía de conservar interés en los proyectos.
+      El term sheet con Pure DC lo firmó EdgeMode sobre su participación; no consta que siga vigente.
+    fuentes:
+      - src-sec-8k-20261119
+      - src-blackai-202611
+      - src-4
   - campo: superficie_parcela_m2
     descripcion: >-
       Cadena SER cifra la superficie en cerca de 988.000 m² de suelo rústico; elDiario.es habla
@@ -133,7 +157,7 @@ incertidumbres:
       - src-sec-jv-20260630
       - src-sec-10q-20260814
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-11-30
 fuentes:
   - id: src-1
     url: "https://cadenaser.com/castillalamancha/2026/06/29/un-macrocentro-de-datos-para-ia-de-300-mw-pone-el-foco-en-vianos-para-su-desarrollo-tecnologico-radio-albacete/"
@@ -222,3 +246,33 @@ fuentes:
     fecha_publicacion: 2026-08-14
     fecha_consulta: 2026-10-17
     cita: planned to be 360 MW per site
+  - id: src-nevia-20261130
+    url: https://neva.jccm.es/nevia/forms/nevif101.php
+    titulo: "NEVIA, expedientes de evaluación ambiental de Castilla-La Mancha: S478/2026/DG/00113"
+    editor: Junta de Comunidades de Castilla-La Mancha
+    tipo: oficial
+    fecha_consulta: 2026-11-30
+    cita: "S478/2026/DG/00113 | DATA CENTER VIANOS AI 300 MW IT - 60 MW PV | DC ESTATE VIANOS
+      SOCIEDAD LIMITADA | VIANOS | Ordinaria (art. 5.1 de la Ley 2/2020)"
+  - id: src-sec-8k-20261119
+    url: https://www.sec.gov/Archives/edgar/data/1652958/000168316826008961/edgemode_8k.htm
+    titulo: Edgemode, Inc. Form 8-K (19 de noviembre de 2026), Item 1.02
+    editor: Edgemode, Inc. / U.S. Securities and Exchange Commission
+    tipo: empresa
+    fecha_publicacion: 2026-11-19
+    fecha_consulta: 2026-11-30
+    cita: The Company failed to make the make the required payments within the 60-day cure period,
+      which expired on November 17, 2026. [...] BAIF also states that, on September 16, 2026, it
+      reclaimed all special purpose vehicle interests previously transferred to DC Cayman, including
+      the interests in DC Estate Córdoba SL, DC Estate Cáceres SL, DC Estate Vianos SL, DC Estate
+      Malpica SL and DC Estate Torrecampo SL.
+  - id: src-blackai-202611
+    url: https://black-ai.ai/noticias/black-ai-consolidates-its-data-centre-platform-and-advances-towards-nasdaq-with-roth-capital-partners-as-adviser
+    titulo: BLACK AI Consolidates Its Data Centre Platform and Advances Towards Nasdaq with Roth Capital
+      Partners as Adviser
+    editor: BLACK AI
+    tipo: empresa
+    fecha_publicacion: 2026-11
+    fecha_consulta: 2026-11-30
+    cita: BLACK AI confirms that the projects within its platform belong to the Group and do not form
+      part of EdgeMode's portfolio

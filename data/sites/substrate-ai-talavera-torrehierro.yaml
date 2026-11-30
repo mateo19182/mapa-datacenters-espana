@@ -1,0 +1,185 @@
+id: substrate-ai-talavera-torrehierro
+nombre: "Substrate AI — Ciudad de la IA, Torrehierro (Talavera de la Reina)"
+alias:
+  - "AI City Talavera"
+  - "Ciudad de la IA de Substrate AI"
+  - "Centro de datos de Substrate AI en Talavera de la Reina"
+tipo: edificio
+operador: "Substrate AI"
+propietario: "AI European Infrastructure, S.A. (filial íntegramente participada por Substrate AI)"
+modelo: colocation
+
+ubicacion:
+  municipio: "Talavera de la Reina"
+  provincia: "Toledo"
+  ccaa: "Castilla-La Mancha"
+  direccion: "Polígono Industrial Torrehierro, parcelas R-34, R-35, R-45, R-46 y R-47"
+  lat: 39.9584244
+  lon: -4.933666
+  precision: aproximada
+  fuentes: [src-mfn-suelo-20261118, src-europapress-20261118, src-osm]
+
+estado: anunciado
+estado_detalle: >-
+  Presentado en enero de 2025 junto al Gobierno de Castilla-La Mancha como un centro de datos de
+  hasta 10 MW y un centro de desarrollo de IA. En julio de 2026 la Junta anunció que pediría al
+  Ayuntamiento el informe preceptivo para declararlo proyecto prioritario. El 16 de noviembre de
+  2026 Substrate AI firmó con i-DE el contrato para ejecutar las instalaciones de conexión a la red
+  de distribución asociadas a 5 MW de capacidad de acceso concedida. El 13 de noviembre su filial
+  AI European Infrastructure compró a Embalajes Peninsulares cinco parcelas que suman
+  23.674,35 m² en Torrehierro. Según la Junta, la empresa presentará ahora al Ayuntamiento las
+  solicitudes de licencia. No constan licencias concedidas, obras ni conexión ejecutada.
+estado_fuentes: [src-substrate-20250110, src-jccm-20260708, src-mfn-red-20261116, src-mfn-suelo-20261118, src-jccm-20261123]
+
+potencia:
+  - tipo: no_especificado
+    valor_mw: 10
+    ambito: edificio
+    referencia: "Capacidad máxima anunciada del centro de datos"
+    estado_asociado: anunciado
+    fecha_dato: "2025-01-10"
+    fuentes: [src-substrate-20250110]
+    nota: La empresa habla de un «Data Center de hasta 10MW» sin decir si es carga IT o potencia
+      eléctrica.
+  - tipo: conexion_red
+    valor_mw: 5
+    ambito: edificio
+    referencia: "Capacidad de acceso concedida en la red de distribución de i-DE"
+    estado_asociado: anunciado
+    fecha_dato: "2026-11-16"
+    fuentes: [src-mfn-red-20261116]
+    nota: Acceso concedido y contrato de obras de conexión firmado; las obras están pendientes. No es
+      carga IT ni potencia conectada.
+
+fases: []
+
+conexion_electrica:
+  subestacion: null
+  tension_kv: null
+  titular_red: "i-DE Redes Eléctricas Inteligentes (Iberdrola)"
+  mw_solicitados: null
+  mw_concedidos: 5
+  nota: Substrate AI pagará 174.000 euros más IVA por reforzar y adaptar la red. La nota no identifica
+    subestación ni tensión.
+  fuentes: [src-mfn-red-20261116]
+
+superficie_parcela_m2: 23674.35
+superficie_construida_m2: null
+inversion_anunciada_eur: 100000000
+refrigeracion: null
+
+empleo:
+  - tipo: no_especificado
+    valor: 200
+    referencia: "Empleos especializados previstos"
+    fecha_dato: "2026-07-08"
+    fuentes: [src-jccm-20260708]
+    nota: La Junta habla de «hasta 200 empleos especializados» sin separar obra y explotación.
+  - tipo: indirecto
+    valor: 100
+    referencia: "Empleos indirectos previstos"
+    fecha_dato: "2026-07-08"
+    fuentes: [src-jccm-20260708]
+    nota: null
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      Las fuentes identifican las parcelas, pero no publican un plano ni sus coordenadas. El punto
+      está en el centroide del polígono Torrehierro, el mismo que usa el registro del campus de Meta,
+      con el que no tiene relación societaria. No se debe leer como posición de la parcela.
+    fuentes: [src-mfn-suelo-20261118, src-osm]
+  - campo: potencia
+    descripcion: >-
+      Los «hasta 10 MW» de 2025 no tienen tipo, y los 5 MW de 2026 son capacidad de acceso a la red
+      de distribución. No se sabe si la primera fase usará solo esos 5 MW ni cómo se llegaría a 10.
+      No se suman.
+    fuentes: [src-substrate-20250110, src-mfn-red-20261116]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      La empresa y la Junta hablan de unos 100 millones de euros, financiados en parte con una
+      subvención autonómica de 19,4 millones. La prensa regional cita también 79,5 millones de
+      documentación corporativa anterior. Es una cifra anunciada, no contrastada.
+    fuentes: [src-substrate-20250110, src-jccm-20260708]
+
+confianza: media
+ultima_verificacion: "2026-11-30"
+
+fuentes:
+  - id: src-mfn-suelo-20261118
+    url: https://mfn.se/all/a/subgenai/subgen-ais-subsidiary-substrate-ai-announces-purchase-of-land-intended-for-the-development-of-future-data-centre
+    titulo: Subgen AI's subsidiary, Substrate AI, announces purchase of land intended for the development
+      of future data centre
+    editor: Subgen AI AB (MFN)
+    tipo: empresa
+    fecha_publicacion: "2026-11-18"
+    fecha_consulta: "2026-11-30"
+    cita: completed the purchase of an urban plot of land in the Torrehierro Industrial Estate, Talavera
+      de la Reina (Toledo), Spain, from Embalajes Peninsulares, S.A. The plot has an area of 23,674.35
+      m². The purchase price is EUR 1,616,277 [...] Substrate AI intends to use the purchased plot as
+      the site for its planned data centre.
+  - id: src-mfn-red-20261116
+    url: https://mfn.se/all/a/subgenai/subgen-ais-subsidiary-substrate-ai-signs-a-grid-connection-agreement-with-i-de-iberdrola-group-for-its-future-ai-data-centre
+    titulo: Subgen AI's subsidiary, Substrate AI, signs a grid connection agreement with i-DE (Iberdrola
+      group) for its future AI data centre
+    editor: Subgen AI AB (MFN)
+    tipo: empresa
+    fecha_publicacion: "2026-11-16"
+    fecha_consulta: "2026-11-30"
+    cita: for the execution of the facilities required to connect to the distribution grid, associated
+      with 5 MW of granted access capacity for its future AI data centre in Talavera de la Reina, Spain.
+      Under the Grid Connection Agreement, Substrate AI will pay Iberdrola EUR 174,000 plus VAT to
+      reinforce and adapt the power grid.
+  - id: src-europapress-20261118
+    url: https://www.europapress.es/economia/noticia-substrate-ai-compra-solar-talavera-reina-toledo-16-millones-centro-datos-20261118152027.html
+    titulo: Substrate AI compra un solar en Talavera de la Reina (Toledo) por 1,6 millones para un centro
+      de datos
+    editor: Europa Press
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-18"
+    fecha_consulta: "2026-11-30"
+    cita: la operación se cerró el pasado 13 de noviembre y abarca las parcelas R-34, R-35, R-45, R-46 y
+      R-47, que suman una superficie total de 23.674,35 metros cuadrados.
+  - id: src-jccm-20261123
+    url: https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-de-castilla-la-mancha-y-substrate-ai-avanzan-de-manera-conjunta-en-el-desarrollo-del
+    titulo: El Gobierno de Castilla-La Mancha y Substrate AI avanzan de manera conjunta en el desarrollo
+      del proyecto tecnológico en Talavera de la Reina
+    editor: Gobierno de Castilla-La Mancha
+    tipo: oficial
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-11-30"
+    cita: Substrate AI avanza en su implantación en Talavera de la Reina, encarando ahora una nueva fase
+      administrativa del proyecto con la presentación ante el Ayuntamiento de las solicitudes de las
+      licencias necesarias para continuar con su tramitación.
+  - id: src-jccm-20260708
+    url: https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-de-castilla-la-mancha-impulsara-la-declaracion-como-proyecto-prioritario-de-substrate-ai
+    titulo: El Gobierno de Castilla-La Mancha impulsará la declaración como proyecto prioritario de
+      Substrate AI en Talavera de la Reina
+    editor: Gobierno de Castilla-La Mancha
+    tipo: oficial
+    fecha_publicacion: "2026-07-08"
+    fecha_consulta: "2026-11-30"
+    cita: El Gobierno de Castilla-La Mancha solicitará en los próximos días al Ayuntamiento de Talavera de
+      la Reina, el informe preceptivo para continuar la tramitación de la declaración como proyecto
+      prioritario [...] un "gran centro de datos de Inteligencia Artificial de última generación", sobre
+      una superficie de 25.000 metros cuadrados en el polígono industrial de Torrehierro [...] prevé la
+      creación de hasta 200 empleos especializados y otros 100 indirectos
+  - id: src-substrate-20250110
+    url: https://substrate.ai/substrate-ai-construira-su-ciudad-de-la-ia-en-talavera-de-la-reina-junto-al-proyecto-liderado-por-meta/
+    titulo: Substrate AI construirá su ciudad de la IA en Talavera de la Reina junto al proyecto liderado
+      por Meta
+    editor: Substrate AI
+    tipo: empresa
+    fecha_publicacion: "2025-01-10"
+    fecha_consulta: "2026-11-30"
+    cita: construirá en Talavera de la Reina (Toledo) su ciudad de la AI que incluye un Data Center de
+      hasta 10MW de última generación para soportar sus requerimientos de computación y vender capacidad
+      a otros operadores y clientes [...] tiene una inversión total de 100 millones de euros que se
+      financian mediante una subvención de la Junta de Castilla la Mancha de 19,4 millones
+  - id: src-osm
+    url: "https://nominatim.openstreetmap.org/search?q=Pol%C3%ADgono+Industrial+Torrehierro%2C+Talavera+de+la+Reina&format=json&limit=1"
+    titulo: "Nominatim — Polígono Industrial Torrehierro, Talavera de la Reina"
+    editor: "OpenStreetMap / Nominatim"
+    tipo: otro
+    fecha_consulta: "2026-11-30"
+    cita: "Polígono Industrial Torrehierro, Talavera de la Reina, Toledo, Castilla-La Mancha, España — lat 39.9584244, lon -4.9336660"
