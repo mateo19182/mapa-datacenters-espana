@@ -25,12 +25,18 @@ estado_detalle: >-
   del operador prevé 10 MW IT en octubre de 2027, 25 MW acumulados en enero de 2028 y 70 MW al
   completar el campus en el primer trimestre de 2030. Sustituye las previsiones iniciales de
   apertura en verano de 2027 y desarrollo hasta 2029, que se conservan como antecedentes. El
-  operador anuncia 100 MW de red asegurados, sin resolución de acceso incorporada a la ficha.
+  operador anuncia 100 MW de red asegurados, sin resolución de acceso incorporada a la ficha. El
+  19 de noviembre de 2026 Cuerva, la distribuidora, informó de que avanza la obtención de
+  autorizaciones para habilitar una conexión de 40 MW por la actual subestación de Escúzar
+  132/66/20 kV, ya ha comprado el material y sitúa la primera fase operativa en el segundo
+  trimestre de 2027. A 30 de noviembre la web del operador mantiene octubre de 2027.
 estado_fuentes:
   - src-2
   - src-3
   - src-5
   - src-sp01-20261017
+  - src-cuerva-20261119
+  - src-sp01-20261130
 
 potencia:
   - tipo: it
@@ -106,6 +112,18 @@ potencia:
     nota: >-
       Granada Hoy contrapone en la misma frase «una potencia de 15 megavatios brutos y 10 de potencia
       informática» para la primera fase. Es la única fuente que publica la potencia bruta de la fase.
+  - tipo: conexion_red
+    valor_mw: 40
+    acumulado: true
+    ambito: fase
+    referencia: "Conexión inicial por la SE Escúzar 132/66/20 kV para las primeras fases"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-11-19"
+    fuentes: [src-cuerva-20261119, src-sp01-20261130]
+    nota: >-
+      Cuerva la describe como «una conexión de 40 MW» en tramitación de autorizaciones; la web del
+      operador habla de «40 MW gross at MV for Phase Ib». Es potencia de conexión en media tensión,
+      no carga IT, y queda dentro de los 100 MW del campus.
 
 fases:
   - nombre: Fase Ia — 10 MW IT
@@ -147,11 +165,17 @@ conexion_electrica:
     132/66/20 kV y otra subestación 220/132 kV; la web anterior decía 130 kV. Pueden ser tramos o
     fases distintos y no se elige una tensión única sin expediente. Granada Hoy hablaba de 100 MW
     brutos ya concedidos, pero no se dispone de resolución administrativa para fijar mw_concedidos.
+    Cuerva concreta en noviembre de 2026 la ampliación de la SE Escúzar, nuevos enlaces
+    Escúzar-Saleres y una nueva subestación Saleres 220/132 kV conectada a la red de transporte. La
+    subestación de transporte Saleres 220 kV de Red Eléctrica obtuvo autorización administrativa
+    previa y de construcción el 7 de octubre de 2026; esa resolución no menciona el centro de datos.
   fuentes:
     - src-1
     - src-5
     - src-6
     - src-sp01-20261017
+    - src-cuerva-20261119
+    - src-boja-saleres-20261020
 
 superficie_parcela_m2: 100000
 inversion_anunciada_eur: 3000000000
@@ -165,17 +189,21 @@ agua:
     Refrigeración líquida en circuito cerrado, híbrida aire-líquido, declarada «WUE neutral» por el
     operador.
   origen: null
+  consumo_m3_ano: 1030
   wue_l_kwh: 0.0013
   nota: >-
     El WUE de 0,0013 l/kWh es una cifra de diseño publicada por el operador para un centro aún en
     construcción, sin periodo medido. La web actual da PUE de diseño 1,25 frente al 1,29 de la
     lectura anterior; mantiene refrigeración híbrida y uso de agua casi nulo para control de
-    humedad. No se ha localizado expediente ambiental que cuantifique consumo.
+    humedad. Los 1.030 m³ anuales son la estimación a plena capacidad que publica Cuerva en
+    noviembre de 2026, no un consumo medido. No se ha localizado expediente ambiental que lo
+    cuantifique.
   fuentes:
     - src-4
     - src-5
     - src-6
     - src-sp01-20261017
+    - src-cuerva-20261119
 
 empleo:
   - tipo: directo
@@ -240,9 +268,20 @@ incertidumbres:
       - src-3
       - src-4
       - src-sp01-20261017
+  - campo: fases
+    descripcion: >-
+      La nota de Cuerva de 19 de noviembre de 2026 sitúa la primera fase operativa en el segundo
+      trimestre de 2027; la web del operador consultada el 30 de noviembre mantiene el RFO de la fase
+      Ia en octubre de 2027. Se conserva el calendario del operador y se registra la discrepancia.
+    fuentes: [src-cuerva-20261119, src-sp01-20261130]
+  - campo: empleo
+    descripcion: >-
+      Cuerva atribuye a Alto Infrastructure entre 80 y 100 empleos directos a plena operación, frente
+      a los 150 que recogía Granada Hoy en junio de 2026. Es un intervalo y no se registra como cifra.
+    fuentes: [src-5, src-cuerva-20261119]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -326,3 +365,37 @@ fuentes:
     fecha_consulta: 2026-10-17
     cita: Oct 2027 Phase Ia [...] Jan 2028 Phase Ib [...] Q1 2030 Phase II and III [...] 70 MW IT full
       campus
+  - id: src-cuerva-20261119
+    url: "https://cuervaenergia.com/es/prensa/ultimas-noticias/cuerva-refuerza-red-de-ditribucion-escuzar-garantizar-suministro-electrico-nuevas-demandas/"
+    titulo: "Cuerva refuerza la red de distribución de Escúzar para garantizar el suministro eléctrico a las nuevas demandas"
+    editor: "Cuerva"
+    tipo: empresa
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La principal novedad respecto al anuncio realizado el pasado mes de julio es el avance de los
+      trabajos para habilitar una conexión de 40 MW a través de la actual subestación de Escúzar
+      132/66/20 kV [...] La primera fase operativa del centro de datos está prevista para el segundo
+      trimestre de 2027 [...] la construcción de una nueva subestación en Saleres 220/132 kV,
+      conectada a la red de transporte [...] el consumo estimado será de aproximadamente 1.030 m³ de
+      agua al año [...] entre 80 y 100 empleos directos
+  - id: src-sp01-20261130
+    url: "https://altoinfrastructure.com/sp01"
+    titulo: "SP01 Campus, Granada — Alto Infrastructure"
+    editor: "Alto Infrastructure"
+    tipo: empresa
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Phase Ia RFO · Oct 2027 [...] Grid capacity steps up with the build: 15 MW gross at MV for Phase
+      Ia, 40 MW gross at MV for Phase Ib, and the full 100 MW at high voltage by Q1 2030
+  - id: src-boja-saleres-20261020
+    url: "https://www.juntadeandalucia.es/boja/2026/203/31"
+    titulo: "Resolución de 7 de octubre de 2026 por la que se concede autorización administrativa previa y de construcción para la nueva subestación Saleres 220 kV (BOJA núm. 203)"
+    editor: "Boletín Oficial de la Junta de Andalucía"
+    tipo: oficial
+    fecha_publicacion: "2026-10-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      por la que se concede autorización administrativa previa y de construcción para la instalación
+      de transporte de energía eléctrica denominada nueva subestación Saleres 220 kV en los términos
+      municipales de El Valle y Villamena (Granada)

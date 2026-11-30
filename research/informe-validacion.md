@@ -1,12 +1,12 @@
 # Parte de validación del dataset
 
-Generado el 2026-10-19 por `npm run validate`.
+Generado el 2026-11-30 por `npm run validate`.
 
-- Emplazamientos cargados: **216**
+- Emplazamientos cargados: **221**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
-- Normas registradas: **17**
-- Errores: **0** · Avisos: **334**
+- Normas registradas: **20**
+- Errores: **0** · Avisos: **346**
 
 ## Incidencias por fichero
 
@@ -199,6 +199,10 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[2] («Suministro actual declarado en la página técnica del operador») no distingue el tipo de MW
 - aviso: potencia[2]: la cifra 0.15 no aparece en la cita de ninguna de sus fuentes
 
+### `copiapo-san-mateo-de-gallego-cdc.yaml`
+
+- aviso: potencia[1] («Potencia máxima prevista en diez años, en siete edificios y cuatro fases») no distingue el tipo de MW
+
 ### `cpd4-arakaldo-ugarriza.yaml`
 
 - aviso: sin ningún dato de potencia
@@ -251,6 +255,7 @@ Generado el 2026-10-19 por `npm run validate`.
 
 - aviso: potencia[0] («Potencia prevista para cada uno de los cuatro emplazamientos del acuerdo con Pure DC») no distingue el tipo de MW
 - aviso: potencia[1] («Capacidad prevista por emplazamiento en el Form 10-Q») no distingue el tipo de MW
+- aviso: la fuente «src-blackai-20261116» no respalda ningún campo concreto
 
 ### `dc-estate-vianos-albacete.yaml`
 
@@ -284,6 +289,11 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[0] («Capacidad máxima del campus») no distingue el tipo de MW
 - aviso: empleo[0] no distingue entre empleo de obra y de explotación
 
+### `dipc-donostia-centro-supercomputacion.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: computo[3] («Atenea») no distingue el tipo de cómputo
+
 ### `diversity-cloud-arganda-del-rey.yaml`
 
 - aviso: sin ningún dato de potencia
@@ -303,6 +313,7 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[0] («Capacidad atribuida al campus de Córdoba dentro del porfolio de 1,5 GW») no distingue el tipo de MW
 - aviso: potencia[1] («Capacidad del centro de Córdoba en el porfolio IberData Hub de Blackberry AIF») no distingue el tipo de MW
 - aviso: potencia[3] («Capacidad prevista por emplazamiento en el MD&A del 10-Q a 30 de junio de 2026») no distingue el tipo de MW
+- aviso: la fuente «src-blackai-20261116» no respalda ningún campo concreto
 
 ### `edgemode-mora-malpica-ai.yaml`
 
@@ -313,6 +324,7 @@ Generado el 2026-10-19 por `npm run validate`.
 
 - aviso: potencia[0] («Capacidad atribuida al emplazamiento de Torrecampo») no distingue el tipo de MW
 - aviso: potencia[2] («Capacidad prevista por emplazamiento en el Form 10-Q») no distingue el tipo de MW
+- aviso: la fuente «src-blackai-20261116» no respalda ningún campo concreto
 
 ### `edgnex-madrid-vicalvaro.yaml`
 
@@ -396,6 +408,7 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[0] («Capacidad inicial de la instalación») no distingue el tipo de MW
 - aviso: potencia[1] («Capacidad máxima ampliable») no distingue el tipo de MW
 - aviso: potencia[2] («Potencia atribuida al proyecto por CGT y Ecologistes en Acció») no distingue el tipo de MW
+- aviso: potencia[6]: la cifra 54 no aparece en la cita de ninguna de sus fuentes
 - aviso: computo[0] («Gigafactoría de IA de la candidatura española a InvestAI») no distingue el tipo de cómputo
 - aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
@@ -556,7 +569,7 @@ Generado el 2026-10-19 por `npm run validate`.
 
 ### `merlin-edged-ribera-baja-arasur.yaml`
 
-- aviso: potencia[8] («Capacidad final del campus según el proyecto presentado en la primera piedra (2022)») no distingue el tipo de MW
+- aviso: potencia[11] («Capacidad final del campus según el proyecto presentado en la primera piedra (2022)») no distingue el tipo de MW
 
 ### `merlin-edged-tres-cantos.yaml`
 
@@ -773,6 +786,11 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[6] («Necesidad de potencia de la segunda fase, según el consejero de Industria») no distingue el tipo de MW
 - aviso: sin coordenadas propias; no se permite usar un centroide municipal
 
+### `substrate-ai-talavera-torrehierro.yaml`
+
+- aviso: potencia[0] («Capacidad máxima anunciada del centro de datos») no distingue el tipo de MW
+- aviso: empleo[0] no distingue entre empleo de obra y de explotación
+
 ### `sys4net-alcantarilla-magalia.yaml`
 
 - aviso: sin ningún dato de potencia
@@ -810,6 +828,10 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[1] (««Total power» del edificio según la ficha de producto de Templus») no distingue el tipo de MW
 - aviso: potencia[2] («Potencia del edificio en el momento de su compra por Principal Real Estate») no distingue el tipo de MW
 - aviso: posible duplicado de templus-alcala-de-henares-mad01: comparten el nombre «Templus Data Centers»
+
+### `templus-ceuta-ceu01.yaml`
+
+- aviso: potencia[0] (««Total power» de CEU01 en la página del centro») no distingue el tipo de MW
 
 ### `templus-hospitalet-bcn01.yaml`
 
@@ -884,6 +906,11 @@ Generado el 2026-10-19 por `npm run validate`.
 ### `uvigo-vigo-estacion-optica-terrena.yaml`
 
 - aviso: sin ningún dato de potencia
+
+### `valfortec-vall-dalba.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
 ### `vantage-villanueva-de-gallego-el-olivar.yaml`
 

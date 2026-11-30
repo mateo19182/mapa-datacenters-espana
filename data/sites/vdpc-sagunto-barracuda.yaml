@@ -29,8 +29,12 @@ estado_detalle: >-
   marítimo-terrestre y el 01/04/2026 el BOE publicó la apertura de información pública de
   la concesión demanial solicitada por Valencia Digital Port Connect, S.L. a la Autoridad
   Portuaria de Valencia, por 410 metros lineales de terrenos junto al Muelle Norte I y
-  2.614 metros lineales de aguas exteriores, a treinta años.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119]
+  2.614 metros lineales de aguas exteriores, a treinta años. El Consejo de Administración de
+  la Autoridad Portuaria otorgó esa concesión el 05/10/2026 (BOE de 12/11/2026): unos 2.991
+  metros lineales de trazado del cable, 377 en tierra y 2.614 en aguas exteriores, por treinta
+  años. La concesión ampara el cable y su enlace terrestre, no el edificio del data center,
+  cuya parcela y licencias no constan.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119, src-boe-20261112]
 fecha_puesta_en_servicio: "2028"
 
 potencia:
@@ -95,9 +99,17 @@ incertidumbres:
     fuentes: [src-1, src-3, src-6]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-boe-20261112
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-36976"
+    titulo: "Anuncio de la Autoridad Portuaria de Valencia de otorgamiento de concesión administrativa a Valencia Digital Port Connect S.L. en el puerto de Sagunto"
+    editor: "Boletín Oficial del Estado — Ministerio de Transportes y Movilidad Sostenible"
+    tipo: oficial
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: "El Consejo de Administración de la Autoridad Portuaria de Valencia, en la sesión celebrada el 5 de octubre de 2026, a propuesta de la Dirección General, acordó otorgar una concesión administrativa para la ocupación de bienes de dominio público portuario a favor de la mercantil Valencia Digital Port Connect S.L. en el puerto de Sagunto. Objeto: ocupación de dominio público portuario con destino a la instalación del cable submarino de fibra óptica internacional denominado Barracuda [...] comprendiendo aproximadamente 2.991 m.l., de los cuales 377 m.l. corresponden al tramo terrestre y 2.614 m.l. al tramo submarino en aguas exteriores del puerto de Sagunto. Plazo: treinta (30) años."
   - id: src-costas-20260119
     url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-1214"
     titulo: "Información pública de la solicitud de concesión costera del cable de fibra de VDPC en Sagunto, CNC02/25/46/0013"

@@ -97,7 +97,7 @@ const PRESENTACIONES = {
     cronologia: [
       { fecha: '2026-03-03', titulo: 'Adjudicación de FinisTerrae IV y almacenamiento', detalle: 'La Xunta anuncia la adjudicación a Fsas Technologies. El contrato no acredita recepción ni puesta en servicio; es distinto de la futura factoría 1HealthAI.', fuentes: ['src-adjudicacion-ft4'] },
       { fecha: '2026-03-17', titulo: 'Formalización del contrato de FinisTerrae IV', detalle: 'La formalización acredita la adquisición, sin confirmar recepción o puesta en servicio.', fuentes: ['src-contrato-ft4'] },
-      { fecha: '2026-06-12', titulo: 'Presentación de Radiance y Spark', detalle: 'El anuncio del CESGA convoca el acto para esa fecha. Describe equipos de 54 y 5 cúbits, sin acreditar servicio científico abierto ni instalación definitiva.', prevista: true, fuentes: ['src-presentacion-20260612', 'src-presentacion-en-20260612'] },
+      { fecha: '2026-06-12', titulo: 'Presentación de FinisTerrae IV, Radiance y Spark', detalle: 'La Xunta confirma el acto en la Cidade da Cultura y describe los equipos como pendientes de adquisición. No acredita instalación ni servicio científico abierto.', fuentes: ['src-xunta-20260612', 'src-presentacion-en-20260612'] },
     ],
   },
   'cesga-santiago-campus-sur': {

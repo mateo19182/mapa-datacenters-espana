@@ -34,10 +34,14 @@ estado_detalle: >-
   reparcelación y los proyectos de urbanización y conexiones exteriores. El resto de proyectos,
   aprobados con carácter básico, necesitan evaluación ambiental, proyectos ejecutivos y acuerdo
   posterior para ser ejecutables. Las obras eléctricas siguen sujetas a las autorizaciones
-  sectoriales correspondientes. No se acredita el inicio de construcción del campus. Aragón Hoy
-  anuncia el 30 de septiembre una inversión de hasta 13.471 millones de euros y hasta 3.400 empleos
-  al completar el desarrollo.
-estado_fuentes: [src-1, src-2, src-3, src-5, src-boa-20260930, src-aragonhoy-20260930]
+  sectoriales correspondientes. Aragón Hoy anuncia el 30 de septiembre una inversión de hasta
+  13.471 millones de euros y hasta 3.400 empleos al completar el desarrollo. El 20 de octubre de
+  2026 el Ayuntamiento de Calatorao informó del inicio del movimiento de tierras junto a la A-2
+  para preparar el suelo de los ocho edificios, la subestación y las balsas de agua: son obras de
+  urbanización; los edificios siguen sin aprobación ejecutable. Ecologistas en Acción recurrió el
+  30 de octubre la aprobación definitiva parcial y la declaración de utilidad pública, y la prensa
+  informa de que el TSJ de Aragón admitió el recurso a trámite el 23 de noviembre.
+estado_fuentes: [src-1, src-2, src-3, src-5, src-boa-20260930, src-aragonhoy-20260930, src-calatorao-20261020, src-eldiario-20261123]
 
 potencia:
   - tipo: conexion_red
@@ -195,14 +199,27 @@ incertidumbres:
       - src-aragonhoy-20260930
   - campo: estado
     descripcion: "La aprobación de septiembre es definitiva parcial: no equivale a aprobación ejecutiva
-      de todos los edificios ni acredita comienzo de obras. El calendario anterior de inicio en el
-      segundo trimestre de 2026 ha vencido sin acta de inicio localizada."
+      de todos los edificios. El movimiento de tierras iniciado en octubre corresponde a la
+      urbanización aprobada; se mantiene en tramitación hasta que los edificios tengan aprobación
+      ejecutable y conste su construcción. El recurso admitido por el TSJ de Aragón no suspende
+      por sí solo las obras."
     fuentes:
       - src-1
       - src-boa-20260930
+      - src-calatorao-20261020
+      - src-eldiario-20261123
+  - campo: conexion_electrica
+    descripcion: "La prensa informa a comienzos de noviembre de 2026 de que Box2Bit vendió a Blackstone
+      los 150 MW de acceso que tenía para su campus de Épila en el nudo Calatorao 220 kV, con los que
+      Rhodes recuperaría los 600 MW concedidos inicialmente por REE. No se ha localizado la
+      resolución de REE que cambie el titular de ese permiso, por lo que no se registra como potencia
+      concedida a esta ficha."
+    fuentes:
+      - src-heraldo-20261101
+      - src-eldiario-20261103
 
 confianza: media
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -334,3 +351,48 @@ fuentes:
     cita: Aprobar de forma definitiva parcial el Plan de Interés General de Aragón Rhodes [...]
       proyectos directamente ejecutables cuando obtengan la evaluación ambiental exigida
     fecha_consulta: 2026-10-14
+  - id: src-calatorao-20261020
+    url: https://www.calatorao.es/empiezan-las-obras-de-los-data-cententer-de-blackstone-qts-en-calatorao/
+    titulo: Empiezan las obras de los «data center» de Blackstone (QTS) en Calatorao
+    editor: Ayuntamiento de Calatorao
+    tipo: oficial
+    fecha_publicacion: 2026-10-20
+    fecha_consulta: 2026-11-30
+    cita: "Una veintena de máquinas de gran tamaño y cerca de 30 operarios trabajan ya junto a la A-2
+      preparando el suelo para los 8 edificios de almacenes de datos, la subestación eléctrica y las
+      balsas de agua."
+  - id: src-eldiario-20261123
+    url: https://www.eldiario.es/aragon/economia/tsj-aragon-admite-recurso-ecologistas-macrocentro-datos-calatorao-expropiacion-fincas_1_13684931.html
+    titulo: El TSJ de Aragón admite un recurso de Ecologistas por el macrocentro de datos de Calatorao
+      y la expropiación de fincas
+    editor: elDiario.es
+    tipo: prensa_general
+    fecha_publicacion: 2026-11-23
+    fecha_consulta: 2026-11-30
+    cita: "El Tribunal Superior de Justicia de Aragón (TSJA) ha admitido a trámite el recurso
+      contencioso-administrativo de Ecologistas en Acción contra el campus de centros de datos
+      'Rhodes' de Calatorao [...] Ecologistas en Acción presentó el recurso el 30 de octubre."
+  - id: src-heraldo-20261101
+    url: https://www.heraldo.es/noticias/aragon/2026/11/01/box2bit-renuncia-su-segundo-centro-datos-aragon-se-pierden-7-800-millones-inversion-2064555.html
+    titulo: Box2bit renuncia a su segundo centro de datos en Aragón y se pierden 7.800 millones de
+      inversión
+    editor: Heraldo de Aragón
+    tipo: prensa_general
+    fecha_publicacion: 2026-11-01
+    fecha_consulta: 2026-11-30
+    cita: "La multinacional ha iniciado la urbanización del mayor campus de centros de datos de Aragón,
+      que con la operación sellada con Box2bit recupera los 600 megavatios de potencia que le concedió
+      inicialmente REE."
+  - id: src-eldiario-20261103
+    url: https://www.eldiario.es/aragon/economia/especulacion-aragon-centros-datos-box2bit-renuncia-epila-vende-enchufe-blackstone_1_13632639.html
+    titulo: "Especulación en Aragón con los centros de datos: Box2Bit renuncia también a Épila y vende
+      su 'enchufe' a Blackstone"
+    editor: elDiario.es
+    tipo: prensa_general
+    fecha_publicacion: 2026-11-03
+    fecha_consulta: 2026-11-30
+    cita: "la empresa disponía de derechos de conexión eléctrica por 150 megavatios (MW), que ha vendido
+      al fondo estadounidense Blackstone para su complejo de Calatorao. [...] Box2Bit, a través de su
+      filial CPD Edge Solutions, planteó un conflicto de acceso ante la CNMC después de que Red
+      Eléctrica le denegara en diciembre de 2023 el acceso para consumo en el nudo Calatorao 220 kV.
+      La empresa terminó obteniendo 150 MW de conexión, que ahora transfiere a Blackstone."

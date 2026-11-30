@@ -9,6 +9,9 @@
 #   url_pdf:  https://www.ree.es/sites/default/files/12_CLIENTES/Documentos/2026_10_01_GRT_demanda.pdf
 #   pagina:   https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso
 #
+# SIN VIGENCIA DESDE EL 26-11-2026: ver el bloque `vigencia`. REE suspende dos
+# meses las solicitudes y recalcula las capacidades con la planificación H2030.
+#
 # ESTE DATO CADUCA. Red Eléctrica publicó estas capacidades por primera vez el
 # 20 de febrero de 2026 y debe actualizarlas MENSUALMENTE (Resolución de la CNMC
 # de 1 de diciembre de 2025, BOE-A-2025-25253). El nombre del fichero incorpora la
@@ -55,8 +58,30 @@ fecha_consulta: "2026-10-14"
 periodicidad_publicacion: mensual
 ambito: demanda # NUNCA generación
 ultima_verificacion: "2026-10-14"
+# Tras aprobarse la planificación H2030, REE da por no vigentes estas cifras,
+# calculadas con H2026. Se conservan como última edición publicada.
+vigencia:
+  estado: sin_vigencia
+  desde: "2026-11-26"
+  reanudacion_prevista: "2027-01-27"
+  fuente: src-ree-aviso-h2030
+  fecha_consulta: "2026-11-30"
 
 fuentes:
+  - id: src-ree-aviso-h2030
+    url: "https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso"
+    titulo: "Conoce la capacidad de acceso: resultados de los estudios de capacidad"
+    editor: "Red Eléctrica de España"
+    tipo: oficial
+    fecha_consulta: "2026-11-30"
+    cita: "dejan de estar vigentes las capacidades de acceso de generación y demanda de los nudos de la red de transporte calculadas sobre los escenarios de la anterior planificación con Horizonte H2026 [...] el día 27 de enero de 2027 se reanudará el análisis de los procedimientos suspendidos atendiendo a las nuevas capacidades calculadas."
+  - id: src-boe-h2030
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895"
+    titulo: "Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Energía, por la que se publica el Acuerdo del Consejo de Ministros de 20 de noviembre de 2026, por el que se aprueba la planificación de la red de transporte de energía eléctrica Horizonte 2030"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-26"
+    fecha_consulta: "2026-11-30"
   - id: src-ree-csv
     url: "https://www.ree.es/sites/default/files/12_CLIENTES/Documentos/2026_10_01_GRT_demanda.csv"
     titulo: "Capacidad de acceso de demanda en la red de transporte (2026-10-01)"

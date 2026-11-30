@@ -357,7 +357,10 @@ advirtiéndolo y el orden de magnitud va en `incertidumbres[]`, nunca en
 ## Red eléctrica
 
 `data/red/subestaciones.yaml` y `data/red/actuaciones.yaml` siguen el mismo
-patrón de procedencia (`fuentes[]` + `ultima_verificacion`). La geometría de las
+patrón de procedencia (`fuentes[]` + `ultima_verificacion`). Cada actuación
+concreta lleva además un bloque `h2030` con su cotejo contra la planificación
+vigente: resultado, ficha y páginas del documento aprobado, filas literales de
+sus tablas y cambios respecto a la planificación anterior. La geometría de las
 líneas de 220/400 kV se cachea en `data/red/lineas.geojson` desde OpenStreetMap
 (ODbL) mediante `scripts/fetch-osm-grid.mjs`; no se consulta en tiempo real.
 
@@ -414,6 +417,11 @@ diferida; `en_vigor` obliga hoy; y `en_vigor_en_tramitacion` obliga hoy con el
 articulado todavía abierto en las Cortes, que es la situación del RDL 7/2026.
 Confundir el primero con el tercero es el error más común al leer prensa
 regulatoria, y por eso el estado se muestra en cada tarjeta y en cada tabla.
+
+**Un borrador aprobado no se reescribe.** Cuando el texto definitivo se publica,
+recibe su propia ficha con el rango y la referencia del boletín. El proyecto pasa a
+`superado`, conserva sus requisitos, hitos y posiciones de la audiencia como
+antecedente y enlaza la norma aprobada en `relacionadas`.
 
 **Los umbrales se copian, no se convierten.** 1 MW de potencia de acceso y 500 kW
 de potencia de tecnología de la información son magnitudes distintas y la norma

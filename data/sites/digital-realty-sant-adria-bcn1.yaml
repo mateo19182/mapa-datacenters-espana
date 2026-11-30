@@ -27,7 +27,7 @@ estado_detalle: >-
   2023 sobre suelo previamente descontaminado de la antigua fábrica de Henkel.
   Apertura anunciada por la compañía el 18 de mayo de 2026. Conectado a la
   Barcelona Cable Landing Station de Sant Adrià.
-estado_fuentes: [src-1, src-2, src-5]
+estado_fuentes: [src-1, src-2, src-5, src-dlr-20261029]
 fecha_puesta_en_servicio: "2026-05"
 
 potencia:
@@ -37,7 +37,7 @@ potencia:
     referencia: "Capacidad total planificada del edificio BCN1"
     estado_asociado: anunciado
     fecha_dato: "2026-05-18"
-    fuentes: [src-2, src-5]
+    fuentes: [src-2, src-5, src-dlr-20261029]
     nota: >-
       Las fuentes hablan de "14 MW of total planned capacity" / "una capacidad de
       14 MW" sin precisar si son MW TI o potencia instalada. La nota de la propia
@@ -74,7 +74,7 @@ computo:
     tipo_unidad: acelerador
     estado: anunciado
     fecha_dato: "2026-09-30"
-    fuentes: [src-blackfuel-bcn1, src-blackfuel-mi355x]
+    fuentes: [src-blackfuel-bcn1, src-blackfuel-mi355x, src-amd-blackfuel-20261105]
     nota: >-
       Digital Realty identifica BCN1 como centro elegido por Blackfuel. El comunicado de
       Blackfuel concreta MI355X en sistemas Dell refrigerados por líquido y describe el clúster
@@ -128,19 +128,22 @@ incertidumbres:
     descripcion: >-
       La apertura de BCN1 en mayo no acredita la puesta en servicio del despliegue de Blackfuel.
       Los anuncios del 30 de septiembre prevén servicio durante 2026 y no publican cantidad de
-      tarjetas ni MW numéricos. El cómputo queda previsto hasta confirmar entrada en producción.
-    fuentes: [src-blackfuel-bcn1, src-blackfuel-mi355x]
+      tarjetas ni MW numéricos. El blog de AMD del 5 de noviembre sigue describiendo el despliegue
+      en futuro. El cómputo queda previsto hasta confirmar entrada en producción.
+    fuentes: [src-blackfuel-bcn1, src-blackfuel-mi355x, src-amd-blackfuel-20261105]
   - campo: potencia
     descripcion: Colliers clasifica 14 MW como IT operativos. Digital Realty los anuncia como capacidad
-      total planificada, y la ficha técnica no publica MW entregados. Se mantiene la cifra prevista
-      sin tipificar.
+      total planificada, y la ficha técnica no publica MW entregados. El 29 de octubre de 2026 la
+      compañía seguía hablando de «14 MW de capacidad planificada» con el edificio ya operativo. Se
+      mantiene la cifra prevista sin tipificar.
     fuentes:
       - src-colliers-20261008
       - src-5
       - src-ficha-tecnica
+      - src-dlr-20261029
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -240,3 +243,24 @@ fuentes:
     tipo: consultora
     fecha_publicacion: 2026-10-08
     fecha_consulta: 2026-10-17
+  - id: src-dlr-20261029
+    url: https://es.linkedin.com/posts/digitalrealty_bcn1-barcelona-data-center-activity-7521545530137792512-ky7U
+    titulo: "Digital Realty: visita virtual a BCN1, ya operativo en Sant Adrià de Besòs"
+    editor: Digital Realty
+    tipo: empresa
+    fecha_publicacion: 2026-10-29
+    fecha_consulta: 2026-11-30
+    cita: >-
+      El primer centro de datos de Digital Realty en Barcelona, BCN1, está ya operativo en el distrito
+      de innovación de Sant Adrià de Besòs [...] 14 MW de capacidad planificada en cerca de 15.000 m²
+      de espacio de colocation
+  - id: src-amd-blackfuel-20261105
+    url: https://www.amd.com/en/blogs/2026/strengthening-signature-verification/blackfuel--building-a-global-cloud-for-ai-inference.html
+    titulo: "Blackfuel: Building a Global Cloud for AI Inference"
+    editor: AMD
+    tipo: empresa
+    fecha_publicacion: 2026-11-05
+    fecha_consulta: 2026-11-30
+    cita: >-
+      Its first inference-only deployment in Barcelona will combine AMD Instinct MI355X GPUs with AMD
+      ROCm open software, alongside Dell, NTT DATA and Digital Realty.

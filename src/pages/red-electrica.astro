@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import red from '../data/red.json'
 import capacidad from '../data/capacidad.json'
+import procedenciaCapacidad from '../data/capacidad-procedencia.json'
 import actuaciones from '../data/actuaciones.json'
 import sitios from '../data/sitios.json'
 import { fechaLegible, numero } from '../lib/etiquetas.js'
@@ -58,6 +59,9 @@ const mw = (v) => v == null ? 'No publicado' : `${numero(v)} MW`
       Edición REE: {fechaLegible(fechaDato)} · {numero(nudos.length)} nudos publicados ·{' '}
       <a href="https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso" target="_blank" rel="noopener">Fuente oficial</a> · <a href="/datos/capacidad.json" download>Descargar JSON</a>
     </p>
+    {procedenciaCapacidad.vigencia?.estado === 'sin_vigencia' && (
+      <p class="nota">Sin vigencia desde el {fechaLegible(procedenciaCapacidad.vigencia.desde)}. Red Eléctrica recalcula las capacidades con la planificación H2030 y suspende la admisión de solicitudes y permisos; prevé reanudarla el {fechaLegible(procedenciaCapacidad.vigencia.reanudacion_prevista)}. Las cifras son las de la última edición publicada.</p>
+    )}
     <p class="nota pequeno">MW de acceso, no MW IT. Los márgenes de distintos nudos <Termino id="zona-capacidad">no se suman</Termino>.</p>
     <p class="pequeno silencio">Todos los territorios del CSV; {subestacionesSituadas.length} subestaciones situadas en el mapa. Los nudos sin coordenadas se consultan en la tabla.</p>
 
