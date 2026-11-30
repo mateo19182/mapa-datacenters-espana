@@ -1,10 +1,11 @@
 id: forestalia-magallon-dcm-data
-nombre: "Forestalia — Centro de datos «DCM Data» (Magallón), proyecto Búfalo"
+nombre: "MERLIN Properties — Centro de datos «Zaragoza-MAGA» (Magallón), antes «DCM Data» de Forestalia"
 alias:
   - "DCM Data"
   - "Proyecto Búfalo"
+  - "Zaragoza-MAGA"
 tipo: campus
-operador: "Grupo Forestalia"
+operador: "MERLIN Properties SOCIMI, S.A."
 propietario: "Energía Inagotable de Kaysa, S.L."
 modelo: desconocido
 
@@ -26,8 +27,13 @@ estado_detalle: >-
   comunidades energéticas y autoconsumo industrial en Aragón. El suministro procede de la
   red de transporte en la posición de «Magallón 220 kV», asociado a instalaciones de generación
   renovable del grupo que cambian su régimen de acceso a autoconsumo con excedentes. La
-  fase 1 está prevista para el primer semestre de 2028.
-estado_fuentes: [src-1]
+  fase 1 estaba prevista para el primer semestre de 2028. En sus resultados de 13 de
+  noviembre de 2026, MERLIN añade a su cartera el proyecto «Zaragoza-MAGA», de 96 MW, y
+  dice que ha solicitado la declaración de interés autonómico. La prensa aragonesa sitúa
+  ese proyecto en el polígono Montecillo de Magallón, en terrenos comprados a Forestalia,
+  y conectado a la subestación de Magallón, cuyos derechos de acceso Forestalia habría
+  traspasado a MERLIN.
+estado_fuentes: [src-1, src-merlin-20261113, src-periodico-20261119, src-periodico-20261121]
 
 potencia:
   - tipo: conexion_red
@@ -51,7 +57,19 @@ potencia:
     nota: >-
       "se plantea una situación final de consumo eléctrico para los tres centros de datos
       con una escalabilidad hasta 275 MW IT para el \"DCM Data\"". Requiere sobredimensionar
-      la generación renovable asociada.
+      la generación renovable asociada. Es el diseño de Forestalia; MERLIN publica 96 MW
+      para su proyecto en noviembre de 2026.
+  - tipo: it
+    valor_mw: 96
+    ambito: campus
+    referencia: "Proyecto «Zaragoza-MAGA» de MERLIN, dentro de su Fase III de 386 MW IT"
+    estado_asociado: anunciado
+    fecha_dato: "2026-11-13"
+    fuentes: [src-merlin-20261113, src-periodico-20261119]
+    nota: >-
+      MERLIN publica "Zaragoza-MAGA de 96 MW" dentro de una fase que totaliza 386 MW IT. La
+      nota no nombra el municipio; la prensa lo sitúa en Magallón y lo describe como 96 MW de
+      capacidad informática.
 
 fases:
   - nombre: "Fase 1"
@@ -123,9 +141,20 @@ incertidumbres:
       energéticos asociados", de modo que no consta qué parte corresponde al centro de datos
       y qué parte a la generación renovable vinculada.
     fuentes: [src-3]
+  - campo: operador
+    descripcion: >-
+      En noviembre de 2026 MERLIN incorpora «Zaragoza-MAGA» (96 MW) y la prensa informa de que
+      Forestalia le ha transferido los derechos del nudo de Magallón y los terrenos del
+      polígono Montecillo. La nota de MERLIN no nombra Magallón ni a Forestalia, y no constan
+      en el BOA ni en Red Eléctrica la transmisión del permiso ni la nueva declaración de
+      interés autonómico. El propietario registrado sigue siendo la sociedad que figura en el
+      Acuerdo de 2025. Los 70 MW de esta ficha no están duplicados con los del campus de
+      Botorrita.
+    fuentes: [src-merlin-20261113, src-periodico-20261119, src-periodico-20261121]
   - campo: estado
     descripcion: >-
-      Es el único de los tres centros del proyecto "Búfalo" que sigue en manos de Forestalia.
+      Lectura de octubre de 2026, superada por la anterior: era el único de los tres centros
+      del proyecto "Búfalo" que seguía en manos de Forestalia.
       A finales de febrero de 2026 el grupo vendió a MERLIN Properties los derechos de acceso
       y conexión de los otros dos nudos —María 220 kV y Los Vientos 220 kV, 227 MW de los
       300 MW iniciales—, que MERLIN ha refundido en su campus «Zaragoza-WIND» de Botorrita;
@@ -141,7 +170,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-11-30
 
 fuentes:
   - id: src-1
@@ -199,3 +228,27 @@ fuentes:
     fecha_publicacion: "2026-03-19"
     fecha_consulta: "2026-08-31"
     cita: "Merlin asumirá 227 megavatios de acceso y conexión a la red eléctrica de los 300 con los que contaba inicialmente el proyecto. La compañía se queda con dos tercios del proyecto de Forestalia. Solo queda fuera el centro de Magallón"
+  - id: src-merlin-20261113
+    url: "https://www.merlinproperties.com/prensa/merlin-incrementa-beneficio-operativo-en-tercer-trimestre-hasta-e2745-millones/"
+    titulo: "MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones y eleva su previsión para 2026"
+    editor: "MERLIN Properties SOCIMI, S.A."
+    tipo: empresa
+    fecha_publicacion: "2026-11-13"
+    fecha_consulta: "2026-11-30"
+    cita: "La Fase III (386 MW IT) continúa avanzando [...] Se añade un nuevo proyecto en Aragón, Zaragoza-MAGA de 96 MW, que ha solicitado la Declaración de Interés General de Aragón (DIGA)"
+  - id: src-periodico-20261119
+    url: "https://www.elperiodicodearagon.com/aragon/2026/11/19/merlin-redobla-apuesta-aragon-segundo-136591195.html"
+    titulo: "Merlin redobla su apuesta por Aragón con un segundo centro de datos en Magallón (Zaragoza) de 800 millones de inversión"
+    editor: "El Periódico de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: "La mayor socimi del Ibex 35 ha elegido Magallón para levantar un nuevo campus tecnológico de 96 megavatios (MW) de capacidad informática (IT) [...] le ha transferido los derechos de acceso y conexión a la red eléctrica correspondientes al nudo de Magallón, según informaron este diario fuentes conocedoras de la operación."
+  - id: src-periodico-20261121
+    url: "https://www.elperiodicodearagon.com/aragon/2026/11/21/merlin-levantara-centro-datos-magallon-136677787.html"
+    titulo: "Merlin levantará su centro de datos de Magallón en terrenos adquiridos a Forestalia en el polígono Montecillo: «Será un antes y un después»"
+    editor: "El Periódico de Aragón"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: "La gran inmobiliaria Merlin Properties levantará en esta localidad zaragozana una infraestructura tecnológica con una inversión estimada de 800 millones de euros y una capacidad informática de 96 MW, en unos terrenos adquiridos a Forestalia en el polígono industrial Montecillo, a unos dos kilómetros del casco urbano."

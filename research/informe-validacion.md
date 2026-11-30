@@ -1,12 +1,12 @@
 # Parte de validación del dataset
 
-Generado el 2026-10-19 por `npm run validate`.
+Generado el 2026-11-30 por `npm run validate`.
 
-- Emplazamientos cargados: **216**
+- Emplazamientos cargados: **217**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
 - Normas registradas: **17**
-- Errores: **0** · Avisos: **334**
+- Errores: **0** · Avisos: **335**
 
 ## Incidencias por fichero
 
@@ -198,6 +198,10 @@ Generado el 2026-10-19 por `npm run validate`.
 - aviso: potencia[0] («Potencia disponible tras la ampliación») no distingue el tipo de MW
 - aviso: potencia[2] («Suministro actual declarado en la página técnica del operador») no distingue el tipo de MW
 - aviso: potencia[2]: la cifra 0.15 no aparece en la cita de ninguna de sus fuentes
+
+### `copiapo-san-mateo-de-gallego-cdc.yaml`
+
+- aviso: potencia[1] («Potencia máxima prevista en diez años, en siete edificios y cuatro fases») no distingue el tipo de MW
 
 ### `cpd4-arakaldo-ugarriza.yaml`
 
