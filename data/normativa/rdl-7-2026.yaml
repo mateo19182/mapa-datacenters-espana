@@ -9,7 +9,9 @@ estado_detalle: >-
   proyecto de ley por urgencia, expediente 121/000091. La disolución de las Cortes rige desde el 6
   de octubre y el artículo 207 del Reglamento del Congreso dispone la caducidad de los asuntos
   pendientes, salvo competencias de la Diputación Permanente. De ambas normas se deduce la
-  caducidad del proyecto de ley derivado; el decreto-ley convalidado sigue vigente.
+  caducidad del proyecto de ley derivado; el decreto-ley convalidado sigue vigente. El RDL 41/2026,
+  vigente desde el 22 de noviembre, modifica su disposición adicional primera y añade una primera bis
+  de soberanía digital. El real decreto de centros de datos que ordenaba se publicó como RD 1032/2026.
 boletin: BOE
 referencia: "BOE-A-2026-6544"
 url_oficial: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-6544"
@@ -47,8 +49,8 @@ obligaciones:
       adicionalidad, correlación horaria, eficiencia energética y sostenibilidad
       en el uso del agua.
     umbral: null
-    plazo: "Sin plazo fijado en la norma"
-    fuentes: [src-prd-cpd]
+    plazo: "Sin plazo fijado en la norma; ejercido con el Real Decreto 1032/2026, publicado el 21 de noviembre de 2026"
+    fuentes: [src-prd-cpd, src-boe-rd1032]
   - quien: "Operador del sistema y gestores de red"
     que: >-
       Reforzar la transparencia sobre los permisos concedidos, para que las
@@ -97,10 +99,16 @@ hitos:
       Inversión del artículo 29
     fuentes:
       - src-rd731
-  - fecha: "2026-11-22"
-    hito: Entra en vigor el RD 1032/2026, que desarrolla su disposición adicional primera
+  - fecha: 2026-11-21
+    hito: Se publica el Real Decreto 1032/2026, que desarrolla su disposición adicional primera
     fuentes:
-      - src-rd1032
+      - src-boe-rd1032
+  - fecha: 2026-11-22
+    hito: Entra en vigor el RDL 41/2026, que añade a la disposición adicional primera una compensación
+      por desviaciones de adicionalidad y correlación horaria, y una disposición adicional primera bis
+      con el régimen de soberanía digital
+    fuentes:
+      - src-boe-rdl41
 actores:
   - nombre: "Ministerio para la Transición Ecológica y el Reto Demográfico"
     rol: promotor
@@ -142,7 +150,7 @@ afecta:
       Red Eléctrica marca su capacidad y su posición como no otorgables por estar
       reservadas por la disposición transitoria tercera de este real decreto-ley.
     fuentes: [src-ree-csv]
-relacionadas: [ rd-1032-2026, prd-centros-datos-sostenibles, rdl-18-2026, rd-1183-2020, circular-1-2024-cnmc, rd-731-2026 ]
+relacionadas: [ rd-1032-2026, prd-centros-datos-sostenibles, rdl-18-2026, rd-1183-2020, circular-1-2024-cnmc, rd-731-2026, rdl-41-2026 ]
 incertidumbres:
   - campo: estado
     descripcion: >-
@@ -154,7 +162,7 @@ incertidumbres:
       - src-proyecto-ley-91
       - src-disolucion-2026
       - src-reglamento-congreso
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 fuentes:
   - id: src-boe-rdl7
     url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-6544"
@@ -287,12 +295,19 @@ fuentes:
     tipo: oficial
     fecha_publicacion: 2026-09-17
     fecha_consulta: 2026-10-17
-  - id: src-rd1032
-    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a1"
-    titulo: "Real Decreto 1032/2026, artículo 1, objeto"
-    editor: "BOE"
+  - id: src-boe-rd1032
+    url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439
+    titulo: Real Decreto 1032/2026, preámbulo y disposición final séptima
+    editor: BOE
     tipo: oficial
-    fecha_publicacion: "2026-11-21"
-    fecha_consulta: "2026-11-30"
-    cita: >-
-      conforme a lo establecido en la disposición adicional primera del Real Decreto-ley 7/2026, de 20 de marzo
+    fecha_publicacion: 2026-11-21
+    fecha_consulta: 2026-11-30
+    cita: en cumplimiento de la citada disposición adicional del Real Decreto-ley 7/2026, de 20 de marzo
+  - id: src-boe-rdl41
+    url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24438
+    titulo: Real Decreto-ley 41/2026, disposiciones finales cuarta y quinta
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: 2026-11-21
+    fecha_consulta: 2026-11-30
+    cita: Se añade una disposición adicional primera bis

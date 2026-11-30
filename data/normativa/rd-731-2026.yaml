@@ -6,9 +6,10 @@ rango: real_decreto
 estado: en_vigor
 estado_detalle: >-
   Publicado el 17 de septiembre de 2026 y vigente desde el día 18. Desarrolla el artículo 29
-  del RDL 7/2026. La apertura de solicitudes requiere medios electrónicos habilitados,
-  baremo y metodología publicados y una orden que determine la fecha de inicio. La revisión
-  a 17 de octubre no ha localizado esa apertura; la vigencia del decreto no la acredita.
+  del RDL 7/2026. La metodología y el baremo ya están publicados en la web del Comité, pero
+  a 30 de noviembre no se pueden presentar solicitudes: La Moncloa prevé abrir el procedimiento
+  en 2027 en la sede electrónica del Ministerio de la Presidencia. No se ha localizado la orden
+  que fije la fecha de apertura.
 boletin: BOE
 referencia: "BOE-A-2026-19327"
 url_oficial: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19327"
@@ -28,8 +29,8 @@ obligaciones:
   - quien: "Comisión Delegada del Gobierno para Asuntos Económicos"
     que: "Aprobar el baremo y la metodología de evaluación de proyectos."
     umbral: null
-    plazo: "Un mes desde la publicación del real decreto, según su disposición adicional cuarta"
-    fuentes: [src-boe]
+    plazo: "Un mes desde la publicación del real decreto, según su disposición adicional cuarta. La metodología y el baremo aprobados están publicados en la web del Comité"
+    fuentes: [src-boe, src-cien-baremo]
   - quien: "Comité de Inversiones Estratégicas"
     que: "Constituirse conforme al régimen de la disposición adicional tercera."
     umbral: null
@@ -41,8 +42,8 @@ obligaciones:
       publicidad a los medios electrónicos habilitados. Las solicitudes también requieren
       que se hayan publicado el baremo y la metodología.
     umbral: null
-    plazo: "Orden en el plazo máximo de un mes desde la entrada en vigor; apertura en la fecha que esta determine"
-    fuentes: [src-boe]
+    plazo: "Orden en el plazo máximo de un mes desde la entrada en vigor; apertura en la fecha que esta determine. La Moncloa prevé abrir solicitudes en 2027"
+    fuentes: [src-boe, src-cien]
   - quien: "Promotor que solicite la declaración estratégica"
     que: >-
       Acreditar los criterios y la documentación exigidos para las declaraciones previa y
@@ -64,6 +65,12 @@ hitos:
   - fecha: "2026-09-18"
     hito: "Entrada en vigor; la apertura de solicitudes conserva sus requisitos específicos"
     fuentes: [src-boe]
+  - fecha: "2026-10-14"
+    hito: "Constitución del Pleno del Comité de Inversiones Estratégicas, según AseBio"
+    fuentes: [src-asebio]
+  - fecha: "2026-10-26"
+    hito: "La Comisión Delegada para Asuntos Económicos aprueba la metodología y el baremo, según AseBio; el documento está publicado en la web del Comité"
+    fuentes: [src-asebio, src-cien-baremo]
 actores:
   - nombre: "Comité de Inversiones Estratégicas"
     rol: competente
@@ -86,11 +93,12 @@ relacionadas: [rdl-7-2026, rd-1032-2026, rd-1183-2020]
 incertidumbres:
   - campo: apertura_solicitudes
     descripcion: >-
-      No se han localizado la orden de apertura ni el baremo publicado en las búsquedas de
-      BOE revisadas. Los plazos de un mes son mandatos a la Administración, no una fecha de
-      apertura automática ni prueba de que un proyecto haya sido declarado estratégico.
-    fuentes: [src-boe, src-boe-sumario-20261017]
-ultima_verificacion: "2026-10-17"
+      La web del Comité publica la metodología y el baremo y anuncia la apertura de solicitudes
+      para 2027, sin fecha. No se ha localizado la orden de apertura en el BOE. Las fechas de
+      constitución del Pleno y de aprobación del baremo proceden de AseBio, no de una fuente oficial.
+      Ningún proyecto puede haber sido declarado estratégico antes de esa apertura.
+    fuentes: [src-boe, src-boe-sumario-20261017, src-cien, src-cien-baremo, src-asebio]
+ultima_verificacion: "2026-11-30"
 fuentes:
   - id: src-boe
     url: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-19327"
@@ -115,3 +123,29 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2026-10-17"
     fecha_consulta: "2026-10-17"
+  - id: src-cien
+    url: "https://www.lamoncloa.gob.es/cien/paginas/registro-formulario.aspx"
+    titulo: "Comité de Inversiones Estratégicas, solicitud y funcionamiento"
+    editor: "La Moncloa"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-11-30"
+    cita: "La presentación de proyectos estará disponible en la sede electrónica del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes en 2027."
+  - id: src-cien-baremo
+    url: "https://www.lamoncloa.gob.es/cien/Documents/CIEn-Metodologia_y_baremo.pdf"
+    titulo: "Comité de Inversiones Estratégicas, metodología y baremo"
+    editor: "La Moncloa"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-11-30"
+    cita: "Indicador. Volumen de inversión total I ≥ 150 M€"
+  - id: src-asebio
+    url: "https://www.asebio.com/actualidad/noticias/comite-inversiones-estrategicas-avanza-hacia-puesta-marcha-abre-oportunidad-biotecnologia-espanola"
+    titulo: "El Comité de Inversiones Estratégicas avanza hacia su puesta en marcha"
+    editor: "AseBio"
+    tipo: asociacion
+    fecha_publicacion: "2026-11-06"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El 14 de octubre se constituyó formalmente el Pleno del CIEn, mientras que el 26 de octubre la
+      Comisión Delegada del Gobierno para Asuntos Económicos aprobó la metodología y el baremo
