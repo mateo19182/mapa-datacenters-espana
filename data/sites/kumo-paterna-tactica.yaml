@@ -21,12 +21,14 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Centro de Kumo Networks, filial de El Corte Inglés, inaugurado en junio de 2026 según
-  el operador. La prensa publica 1.000 m² de salas IT, 2,4 MW totales y 1 MW para servidores.
-  Uptime Institute registra certificaciones Tier IV de diseño y de instalaciones para el
-  centro de Valencia. La carta de diseño de la fase I limita su alcance a 954 kW IT;
+  Centro de Kumo Networks, filial de El Corte Inglés. Empezó a operar el 1 de junio de 2026
+  y se inauguró oficialmente el 17/11/2026 con la consellera de Industria, Marián Cano. En el
+  acto, la compañía situó la ocupación en el 30 % y la plantilla en 35 personas. El operador
+  publica más de 1.000 m² de salas IT en tres áreas; la prensa, 2,4 MW totales y 1 MW para
+  servidores. Uptime Institute registra certificaciones Tier IV de diseño y de instalaciones
+  para el centro de Valencia. La carta de diseño de la fase I limita su alcance a 954 kW IT;
   esa cifra no se toma como comprobación de la capacidad actualmente construida.
-estado_fuentes: [src-1, src-4, src-centros-actual, src-diseno-valencia, src-uptime-valencia]
+estado_fuentes: [src-1, src-4, src-centros-actual, src-diseno-valencia, src-uptime-valencia, src-eci-20261117, src-gva-20261117, src-vplaza-20261118]
 fecha_puesta_en_servicio: "2026-06"
 
 potencia:
@@ -63,11 +65,19 @@ fases:
     fuentes: [src-1, src-2]
 
 superficie_construida_m2: null
-inversion_anunciada_eur: 50000000
+inversion_anunciada_eur: 52000000
 refrigeracion: >-
   Sistema de refrigeración alojado en el sótano del edificio: refrigeración por CO2 como
   refrigerante natural —sin gases fluorados— apoyada en 71 pozos de geotermia, con dos
   depósitos de CO2 de 9.000 litros cada uno y diez bombas (dos por circuito).
+
+empleo:
+  - tipo: directo
+    valor: 35
+    referencia: "Plantilla del centro de Paterna en la inauguración"
+    fecha_dato: "2026-11-17"
+    fuentes: [src-vplaza-20261118, src-elespanol-20261117]
+    nota: "Cifra declarada por la empresa en fase de arranque, con un 30 % de ocupación."
 
 agua:
   circuito: cerrado
@@ -84,12 +94,12 @@ agua:
 incertidumbres:
   - campo: inversion_anunciada_eur
     descripcion: >-
-      Economía Digital atribuye la cifra a «algunas estimaciones» («alrededor de 50 millones
-      de euros»); Murcia Plaza (2024) hablaba de «una inversión de más de 50 millones»; Cinco
-      Días (12/06/2026) la sitúa «por encima de los 52 millones de euros, según ha detallado
-      la propia Kumo durante distintas fases de la construcción». Se conserva la cifra
-      registrada y se anota la discrepancia en lugar de sustituirla.
-    fuentes: [src-1, src-2, src-4]
+      Economía Digital atribuía a «algunas estimaciones» unos 50 millones y Murcia Plaza (2024)
+      hablaba de «más de 50 millones». Cinco Días (12/06/2026) la situaba «por encima de los 52
+      millones» y la nota de la Generalitat en la inauguración dice que «supera els 52 milions»,
+      «inicialment plantejada entorn dels 50 milions». Se registra 52 millones como cifra mínima
+      declarada; Valencia Plaza indica que la consejera delegada no quiso confirmar la cifra.
+    fuentes: [src-1, src-2, src-4, src-gva-20261117, src-vplaza-20261118]
   - campo: estado
     descripcion: >-
       El registro de Uptime confirma Tier IV de diseño y de instalaciones para CAMPUS DATA
@@ -121,7 +131,7 @@ incertidumbres:
     fuentes: [src-certificaciones, src-diseno-valencia, src-mapa-valencia]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-agua-circuito
@@ -222,3 +232,35 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-10-17"
     cita: "Kumo Networks | Valencia | Data Center Tier IV [...] C. del Corretger, 33, 46988 Paterna, Valencia"
+  - id: src-eci-20261117
+    url: https://www.elcorteingles.es/informacioncorporativa/en/communication/press-releases/kumo-inaugurates-its-second-high-security-data-centre-in-valencia/
+    titulo: Kumo inaugurates its second high-security data centre in Valencia
+    editor: El Corte Inglés
+    tipo: empresa
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: "Kumo Networks, a subsidiary of El Corte Inglés Group, has inaugurated its new Data Centre in Valencia [...] Located in the Táctica business park in Paterna, it boasts over 1,000 m2 of IT rooms"
+  - id: src-gva-20261117
+    url: https://comunica.gva.es/va/detalle?id=417557506&site=373432074
+    titulo: Marián Cano assistix a l’obertura del nou centre de dades de Kumo Networks a Paterna
+    editor: Generalitat Valenciana
+    tipo: oficial
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: "La inversió de Kumo Networks en esta instal·lació supera els 52 milions d’euros (inicialment plantejada entorn dels 50 milions d’euros)."
+  - id: src-vplaza-20261118
+    url: https://valenciaplaza.com/valenciaplaza/empresas1/el-corte-ingles-abre-en-paterna-su-segundo-centro-de-datos-en-espana-con-mas-de-35-trabajadores
+    titulo: El Corte Inglés abre en Paterna su segundo centro de datos en España con más de 35 trabajadores
+    editor: Valencia Plaza
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-18"
+    fecha_consulta: "2026-11-30"
+    cita: "Su CEO, Laura Galián, explicaba que las instalaciones comenzaron su actividad el pasado 1 de junio [...] por lo que actualmente tiene una ocupación del 30%. [...] aunque su CEO no quiso confirmar la cifra."
+  - id: src-elespanol-20261117
+    url: https://www.elespanol.com/valencia/economia/20261117/corte-ingles-inaugura-valencia-centro-datos-maxima-seguridad-mw-potencia-inversion/1003744461533_0.html
+    titulo: Kumo Networks inaugura en Valencia su segundo centro de datos de máxima seguridad con 2,4 MW de potencia
+    editor: El Español
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-17"
+    fecha_consulta: "2026-11-30"
+    cita: "el centro actualmente ya opera al 30% de su capacidad. En este sentido, se encuentra todavía en \"fase de arranque\" y cuenta con 35 trabajadores en plantilla."

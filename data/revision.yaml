@@ -785,11 +785,13 @@ hallazgos:
     estado: awaiting_primary
     prioridad: baja
     detectado: 2026-10-15
-    revisado: 2026-10-17
-    revisar_antes: 2026-11-14
+    revisado: 2026-11-30
+    revisar_antes: 2026-12-30
     motivo: Occentus ofrece GPU como opción y documenta presencia en NIXVAL Paterna. La oferta no publica modelo,
-      inventario ni entrega.
-    siguiente_paso: Buscar prueba de hardware efectivamente instalado y vinculado al centro; evitar un duplicado del anfitrión.
+      inventario ni entrega. El 27 de noviembre de 2026 Occentus anunció su compra por NxN Data Centers y su
+      cambio de nombre a NxN Datacenter Services Iberia; la nota no ubica GPU ni cambia el anfitrión.
+    siguiente_paso: Buscar prueba de hardware efectivamente instalado y vinculado al centro; comprobar si la
+      integración en NxN traslada servicios de NIXVAL a Nx01. Evitar un duplicado del anfitrión.
     enlaces:
       - href: /proyecto/nixval-paterna-fuente-del-jarro
         texto: NIXVAL Paterna
@@ -799,6 +801,9 @@ hallazgos:
         primaria: true
       - url: https://www.occentus.net/inscripcion-evento/
         titulo: Occentus, evento en CPD NIXVAL
+        primaria: true
+      - url: https://www.occentus.net/blog/2026/11/27/occentus-network-integra-en-nxn-data-centers/
+        titulo: Occentus Network se incorpora a NxN Data Centers
         primaria: true
   - id: towinia-zamora-gpu-traslado
     titulo: Confirmar apertura y traslado de GPU a TOWINIA Zamora
@@ -1847,6 +1852,9 @@ hallazgos:
   - id: rd1064-conexion-20261130
     titulo: Requisitos técnicos de conexión para centros de datos desde 2027
     tipo: normativa
+  - id: kumo-paterna-inauguracion-20261130
+    titulo: Kumo inaugura oficialmente su centro de Paterna
+    tipo: proyecto
     estado: published
     prioridad: media
     detectado: 2026-11-30
@@ -1864,6 +1872,25 @@ hallazgos:
   - id: cada-proyecto-informe-20261130
     titulo: Proyecto de informe del Parlamento sobre CADA
     tipo: normativa
+    motivo: El Corte Inglés y la Generalitat documentan la inauguración del 17 de noviembre. La Generalitat
+      sitúa la inversión por encima de 52 millones; la empresa declara un 30 % de ocupación y 35 personas.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/kumo-paterna-tactica
+        texto: Kumo Networks — Paterna (Parque Empresarial Táctica)
+    fuentes:
+      - url: https://www.elcorteingles.es/informacioncorporativa/en/communication/press-releases/kumo-inaugurates-its-second-high-security-data-centre-in-valencia/
+        titulo: Kumo inaugurates its second high-security data centre in Valencia
+        primaria: true
+      - url: https://comunica.gva.es/va/detalle?id=417557506&site=373432074
+        titulo: Marián Cano assistix a l’obertura del nou centre de dades de Kumo Networks a Paterna
+        primaria: true
+      - url: https://valenciaplaza.com/valenciaplaza/empresas1/el-corte-ingles-abre-en-paterna-su-segundo-centro-de-datos-en-espana-con-mas-de-35-trabajadores
+        titulo: El Corte Inglés abre en Paterna su segundo centro de datos en España con más de 35 trabajadores
+        primaria: false
+  - id: valfortec-vall-dalba-20261130
+    titulo: Valfortec anuncia un centro de datos en Vall d'Alba
+    tipo: proyecto
     estado: published
     prioridad: media
     detectado: 2026-11-30
@@ -1881,6 +1908,22 @@ hallazgos:
   - id: rd731-solicitudes-2027-20261130
     titulo: Las solicitudes de inversión estratégica se abrirán en 2027
     tipo: normativa
+    motivo: La nota de Valfortec del 19 de noviembre anuncia un centro de edge computing e IA con SGS y 100
+      millones de inversión prevista. No publica potencia, parcela, calendario ni trámite.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/valfortec-vall-dalba
+        texto: Centro de datos de Valfortec y SGS — Vall d'Alba
+    fuentes:
+      - url: https://www.valfortec.com/valfortec-y-sgs-se-alian-para-crear-el-primer-data-center-de-castellon/
+        titulo: Valfortec y SGS se alían para crear el primer Data Center de Castellón
+        primaria: true
+      - url: https://www.eleconomista.es/energia/noticias/14029153/11/26/valfortec-se-une-a-la-multinacional-sgs-para-su-segundo-data-center-con-100-millones-de-inversion.html
+        titulo: Valfortec se une a la multinacional SGS para su segundo data center con 100 millones de inversión
+        primaria: false
+  - id: barracuda-concesion-sagunto-20261130
+    titulo: El puerto otorga la concesión del cable Barracuda en Sagunto
+    tipo: proyecto
     estado: published
     prioridad: media
     detectado: 2026-11-30
@@ -1897,4 +1940,14 @@ hallazgos:
         primaria: true
       - url: https://www.lamoncloa.gob.es/cien/Documents/CIEn-Metodologia_y_baremo.pdf
         titulo: Comité de Inversiones Estratégicas, metodología y baremo
+    motivo: El BOE del 12 de noviembre publica la concesión de 30 años acordada el 5 de octubre para el cable y
+      su enlace terrestre. No autoriza el edificio del centro de datos, cuya parcela y licencias no constan.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/vdpc-sagunto-barracuda
+        texto: Estación de aterraje Barracuda y data center — Sagunto
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-36976
+        titulo: Anuncio de la Autoridad Portuaria de Valencia de otorgamiento de concesión administrativa a Valencia
+          Digital Port Connect S.L. en el puerto de Sagunto
         primaria: true
