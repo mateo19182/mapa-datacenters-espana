@@ -1,0 +1,613 @@
+id: rd-1032-2026
+titulo: "Real Decreto 1032/2026, de sostenibilidad, resiliencia y soberanía digital de los centros de datos"
+titulo_oficial: >-
+  Real Decreto 1032/2026, de 20 de noviembre, por el que se regulan los requisitos de sostenibilidad
+  energética, medioambiental y de resiliencia y soberanía digital aplicables a los centros de datos
+ambito: estatal
+rango: real_decreto
+estado: en_vigor
+estado_detalle: >-
+  Aprobado por el Consejo de Ministros el 20 de noviembre de 2026, publicado en el BOE del 21 y vigente
+  desde el 22. Desarrolla la disposición adicional primera del RDL 7/2026 y sustituye al proyecto
+  sometido a audiencia en agosto, con umbrales y valores distintos. La metodología de PUE por zona
+  climática, las órdenes de modelos y procedimientos y el etiquetado europeo siguen pendientes; mientras
+  tanto rigen los valores transitorios.
+boletin: BOE
+referencia: "BOE-A-2026-24439"
+url_oficial: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439"
+fecha_aprobacion: "2026-11-20"
+fecha_publicacion: "2026-11-21"
+fecha_entrada_vigor: "2026-11-22"
+materias: [acceso_a_red, energia, renovables, eficiencia, agua, soberania_digital, transparencia]
+resumen: >-
+  Condiciona los permisos de acceso y conexión de los centros de datos de 10 MW o más de potencia de
+  acceso a requisitos de eficiencia energética e hídrica, adicionalidad renovable y correlación horaria
+  del 80 %, con compensaciones mensuales por desviación. Los requisitos de soberanía digital se aplican
+  sin umbral de potencia a quien aloje sistemas públicos de categoría ALTA. Los centros desde 500 kW de
+  potencia TI deben comunicar sus indicadores para su publicación.
+por_que_importa: >-
+  Alcanza a solicitudes pendientes, a solicitudes suspendidas por concurso y a permisos otorgados sin
+  conexión, con plazos de tres y seis meses desde el 22 de noviembre de 2026 para acreditar requisitos
+  o renunciar sin perder garantías. Un proyecto del registro con permiso de acceso pero sin acoplamiento
+  y contrato ATR puede perder el permiso si no acredita a tiempo; el estado de obra de la ficha no basta
+  para saberlo.
+obligaciones:
+  - quien: "Gestores de las redes de transporte y distribución"
+    que: >-
+      Otorgar los permisos de acceso y conexión pendientes o solicitados después de la entrada en vigor
+      solo si, además de lo previsto en el capítulo III del RD 1183/2020, se han presentado la
+      declaración responsable de soberanía digital, la manifestación de compromiso o etiqueta europea de
+      eficiencia y la manifestación de compromiso de adicionalidad y correlación horaria. Comprueban su
+      presentación y las incorporan al expediente (artículo 4).
+    umbral: "Centros incluidos en el artículo 2"
+    plazo: "En el otorgamiento de cada permiso"
+    fuentes: [src-art4]
+  - quien: "Titular de un centro de datos que aloje sistemas de información de categoría ALTA del Esquema Nacional de Seguridad"
+    que: >-
+      Mantener en la UE o el EEE los datos de contenido, los derivados del servicio y sus réplicas y
+      copias, salvo metadatos y telemetría técnica; disponer en la UE o el EEE de los medios para prestar
+      el servicio; limitar las operaciones desde terceros países a las técnicamente imprescindibles, con
+      registro conservado cinco años; y adoptar medidas frente a requerimientos de autoridades de
+      terceros países contrarios al Derecho aplicable. Presentar declaración responsable ante el gestor
+      de red y el Ministerio para la Transformación Digital con la solicitud de acceso, y otra ante ese
+      Ministerio antes de alojar por primera vez un sistema ALTA (artículo 5).
+    umbral: "Con independencia de la potencia de acceso; excluidos los sistemas con información clasificada"
+    plazo: >-
+      Declaración con la solicitud de acceso; condiciones exigibles desde que se comunica al titular que
+      aloja un sistema ALTA. Subsanación en plazo no inferior a tres meses, salvo exposición de los datos
+    fuentes: [src-art5, src-preambulo-umbrales]
+  - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
+    que: >-
+      Acreditar clase A de eficiencia hídrica de la etiqueta europea y la máxima categoría de eficiencia
+      energética según la metodología por zona climática de la disposición adicional cuarta. Hasta la
+      aplicación del etiquetado y de esa metodología, PUE igual o inferior a 1,25 y WUE igual o inferior
+      a 0,1, calculados según el anexo III del Reglamento Delegado (UE) 2024/1364. Se acredita con
+      manifestación de compromiso junto con la solicitud y después con declaración anual. Si el control
+      detecta incumplimiento, se exige un plan de medidas correctoras (artículo 6 y disposición
+      transitoria sexta).
+    umbral: "≥ 10 MW de potencia de acceso"
+    plazo: >-
+      PUE exigible a los dos años de la entrada en funcionamiento y WUE al año; verificación desde el
+      primer año natural completo siguiente; declaración o etiqueta antes del 15 de octubre de cada año
+    fuentes: [src-art6, src-dt6]
+  - quien: "Centros de datos que formalicen el contrato ATR antes del 1 de enero de 2029"
+    que: >-
+      Cumplir un PUE igual o inferior a 1,25 en sustitución de los valores del artículo 6.1 y de la
+      disposición transitoria sexta. Desde el 1 de enero de 2032, se aplica el artículo 6.1 con la
+      metodología por zona climática (disposición transitoria octava).
+    umbral: "≥ 10 MW de potencia de acceso"
+    plazo: "Hasta el 31 de diciembre de 2031"
+    fuentes: [src-dt8]
+  - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
+    que: >-
+      Cubrir el 80 % del consumo total con autoconsumo o con contratos de compra de electricidad
+      renovable a plazo con instalaciones renovables y de almacenamiento ubicadas en España, cuya acta de
+      puesta en servicio no sea anterior en más de treinta y seis meses a la entrada en funcionamiento
+      del centro, que se produce al celebrar el contrato ATR. Pueden computar la fotovoltaica sin contrato
+      a plazo suscrito a la entrada en vigor, cualquiera que sea su fecha, ciertas repotenciaciones y las
+      instalaciones b.6, b.7 y b.8 al terminar su vida útil regulatoria. El consumo queda limitado al que
+      se acredite como adicional (artículo 7).
+    umbral: "≥ 10 MW de potencia de acceso"
+    plazo: >-
+      Manifestación de compromiso con la solicitud; hasta el 31 de diciembre de 2028, seis meses desde
+      el contrato de acceso para cumplir (disposición transitoria séptima)
+    fuentes: [src-art7, src-dt7]
+  - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
+    que: >-
+      Garantizar que al menos el 80 % de la energía consumida en cada hora está respaldada por
+      electricidad renovable generada en esa misma hora, mediante autoconsumo, contratos a plazo o
+      almacenamiento. El operador del sistema calcula la desviación cada mes (artículo 8).
+    umbral: "≥ 10 MW de potencia de acceso"
+    plazo: "Manifestación de compromiso con la solicitud; cálculo mensual"
+    fuentes: [src-art8]
+  - quien: "Centros de datos que opten por el Sistema de Reducción Automática de Potencia (SRAP)"
+    que: >-
+      Como vía alternativa a la correlación del 80 %, habilitarse en el SRAP, poder reducir a cero el
+      consumo y ser los primeros en atender la señal. A cambio, la correlación exigida es del 60 % en las
+      horas del periodo P1 hasta el 31 de diciembre de 2028 y, después, del 70 % en P1 y del 60 % en
+      P2. Si causan baja o incumplen, el operador del sistema puede desconectarlos el tiempo
+      estrictamente necesario. Al acabar el periodo se aplica el artículo 8 (disposición transitoria
+      primera).
+    umbral: "≥ 10 MW de potencia de acceso; centros que entren en funcionamiento antes del 31 de diciembre de 2030"
+    plazo: "Cinco años desde la entrada en vigor; manifestación de compromiso con la solicitud"
+    fuentes: [src-dt1]
+  - quien: "Gestor de red con el que se haya suscrito el contrato ATR"
+    que: >-
+      Facturar cada mes, de forma provisional, una compensación por desviación. Adicionalidad: 25 €/MWh
+      consumido si la generación adicional es inferior al 20 % del consumo anual; 19 €/MWh del 20 % al
+      40 %; 12 €/MWh del 40 % al 60 %; 6 €/MWh del 60 % al 80 %. Correlación horaria, según la desviación
+      media del mes: 2, 5, 8, 11 y 16 €/MWh en los tramos de menos del 5 %, 5-10 %, 10-20 %, 20-50 % y
+      50 % o más. La Secretaría de Estado de Energía aprueba las definitivas y los ingresos van a los
+      mecanismos de capacidad (artículo 9).
+    umbral: "Centros sujetos a los artículos 7 y 8"
+    plazo: "Mensual; compensaciones definitivas del año anterior antes del 31 de marzo"
+    fuentes: [src-art9]
+  - quien: "Entidad operadora o titular que use contratos de compra de electricidad renovable a plazo"
+    que: >-
+      Usar contratos de duración mínima de seis años, elevados a escritura pública, que identifiquen el
+      centro y las instalaciones asociadas. No valen contratos financieros de la matriz sin esa relación
+      ni coberturas de mercados organizados acreditadas solo con garantías de origen. El productor redime
+      las garantías de origen ante la CNMC con el CUPS del centro (artículo 11).
+    umbral: null
+    plazo: "Documentación con la solicitud; redención al menos anual"
+    fuentes: [src-art11]
+  - quien: "Solicitantes de acceso de centros de datos; órgano superior competente en política energética"
+    que: >-
+      Dar por cumplidas adicionalidad y correlación horaria si la cuota de generación renovable nacional
+      supera el 90 % en el año n−2. El permiso queda limitado a un máximo de horas anuales de consumo de
+      la red: horas del año por esa cuota. Superado el 90 %, se mantiene cinco años naturales. Sin la
+      resolución anual en el BOE, la cuota se entiende inferior al 90 % (disposición adicional sexta).
+    umbral: "≥ 10 MW de potencia de acceso"
+    plazo: "Resolución de cuota y horas al menos dos meses antes del año n"
+    fuentes: [src-da6]
+  - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
+    que: >-
+      Remitir a MITECO la información de los anexos I y II del Reglamento Delegado (UE) 2024/1364, que
+      se publica en su portal web, salvo secretos empresariales justificados (artículo 13).
+    umbral: "≥ 500 kW de potencia de tecnología de la información, con independencia de la potencia de acceso"
+    plazo: "Anual, antes del 15 de mayo"
+    fuentes: [src-art13, src-preambulo-umbrales]
+  - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
+    que: >-
+      Comunicar a MITECO si tiene en cuenta las mejores prácticas del código de conducta europeo sobre
+      eficiencia energética de los centros de datos y cómo; si no las aplica, justificarlo (artículo
+      13.5).
+    umbral: "≥ 1 MW de potencia de tecnología de la información"
+    plazo: "Anual, antes del 15 de mayo"
+    fuentes: [src-art13]
+  - quien: "Solicitudes de acceso de centros de datos no resueltas favorablemente a la entrada en vigor"
+    que: >-
+      Acreditar los requisitos del real decreto. Si no, previo requerimiento de subsanación y audiencia,
+      se deniegan (disposición transitoria tercera).
+    umbral: "Centros incluidos en el artículo 2"
+    plazo: "Tres meses desde la entrada en vigor"
+    fuentes: [src-dt3]
+  - quien: "Solicitudes de centros de datos suspendidas por la activación de un concurso de capacidad de demanda"
+    que: >-
+      Acreditar los requisitos o la solicitud se deniega. El operador del sistema decide después si
+      otorga acceso a las solicitudes restantes o libera el nudo y desactiva el concurso. Para activar un
+      concurso se inadmiten las solicitudes que no acrediten el artículo 4 al solicitar o en diez días tras
+      requerimiento. Toda solicitud de demanda suspendida por concurso que cambie el tipo de consumo
+      declarado pierde el derecho a participar (disposiciones transitoria cuarta y adicionales primera y
+      tercera).
+    umbral: "Centros incluidos en el artículo 2; la regla del tipo de consumo alcanza a toda demanda"
+    plazo: "Tres meses desde la entrada en vigor"
+    fuentes: [src-dt4, src-da1, src-da3]
+  - quien: "Proyectos con permisos de acceso y conexión otorgados y no conectados a la entrada en vigor"
+    que: >-
+      Acreditar todos los requisitos salvo los de soberanía digital. Si no, caducan los permisos y se
+      ejecutan las garantías. Se considera conectado el centro acoplado a la red con contrato ATR
+      suscrito. Si va a alojar sistemas ALTA, dispone de doce meses para adaptarse al artículo 5, sin
+      riesgo de caducidad por ese motivo (disposición transitoria quinta).
+    umbral: "Centros incluidos en el artículo 2"
+    plazo: "Seis meses desde la entrada en vigor; doce para el artículo 5"
+    fuentes: [src-dt5]
+  - quien: "Promotores, operadores o titulares con solicitudes no resueltas o permisos sin conexión"
+    que: >-
+      Pueden renunciar a la solicitud o al permiso sin ejecución de las garantías del artículo 23 bis del
+      RD 1183/2020 ni de la disposición transitoria tercera del RDL 8/2023 (disposición adicional
+      segunda).
+    umbral: null
+    plazo: "Seis meses desde la entrada en vigor"
+    fuentes: [src-da2]
+  - quien: "Centros de proyectos europeos de soberanía digital convocados antes de la entrada en vigor"
+    que: >-
+      Régimen voluntario para factorías y gigafactorías de IA, supercomputadores y similares con
+      infraestructura activa bajo control europeo, sujeto a informes vinculantes del operador del sistema
+      y del Ministerio para la Transformación Digital. PUE y WUE máximos de 1,35 y 0,4 si estaban en
+      funcionamiento o con permisos a la entrada en vigor; 1,25 y 0,2 si entran en funcionamiento hasta
+      2029; 1,15 y 0,1 desde 2030. Adicionalidad de sesenta meses y correlación igual a la cuota renovable
+      nacional del año anterior. Si piden el informe ministerial en el mes siguiente a la entrada en vigor
+      o a su candidatura, se suspenden los plazos transitorios hasta los dos informes. El artículo 5 se
+      sigue aplicando (disposición transitoria segunda).
+    umbral: "Condiciones acumulativas del apartado 1 de la disposición"
+    plazo: "Informes del operador del sistema en dos meses y del Ministerio en tres"
+    fuentes: [src-dt2]
+  - quien: "MITECO, Ministerio para la Transformación Digital, gestores de red, operador del sistema y CNMC"
+    que: >-
+      Publicar informes de seguimiento del cumplimiento, comunicados a las comunidades autónomas. La CNMC
+      evalúa cada dos años la aplicación y la eficacia de los requisitos y puede proponer su revisión
+      (disposición adicional quinta).
+    umbral: null
+    plazo: "Primer informe en seis meses desde la entrada en vigor, luego semestral; evaluación bienal"
+    fuentes: [src-da5]
+hitos:
+  - fecha: "2026-08-25"
+    hito: "El Consejo de Ministros autoriza la tramitación urgente, según el preámbulo"
+    fuentes: [src-boe]
+  - fecha: "2026-11-20"
+    hito: "Aprobado por el Consejo de Ministros"
+    fuentes: [src-boe, src-moncloa]
+  - fecha: "2026-11-21"
+    hito: "Publicación en el BOE núm. 290"
+    fuentes: [src-boe]
+  - fecha: "2026-11-22"
+    hito: "Entrada en vigor; empiezan los plazos transitorios de tres, seis y doce meses"
+    fuentes: [src-boe, src-dt3, src-dt5]
+  - fecha: "2028-12-31"
+    previsto: true
+    hito: >-
+      Fin del 60 % en P1 de la vía SRAP y del plazo inicial de seis meses tras el contrato de acceso para
+      la adicionalidad
+    fuentes: [src-dt1, src-dt7]
+  - fecha: "2030-12-31"
+    previsto: true
+    hito: "Límite de entrada en funcionamiento para acogerse a la vía SRAP"
+    fuentes: [src-dt1]
+  - fecha: "2032-01-01"
+    previsto: true
+    hito: "Los centros con contrato ATR anterior a 2029 pasan del PUE transitorio de 1,25 al artículo 6.1"
+    fuentes: [src-dt8]
+actores:
+  - nombre: "Ministerio para la Transición Ecológica y el Reto Demográfico"
+    rol: promotor
+    postura: sin_constar
+    resumen: >-
+      Proponente junto con Economía y Transformación Digital. Controla la eficiencia energética e
+      hídrica, recibe la información del artículo 13 y aprueba las compensaciones definitivas a través
+      de la Secretaría de Estado de Energía.
+    fuentes: [src-boe, src-art9]
+  - nombre: "Ministerio para la Transformación Digital y de la Función Pública"
+    rol: competente
+    postura: sin_constar
+    resumen: >-
+      Proponente. Recibe las declaraciones responsables de soberanía digital, ejerce su control
+      posterior e informa sobre el régimen de proyectos europeos.
+    fuentes: [src-art5, src-dt2]
+  - nombre: "Ministerio de Economía, Comercio y Empresa"
+    rol: promotor
+    postura: sin_constar
+    resumen: "Tercer departamento proponente, según la fórmula de aprobación del real decreto."
+    fuentes: [src-boe]
+  - nombre: "Red Eléctrica de España, como operador del sistema"
+    rol: competente
+    postura: sin_constar
+    resumen: >-
+      Calcula mensualmente las desviaciones de adicionalidad y correlación, gestiona la vía SRAP e informa
+      con carácter vinculante sobre los proyectos europeos de soberanía digital.
+    fuentes: [src-art7, src-art8, src-dt1, src-dt2]
+  - nombre: "Comisión Nacional de los Mercados y la Competencia"
+    rol: supervisor
+    postura: sin_constar
+    resumen: >-
+      Resuelve los conflictos de acceso contra denegaciones fundadas en el real decreto y evalúa sus
+      requisitos cada dos años, consultando a las comunidades autónomas.
+    fuentes: [src-da5]
+afecta:
+  - tipo: registro
+    ref: null
+    como: >-
+      El umbral general es de 10 MW de potencia de acceso, no de MW IT, e incluye grupos de centros en
+      la misma ubicación y titularidad. El régimen de cada proyecto depende de la situación de su permiso:
+      solicitud pendiente, suspendida por concurso, otorgada sin conexión o conectada con contrato ATR.
+      Ese dato no consta en la mayoría de fichas y no se deduce del estado de obra.
+    fuentes: [src-art2, src-dt5]
+relacionadas:
+  - prd-centros-datos-sostenibles
+  - rdl-7-2026
+  - rd-1183-2020
+  - reglamento-delegado-2024-1364
+  - directiva-2023-1791
+  - reglamento-etiquetado-centros-datos-2026
+  - propuesta-cada-2026
+incertidumbres:
+  - campo: obligaciones
+    descripcion: >-
+      La referencia del Consejo de Ministros resume el texto con diferencias respecto del BOE: habla de
+      «más de 10 MW» frente a «igual o superior a 10 MW»; de seis meses para los proyectos en tramitación
+      y tres si esperan concurso, cuando el BOE da tres meses a las solicitudes pendientes y a las
+      suspendidas por concurso y seis a los permisos otorgados sin conexión; y del 70 % en P1 y P2 en la
+      vía SRAP, frente al 70 % en P1 y 60 % en P2. Aquí se registra el BOE. La referencia también atribuye
+      a las sanciones una posible suspensión de tres años del acceso; el artículo 10 remite a las leyes
+      sancionadoras y no fija ese plazo, que no se ha verificado.
+    fuentes: [src-moncloa, src-dt3, src-dt5, src-dt1, src-art10]
+  - campo: plazos
+    descripcion: >-
+      Los plazos de tres, seis y doce meses cuentan desde el 22 de noviembre de 2026; el texto no da su
+      fecha de vencimiento. Para los proyectos que pidan el régimen europeo de soberanía digital quedan
+      suspendidos hasta los informes. La caducidad de un permiso concreto depende de si estaba otorgado y
+      de si el centro estaba acoplado con contrato ATR: no se calcula por ficha.
+    fuentes: [src-dt5, src-dt2]
+  - campo: eficiencia
+    descripcion: >-
+      La metodología de PUE por zona climática y los modelos de manifestación de compromiso dependen de
+      órdenes de MITECO, y los de declaración responsable de soberanía digital, de una orden de
+      Transformación Digital; su falta no impide exigir el artículo 5. El preámbulo prevé el etiquetado
+      europeo para agosto de 2027, pero el acto sigue sin publicarse.
+    fuentes: [src-art6, src-dt6, src-boe]
+  - campo: contexto_red
+    descripcion: >-
+      El preámbulo cifra en más de 15 GW los permisos de acceso concedidos a centros de datos: más de 6 GW
+      de REE desde el RDL 8/2023 y unos 8,8 GW en distribución desde 2020, según las distribuidoras. Son
+      agregados de acceso, no carga IT; no se asignan a fichas ni se restan del registro.
+    fuentes: [src-preambulo-permisos]
+  - campo: ambito
+    descripcion: >-
+      Quedan fuera los centros destinados solo a defensa, protección civil y seguridad pública, y los de
+      entidades del sector público estatal que sean operadores críticos. En instalaciones cuya actividad
+      principal no es de centro de datos, solo computa la potencia de acceso destinada a esa actividad.
+    fuentes: [src-art2]
+ultima_verificacion: "2026-11-30"
+fuentes:
+  - id: src-boe
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439"
+    titulo: >-
+      Real Decreto 1032/2026, de 20 de noviembre, BOE núm. 290, de 21 de noviembre de 2026: preámbulo,
+      disposición final séptima y análisis
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: "Este real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado»."
+  - id: src-preambulo-umbrales
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#pr"
+    titulo: "RD 1032/2026, preámbulo, apartado III: umbrales de aplicación"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Las obligaciones de comunicación y publicidad del artículo 13 se fijan, en cambio, en 500 kW de
+      potencia de tecnología de la información, por coherencia con el ámbito de aplicación del Reglamento
+      Delegado (UE) 2024/1364. El artículo 5 se aplica, en cambio, con independencia de la potencia de
+      acceso, por las razones que se exponen más adelante.
+  - id: src-preambulo-permisos
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#pr"
+    titulo: "RD 1032/2026, preámbulo, apartado I: permisos de acceso concedidos a centros de datos"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Con estas cifras, los permisos ya concedidos –un total de más de 15GW– superan las estimaciones más
+      ambiciosas de despliegue para los próximos años
+  - id: src-art2
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a2"
+    titulo: "RD 1032/2026, artículo 2, ámbito de aplicación"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      las obligaciones previstas en este real decreto se aplicarán a los centros de datos cuya potencia de
+      acceso sea igual o superior a 10 MW y a los grupos de centros de datos situados en la misma
+      ubicación y de la misma titularidad que, de forma agregada, alcancen dicha potencia
+  - id: src-art4
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a4"
+    titulo: "RD 1032/2026, artículo 4, requisitos para el otorgamiento de los permisos de acceso y conexión"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      solo procederá cuando, además de cumplirse lo previsto en el capítulo III del Real Decreto
+      1183/2020, de 29 de diciembre, se cumpla con lo siguiente
+  - id: src-art5
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a5"
+    titulo: "RD 1032/2026, artículo 5, requisitos de soberanía digital"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Las condiciones previstas en el apartado 2 no serán exigibles respecto de los sistemas de un centro
+      de datos hasta que se comunique al sujeto obligado que alguno de sus sistemas es de categoría ALTA.
+  - id: src-art6
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a6"
+    titulo: "RD 1032/2026, artículo 6, requisitos de eficiencia energética y eficiencia hídrica"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Los niveles de eficiencia energética deberán alcanzarse una vez transcurridos dos años desde la
+      entrada en funcionamiento del centro de datos, y los de eficiencia hídrica, una vez transcurrido un
+      año.
+  - id: src-art7
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a7"
+    titulo: "RD 1032/2026, artículo 7, adicionalidad"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      deberán contar con acta de puesta en servicio extendida en una fecha no anterior en más de treinta y
+      seis meses a la entrada en funcionamiento del centro de datos o a la del primer uso de la
+      correspondiente energía.
+  - id: src-art8
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a8"
+    titulo: "RD 1032/2026, artículo 8, correlación horaria"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      deberán garantizar que la energía consumida en cada hora se encuentra respaldada, al menos en un 80
+      por ciento, por un volumen equivalente de electricidad de origen renovable generada en esa misma
+      hora.
+  - id: src-art9
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a9"
+    titulo: "RD 1032/2026, artículo 9, compensación por desviaciones"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Cuando el centro de datos cuente con generación renovable adicional inferior al 20 por ciento del
+      consumo anual, la compensación será el resultado de multiplicar el valor de 25 €/MWh por la energía
+      consumida por el centro de datos.
+  - id: src-art10
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a1-2"
+    titulo: "RD 1032/2026, artículo 10, régimen sancionador"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La suspensión o revocación de los permisos de acceso y conexión solo podrá acordarse en los
+      supuestos, con los límites y mediante el procedimiento legalmente establecidos.
+  - id: src-art11
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a1-3"
+    titulo: "RD 1032/2026, artículo 11, contratos de compra de electricidad renovable a plazo"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: "f) Duración mínima de seis años."
+  - id: src-art13
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#a1-5"
+    titulo: "RD 1032/2026, artículo 13, publicidad de la información sobre eficiencia energética y sostenibilidad"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Cada año, antes del 15 de mayo, las entidades operadoras o, cuando no exista una entidad operadora
+      distinta, los titulares de centros de datos con potencia de tecnología de la información igual o
+      superior a 1 MW remitirán
+  - id: src-da1
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#da"
+    titulo: "RD 1032/2026, disposición adicional primera, efectos en los concursos de capacidad de demanda"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      se inadmitirán las solicitudes de otorgamiento de capacidad de acceso y conexión que no acrediten el
+      cumplimiento de los requisitos previstos en el artículo 4 en el momento de la solicitud o, previo
+      requerimiento del gestor de la red, en el plazo de diez días desde su recepción.
+  - id: src-da2
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#da-2"
+    titulo: "RD 1032/2026, disposición adicional segunda, renuncia de las solicitudes de acceso"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      podrán renunciar a dicha solicitud o permiso en el plazo de seis meses desde la entrada en vigor de
+      este real decreto.
+  - id: src-da3
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#da-3"
+    titulo: "RD 1032/2026, disposición adicional tercera, tipologías de consumo en concursos de demanda"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      perderán el derecho a participar en dichos concursos si realizan un cambio en el tipo de consumo
+      declarado ante el gestor de la red correspondiente en cualquier momento posterior al de presentación
+      de la solicitud.
+  - id: src-da5
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#da-5"
+    titulo: "RD 1032/2026, disposición adicional quinta, seguimiento y evaluación de los requisitos"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      En el plazo de seis meses tras la entrada en vigor de este real decreto, y posteriormente con
+      periodicidad semestral
+  - id: src-da6
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#da-6"
+    titulo: "RD 1032/2026, disposición adicional sexta, cuota de generación renovable del sistema"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Una vez que la cuota de generación renovable supere el 90 por ciento en un año natural, seguirá
+      considerándose superior a dicho porcentaje durante los cinco años naturales siguientes.
+  - id: src-dt1
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt"
+    titulo: "RD 1032/2026, disposición transitoria primera, régimen del sistema de reducción automática de potencia"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Desde el 1 de enero de 2029 hasta el final del periodo transitorio: el 70 por ciento de la energía
+      consumida en cada hora correspondiente al periodo horario P1 correspondiente a su nivel de tensión
+      para el pago de peajes y el 60 por ciento de la energía consumida en cada hora correspondiente al
+      periodo horario P2
+  - id: src-dt2
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-2"
+    titulo: "RD 1032/2026, disposición transitoria segunda, proyectos estratégicos europeos de soberanía digital"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      un PUE igual o inferior a 1,35 y un WUE igual o inferior a 0,4, correspondientes a la clase C.
+  - id: src-dt3
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-3"
+    titulo: "RD 1032/2026, disposición transitoria tercera, solicitudes en tramitación"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      si transcurridos tres meses desde la entrada en vigor de este real decreto, los solicitantes no
+      hubieran acreditado los requisitos y condiciones establecidos en esta norma, previo requerimiento de
+      subsanación y trámite de audiencia, se denegarán dichas solicitudes.
+  - id: src-dt4
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-4"
+    titulo: "RD 1032/2026, disposición transitoria cuarta, solicitudes suspendidas por concurso"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      procede liberar el nudo y desactivar su concurso por no existir otras solicitudes a las que conceder
+      el acceso.
+  - id: src-dt5
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-5"
+    titulo: "RD 1032/2026, disposición transitoria quinta, proyectos con permisos otorgados no conectados"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      dispondrán de un plazo de seis meses para acreditar el cumplimiento de sus requisitos, con excepción
+      de los previstos en el artículo 5, sin perjuicio de lo previsto en la disposición transitoria
+      segunda. Transcurrido dicho plazo sin acreditarlo, caducarán los permisos de acceso y conexión.
+  - id: src-dt6
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-6"
+    titulo: "RD 1032/2026, disposición transitoria sexta, eficiencia hasta el etiquetado europeo"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Una eficiencia en el uso de la energía (PUE, por sus siglas en inglés), calculada conforme al anexo
+      III, letra a) del Reglamento Delegado (UE) 2024/1364, igual o inferior a 1,25.
+  - id: src-dt7
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-7"
+    titulo: "RD 1032/2026, disposición transitoria séptima, plazo inicial de adicionalidad"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Hasta el 31 de diciembre de 2028 los titulares de centros de datos dispondrán de un plazo de seis
+      meses desde la formalización del correspondiente contrato de acceso a la red
+  - id: src-dt8
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439#dt-8"
+    titulo: "RD 1032/2026, disposición transitoria octava, centros conectados antes del 1 de enero de 2029"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      deberán cumplir, hasta el 31 de diciembre de 2031, el siguiente requisito de eficiencia energética,
+      en sustitución de los valores exigidos en el artículo 6.1 y en la disposición transitoria sexta
+  - id: src-moncloa
+    url: "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261120-referencia-rueda-de-prensa-ministros.aspx"
+    titulo: "Referencia del Consejo de Ministros de 20 de noviembre de 2026"
+    editor: "La Moncloa"
+    tipo: oficial
+    fecha_publicacion: "2026-11-20"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      El Consejo de Ministros ha aprobado el Real Decreto por el que se regulan los requisitos de
+      sostenibilidad energética, medioambiental y de resiliencia y soberanía digital aplicables a los
+      centros de datos
