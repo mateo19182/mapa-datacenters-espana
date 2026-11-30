@@ -1,6 +1,7 @@
 // Rótulos de navegación. El título oficial y el contenido siguen en la ficha.
 const TITULOS = {
   'prd-centros-datos-sostenibles': 'Proyecto de decreto de centros de datos',
+  'rd-1032-2026': 'Centros de datos sostenibles: RD 1032/2026',
   'propuesta-cada-2026': 'CADA: propuesta europea de nube e IA',
   'rdl-7-2026': 'Reserva de capacidad y acceso: RDL 7/2026',
   'rdl-18-2026': 'Ajustes del acceso: RDL 18/2026',
@@ -23,7 +24,8 @@ export const tituloNorma = (norma) => {
 
 // Resúmenes de navegación; los requisitos y sus fuentes siguen en cada ficha.
 const EFECTOS = {
-  'prd-centros-datos-sostenibles': 'Requisitos de renovables, eficiencia y soberanía ligados al acceso a la red.',
+  'prd-centros-datos-sostenibles': 'Borrador de agosto de 2026, sustituido por el RD 1032/2026.',
+  'rd-1032-2026': 'Requisitos de renovables, eficiencia y soberanía ligados al acceso a la red desde 10 MW.',
   'propuesta-cada-2026': 'Zonas de aceleración, permisos facilitados y garantías de soberanía cloud.',
   'rdl-7-2026': 'Crea el pago mensual por reservar capacidad y nuevos hitos de caducidad.',
   'rdl-18-2026': 'Ajusta el cómputo del impago y los plazos de caducidad de permisos.',
@@ -64,6 +66,8 @@ const HITOS_BREVES = {
   'rdl-7-2026:2026-08-27': 'Audiencia del proyecto de decreto de CPD',
   'rdl-7-2026:2026-10-06': 'Disolución de las Cortes; el decreto-ley convalidado sigue vigente',
   'rd-731-2026:2026-09-18': 'Entrada en vigor; apertura de solicitudes condicionada',
+  'rd-1032-2026:2028-12-31': 'Fin del primer tramo de la vía SRAP y del plazo inicial de adicionalidad',
+  'rd-1032-2026:2032-01-01': 'Fin del PUE transitorio para centros conectados antes de 2029',
   'reglamento-delegado-2024-1364:2026-09-21': 'Adopción del acto de modificación, todavía sin entrar en vigor',
   'reglamento-etiquetado-centros-datos-2026:2026-10-07': 'Remisión a comisión en el Parlamento',
   'resolucion-acceso-flexible-demanda-2026:2026-09-01': 'Inicio de efectos generales, con aplicación por modalidades',

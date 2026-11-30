@@ -415,6 +415,11 @@ articulado todavía abierto en las Cortes, que es la situación del RDL 7/2026.
 Confundir el primero con el tercero es el error más común al leer prensa
 regulatoria, y por eso el estado se muestra en cada tarjeta y en cada tabla.
 
+**Un borrador aprobado no se reescribe.** Cuando el texto definitivo se publica,
+recibe su propia ficha con el rango y la referencia del boletín. El proyecto pasa a
+`superado`, conserva sus requisitos, hitos y posiciones de la audiencia como
+antecedente y enlaza la norma aprobada en `relacionadas`.
+
 **Los umbrales se copian, no se convierten.** 1 MW de potencia de acceso y 500 kW
 de potencia de tecnología de la información son magnitudes distintas y la norma
 que las usa no las traduce entre sí: aquí tampoco. Es la misma regla que impide

@@ -40,6 +40,7 @@ export const ESTADO_NORMA_ETIQUETA = {
   aprobada_no_aplicable: 'Aprobada, todavía no aplicable',
   derogada: 'Derogada',
   decaida: 'Decaída',
+  superado: 'Superado por el texto aprobado',
 }
 
 // Qué significa exactamente cada estado. La diferencia entre «en vigor» y
@@ -57,6 +58,7 @@ export const ESTADO_NORMA_DESCRIPCION = {
   aprobada_no_aplicable: 'Aprobada y publicada, pero con la exigibilidad diferida a una fecha posterior.',
   derogada: 'Ya no está vigente.',
   decaida: 'Perdió vigencia sin llegar a aprobarse.',
+  superado: 'Borrador cuyo texto definitivo se aprobó como otra norma, con ficha propia. Sus requisitos no obligan.',
 }
 
 // Lo que todavía puede cambiar se mira primero. Dentro de cada grupo, la ficha
@@ -72,6 +74,7 @@ export const ORDEN_ESTADOS_NORMA = [
   'en_vigor',
   'derogada',
   'decaida',
+  'superado',
 ]
 
 export const MATERIA_ETIQUETA = {

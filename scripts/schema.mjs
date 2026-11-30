@@ -915,7 +915,8 @@ export const RANGOS_NORMA = [
 
 // `en_vigor` y `aplicable` no son lo mismo: un reglamento europeo puede estar en
 // vigor y no ser todavía exigible. Y una norma en vigor puede estar además
-// tramitándose como proyecto de ley, que es el caso del RDL 7/2026.
+// tramitándose como proyecto de ley, que es el caso del RDL 7/2026. Un proyecto
+// `superado` se aprobó como otra norma, con ficha propia; se conserva como antecedente.
 export const ESTADOS_NORMA = [
   'en_vigor',
   'en_vigor_en_tramitacion',
@@ -927,6 +928,7 @@ export const ESTADOS_NORMA = [
   'aprobada_no_aplicable',
   'derogada',
   'decaida',
+  'superado',
 ]
 
 export const MATERIAS_NORMA = [
