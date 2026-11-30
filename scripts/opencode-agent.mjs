@@ -16,6 +16,11 @@ const option = (flag) => args[args.indexOf(flag) + 1]
 const checkout = option('-C')
 const output = option('-o')
 const prompt = args.at(-1)
+// Without Exa the agent can only read known URLs; fail instead of reporting an empty week.
+if (!process.env.EXA_API_KEY) {
+  console.error('Falta EXA_API_KEY: la investigación no tendría buscador')
+  process.exit(1)
+}
 const message = `${prompt}\n\n${fs.readFileSync(0, 'utf8')}`
 
 function run(model) {
