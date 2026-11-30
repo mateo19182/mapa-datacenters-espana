@@ -22,7 +22,9 @@ function run(model) {
   return new Promise((resolve) => {
     const child = spawn(process.env.MAPA_RESEARCH_OPENCODE_BIN ?? 'opencode',
       ['run', '--agent', 'mapa-research', '--model', model, '--format', 'json', '--title', 'mapa-research semanal'],
-      { cwd: checkout, stdio: ['pipe', 'pipe', 'inherit'] })
+      // OpenCode takes the project from PWD, not the process cwd: without this it
+      // works in the caller's directory (the main checkout under systemd).
+      { cwd: checkout, env: { ...process.env, PWD: checkout }, stdio: ['pipe', 'pipe', 'inherit'] })
     const texts = []
     const errors = []
     let pending = ''
@@ -39,6 +41,7 @@ function run(model) {
         } catch {}
       }
     })
+    child.on('error', (error) => resolve({ ok: false, code: null, errors: [error.message] }))
     child.on('close', (code) => resolve({ ok: code === 0 && !errors.length && texts.length > 0, code, errors, text: texts.at(-1) }))
     child.stdin.end(message)
   })

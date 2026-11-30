@@ -192,6 +192,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     const today = new Date().toISOString().slice(0, 10)
     for (const field of ['fecha_publicacion_dato', 'fecha_consulta', 'ultima_verificacion']) doc.set(field, field === 'fecha_publicacion_dato' ? date : today)
+    // Una edición posterior al aviso de falta de vigencia lo sustituye.
+    if (doc.getIn(['vigencia', 'desde']) && date >= doc.getIn(['vigencia', 'desde'])) doc.delete('vigencia')
     const source = doc.get('fuentes').items.find((s) => s.get('id') === 'src-ree-csv')
     source.set('url', `https://www.ree.es/sites/default/files/12_CLIENTES/Documentos/${date.replaceAll('-', '_')}_GRT_demanda.csv`)
     source.set('titulo', `Capacidad de acceso de demanda en la red de transporte (${date})`)

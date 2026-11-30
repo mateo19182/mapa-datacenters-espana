@@ -72,6 +72,7 @@ if [[ "$monthly" = true ]]; then
   prompt+=' Es la primera ejecución semanal del mes: realiza también el trabajo mensual en el informe.'
 fi
 stage=investigacion
+main_status_before="$(git -C "$repo_dir" status --porcelain)"
 # The agent's own permissions limit it to reading, web research and writes under research/.
 if timeout --kill-after=30s 45m "$agent_bin" \
   -C "$checkout" -o "$run_dir/resultado.txt" "$prompt" < "$run_dir/contexto.md" > "$run_dir/agente.log" 2>&1; then
@@ -80,6 +81,12 @@ else
   code=$?
   tail -n 60 "$run_dir/agente.log" >&2
   exit "$code"
+fi
+# The agent must only touch its worktree; a change here means it escaped it.
+if [[ "$(git -C "$repo_dir" status --porcelain)" != "$main_status_before" ]]; then
+  stage=aislamiento
+  echo "El agente modificó la copia principal $repo_dir; revisar git status allí" >&2
+  exit 1
 fi
 stage=validacion
 node "$helper" validate "$checkout" "$run_dir/antes.json" > "$run_dir/validacion.json" 2> "$run_dir/validacion.log"
