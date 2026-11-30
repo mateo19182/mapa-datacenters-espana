@@ -315,7 +315,8 @@ try {
     assert.equal(await pagina.locator('#filtro-minimo').inputValue(), '500')
     await pagina.locator('#limpiar-filtros').click()
     await pagina.locator('#filtro-texto').fill('coruna cidade')
-    await pagina.waitForTimeout(250)
+    // El filtro aplica con retardo; un tiempo fijo falla en navegadores más lentos.
+    await pagina.waitForFunction(() => document.querySelectorAll('.fila-sitio').length === 1, null, { timeout: 5000 })
     assert.equal(await pagina.locator('.fila-sitio').count(), 1)
     await pagina.locator('.fila-sitio').click()
     assert.equal(await pagina.locator('#panel-detalle').isVisible(), true)
