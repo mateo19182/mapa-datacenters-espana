@@ -31,9 +31,17 @@ estado_detalle: >-
   esperaba la licencia de obras para septiembre de 2026 y anunciaba el inicio inmediato de la
   primera fase. La documentación ambiental describe dos edificios, 16 salas técnicas de 12 MW IT,
   104 generadores diésel de emergencia, 48 depósitos de gasóleo de 120 m³ y 144 equipos de
-  refrigeración en cubierta.
+  refrigeración en cubierta. En sus resultados de 12 de noviembre de 2026 MERLIN preveía recibir a
+  finales de noviembre la licencia de construcción de un edificio de 100 MW equipado inicialmente con
+  20 MW. El 16 de noviembre el alcalde confirmó que la empresa había pedido permiso para el movimiento
+  de tierras, aún sin conceder, y que la licencia de obra definitiva espera la declaración de impacto
+  ambiental. El 27 de noviembre el consejero delegado mantenía el proyecto pese al Real Decreto
+  1032/2026. No consta licencia concedida.
 estado_fuentes:
   [
+    src-merlin-9m26-20261112,
+    src-canal-20261116,
+    src-hoy-20261127,
     src-merlin,
     src-cope,
     src-eldiario-premia,
@@ -117,8 +125,8 @@ fases:
     estado: anunciado
     nota: >-
       Inversión inicial de unos 400 millones de euros; inicio de obras previsto
-      para otoño de 2026 tras la licencia.
-    fuentes: [src-brains, src-cincodias]
+      para otoño de 2026 tras la licencia, que MERLIN esperaba a finales de noviembre de 2026.
+    fuentes: [src-brains, src-cincodias, src-merlin-9m26-20261112]
   - nombre: "Campus completo (8-10 edificios de 100 MW TI)"
     estado: anunciado
     fuentes: [src-merlin]
@@ -210,11 +218,69 @@ incertidumbres:
       localizado la resolución final ni un inicio físico verificable después de las previsiones de
       otoño 2026. El calendario vencido no acredita obra ni entrega.
     fuentes: [ src-doe-aai-20260522, src-hoy, src-brains ]
+  - campo: fases
+    descripcion: >-
+      La previsión de licencia de obras ha pasado de septiembre de 2026 a finales de noviembre de 2026
+      según la propia MERLIN. El 16 de noviembre seguía pendiente la declaración de impacto
+      ambiental; no se ha localizado su publicación en el DOE ni la licencia. El consejero delegado
+      advierte de que cumplir el 80 % renovable del Real Decreto 1032/2026 exige una planta de
+      autoconsumo que «quita viabilidad a la inversión».
+    fuentes: [src-merlin-9m26-20261112, src-canal-20261116, src-hoy-20261127]
+  - campo: estado
+    descripcion: >-
+      Europa Press recoge el 23 de noviembre de 2026 que el TSJ de Extremadura admitió a trámite en
+      agosto un recurso de Ecologistas en Acción contra la declaración PREMIA del campus. No se ha
+      localizado el auto ni el número de recurso; la admisión no suspende la declaración.
+    fuentes: [src-ep-recurso-20261123]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-merlin-9m26-20261112
+    url: "https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/"
+    titulo: "MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta €274,5 millones y eleva su previsión para 2026"
+    editor: "MERLIN Properties SOCIMI"
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Navalmoral de la Mata prevé recibir la licencia de construcción a finales de noviembre para un
+      edificio de 100 MW, equipado inicialmente con 20 MW
+  - id: src-ep-recurso-20261123
+    url: "https://www.europapress.es/aragon/noticia-tsja-admite-recurso-ecologistas-accion-contra-campus-centro-datos-blackstone-calatorao-20261123095441.html"
+    titulo: "El TSJA admite el recurso de Ecologistas en Acción contra el campus de centro de datos de Blackstone en Calatorao"
+    editor: "Europa Press"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      Ecologistas en Acción ha recurrido también el PIGA de Amazon Web Services (AWS) o la declaración
+      como Proyecto Empresarial de Interés Autonómico (PREMIA) del megacentro de datos de Merlin Edged
+      en Navalmoral de la Mata (Cáceres), recurso que el TSJ de Extremadura admitió a trámite en agosto.
+  - id: src-canal-20261116
+    url: "https://www.canalextremadura.es/noticias/provinciadecaceres/merlin-properties-solicita-permiso-para-el-movimiento-de-tierras-de-su"
+    titulo: "Merlin Properties solicita permiso para el movimiento de tierras de su centro de datos en Navalmoral"
+    editor: "Canal Extremadura"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-16"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      La solicitud ya ha sido registrada, aunque todavía no cuenta con el visto bueno municipal [...]
+      "Estamos pendientes de la declaración de impacto ambiental que en breve debe de salir, para
+      otorgar licencia de obra definitiva del proyecto"
+  - id: src-hoy-20261127
+    url: "https://www.hoy.es/extremadura/centros-datos-badajoz-navalmoral-siguen-adelante-pese-20261127071616-nt.html"
+    titulo: "Los centros de datos de Badajoz y Navalmoral siguen adelante pese a los nuevos requisitos del Gobierno"
+    editor: "Hoy"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-27"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      En el caso de Navalmoral de la Mata, se necesitaría una planta de autoconsumo que «quita
+      viabilidad a la inversión» [...] De hecho, queda en el aire otra inversión anunciada por la
+      empresa en colaboración con la Junta de Extremadura para contar con unas instalaciones
+      similares en Valdecaballeros.
   - id: src-merlin
     url: "https://ir.merlinproperties.com/en/new-opportunity-in-data-centers/"
     titulo: "New Data Center opportunity"

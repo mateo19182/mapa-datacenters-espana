@@ -1,12 +1,13 @@
 id: edgemode-torrecampo-green-dc
-nombre: "Green DC Torrecampo — Black AI"
+nombre: "Green DC Torrecampo — DC Estate Torrecampo"
 alias:
   - "Green DC Torrecampo — EdgeMode"
   - "EdgeMode Torrecampo"
+  - "Green DC Torrecampo — EdgeMode"
   - "DC Estate Torrecampo"
 tipo: campus
-operador: "Black AI (Blackberry AIF)"
-propietario: "DC Estate Torrecampo, S.L., reclamada por Blackberry AIF tras rescindir en noviembre de 2026 la sociedad conjunta con EdgeMode, que lo discute. El suelo es de particulares y está arrendado."
+operador: "Blackberry AIF"
+propietario: "DC Estate Torrecampo, S.L. Blackberry AIF afirma haber recuperado sus participaciones el 16 de septiembre de 2026, tras terminar la empresa conjunta con EdgeMode. El suelo es de particulares y está arrendado."
 modelo: mayorista
 
 ubicacion:
@@ -29,9 +30,14 @@ estado_detalle: Proyecto anunciado sobre fincas arrendadas en Torrecampo. El con
   2025 condiciona el desarrollo al suministro y a la compatibilidad urbanística. El 10-Q mantiene
   Torrecampo entre cinco arrendamientos y cambia la previsión genérica a 360 MW por sitio. No consta
   autorización de obra. La identidad con el suelo llamado Palma en el preacuerdo de Pure DC no está
-  documentada.
+  documentada. El 19 de noviembre de 2026 EdgeMode comunicó a la SEC que BAIF le notificó el 18 de
+  septiembre la terminación de la empresa conjunta por impago, que el plazo de subsanación venció el
+  17 de noviembre sin pagos y que BAIF afirma haber recuperado el 16 de septiembre las cinco
+  sociedades vehículo, entre ellas DC Estate Torrecampo. EdgeMode, con sus operaciones suspendidas
+  por falta de fondos según su 10-Q de 13 de noviembre, negocia con BAIF sin garantía de conservar
+  interés alguno.
 
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-7, src-10]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-7, src-10, src-sec-8k-20261119, src-sec-10q-20261113]
 
 potencia:
   - tipo: no_especificado
@@ -123,19 +129,41 @@ incertidumbres:
       - src-5
   - campo: operador
     descripcion: >-
-      EdgeMode dejó de promover el proyecto. Su 8-K de 19 de noviembre de 2026 recoge que
-      Blackberry AIF rescindió la sociedad conjunta al vencer el 17 de noviembre el plazo para
-      subsanar los impagos y que afirma haber recuperado el 16 de septiembre las participaciones de
-      DC Estate Torrecampo SL. BLACK AI, la plataforma de Blackberry AIF, declara que sus proyectos en España le
-      pertenecen y no forman parte de la cartera de EdgeMode. EdgeMode sigue negociando y no da por
-      perdida su participación, así que la titularidad queda disputada; se registra a Black AI como
-      promotor porque es quien sostiene hoy el proyecto. Los acuerdos de venta que firmó EdgeMode
-      quedan sin confirmar.
-    fuentes: [src-sec-8k-20261119, src-blackai-20261116]
+      El paso del proyecto a Blackberry AIF descansa en lo que BAIF afirma según el 8-K de EdgeMode de
+      19 de noviembre de 2026: haber recuperado el 16 de septiembre las participaciones de DC Estate
+      Torrecampo y las demás sociedades vehículo. EdgeMode no lo discute en ese documento, pero sigue
+      negociando con BAIF. No consta inscripción registral del cambio ni nuevo socio desarrollador.
+    fuentes: [src-sec-8k-20261119, src-sec-10q-20261113]
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-11-30"
 
 fuentes:
+  - id: src-sec-8k-20261119
+    url: "https://www.sec.gov/Archives/edgar/data/1652958/000168316826008961/edgemode_8k.htm"
+    titulo: "Edgemode, Inc. Form 8-K de 19 de noviembre de 2026: terminación del acuerdo con Blackberry AIF"
+    editor: "Edgemode, Inc. / U.S. Securities and Exchange Commission"
+    tipo: empresa
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      The Company failed to make the make the required payments within the 60-day cure period, which
+      expired on November 17, 2026. [...] BAIF also states that, on September 16, 2026, it reclaimed
+      all special purpose vehicle interests previously transferred to DC Cayman, including the
+      interests in DC Estate Córdoba SL, DC Estate Cáceres SL, DC Estate Vianos SL, DC Estate Malpica
+      SL and DC Estate Torrecampo SL. [...] There can be no assurance that these discussions will
+      result in an agreement [...] or that the Company will retain or recover any interest in the
+      projects.
+  - id: src-sec-10q-20261113
+    url: "https://www.sec.gov/Archives/edgar/data/1652958/000168316826008710/edgemode_i10q-093026.htm"
+    titulo: "Edgemode, Inc. Form 10-Q a 30 de septiembre de 2026"
+    editor: "Edgemode, Inc. / U.S. Securities and Exchange Commission"
+    tipo: empresa
+    fecha_publicacion: "2026-11-13"
+    fecha_consulta: "2026-11-30"
+    cita: >-
+      it has suspended its operations until such time, if any, that the Company receives adequate
+      funding [...] the Company is approximately four months past due on the monthly installments
+      payable under the JVA and the Addendum in the aggregate amount of $ 900,000
   - id: src-1
     url: "https://www.pv-tech.org/edgemode-build-300mw-1-2gwh-solar-plus-storage-portfolio-spanish-data-centres/"
     titulo: "EdgeMode to build 300MW/1.2GWh solar-plus-storage portfolio for Spanish data centres"
