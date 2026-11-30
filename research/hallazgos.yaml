@@ -103,3 +103,163 @@ hallazgos:
       - url: https://krolmap.com/proyectos/centrales-de-datos/centro-de-datos-con-generacion-energetica-hibrida-25-mw-fase-1/
         titulo: Krolmap, diseño de 25 MW IT en Aragón sin municipio identificado
         primaria: true
+  - id: rd-1032-2026-publicado-20261121
+    titulo: Publicado el Real Decreto 1032/2026 de centros de datos
+    tipo: normativa
+    estado: proposed
+    prioridad: alta
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: >-
+      El Consejo de Ministros aprobó el 20 de noviembre el real decreto de requisitos de sostenibilidad,
+      resiliencia y soberanía digital de los centros de datos. El BOE de 21 de noviembre lo publica como Real
+      Decreto 1032/2026 (BOE-A-2026-24439) y el texto consolidado fija la entrada en vigor el 22 de noviembre. El
+      texto aprobado difiere del borrador registrado en la ficha: umbral general de 10 MW de potencia de acceso en
+      lugar de 1 MW, PUE transitorio de 1,25 en lugar de 1,15 y adicionalidad con generación incorporada hasta 36
+      meses antes, según la referencia del Consejo. El artículo 13 mantiene 500 kW de potencia IT para la
+      publicidad de datos.
+    siguiente_paso: >-
+      Leer íntegros los artículos 2 a 9 y las disposiciones transitorias tercera a octava y final
+      primera antes de reescribir obligaciones, umbrales y plazos de la ficha. Decidir si se convierte la ficha
+      del proyecto o se crea una ficha del real decreto conservando el borrador como antecedente. No calcular
+      fechas de caducidad de permisos de fichas concretas sin leer el cómputo exacto de cada transitoria.
+    enlaces:
+      - href: /normativa/prd-centros-datos-sostenibles
+        texto: Proyecto de real decreto registrado
+      - href: /normativa/rd-1183-2020
+        texto: Real Decreto 1183/2020, modificado por la disposición final primera
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439
+        titulo: Real Decreto 1032/2026, de 20 de noviembre, BOE núm. 290, de 21 de noviembre de 2026
+        primaria: true
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439&tn=2
+        titulo: Texto consolidado, índice y entrada en vigor 22/11/2026
+        primaria: true
+      - url: https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261120-referencia-rueda-de-prensa-ministros.aspx
+        titulo: Referencia del Consejo de Ministros de 20 de noviembre de 2026
+        primaria: true
+  - id: planificacion-h2030-aprobada-20261126
+    titulo: Aprobada la planificación de la red de transporte H2030
+    tipo: red
+    estado: proposed
+    prioridad: alta
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: >-
+      El Acuerdo del Consejo de Ministros de 20 de noviembre aprueba la planificación de la red de
+      transporte con horizonte 2030, publicada por Resolución de 24 de noviembre en el BOE de 26 de noviembre
+      (BOE-A-2026-24895). data/red/actuaciones.yaml la describe aún como propuesta no vigente y toma como
+      vigente la planificación H2026. El acuerdo remite el documento completo a la web de MITECO.
+    siguiente_paso: >-
+      Descargar el documento aprobado de MITECO y contrastar, actuación por actuación, las que hoy
+      figuran como propuesta H2030. No dar por aprobada una actuación concreta sin localizarla en el texto
+      definitivo ni atribuir a centros de datos las motivaciones de nuevo consumo.
+    enlaces:
+      - href: /red-electrica
+        texto: Red eléctrica y actuaciones
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895
+        titulo: >-
+          Resolución de 24 de noviembre de 2026 que publica el Acuerdo de 20 de noviembre, planificación
+          Horizonte 2030
+        primaria: true
+      - url: https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261120-referencia-rueda-de-prensa-ministros.aspx
+        titulo: Referencia del Consejo de Ministros de 20 de noviembre de 2026, planificación eléctrica
+        primaria: true
+  - id: ree-capacidad-h2026-sin-vigencia-20261126
+    titulo: REE deja sin vigencia las capacidades de acceso calculadas con H2026
+    tipo: red
+    estado: proposed
+    prioridad: alta
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-14
+    motivo: >-
+      La página de capacidad de acceso de REE indica que, tras la publicación de la planificación H2030
+      el 26 de noviembre, dejan de estar vigentes las capacidades de acceso de generación y demanda calculadas
+      sobre H2026. Suspende durante dos meses la admisión de solicitudes y permisos en los nudos afectados y
+      prevé reanudar el análisis el 27 de enero de 2027 con las nuevas capacidades. La capa del mapa usa la
+      edición de 1 de octubre de 2026, calculada sobre la planificación anterior.
+    siguiente_paso: >-
+      Decidir cómo advertir en la capa de capacidad que los valores de octubre no están vigentes,
+      sin borrar ni modificar las cifras ni su fecha. Importar la primera publicación calculada con H2030 cuando
+      exista, conciliando por código de subestación y comprobando columnas y unidades.
+    enlaces:
+      - href: /red-electrica
+        texto: Capacidad de demanda REE
+    fuentes:
+      - url: https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso
+        titulo: REE, Conoce la capacidad de acceso, aviso sobre la planificación H2030
+        primaria: true
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24895
+        titulo: BOE-A-2026-24895, planificación Horizonte 2030
+        primaria: true
+  - id: spaindc-recurso-rd-1032-20261126
+    titulo: Recurso de SpainDC contra el decreto de centros de datos
+    tipo: normativa
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-30
+    motivo: >-
+      DCD publica el 26 de noviembre que la asociación SpainDC ha recurrido el Real Decreto 1032/2026 y
+      pide su suspensión cautelar, con el efecto retroactivo como argumento principal. No se ha recuperado el
+      escrito, una nota de la asociación ni una resolución judicial.
+    siguiente_paso: >-
+      Localizar comunicado de SpainDC, número de recurso o auto del Tribunal Supremo. Un recurso o
+      una petición de suspensión no suspenden la norma; solo un auto de medidas cautelares cambiaría su
+      aplicación.
+    enlaces:
+      - href: /normativa/prd-centros-datos-sostenibles
+        texto: Ficha del decreto de centros de datos
+    fuentes:
+      - url: https://www.datacenterdynamics.com/es/noticias/spaindc-recurre-el-decreto-de-centros-de-datos-y-pide-suspenderlo/
+        titulo: DCD, SpainDC recurre el decreto de centros de datos y pide suspenderlo, 26 de noviembre de 2026
+        primaria: false
+  - id: cnmc-conflictos-acs-ignis-20261123
+    titulo: La CNMC resuelve conflictos de acceso de ACS e Ignis
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-30
+    motivo: >-
+      DCD informa el 23 de noviembre de resoluciones de la CNMC que obligan a REE a retomar 210 MW
+      solicitados por ACS en Cártama, a reevaluar una ampliación de 150 MW para La Puebla de Alfindén y a
+      revisar la denegación de 126,6 MW adicionales de Ignis Data Sigma en Segovia 400 kV, resuelta el 5 de
+      noviembre. No se han recuperado las resoluciones. Son potencias de acceso, no MW IT ni permisos concedidos.
+    siguiente_paso: >-
+      Recuperar las resoluciones de conflicto en el buscador de expedientes de la CNMC y contrastar
+      titular, nudo y potencia con las fichas. Confirmar si Cártama corresponde a una ficha existente antes de
+      crear otra. Tener en cuenta la suspensión de REE hasta el 27 de enero de 2027 y el Real Decreto 1032/2026.
+    enlaces:
+      - href: /proyecto/acs-la-puebla-de-alfinden-centro-datos
+        texto: ACS La Puebla de Alfindén
+      - href: /proyecto/acciona-ignis-segovia
+        texto: Ignis Segovia
+    fuentes:
+      - url: https://www.datacenterdynamics.com/es/noticias/acs-e-ignis-reabren-la-pugna-por-360-mw-de-red-para-centros-de-datos/
+        titulo: DCD, ACS e Ignis reabren la pugna por 360 MW de red para centros de datos, 23 de noviembre de 2026
+        primaria: false
+  - id: alto-sp01-red-cuerva-20261123
+    titulo: Refuerzo de red de Cuerva para el campus SP01 de Escúzar
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: baja
+    detectado: 2026-11-30
+    revisar_antes: 2026-12-30
+    motivo: >-
+      DCD atribuye el 23 de noviembre a Cuerva unos 70 millones de euros en ampliación de la subestación
+      de Escúzar, enlaces Escúzar-Saleres y una nueva subestación de Saleres 220/132 kV. Cita una conexión
+      inicial de hasta 40 MW y primera fase en el segundo trimestre de 2027, frente a los 10 MW IT previstos
+      por el operador para octubre de 2027 ya registrados. No se ha recuperado fuente primaria.
+    siguiente_paso: >-
+      Buscar nota de Cuerva o expediente de autorización de las subestaciones. Conservar el
+      calendario del operador mientras no haya fuente primaria nueva; no convertir los 40 MW de conexión en MW
+      IT.
+    enlaces:
+      - href: /proyecto/alto-infrastructure-escuzar-sp01
+        texto: ALTO SP01 Escúzar
+    fuentes:
+      - url: https://www.datacenterdynamics.com/es/noticias/granada-invierte-70-millones-en-red-para-habilitar-100-mw-de-ia/
+        titulo: DCD, Granada invierte 70 millones en red para habilitar 100 MW de IA, 23 de noviembre de 2026
+        primaria: false
