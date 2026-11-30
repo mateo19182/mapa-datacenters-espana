@@ -26,14 +26,17 @@ estado_detalle: >-
   IQM suministrado por Telefónica. Fsas Technologies (Fujitsu) es el adjudicatario del equipamiento.
   En octubre de 2025 se anunció que el CESGA acogerá además una fábrica europea de IA orientada a
   salud. La Xunta adjudicó FinisTerrae IV y almacenamiento a Fsas el 3 de marzo de 2026. El CESGA
-  presentó para el 12 de junio dos equipos IQM, Radiance de 54 cúbits y Spark de 5. La presentación
-  y adjudicación no acreditan por sí solas puesta en servicio ni traslado de FinisTerrae III/Qmio al
-  nuevo edificio.
+  celebró el 12 de junio de 2026, en la Cidade da Cultura, la presentación de los nuevos equipos:
+  FinisTerrae IV y dos ordenadores cuánticos IQM, Radiance de 54 cúbits y Spark de 5. La nota de la
+  Xunta de ese día habla de equipos «que se van a adquirir». A 30 de noviembre de 2026 la ficha del
+  contrato de FinisTerrae IV no publica recepción, y no se ha localizado confirmación de apertura del
+  edificio ni de traslado de FinisTerrae III/Qmio.
 estado_fuentes:
   - src-1
   - src-2
   - src-adjudicacion-ft4
   - src-presentacion-20260612
+  - src-xunta-20260612
 
 potencia:
   - tipo: it
@@ -106,9 +109,10 @@ computo:
     fuentes:
       - src-presentacion-20260612
       - src-presentacion-en-20260612
+      - src-xunta-20260612
     nota: Equipamiento anunciado para la nueva infraestructura del CESGA. El acto de presentación del 12
-      de junio no acredita por sí solo servicio científico abierto o ubicación definitiva de los
-      equipos.
+      de junio se celebró, pero la Xunta describe los equipos como pendientes de adquisición; no
+      acredita instalación, servicio científico abierto ni ubicación definitiva.
   - tipo: qpu
     ambito: sistema
     sistema: Nuevo sistema cuántico CESGA, IQM Spark
@@ -158,7 +162,7 @@ incertidumbres:
       - src-aif
 
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-11-30"
 
 fuentes:
   - id: src-1
@@ -299,3 +303,15 @@ fuentes:
     fecha_publicacion: 2026-04-01
     fecha_consulta: 2026-10-17
     cita: 17-03-2026 [...] FSAS TECHNLOGIES, S.L.U. [...] 25.133.684,40 €
+  - id: src-xunta-20260612
+    url: https://www.xunta.gal/es/notas-de-prensa/-/nova/025602/nuevo-cesga-incorporara-segundo-ordenador-cuantico-enfocado-formacion-simulaciones
+    titulo: El nuevo Cesga incorporará un segundo ordenador cuántico enfocado a formación y simulaciones
+    editor: Xunta de Galicia
+    tipo: oficial
+    fecha_publicacion: 2026-06-12
+    fecha_consulta: 2026-11-30
+    cita: >-
+      El conselleiro de Educación, Ciencia, Universidades y FP, Román Rodríguez, participó hoy en la
+      jornada de presentación de los nuevos equipamientos del CESGA [...] el nuevo superordenador y
+      los dos nuevos ordenadores cuánticos que se van a adquirir [...] el ordenador cuántico de menor
+      capacidad (5 cúbits) [...] el de mayor capacidad (54 cúbits)
