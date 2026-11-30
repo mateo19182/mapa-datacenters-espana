@@ -42,4 +42,5 @@ Devuelve, para cada hallazgo: fecha del hecho, URL primaria (o «sin primaria» 
 identificador existente o candidato, campo afectado, dato anterior, dato propuesto y un fragmento literal
 de evidencia. Separa hechos, inferencias y pistas sin confirmar, y añade la lista de búsquedas sin
 resultado. No infieras MW IT de potencia de conexión ni conviertas MVA a MW. No inventes nada: si no hay
-novedades verificables, dilo.
+novedades verificables, dilo. Si Exa responde con límite de peticiones, espera y repite la
+búsqueda; las búsquedas que sigan fallando van a la lista de búsquedas sin resultado como fallo técnico.
