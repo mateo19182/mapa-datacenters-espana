@@ -5,7 +5,6 @@ Los contadores técnicos no miden precisión factual. Una caída de avisos no de
 
 | Inicio UTC | Alcance | Consultadas | Sin resultado | Pendientes | Sin texto anterior | Plantilla o formato | Decisiones publicadas |
 |---|---|---|---|---|---|---|---|
-| 2026-10-17T11:52:11.370Z | completa | 1021/1021 | 117 | 510 | 441 | 0 | 32 |
 | 2026-10-17T12:19:41.779Z | completa | 1021/1021 | 147 | 539 | 470 | 0 | 38 |
 | 2026-10-17T13:32:24.378Z | completa | 1093/1093 | 151 | 506 | 241 | 85 | 47 |
 | 2026-10-17T13:41:50.721Z | parcial | 11/1104 | 2 | 506 | 241 | 85 | 50 |
@@ -17,6 +16,7 @@ Los contadores técnicos no miden precisión factual. Una caída de avisos no de
 | 2026-11-16T13:42:37.116Z | completa | 1105/1105 | 163 | 730 | 67 | 199 | 50 |
 | 2026-11-23T16:02:28.309Z | completa | 1105/1105 | 157 | 748 | 56 | 200 | 50 |
 | 2026-11-30T16:59:07.158Z | completa | 1105/1105 | 158 | 756 | 51 | 208 | 50 |
+| 2026-12-07T17:05:46.623Z | completa | 1246/1246 | 179 | 765 | 46 | 219 | 87 |
 
 Las ejecuciones parciales no se comparan como si hubieran consultado el inventario completo.
 Para evaluar mejoras, revisar los cambios que terminaron en decisiones contrastadas y conservar
