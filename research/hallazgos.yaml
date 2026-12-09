@@ -263,3 +263,318 @@ hallazgos:
       - url: https://www.datacenterdynamics.com/es/noticias/granada-invierte-70-millones-en-red-para-habilitar-100-mw-de-ia/
         titulo: DCD, Granada invierte 70 millones en red para habilitar 100 MW de IA, 23 de noviembre de 2026
         primaria: false
+  - id: aws-piga-consolidacion-aprobacion-inicial-20261203
+    titulo: Aprobado inicialmente el PIGA de consolidación de AWS en Aragón
+    tipo: proyecto
+    estado: proposed
+    prioridad: alta
+    detectado: 2026-12-07
+    revisar_antes: 2026-12-21
+    motivo: >-
+      La Orden VFL/1731/2026, de 30 de noviembre, publicada en el BOA de 3 de diciembre, aprueba
+      inicialmente el PIGA de los campus de San Mateo de Gállego, La Puebla de Híjar-Azaila y Huesca y
+      abre 23 días hábiles de información pública conjunta con INAGA. Publica 30 edificios de centros de
+      datos por fases (5/4/5, 4/4/4 y 2/1/«uno (2)»), inversión sin IVA por campus, consumo de 15.533,22
+      GWh/año para los tres campus juntos, 0,08 L/kWh y las subestaciones de cada campus. No publica
+      potencia de acceso ni MW IT y excluye la fibra entre campus. Las tres fichas siguen en anunciado.
+    siguiente_paso: >-
+      Revisar las tres propuestas parciales de research/propuestas-revision/ y decidir si las fichas
+      pasan a en_tramitacion. Leer el Tomo I.1 de la memoria antes de registrar las cifras de prensa de
+      1,8 GW de conexión, 312 MW asegurados y 300 MW desde Peñaflor; no convertirlas en MW IT. Comprobar
+      el cierre de la información pública y la resolución ambiental de INAGA.
+    enlaces:
+      - href: /proyecto/aws-san-mateo-de-gallego-el-boyal
+        texto: AWS San Mateo de Gállego «El Boyal»
+      - href: /proyecto/aws-la-puebla-de-hijar-la-llanada
+        texto: AWS La Puebla de Híjar y Azaila
+      - href: /proyecto/aws-huesca-plhus-sur
+        texto: AWS Huesca, ampliación junto a PLHUS
+    fuentes:
+      - url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962943&SEC=BUSQUEDA_AVANZADA
+        titulo: BOA de 3 de diciembre de 2026, Orden VFL/1731/2026 de aprobación inicial del PIGA
+        primaria: true
+      - url: https://www.aragon.es/-/aws-consolidacion
+        titulo: Gobierno de Aragón, documentación del PIGA «Consolidación de la Región AWS en Aragón»
+        primaria: true
+  - id: reserva-capacidad-dt3-rdl7-20261203
+    titulo: Publicada la reserva de 560 MW de acceso de demanda liberados por renuncias
+    tipo: red
+    estado: proposed
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2026-12-21
+    motivo: >-
+      La Resolución de la Secretaría de Estado de Energía de 26 de noviembre, anunciada en el BOE de 3
+      de diciembre (BOE-B-2026-39979), publica 21 nudos con capacidad de acceso de demanda reservada por
+      renuncias de la disposición transitoria tercera del RDL 7/2026. La suma del anexo, calculada en
+      esta revisión, es 560,15 MW; los mayores son Totana 400 (159 MW, REE), Alcázar I (80 MW, UFD) y La
+      Serna 66 kV (50 MW, i-DE). Desde la publicación se abre un plazo de cuatro meses para solicitudes,
+      con prioridad posterior para consumos de alta prioridad del artículo 13. Son MW de acceso, no IT.
+    siguiente_paso: >-
+      Decidir cómo registrar la reserva en la ficha del RDL 7/2026 y en la capa de red. Aclarar si el
+      plazo de cuatro meses cuenta desde la web de MITECO o desde el BOE y leer el artículo 13 antes de
+      afirmar si los centros de datos son consumos de alta prioridad. No atribuir nudos a fichas.
+    enlaces:
+      - href: /normativa/rdl-7-2026
+        texto: RDL 7/2026
+      - href: /red-electrica
+        texto: Red eléctrica
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39979
+        titulo: BOE-B-2026-39979, anuncio de la Resolución de 26 de noviembre de 2026
+        primaria: true
+      - url: https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/electricidad/Documents/Res%20reserva%20capacidad_DT3_RDL7_2026_Firmado.pdf
+        titulo: Resolución de la Secretaría de Estado de Energía, nudos y capacidades reservadas
+        primaria: true
+  - id: exoscale-adam-alcala-20261202
+    titulo: Exoscale abre su zona ES-MAD-1 en Adam Alcalá
+    tipo: proyecto
+    estado: proposed
+    prioridad: baja
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      El registro de cambios de Exoscale (grupo A1) anuncia el 2 de diciembre la zona ES-MAD-1 alojada
+      en Adam Madrid TecnoAlcalá, en Alcalá de Henares, con cómputo, Kubernetes, bases de datos y
+      almacenamiento. No anuncia GPU en esa zona ni potencia. Según el explorador, la nota de Adam habla
+      de servicios a partir del primer trimestre de 2027.
+    siguiente_paso: >-
+      Decidir si se registra como inquilino o servicio en la ficha de Adam. Contrastar la fecha de
+      servicio entre Exoscale y Adam. No añadir cómputo ni GPU sin inventario de la zona.
+    enlaces:
+      - href: /proyecto/adam-alcala-de-henares
+        texto: Adam Madrid TecnoAlcalá
+    fuentes:
+      - url: https://changelog.exoscale.com/exoscale-arrives-in-madrid/
+        titulo: Exoscale, ¡Hola, España! Exoscale Arrives in Madrid, 2 de diciembre de 2026
+        primaria: true
+      - url: https://adam.es/nube-soberana-espana-exoscale/
+        titulo: Adam, nube soberana de Exoscale en su campus de Madrid
+        primaria: true
+  - id: ciemat-ceta-trujillo-cpd-20261201
+    titulo: El CIEMAT contrata el proyecto de un nuevo CPD en el CETA de Trujillo
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: baja
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      El BOE de 1 de diciembre (BOE-B-2026-39744) formaliza, con adjudicación de 29 de octubre y por
+      68.777,77 euros, la redacción del proyecto básico y de ejecución y los trámites de licencia de obra
+      de un nuevo CPD en el Centro Extremeño de Tecnologías Avanzadas del CIEMAT en Trujillo. No hay
+      ficha. No tiene relación acreditada con la solicitud de Data Development 2 en Trujillo 220 kV.
+    siguiente_paso: >-
+      Esperar el proyecto, la licencia o la licitación de obra para conocer superficie, potencia y
+      calendario antes de crear ficha. Mantenerlo separado de data-development-trujillo-20261008.
+    enlaces:
+      - href: /cobertura
+        texto: Cobertura pendiente
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39744
+        titulo: BOE-B-2026-39744, formalización del contrato del CIEMAT, expediente 305034
+        primaria: true
+  - id: meta-talavera-expropiacion-20261204
+    titulo: Meta Talavera fija las actas previas a la ocupación para enero
+    tipo: proyecto
+    estado: proposed
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-15
+    motivo: >-
+      El DOCM de 4 de diciembre publica la resolución de 25 de noviembre de la Delegación de Fomento de
+      Toledo. Recoge que el proyecto de expropiación se aprobó definitivamente el 30 de julio de 2026,
+      con urgente ocupación, y convoca las actas previas a la ocupación del 13 y 14 de enero de 2027 en
+      Gamonal para el suministro de energía y el acceso a la TO-1287. La ficha no tenía la aprobación de
+      julio. No acredita inicio de obras.
+    siguiente_paso: >-
+      Revisar la propuesta parcial de research/propuestas-revision/. Comprobar después del 14 de enero
+      si se levantaron las actas y si hay licencia de obra municipal.
+    enlaces:
+      - href: /proyecto/meta-talavera-de-la-reina-torrehierro
+        texto: Meta Talavera de la Reina
+    fuentes:
+      - url: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026/12/04/html/2026_8581.html&tipo=rutaDocm
+        titulo: DOCM núm. 233, de 4 de diciembre de 2026, resolución de 25/11/2026 [2026/8581]
+        primaria: true
+  - id: nervion-capital-ugarriza-llodio-20261029
+    titulo: Identificar el CPD Isla de Ugarriza de Nervión Capital
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      La resolución CFT/DE/083/26 de la CNMC, de 29 de octubre, trata la solicitud de Nervión Capital
+      de 50 MW de acceso de demanda para el «CPD Isla de Ugarriza» en el nudo Llodio 132 kV, que la
+      resolución sitúa en Araba/Álava, y ordena a i-DE una nueva propuesta previa. La ficha
+      cpd4-arakaldo-ugarriza, de otro promotor (CPD 4 Arakaldo, de Ekin Inbertsioak) y en Bizkaia,
+      comparte el topónimo. Prensa del 4 de diciembre atribuye Nervión Capital a InfraRed.
+    siguiente_paso: >-
+      Confirmar en el BORME el socio de Nervión Capital y localizar parcela, municipio y planeamiento
+      del CPD. Decidir si es el mismo suelo que Arakaldo o una ficha nueva. Los 50 MW son de acceso
+      solicitado, no IT ni concedidos.
+    enlaces:
+      - href: /proyecto/cpd4-arakaldo-ugarriza
+        texto: CPD 4 Arakaldo, mismo topónimo sin vínculo acreditado
+    fuentes:
+      - url: https://www.cnmc.es/sites/default/files/6951232.pdf
+        titulo: CNMC, resolución CFT/DE/083/26, CPD Isla de Ugarriza, nudo Llodio 132 kV
+        primaria: true
+      - url: https://gananzia.com/la-firma-britanica-infrared-capital-partners-proyecta-un-centro-de-datos-de-50-mw-en-laudio/
+        titulo: Gananzia, InfraRed proyecta un centro de datos de 50 MW en Laudio, 4 de diciembre de 2026
+        primaria: false
+  - id: madrid-ley-10-2026-cpd-20261204
+    titulo: La Ley 10/2026 de Madrid regula los centros de datos en suelo rural
+    tipo: normativa
+    estado: detected
+    prioridad: alta
+    detectado: 2026-12-07
+    revisar_antes: 2026-12-21
+    motivo: >-
+      Según el explorador de Madrid, el BOCM de 4 de diciembre publica la Ley 10/2026, de 30 de
+      noviembre, cuyos artículos 43 y 45 incluyen los centros de procesamiento de datos entre los usos
+      excepcionales en suelo rural, exigen autorización excepcional o plan ejecutivo y prohíben
+      tramitarlos sin autorización de la potencia necesaria para todo el proyecto. El coordinador no
+      pudo releer el PDF (formato no admitido y límite de Exa). Entrada en vigor señalada por prensa el
+      4 de enero de 2027, sin comprobar.
+    siguiente_paso: >-
+      Leer el texto íntegro del BOCM, incluidas entrada en vigor, transitorias y derogaciones, antes de
+      crear una ficha normativa. Identificar qué fichas madrileñas en suelo rural quedarían afectadas.
+    enlaces:
+      - href: /normativa/rd-1032-2026
+        texto: RD 1032/2026, contexto estatal
+    fuentes:
+      - url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/04/BOCM-20261204-1.PDF
+        titulo: BOCM de 4 de diciembre de 2026, Ley 10/2026 de la Comunidad de Madrid
+        primaria: true
+  - id: merlin-tres-cantos-30mw-it
+    titulo: Comprobar los 30 MW de MERLIN Tres Cantos en sus informes
+    tipo: calidad
+    estado: detected
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      El explorador de Madrid cita el informe 3M26 de MERLIN remitido a la CNMV el 13 de mayo, «Madrid
+      Tres Cantos (30 MW)», y una presentación corporativa de marzo que lista «MAD-TCS 01 30 MW» bajo
+      capacidad IT. La ficha dice que no consta ninguna cifra atribuible a Tres Cantos. Son fuentes
+      anteriores al periodo y el coordinador no pudo releer los PDF.
+    siguiente_paso: >-
+      Leer ambos PDF y, si se confirma, registrar 30 MW IT como lectura de fase anunciada sin fecha de
+      servicio. Contrastar con los 20 MW reservados para la gigafactoría y con los 45 MW sin tipo del
+      acuerdo municipal de la UE-5; no unirlos sin fuente que identifique el mismo suelo.
+    enlaces:
+      - href: /proyecto/merlin-edged-tres-cantos
+        texto: MERLIN Edged Tres Cantos
+    fuentes:
+      - url: https://ir.merlinproperties.com/wp-content/uploads/2026/05/IR-3M26-CNMV-ESP.pdf
+        titulo: MERLIN Properties, resultados 3M26, 13 de mayo de 2026
+        primaria: true
+      - url: https://ir.merlinproperties.com/wp-content/uploads/2026/03/Presentacion-corporativa-03_26.pdf
+        titulo: MERLIN Properties, presentación corporativa de marzo de 2026
+        primaria: true
+      - url: https://web.trescantos.es/contenido/urbanismo/icUE5_Acuerdo_Definitivo.pdf
+        titulo: Ayuntamiento de Tres Cantos, acuerdo 334/2025 sobre la UE-5, data center campus de 45 MW en primera fase
+        primaria: true
+  - id: madrid-cpd-expedientes-sin-ficha-20261207
+    titulo: Revisar tres expedientes madrileños de CPD sin ficha
+    tipo: proyecto
+    estado: detected
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      La prensa local de finales de noviembre cita DATA DELTA I en Torrejón de Velasco (104,9375 MW de
+      acceso en 400 kV, plan especial en consultas ambientales), Henares Digital Campus de Ignis en
+      Torres de la Alameda y Loeches (expedientes SIA-26/010 y SIA-26/081) y Cignus P2DC en Daganzo, con
+      información pública de AAI en el BOCM de 14 de abril de 2026 (26-IPPC-00071.6/25). Ninguno tiene
+      ficha con esos nombres. Los expedientes son anteriores al periodo.
+    siguiente_paso: >-
+      Leer el BOCM de 14 de abril y los expedientes ambientales de la Comunidad de Madrid; comprobar
+      alias en las fichas existentes antes de crear altas. Las cifras de acceso y diseño no son MW IT.
+    enlaces:
+      - href: /cobertura
+        texto: Cobertura pendiente
+    fuentes:
+      - url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/04/14/BOCM-20260414-31.PDF
+        titulo: BOCM de 14 de abril de 2026, información pública de la AAI de Cignus P2DC en Daganzo
+        primaria: true
+      - url: https://aqui.madrid/vivienda-centros-de-datos-madrid-plan-electrico/
+        titulo: aqui.madrid, centros de datos y plan eléctrico en Madrid, 29 de noviembre de 2026
+        primaria: false
+  - id: cnmc-conflictos-demanda-cpd-sin-registrar-20261207
+    titulo: Revisar tres conflictos de acceso de CPD resueltos por la CNMC
+    tipo: proyecto
+    estado: detected
+    prioridad: media
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      El listado de resoluciones de la CNMC incluye CFT/DE/073/26 (Data Development 2 frente a REE,
+      Santiponce 220 kV, 150 MW, 15 de octubre), CFT/DE/160/26 (Lurra Generación frente a i-DE, CPD de
+      10 MW en Villena, 5 de noviembre) y CFT/DE/075/26 (Ignis Data Pente frente a REE, Fuenlabrada 220,
+      0,5 MW, con aclaración de 10 de noviembre). No constan en el registro y no se ha leído el sentido de
+      las resoluciones.
+    siguiente_paso: >-
+      Leer las tres resoluciones y contrastar titular y nudo con fichas y pistas (Valencina, Villena
+      Casa del Padre, Ignis en Madrid) antes de proponer cambios. Son potencias de acceso solicitadas.
+    enlaces:
+      - href: /cobertura
+        texto: Cobertura pendiente
+    fuentes:
+      - url: https://www.cnmc.es/sectores-que-regulamos/energia/resoluciones-cft
+        titulo: CNMC, resoluciones de conflictos de acceso y conexión
+        primaria: true
+      - url: https://www.cnmc.es/expedientes/cftde07326
+        titulo: CNMC, expediente CFT/DE/073/26
+        primaria: true
+      - url: https://www.cnmc.es/expedientes/cftde16026
+        titulo: CNMC, expediente CFT/DE/160/26
+        primaria: true
+      - url: https://www.cnmc.es/expedientes/cftde07526
+        titulo: CNMC, expediente CFT/DE/075/26
+        primaria: true
+  - id: acciona-ignis-m12588-20261204
+    titulo: Comprobar la autorización europea de la alianza Acciona-Ignis
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: baja
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      Europa Press informa el 4 de diciembre de que la Comisión Europea autorizó por procedimiento
+      simplificado el caso M.12588, control conjunto de Ignis Data Epta y Estribo Solar, para un centro
+      de datos en Segovia. La página del caso no pudo leerse. No aporta municipio ni potencia.
+    siguiente_paso: >-
+      Localizar la decisión en competition-cases.ec.europa.eu o en el DOUE C y confirmar su relación
+      con la ficha de Segovia y con Ignis Data Sigma antes de cambiar operador o propietario.
+    enlaces:
+      - href: /proyecto/acciona-ignis-segovia
+        texto: Acciona e Ignis, Segovia
+    fuentes:
+      - url: https://www.europapress.es/economia/noticia-bruselas-da-luz-verde-alianza-acciona-ignis-instalar-centro-datos-segovia-20261204131541.html
+        titulo: Europa Press, Bruselas da luz verde a la alianza de Acciona e Ignis, 4 de diciembre de 2026
+        primaria: false
+  - id: telefonica-interconexion-cpd-aragon-20261204
+    titulo: Telefónica somete a evaluación ambiental la fibra entre centros de datos de Aragón
+    tipo: red
+    estado: detected
+    prioridad: baja
+    detectado: 2026-12-07
+    revisar_antes: 2027-01-06
+    motivo: >-
+      Según el explorador de Aragón, el BOA de 4 de diciembre publica cuatro anuncios de INAGA
+      (expedientes 500201/01/2026/07728, 07732, 07733 y 07734) sobre la interconexión de centros de datos
+      de Telefónica entre municipios de Zaragoza y Teruel, con un mes de información pública. No nombran
+      al cliente; el PIGA de AWS excluye su fibra, pero el vínculo es una inferencia. No verificado por el
+      coordinador.
+    siguiente_paso: >-
+      Leer los anuncios y su documentación para identificar campus conectados y cliente. No crear
+      emplazamientos ni extender el trámite a fichas sin mención expresa.
+    enlaces:
+      - href: /compania/amazon-web-services
+        texto: Cartera AWS, vínculo no acreditado
+    fuentes:
+      - url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962971&SEC=BUSQUEDA_AVANZADA
+        titulo: BOA de 4 de diciembre de 2026, INAGA 500201/01/2026/07734, interconexión de centros de datos
+        primaria: true
