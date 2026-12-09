@@ -1,0 +1,66 @@
+# Propuesta parcial: aprobación inicial del PIGA «Consolidación de la Región AWS en Aragón».
+# Solo adiciones. No cambia estado, estado_detalle, superficie ni ubicación: eso queda para la revisión.
+inversion_anunciada_eur: 2656502660.96
+
+fases:
+  - nombre: "Fase 3"
+    estado: anunciado
+    fuentes: [src-boa-20261203-piga]
+    nota: >-
+      La Orden VFL/1731/2026 prevé cinco edificios de centros de datos en San Mateo de Gállego en
+      la fase 3, tras cinco en la fase 1 y cuatro en la fase 2, en un periodo indicativo de 10 años
+      sujeto a infraestructuras y demanda.
+
+agua:
+  wue_l_kwh: 0.08
+  fuentes: [src-boa-20261203-piga]
+
+incertidumbres:
+  - campo: estado
+    descripcion: >-
+      La Orden VFL/1731/2026, de 30 de noviembre (BOA de 3 de diciembre de 2026), aprueba
+      inicialmente el PIGA y lo somete a información pública y audiencia durante 23 días hábiles,
+      junto con los proyectos básicos de la AAI y los estudios de impacto ambiental. La ficha sigue en
+      «anunciado» y su estado_detalle dice que el PIGA no está aprobado inicialmente; la revisión debe
+      decidir si pasa a «en_tramitacion». La aprobación inicial no autoriza obras.
+    fuentes: [src-boa-20261203-piga]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La Orden de aprobación inicial da para el nuevo sector «El Boyal» un ámbito transformado de
+      2.950.591,98 m², una superficie ordenada de 2.441.760,56 m² y 440.000 m² edificables. La ficha
+      registra 2.941.300 m² del Acuerdo de marzo (294,13 ha). No se sustituye la cifra.
+    fuentes: [src-boa-20261203-piga]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      La cifra es la inversión del PIGA atribuida a San Mateo de Gállego en el informe de
+      sostenibilidad económica, sin IVA. El total del plan es 5.775.637.907,75 € sin IVA y
+      6.867.474.591,83 € con IVA. No incluye el compromiso global de 33.700 millones de AWS en España.
+    fuentes: [src-boa-20261203-piga]
+  - campo: energia
+    descripcion: >-
+      El consumo anual medio previsto de 15.533,22 GWh corresponde a los tres campus del PIGA juntos
+      (San Mateo, La Puebla de Híjar y Huesca) una vez construidos; no se reparte por campus. La Orden
+      no publica potencia de acceso ni MW IT.
+    fuentes: [src-boa-20261203-piga]
+  - campo: agua
+    descripcion: >-
+      Los 0,08 L/kWh son el consumo previsto por el promotor para el conjunto del plan, con
+      refrigeración por aire exterior y agua solo puntual. Sustituye en la práctica a la nota anterior
+      según la cual ninguna fuente publicaba datos de agua; no hay cifra en m³/año.
+    fuentes: [src-boa-20261203-piga]
+  - campo: conexion_electrica
+    descripcion: >-
+      El expediente incluye las subestaciones SMG2HV, SMG3HV y SMG4HV de 220-20 kV y una red de alta
+      tensión hacia Peñaflor que atraviesa San Mateo de Gállego, Zaragoza, Perdiguera y Villamayor de
+      Gállego. No publica potencia. La fibra entre campus queda fuera del PIGA.
+    fuentes: [src-boa-20261203-piga]
+
+fuentes:
+  - id: src-boa-20261203-piga
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962943&SEC=BUSQUEDA_AVANZADA"
+    titulo: "ORDEN VFL/1731/2026, de 30 de noviembre, por el que se aprueba inicialmente el Plan de Interés General de Aragón «Consolidación de la Región AWS en Aragón» promovido por la mercantil Amazon Data Services Spain, SL"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-07"
+    cita: "Fase 1: construcción inicial de los campus con cinco (5) edificios de centros de datos en San Mateo de Gállego [...] San Mateo de Gállego: 2.656.502.660,96 € (sin IVA). [...] con un consumo previsto de 0,08 L/kWh [...] El consumo energético anual medio previsto para los tres campus, una vez estén completamente construidos, es 15.533,22 GWh de electricidad al año."

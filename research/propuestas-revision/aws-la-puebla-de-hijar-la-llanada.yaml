@@ -1,0 +1,62 @@
+# Propuesta parcial: aprobación inicial del PIGA «Consolidación de la Región AWS en Aragón».
+# Solo adiciones. No cambia estado, estado_detalle, superficie, potencia ni ubicación.
+inversion_anunciada_eur: 2275421679.37
+
+fases:
+  - nombre: "Fase 3"
+    estado: anunciado
+    fuentes: [src-boa-20261203-piga]
+    nota: >-
+      La Orden VFL/1731/2026 prevé cuatro edificios de centros de datos en La Puebla de Híjar en cada
+      una de las fases 1, 2 y 3, en un periodo indicativo de 10 años sujeto a infraestructuras y demanda.
+
+agua:
+  wue_l_kwh: 0.08
+  fuentes: [src-boa-20261203-piga]
+
+incertidumbres:
+  - campo: estado
+    descripcion: >-
+      La Orden VFL/1731/2026, de 30 de noviembre (BOA de 3 de diciembre de 2026), aprueba
+      inicialmente el PIGA y lo somete a información pública y audiencia durante 23 días hábiles. La
+      ficha sigue en «anunciado»; la revisión debe decidir si pasa a «en_tramitacion». La aprobación
+      inicial no autoriza obras.
+    fuentes: [src-boa-20261203-piga]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La Orden da un ámbito total de 3.323.656,49 m² y un sector «La Llanada», solo en La Puebla de
+      Híjar, de 2.264.718,65 m² (área sur de 1.576.606,62 m² y norte de 688.112,03 m²), con 370.000 m²
+      edificables. La ficha registra 3.285.900 m² del Acuerdo de marzo. No se sustituye la cifra.
+    fuentes: [src-boa-20261203-piga]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      Inversión del PIGA atribuida a La Puebla de Híjar en el informe de sostenibilidad económica, sin
+      IVA. El total del plan es 5.775.637.907,75 € sin IVA.
+    fuentes: [src-boa-20261203-piga]
+  - campo: energia
+    descripcion: >-
+      El consumo anual medio previsto de 15.533,22 GWh corresponde a los tres campus del PIGA juntos;
+      no se reparte por campus. La Orden no publica potencia de acceso ni MW IT, así que no confirma
+      los 100 MW de prensa.
+    fuentes: [src-boa-20261203-piga]
+  - campo: agua
+    descripcion: >-
+      Los 0,08 L/kWh son el consumo previsto por el promotor para el conjunto del plan, con
+      refrigeración por aire exterior y agua solo puntual. Deja desfasada la nota anterior según la cual
+      ninguna fuente publicaba datos de agua; no hay cifra en m³/año.
+    fuentes: [src-boa-20261203-piga]
+  - campo: conexion_electrica
+    descripcion: >-
+      El expediente incluye redes de alta tensión hacia Híjar y hacia Escatrón y las subestaciones
+      LPH2HV y LPH3HV de 220-20 kV y LPH4HV y LPH5HV de 132-20 kV. No publica potencia.
+    fuentes: [src-boa-20261203-piga]
+
+fuentes:
+  - id: src-boa-20261203-piga
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962943&SEC=BUSQUEDA_AVANZADA"
+    titulo: "ORDEN VFL/1731/2026, de 30 de noviembre, por el que se aprueba inicialmente el Plan de Interés General de Aragón «Consolidación de la Región AWS en Aragón» promovido por la mercantil Amazon Data Services Spain, SL"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-07"
+    cita: "Fase 2: ampliación con cuatro (4) edificios de centros de datos en San Mateo de Gállego y La Puebla de Hijar [...] La Puebla de Híjar: 2.275.421.679,37 € (sin IVA). [...] con un consumo previsto de 0,08 L/kWh [...] El consumo energético anual medio previsto para los tres campus, una vez estén completamente construidos, es 15.533,22 GWh de electricidad al año."
