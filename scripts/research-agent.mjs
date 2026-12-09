@@ -11,6 +11,8 @@ import { integrarPropuestas } from './apply-proposals.mjs'
 import { normalizarSitio, revisarCoherencia, zSitio } from './schema.mjs'
 
 const json = (p, fallback = null) => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fallback
+// For files a failed phase may leave empty or truncated.
+const jsonParcial = (p, fallback) => { try { return json(p, fallback) ?? fallback } catch { return fallback } }
 const yaml = (p, fallback = []) => existsSync(p) ? YAML.parse(readFileSync(p, 'utf8')) : fallback
 const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
 export const rutaPermitida = (p) => ['research/revision-semanal.md', 'research/hallazgos.yaml'].includes(p) || /^research\/propuestas-revision\/[a-z0-9]+(?:-[a-z0-9]+)*\.yaml$/.test(p)
@@ -135,7 +137,12 @@ export function validarEntrega(root, antes) {
       if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal)) throw new Error(`Propuesta inválida: ${name}`)
       if (proposal.id && proposal.id !== name.slice(0, -5)) throw new Error(`Identificador y archivo distintos: ${name}`)
       const previous = yaml(join(root, 'data/sites', name), {})
-      zSitio.partial().strict().parse({ ...proposal, ...(proposal.ubicacion ? { ubicacion: { ...previous.ubicacion, ...proposal.ubicacion } } : {}) })
+      // Nested blocks merge field by field on integration, as in integrarPropuestas.
+      const candidate = { ...proposal }
+      if (proposal.ubicacion) candidate.ubicacion = { ...previous.ubicacion, ...proposal.ubicacion }
+      if (proposal.agua) candidate.agua = { circuito: 'desconocido', ...previous.agua, ...proposal.agua }
+      const check = zSitio.partial().strict().safeParse(candidate)
+      if (!check.success) throw new Error(`Propuesta fuera del esquema ${name}: ${check.error.issues.map((i) => `${i.path.join('.') || '(raíz)'}: ${i.message}`).join('; ')}`)
       writeFileSync(join(simulation, 'data/propuestas', name), despues.propuestas[name])
     }
     // The integration occurs in a disposable directory. Even additions await a reviewer.
@@ -209,7 +216,7 @@ export function revisionMensualPendiente(state, now) {
 }
 
 export function terminarEjecucion(state, runDir, values, keep = 30) {
-  const validation = json(join(runDir, 'validacion.json'), {})
+  const validation = jsonParcial(join(runDir, 'validacion.json'), {})
   const record = { schema_version: 1, run_id: basename(runDir), ...values, finished_at: new Date().toISOString(), counts: { findings: validation.findings ?? 0, proposals: validation.proposals ?? 0, conflicts: validation.conflicts ?? 0 }, checks: validation.checks ?? {} }
   record.duration_seconds = Math.max(0, Math.round((Date.parse(record.finished_at) - Date.parse(record.started_at)) / 1000))
   record.truncated_files = []

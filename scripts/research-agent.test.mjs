@@ -58,6 +58,15 @@ test('proposals validate in isolation, preserve conflicts and reject unknown fie
   assert.throws(() => validarEntrega(p, before), /invented_capacity|Unrecognized/)
 })
 
+test('partial water proposals validate like the integrator merges them', (t) => {
+  const p = fixture(t), before = instantaneaInvestigacion(p)
+  mkdirSync(join(p, 'research/propuestas-revision'))
+  writeFileSync(join(p, 'research/propuestas-revision/uno.yaml'), YAML.stringify({ id: 'uno', agua: { wue_l_kwh: 0.08, fuentes: ['f1'] } }))
+  assert.equal(validarEntrega(p, before).proposals, 1)
+  writeFileSync(join(p, 'research/propuestas-revision/uno.yaml'), YAML.stringify({ id: 'uno', agua: { circuito: 'evaporativo' } }))
+  assert.throws(() => validarEntrega(p, before), /uno\.yaml: agua\.circuito/)
+})
+
 test('pending PR recovery copies only research material, retaining it as the next baseline', (t) => {
   const p = fixture(t)
   git(p, 'checkout', '-b', 'research/semanal')
@@ -122,6 +131,14 @@ test('failed runs keep evidence and bound history without deleting unrelated sta
   terminarEjecucion(state, current, { status: 'proposed', started_at: '2026-10-17T00:00:00Z' }, 1)
   assert.ok(existsSync(join(retainedCheckout, 'checkout')))
   assert.ok(existsSync(join(retainedFailure, 'ejecucion.json')))
+})
+
+test('an empty validation file still records the failed run', (t) => {
+  const p = fixture(t), state = join(p, 'state'), dir = join(state, 'run.vacia')
+  mkdirSync(dir); writeFileSync(join(dir, 'validacion.json'), '')
+  const record = terminarEjecucion(state, dir, { status: 'failed', started_at: '2026-10-17T00:00:00Z', failure: { stage: 'validacion' } })
+  assert.equal(record.status, 'failed'); assert.deepEqual(record.counts, { findings: 0, proposals: 0, conflicts: 0 })
+  assert.equal(JSON.parse(readFileSync(join(state, 'history.json'))).at(-1).run_id, 'run.vacia')
 })
 
 test('monthly work survives a missed first Monday and retries after failure', (t) => {
