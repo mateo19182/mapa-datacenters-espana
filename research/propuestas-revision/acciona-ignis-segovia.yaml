@@ -1,0 +1,46 @@
+# Propuesta parcial: decisión europea M.12588 y vínculo documental entre Estribo Solar e Ignis Data Sigma Segovia II.
+# Solo adiciones. No cambia estado, estado_detalle, ubicación, conexión ni potencias.
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El anuncio del BOCyL de 6 de abril de 2026 (expediente FV-3227) sitúa la fotovoltaica de Estribo
+      Solar, S.L. —la sociedad PV del caso M.12588— en Abades y Lastras del Pozo, con la SET «Mangadas»
+      132/30 kV en las parcelas 20.015 y 30.015 del polígono 14 de Abades. Esa subestación tendrá dos
+      salidas de 30 kV hacia la instalación de consumo «DEA Ignis Data Sigma Segovia II». La prensa de 10
+      de diciembre sitúa el centro en el polígono Las Mangadas de Abades, pero ninguna fuente oficial da
+      el emplazamiento del CPD; las coordenadas de la SET no son el punto del centro. Se mantiene el
+      municipio vacío hasta una fuente que lo nombre.
+    fuentes: [src-bocyl-fv3227]
+  - campo: conexion_electrica
+    descripcion: >-
+      El mismo anuncio alimenta una demanda llamada «DEA Ignis Data Sigma Segovia II», con evacuación por
+      la SET Río Moros 400/132 kV hasta Lastras 400 kV (REE). Las resoluciones de la CNMC tratan «Ignis Data
+      Sigma Segovia» en Segovia 400 kV. Coinciden grupo y provincia, pero el sufijo «II» y el nudo difieren:
+      no se asignan aún los 25 MW ni los 126,6 MW a este registro. Los transformadores de 185 MVA no son
+      MW IT.
+    fuentes: [src-bocyl-fv3227, src-cnmc-20261105]
+  - campo: propietario
+    descripcion: >-
+      La Comisión Europea decidió el 3 de diciembre de 2026 no oponerse al control conjunto de Ignis Data
+      Epta y Estribo Solar por Acciona e Ignis P2X (artículo 6.1.b), publicado en el DOUE C/2026/6568 el 10
+      de diciembre. La prensa fechó la autorización el 4 de diciembre. La decisión no aporta municipio ni
+      potencia.
+    fuentes: [src-doue-m12588]
+
+fuentes:
+  - id: src-doue-m12588
+    url: "https://eur-lex.europa.eu/eli/C/2026/6568/oj/eng"
+    titulo: "Non-opposition to a notified concentration (Case M.12588 – IGNIS P2X / ACCIONA DATA CENTERS / ACCIONA DESARROLLOS Y PROYECTOS RENOVABLES / IGNIS DATA EPTA AND ESTRIBO SOLAR)"
+    editor: "Diario Oficial de la Unión Europea"
+    tipo: oficial
+    fecha_publicacion: "2026-12-10"
+    fecha_consulta: "2026-12-14"
+    cita: "On 3 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market. This decision is based on Article 6(1)(b)"
+  - id: src-bocyl-fv3227
+    url: "https://bocyl.jcyl.es/html/2026/04/06/html/BOCYL-D-06042026-64-20.do"
+    titulo: "Anuncio del Servicio Territorial de Industria, Comercio y Economía de Segovia, información pública de la AAP y EIA de la fotovoltaica «Estribo Solar», Abades y Lastras del Pozo. Expte.: FV-3227"
+    editor: "Boletín Oficial de Castilla y León"
+    tipo: oficial
+    fecha_publicacion: "2026-04-06"
+    fecha_consulta: "2026-12-14"
+    cita: "SET elevadora denominada «Mangadas» 132/30 kV, que se instalará en las parcelas 20.015 y 30.015 del polígono 14 del municipio de Abades [...] el parque interior de 30 kV también dispondrá de dos posiciones de línea de salida de 30 kV dirigidos a la instalación de consumo denominada «DEA Ignis Data Sigma Segovia II»"
