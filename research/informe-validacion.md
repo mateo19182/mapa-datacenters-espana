@@ -1,6 +1,6 @@
 # Parte de validación del dataset
 
-Generado el 2026-11-30 por `npm run validate`.
+Generado el 2026-12-14 por `npm run validate`.
 
 - Emplazamientos cargados: **221**
 - Nodos de red: **133**
