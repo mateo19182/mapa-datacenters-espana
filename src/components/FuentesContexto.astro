@@ -1,0 +1,22 @@
+---
+import Fuente from './Fuente.astro'
+// Bibliografía de una página de contexto, en el orden en que se citan. Plegada
+// cuando acompaña a una sección dentro de otra página.
+const { lista = [], titulo = 'Fuentes', plegable = false } = Astro.props
+---
+{lista.length > 0 && (plegable ? (
+  <details class="fuentes-contexto" id="fuentes">
+    <summary>{titulo} · {lista.length}</summary>
+    <ol>{lista.map((f, i) => <Fuente fuente={f} numero={i + 1} />)}</ol>
+  </details>
+) : (
+  <section class="fuentes-contexto" id="fuentes">
+    <h2>{titulo}</h2>
+    <ol>{lista.map((f, i) => <Fuente fuente={f} numero={i + 1} />)}</ol>
+  </section>
+))}
+<style>
+  .fuentes-contexto { margin: 3rem 0 2rem; max-width: 52rem; }
+  details.fuentes-contexto { margin: 2rem 0 1rem; }
+  .fuentes-contexto ol { list-style: none; padding: 0; margin: 0; }
+</style>

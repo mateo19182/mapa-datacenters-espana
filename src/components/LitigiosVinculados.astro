@@ -1,0 +1,27 @@
+---
+// Recursos judiciales que afectan a una ficha o a una norma. El detalle y las
+// fuentes completas están en /riesgo#tribunales.
+import { ESTADO_LITIGIO_ETIQUETA, ORGANO_ETIQUETA, fechaDato } from '../lib/contexto.js'
+const { litigios = [] } = Astro.props
+---
+{litigios.length > 0 && (
+  <ul class="litigios">
+    {litigios.map((l) => {
+      const ultimo = l.hitos.filter((h) => !h.previsto).at(-1)
+      const fuente = l.fuentes.find((f) => ultimo.fuentes.includes(f.id)) ?? l.fuentes[0]
+      return (
+        <li>
+          <p class="cabecera-litigio"><strong>{l.recurrente}</strong> <span class="estado">{ESTADO_LITIGIO_ETIQUETA[l.estado]}</span></p>
+          <p class="pequeno">{l.objeto}. {ORGANO_ETIQUETA[l.organo]}.</p>
+          <p class="pequeno silencio"><time datetime={ultimo.fecha}>{fechaDato(ultimo.fecha)}</time> · {ultimo.hito} · <a href={fuente.url} rel="noopener nofollow" target="_blank">{fuente.editor}</a> · <a href={`/riesgo#${l.id}`}>Todos los recursos</a></p>
+        </li>
+      )
+    })}
+  </ul>
+)}
+<style>
+  .litigios { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .litigios li { border-left: 3px solid var(--aviso); padding: .1rem 0 .1rem .8rem; }
+  .litigios p { margin: 0 0 .15rem; }
+  .estado { font-size: .74rem; color: var(--aviso); margin-left: .3rem; }
+</style>

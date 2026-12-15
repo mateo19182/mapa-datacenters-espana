@@ -5,6 +5,8 @@ import resumen from '../data/resumen.json'
 import { ETAPAS_CAPACIDAD } from '../lib/capacidad.js'
 import UltimosCambios from '../components/UltimosCambios.astro'
 import { ESTADO_ETIQUETA, ORDEN_ESTADOS, MODELO_ETIQUETA, numero } from '../lib/etiquetas.js'
+import indicadores from '../data/indicadores.json'
+import { indice, serie, rango, fechaDato } from '../lib/contexto.js'
 
 const ccaas = [...new Set(sitios.map((s) => s.ubicacion.ccaa).filter(Boolean))].sort((a, b) =>
   a.localeCompare(b, 'es'),
@@ -14,6 +16,17 @@ const operadores = [...new Set(sitios.map((s) => s.operador).filter(Boolean))].s
 )
 const estadosPresentes = ORDEN_ESTADOS.filter((e) => sitios.some((s) => s.estado === e))
 const modelosPresentes = Object.keys(MODELO_ETIQUETA).filter((m) => sitios.some((s) => s.modelo === m))
+
+// Tres cifras de contexto con su fecha; el detalle y las fuentes están en /estado.
+const I = indice(indicadores)
+const capacidad = rango(serie(indicadores, 'capacidad-operativa-espana'))
+const anunciado = I.get('anunciado-iberia-cbre')
+const pool = I.get('pool-noviembre-2026')
+const franja = [
+  { valor: `${numero(capacidad.min)}–${numero(capacidad.max)} MW IT`, texto: 'en servicio, según la consultora' },
+  { valor: `${numero(anunciado.valor / 1000, 1)} GW`, texto: `anunciados en España y Portugal (${fechaDato(anunciado.fecha_dato)})` },
+  { valor: `${numero(pool.valor, 0)} €/MWh`, texto: `mercado mayorista, ${fechaDato(pool.fecha_dato)}` },
+]
 ---
 
 <Base
@@ -22,6 +35,11 @@ const modelosPresentes = Object.keys(MODELO_ETIQUETA).filter((m) => sitios.some(
   sinPie
   pantallaCompleta
 >
+  <div class="franja-estado">
+    <h1>Mapa de centros de datos</h1>
+    <ul class="franja-cifras">{franja.map((c) => <li><strong>{c.valor}</strong> {c.texto}</li>)}</ul>
+    <a href="/estado">Estado del sector</a>
+  </div>
   <div class="barra-exploracion">
     <label class="buscar-mapa" for="filtro-texto"><span class="solo-lectores">Buscar emplazamientos</span><input id="filtro-texto" type="search" placeholder="Nombre, operador, municipio…" autocomplete="off" /></label>
     <div class="estados-rapidos" aria-label="Filtrar por estado">
@@ -84,6 +102,16 @@ const modelosPresentes = Object.keys(MODELO_ETIQUETA).filter((m) => sitios.some(
 </script>
 
 <style>
+  .franja-estado { flex: none; display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem 1.4rem; padding: .45rem 1.25rem; border-bottom: 1px solid var(--borde); background: var(--papel-2); font-size: .82rem; }
+  .franja-estado h1 { font-size: .95rem; margin: 0; }
+  .franja-cifras { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; list-style: none; padding: 0; margin: 0; color: var(--tinta-2); }
+  .franja-cifras strong { color: var(--tinta); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .franja-estado > a { margin-left: auto; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .franja-estado { padding: .35rem 1rem; }
+    .franja-cifras li:not(:first-child) { display: none; }
+  }
+
   .disposicion {
     position: relative;
     display: grid;

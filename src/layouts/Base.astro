@@ -22,7 +22,7 @@ const activo = (href) => (ruta === href || (href !== '/' && ruta.startsWith(href
 
 const grupos = [
   { titulo: 'Explorar', enlaces: [['/proyectos', 'Emplazamientos'], ['/computo', 'Cómputo y GPU'], ['/guias/clusters-ia', 'Carrera de clústeres de IA'], ['/companias', 'Operadores'], ['/regiones', 'Comunidades']] },
-  { titulo: 'Energía', enlaces: [['/red-electrica', 'Red eléctrica'], ['/renovables', 'Renovables y almacenamiento'], ['/guias/red-electrica', 'Guía de acceso a la red'], ['/guias/renovables', 'Guía de contratos y energía']] },
+  { titulo: 'Estado del sector', enlaces: [['/estado', 'Resumen'], ['/mercado', 'Mercado'], ['/red-electrica', 'Red eléctrica'], ['/renovables', 'Renovables y almacenamiento'], ['/normativa', 'Normativa'], ['/riesgo', 'Riesgo'], ['/guias/red-electrica', 'Guía de acceso a la red'], ['/guias/renovables', 'Guía de contratos y energía']] },
 ]
 const referencias = [
   ['/actualizaciones', 'Últimos cambios'],
@@ -72,7 +72,6 @@ const referencias = [
               </div>
             </details>
           ))}
-          <a href="/normativa" aria-current={activo('/normativa')}>Normativa</a>
           <a href="/inversion" aria-current={activo('/inversion')}>Inversión</a>
           <details class="nav-grupo" data-activo={referencias.some(([href]) => activo(href)) || undefined}>
             <summary>Sobre los datos</summary>
