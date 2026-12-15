@@ -1,68 +1,38 @@
-# Guía de renovables y almacenamiento
+## Qué demuestra un contrato
 
-El [explorador de activos](/renovables) reúne contratos de energía, generación
-asociada y baterías con vínculos documentados al sector. Cada registro conserva
-sus fuentes, estado y fecha de verificación.
-
-## Qué demuestra un PPA
-
-Un PPA es un contrato de compra de electricidad a plazo. Puede fijar precio,
-volumen y duración sin identificar un centro de datos concreto. Un contrato del
-operador no se atribuye a todos sus centros.
-
-El PPA tampoco demuestra una conexión eléctrica directa entre planta y CPD.
-En un VPPA, el acuerdo es financiero; no acredita entrega física al comprador.
-Una línea directa necesita su propia documentación.
-
-Para situar un activo hacen falta su nombre y ubicación. Un anuncio de cartera
-nacional, aunque publique MW, no permite repartirlos entre plantas o municipios.
-Los acuerdos con varias instalaciones pueden publicar una cifra conjunta sin
-indicar cuánto corresponde a cada una.
-
-## Qué mide cada unidad
+Un PPA es un contrato de compra de electricidad a plazo. Fija precio, volumen y duración, pero
+no identifica por sí solo un centro concreto: un contrato del operador no se reparte entre todos
+sus centros. Tampoco demuestra una conexión física entre planta y centro; en un PPA virtual
+(VPPA) el acuerdo es solo financiero. Un anuncio de cartera nacional no permite situar los MW en
+plantas o municipios.
 
 | Magnitud | Qué describe |
 | --- | --- |
-| MW contratados | Capacidad cubierta por el contrato, según su fuente. |
-| MW instalados | Potencia de generación declarada para el activo o la cartera. |
-| MWp | Potencia pico publicada para la instalación fotovoltaica. |
-| MWh de batería | Energía que puede almacenar; no expresa su potencia de carga o descarga. |
-| GWh o TWh al año | Volumen de energía anual. |
+| MW contratados | Capacidad cubierta por el contrato, según su fuente |
+| MW instalados · MWp | Potencia de la planta o de la cartera; MWp es potencia pico fotovoltaica |
+| MWh de batería | Energía que puede almacenar, no su potencia de carga o descarga |
+| GWh al año | Volumen anual de energía |
 
-Los MW de generación no son MW IT de un centro. Tampoco se suman una cartera y
-los contratos que ya contiene. El explorador presenta las magnitudes de cada
-registro por separado.
+Ninguna equivale a MW IT, y una cartera no se suma a los contratos que ya contiene.
 
-## Adicionalidad y coincidencia horaria
+## Adicionalidad y correlación horaria
 
-La adicionalidad describe si el contrato respalda nueva capacidad de generación,
-según las condiciones que publique la fuente. Contratar energía de una planta
-existente no implica construir otra. El registro deja la adicionalidad sin
-confirmar cuando el anuncio no la aclara.
+Adicionalidad significa que el contrato respalda generación nueva; correlación horaria, que la
+renovable se produce en la misma hora en que el centro consume. Compensar el 100 % del consumo
+en el año no cubre todas las horas: la fotovoltaica no alimenta la noche.
 
-La coincidencia horaria es otra cuestión: compara la generación renovable y el
-consumo durante la misma hora. Una compensación anual del 100 % no demuestra
-coincidencia en todas las horas. La generación fotovoltaica tampoco cubre por sí
-sola el consumo nocturno.
+Desde el [RD 1032/2026](/normativa/rd-1032-2026) las dos son obligatorias para los centros con
+10 MW o más de potencia de acceso: el 80 % del consumo con plantas puestas en servicio como
+máximo 36 meses antes del contrato ATR, y el 80 % de cada hora con renovable de esa misma hora.
+Los PPA que cuentan deben durar al menos seis años y elevarse a escritura pública. El registro
+deja la adicionalidad sin confirmar cuando el anuncio no la aclara.
 
-Las obligaciones y propuestas regulatorias se consultan en
-[Normativa](/normativa), con su estado y sus plazos. Allí se distinguen el proyecto
-español de centros de datos, el etiquetado europeo y la iniciativa sobre estándares
-mínimos. Una propuesta no se trata como requisito aplicable.
+## Almacenamiento
 
-## Qué aporta el almacenamiento
+Una batería desplaza energía entre horas, que es lo que exige la correlación horaria. Para
+describirla hacen falta los MWh y, cuando se publique, la potencia en MW. El
+[acuerdo de MERLIN y Solaria](/renovables#activo-bess-merlin-solaria-madrid-600mwh) publica
+600 MWh sin potencia, y la ficha conserva esa diferencia.
 
-Una batería puede desplazar energía entre horas. Para describirla hacen falta
-su capacidad en MWh y, cuando se publique, su potencia en MW. Conocer solo los MWh
-no permite calcular cuánto puede alimentar ni durante cuánto tiempo.
-
-El [acuerdo de almacenamiento de MERLIN y Solaria](/renovables#activo-bess-merlin-solaria-madrid-600mwh)
-ejemplifica este límite: publica 600 MWh y un vínculo contractual, sin potencia
-numérica de la batería. La ficha conserva esa diferencia y las fuentes del acuerdo.
-
-## Cómo interpretar el estado
-
-Una fecha prevista de operación sigue siendo una previsión hasta encontrar
-confirmación de servicio. La firma del contrato, la construcción de la planta
-y su puesta en marcha son hitos distintos. El estado de cada registro refleja
-la fuente en su fecha, no una comprobación continua de la instalación.
+Una fecha prevista de operación sigue siendo una previsión. Firma, construcción y puesta en
+marcha son hitos distintos; el estado de cada registro refleja su fuente en la fecha indicada.
