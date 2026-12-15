@@ -192,7 +192,7 @@ try {
   await comprobar('Inversión: fecha de corte y tesis completa bajo demanda', async () => {
     await ir('/inversion/merlin-properties/')
     assert.equal(await pagina.locator('#informe-completo').evaluate((e) => e.open), false)
-    assert((await pagina.locator('main').innerText()).includes('31 de agosto de 2026'))
+    assert((await pagina.locator('main').innerText()).includes('15 de diciembre de 2026'))
     await ir('/inversion/merlin-properties/#valoracion')
     assert.equal(await pagina.locator('#informe-completo').evaluate((e) => e.open), true)
     assert.equal(await pagina.locator('#valoracion').isVisible(), true)

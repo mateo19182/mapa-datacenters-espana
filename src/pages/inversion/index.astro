@@ -8,7 +8,7 @@ const relaciones = (empresa) => [
   ...(empresa.operadores ?? []).map((operador) => ({ ...operador, href: `/compania/${operador.slug}` })),
   ...(empresa.sitios ?? []).map((sitio) => ({ ...sitio, href: `/proyecto/${sitio.id}` })),
 ]
-const fechaAnalisis = (empresa) => tesisEmpresas[empresa.id]?.fecha ?? '31 agosto 2026'
+const fechaAnalisis = (empresa) => tesisEmpresas[empresa.id]?.fecha ?? '15 diciembre 2026'
 ---
 
 <Base
@@ -20,9 +20,18 @@ const fechaAnalisis = (empresa) => tesisEmpresas[empresa.id]?.fecha ?? '31 agost
     <header class="cabecera-pagina">
       <div>
         <h1>Tesis de inversión</h1>
-        <p class="sumario">{tesisPublicadas.length} exposiciones cotizadas, con precios de cierre del 31 de agosto de 2026.</p>
+        <p class="sumario">{tesisPublicadas.length} exposiciones cotizadas, con precios de cierre del 15 de diciembre de 2026.</p>
       </div>
     </header>
+
+    <section class="cambios" aria-labelledby="cambios-titulo">
+      <h2 id="cambios-titulo">Qué ha cambiado desde el 31 de agosto</h2>
+      <ul>
+        <li>El <a href="/normativa/rd-1032-2026">RD 1032/2026</a> está en vigor desde el 22 de noviembre. MERLIN, SpainDC y el Gobierno de Aragón lo recurren ante el Supremo; el PP, ganador de las elecciones del 29 de noviembre, promete derogarlo.</li>
+        <li>El Gobierno aprobó la planificación de la red de transporte H2030 (17.143 M€) y Red Eléctrica suspendió la admisión de solicitudes de acceso hasta el 27 de enero de 2027.</li>
+        <li>El IBEX 35 cae un 5,5% desde agosto. Redeia, Iberdrola y Ferrovial suben; MERLIN, ACS y Solaria caen entre un 17% y un 18%.</li>
+      </ul>
+    </section>
 
     <section aria-label="Tesis publicadas">
       <ul class="publicadas">
@@ -91,6 +100,10 @@ const fechaAnalisis = (empresa) => tesisEmpresas[empresa.id]?.fecha ?? '31 agost
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .inversion-indice { padding-top: 1px; padding-bottom: 3rem; }
   .cabecera-pagina { margin-bottom: 1.2rem; }
+  .cambios { max-width: 54rem; margin: 0 0 1.4rem; }
+  .cambios h2 { font-size: .9rem; margin: 0 0 .4rem; }
+  .cambios ul { margin: 0; padding-left: 1.1rem; font-size: .85rem; color: var(--tinta-2); }
+  .cambios li + li { margin-top: .3rem; }
   .publicadas { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde-fuerte); }
   .tesis-publicada { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(10rem, 1.4fr) minmax(7rem, .8fr) auto; gap: .4rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--borde); align-items: center; }
   .empresa h2 { margin: 0 0 .15rem; font-size: 1.12rem; }
