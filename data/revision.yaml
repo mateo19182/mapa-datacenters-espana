@@ -1560,10 +1560,11 @@ hallazgos:
     estado: awaiting_primary
     prioridad: media
     detectado: 2026-10-17
-    revisado: 2026-11-30
-    revisar_antes: 2026-12-14
-    motivo: La resolución produce efectos generales desde septiembre, con implantación por modalidades. A 30 de
-      noviembre no se ha localizado aviso de apertura por gestor ni permiso flexible de un CPD concreto.
+    revisado: 2026-12-15
+    revisar_antes: 2027-03-01
+    motivo: La resolución produce efectos generales desde septiembre, con implantación por modalidades.
+      e-distribución publica el 1 de marzo de 2027 para los tipos 0 y 1 (más de 30 kV); REE, i-DE y UFD
+      siguen sin aviso a 14 de diciembre y no consta permiso flexible de un CPD concreto.
     siguiente_paso: Localizar avisos fechados de apertura por gestor y modalidad, además de las notas técnicas de
       habilitación, intercambio y pruebas. Los formularios genéricos y la memoria de perfiles no acreditan
       modalidades abiertas.
@@ -1576,6 +1577,9 @@ hallazgos:
         primaria: true
       - url: https://www.edistribucion.com/content/dam/edistribucion/conexion-a-la-red/descargables/Memoria-tecnicaESP.pdf
         titulo: Memoria de e-distribución, perfiles para acceso flexible sin fecha de apertura
+        primaria: true
+      - url: https://www.edistribucion.com/es/red-electrica/nodos-capacidad-red/capacidad-generacion.html
+        titulo: Aviso de e-distribución, apertura el 1 de marzo de 2027 para tipos 0 y 1
         primaria: true
   - id: getafe2-clasificacion-20261017
     titulo: Corregida la clasificación de Getafe 2
@@ -2899,4 +2903,150 @@ hallazgos:
         primaria: true
       - url: https://www.lamoncloa.gob.es/cien/Documents/CIEn-Metodologia_y_baremo.pdf
         titulo: Comité de Inversiones Estratégicas, metodología y baremo
+        primaria: true
+  - id: aws-piga-consolidacion-aprobacion-inicial-20261203
+    titulo: Aprobación inicial del PIGA de consolidación de AWS en Aragón
+    tipo: proyecto
+    estado: published
+    prioridad: alta
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: La Orden VFL/1731/2026 se leyó en el BOA. Las tres fichas pasan a en_tramitacion con fases, inversión y WUE del plan. Las cifras de conexión de la memoria (Tomo I.1) no se integran hasta releerlas.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/aws-san-mateo-de-gallego-el-boyal
+        texto: AWS — San Mateo de Gállego
+      - href: /proyecto/aws-la-puebla-de-hijar-la-llanada
+        texto: AWS — La Puebla de Híjar
+      - href: /proyecto/aws-huesca-plhus-sur
+        texto: AWS — Huesca
+    fuentes:
+      - url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962943&SEC=BUSQUEDA_AVANZADA
+        titulo: Orden VFL/1731/2026, BOA de 3 de diciembre de 2026
+        primaria: true
+  - id: reserva-capacidad-dt3-rdl7-20261203
+    titulo: Reserva de 560,15 MW de acceso de demanda por renuncias
+    tipo: red
+    estado: published
+    prioridad: alta
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Se registra como hito del RDL 7/2026. La suma del anexo es propia; la capacidad no se atribuye a ningún CPD y el inicio del plazo de cuatro meses sigue ambiguo.
+    siguiente_paso: null
+    enlaces:
+      - href: /normativa/rdl-7-2026
+        texto: RDL 7/2026
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39979
+        titulo: BOE-B-2026-39979
+        primaria: true
+  - id: meta-talavera-expropiacion-20261204
+    titulo: Actas previas a la ocupación de Meta Talavera
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Se añade la aprobación definitiva del proyecto de expropiación como fase administrativa. Comprobar las actas después del 14 de enero de 2027.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/meta-talavera-de-la-reina-torrehierro
+        texto: Meta — Talavera de la Reina
+    fuentes:
+      - url: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026/12/04/html/2026_8581.html&tipo=rutaDocm
+        titulo: DOCM de 4 de diciembre de 2026
+        primaria: true
+  - id: exoscale-adam-alcala-20261202
+    titulo: Exoscale abre su zona de Madrid en Adam Alcalá
+    tipo: proyecto
+    estado: published
+    prioridad: baja
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Se registra el servicio en el estado_detalle de la ficha de Adam. Sin GPU anunciadas, no se añade cómputo.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/adam-alcala-de-henares
+        texto: Adam — Alcalá de Henares
+    fuentes:
+      - url: https://changelog.exoscale.com/exoscale-arrives-in-madrid/
+        titulo: Exoscale, changelog de 2 de diciembre de 2026
+        primaria: true
+  - id: spaindc-recurso-rd-1032-20261126
+    titulo: SpainDC recurre el RD 1032/2026 ante el Supremo
+    tipo: normativa
+    estado: published
+    prioridad: media
+    detectado: 2026-11-30
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Nota primaria de la asociación incorporada como hito y actor. Falta el auto de medidas cautelares; el recurso no suspende la norma.
+    siguiente_paso: null
+    enlaces:
+      - href: /normativa/rd-1032-2026
+        texto: RD 1032/2026
+    fuentes:
+      - url: https://spaindc.com/spaindc-recurre-ante-el-tribunal-supremo-el-real-decreto-y-solicita-su-suspension-cautelar/
+        titulo: SpainDC, nota de 25 de noviembre de 2026
+        primaria: true
+  - id: madrid-ley-10-2026-cpd-20261204
+    titulo: Ley 10/2026 de Madrid y los CPD en suelo rural
+    tipo: normativa
+    estado: published
+    prioridad: alta
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Ficha normativa nueva con los artículos 43 a 45 y la entrada en vigor del 4 de enero de 2027 confirmada en la ficha del BOE. Queda pendiente el número de la transitoria para procedimientos iniciados.
+    siguiente_paso: null
+    enlaces:
+      - href: /normativa/madrid-ley-10-2026
+        texto: Ley 10/2026 de Madrid
+    fuentes:
+      - url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/04/BOCM-20261204-1.PDF
+        titulo: BOCM de 4 de diciembre de 2026
+        primaria: true
+      - url: https://www.boe.es/buscar/doc.php?id=BOCM-m-2026-90297
+        titulo: Ficha BOCM-m-2026-90297 en el BOE
+        primaria: true
+  - id: acciona-ignis-m12588-20261204
+    titulo: La Comisión autoriza la operación M.12588 de Acciona e Ignis
+    tipo: proyecto
+    estado: published
+    prioridad: media
+    detectado: 2026-12-07
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Decisión de no oposición publicada en el DOUE e incorporada a la ficha, junto con el anuncio del BOCyL de la fotovoltaica de Estribo Solar. No se asignan municipio ni potencia.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/acciona-ignis-segovia
+        texto: Acciona e IGNIS — Segovia
+    fuentes:
+      - url: https://eur-lex.europa.eu/eli/C/2026/6568/oj/eng
+        titulo: DOUE C/2026/6568
+        primaria: true
+      - url: https://bocyl.jcyl.es/html/2026/04/06/html/BOCYL-D-06042026-64-20.do
+        titulo: BOCyL de 6 de abril de 2026, expediente FV-3227
+        primaria: true
+  - id: scayle-migracion-abril-2027-20261211
+    titulo: SCAYLE sitúa la migración a la nueva sede en abril de 2027
+    tipo: proyecto
+    estado: published
+    prioridad: baja
+    detectado: 2026-12-14
+    revisado: 2026-12-15
+    revisar_antes: null
+    motivo: Nota de la Junta incorporada como incertidumbre de estado e inversión. El estado_detalle no se reescribe hasta que haya un hito de apertura.
+    siguiente_paso: null
+    enlaces:
+      - href: /proyecto/scayle-leon-gaspar-morocho
+        texto: SCAYLE — León
+    fuentes:
+      - url: https://comunicacion.jcyl.es/web/jcyl/Comunicacion/es/Plantilla100Detalle/1284877983892/NotaPrensa/1285705646933/Comunicacion
+        titulo: Junta de Castilla y León, nota de 11 de diciembre de 2026
         primaria: true

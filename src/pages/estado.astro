@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro'
+import Ref from '../components/Ref.astro'
+import FuentesContexto from '../components/FuentesContexto.astro'
+import indicadores from '../data/indicadores.json'
+import acontecimientos from '../data/acontecimientos.json'
+import litigios from '../data/litigios.json'
+import { indice, serie, rango, numerador, valorIndicador, fechaDato, ultimoDato, TEMA_ACONTECIMIENTO_ETIQUETA } from '../lib/contexto.js'
+import { fechaLegible, numero } from '../lib/etiquetas.js'
+
+const I = indice(indicadores)
+const { ref, lista } = numerador()
+const lecturas = (nombre) => {
+  const s = serie(indicadores, nombre)
+  const r = rango(s)
+  return { valor: r.min === r.max ? numero(r.min) : `${numero(r.min)}–${numero(r.max)}`, refs: s.flatMap(ref), fuentes: s.map((i) => i.origen ?? i.fuentes[0].editor).join(', ') }
+}
+const espana = lecturas('capacidad-operativa-espana')
+const madrid = lecturas('capacidad-operativa-madrid')
+const cifras = [
+  { etiqueta: 'Capacidad IT en servicio en España', valor: `${espana.valor} MW`, detalle: `${espana.fuentes}, 2025-2026`, refs: espana.refs },
+  { etiqueta: 'En Madrid', valor: `${madrid.valor} MW`, detalle: `${madrid.fuentes}, 2026`, refs: madrid.refs },
+  { etiqueta: 'Anunciado en España y Portugal', valor: `${numero(I.get('anunciado-iberia-cbre').valor / 1000, 1)} GW IT`, detalle: `${numero(I.get('actual-iberia-cbre').valor / 1000, 1)} GW IT instalados o en obra (CBRE)`, refs: [...ref(I.get('anunciado-iberia-cbre'))] },
+  { etiqueta: 'Demanda con permiso de acceso en transporte desde 2022', valor: `${numero(I.get('demanda-otorgada-transporte').valor / 1000, 1)} GW`, detalle: 'Todos los consumos; ninguno en servicio', refs: ref(I.get('demanda-otorgada-transporte')) },
+  { etiqueta: 'Precio mayorista, noviembre', valor: valorIndicador(I.get('pool-noviembre-2026')), detalle: `${valorIndicador(I.get('pool-noviembre-2025'), { unidad: false })} €/MWh en noviembre de 2025`, refs: ref(I.get('pool-noviembre-2026')) },
+  { etiqueta: 'PPA solar', valor: valorIndicador(I.get('ppa-solar-espana')), detalle: 'Tercer trimestre de 2026', refs: ref(I.get('ppa-solar-espana')) },
+  { etiqueta: 'Interconexión eléctrica', valor: valorIndicador(I.get('interconexion-espana')), detalle: 'Objetivo europeo: 15 % en 2030', refs: ref(I.get('interconexion-espana')) },
+  { etiqueta: 'Inversión de Red Eléctrica en transporte', valor: valorIndicador(I.get('inversion-ree-2025')), detalle: `2025; ${valorIndicador(I.get('inversion-ree-2020'))} en 2020`, refs: [...ref(I.get('inversion-ree-2025')), ...ref(I.get('inversion-ree-2020'))] },
+]
+const recientes = acontecimientos.slice(0, 6).map((a) => ({ ...a, refs: ref(a) }))
+const enTribunales = litigios.length
+const secciones = [
+  { href: '/mercado', titulo: 'Mercado', texto: 'Capacidad según cada consultora frente al registro, rentas, suelo, construcción y energía.' },
+  { href: '/red-electrica#estado-red', titulo: 'Red eléctrica', texto: 'Interconexión, permisos de demanda, precios negativos e inversión en redes.' },
+  { href: '/normativa', titulo: 'Normativa', texto: 'RD 1032/2026, acceso a la red y plazos que vencen.' },
+  { href: '/riesgo', titulo: 'Riesgo', texto: `Calendario, ${enTribunales} recursos judiciales, movilizaciones y agua.` },
+  { href: '/inversion', titulo: 'Inversión', texto: 'Empresas cotizadas con exposición al sector.' },
+]
+---
+
+<Base titulo="Estado del sector" descripcion="Cifras de capacidad, precios, red eléctrica, regulación y tribunales de los centros de datos en España, cada una con su fuente y su fecha.">
+  <div class="contenedor estado">
+    <h1>Estado del sector</h1>
+    <p class="sumario">Las cifras que definen hoy el sector en España, con la fuente y la fecha de cada una. Dato más reciente: {fechaLegible(ultimoDato(indicadores))}.</p>
+
+    <dl class="cifras rejilla-cifras">
+      {cifras.map((c) => (
+        <div class="cifra">
+          <dt>{c.etiqueta}</dt>
+          <dd>{c.valor}<Ref n={c.refs} /><small>{c.detalle}</small></dd>
+        </div>
+      ))}
+    </dl>
+    <p class="pequeno silencio">Las consultoras miden perímetros distintos; por eso se dan rangos. <a href="/mercado#capacidad">Cómo cuadran con el registro</a>.</p>
+
+    <section aria-labelledby="cambios">
+      <h2 id="cambios">Qué ha cambiado</h2>
+      <ol class="hechos">
+        {recientes.map((a) => (
+          <li>
+            <time datetime={a.fecha}>{fechaDato(a.fecha)}</time>
+            <span class="tema">{TEMA_ACONTECIMIENTO_ETIQUETA[a.tema]}</span>
+            <p>{a.titulo}<Ref n={a.refs} />{a.normativa.length > 0 && <> · <a href={`/normativa/${a.normativa[0]}`}>Ficha</a></>}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="pequeno"><a href="/riesgo#hechos">Todos los hechos</a> · <a href="/actualizaciones">Cambios en las fichas</a></p>
+    </section>
+
+    <nav class="secciones" aria-label="Secciones del estado del sector">
+      {secciones.map((s) => <a class="seccion" href={s.href}><strong>{s.titulo}</strong><span>{s.texto}</span></a>)}
+    </nav>
+
+    <FuentesContexto lista={lista} plegable />
+  </div>
+</Base>
+
+<style>
+  .rejilla-cifras { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+  .rejilla-cifras .cifra { border-bottom: 1px solid var(--borde); }
+  .hechos { list-style: none; padding: 0; margin: 0 0 .8rem; max-width: 52rem; }
+  .hechos li { display: grid; grid-template-columns: 6.5rem 6.5rem 1fr; gap: .2rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--borde); align-items: baseline; }
+  .hechos time { font-variant-numeric: tabular-nums; color: var(--tinta-3); font-size: .82rem; }
+  .hechos .tema { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-3); }
+  .hechos p { margin: 0; font-size: .93rem; }
+  .secciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: .8rem; margin: 2.2rem 0 1rem; }
+  .seccion { display: grid; gap: .25rem; padding: .9rem 1rem; border: 1px solid var(--borde); border-radius: var(--radio); text-decoration: none; color: var(--tinta); }
+  .seccion:hover, .seccion:focus-visible { border-color: var(--acento); background: var(--acento-suave); }
+  .seccion strong { font-family: var(--serif); font-size: 1.05rem; color: var(--acento); }
+  .seccion span { font-size: .84rem; color: var(--tinta-2); }
+  @media (max-width: 640px) {
+    .hechos li { grid-template-columns: auto 1fr; }
+    .hechos p { grid-column: 1 / -1; }
+  }
+</style>

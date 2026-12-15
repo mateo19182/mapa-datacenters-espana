@@ -8,6 +8,13 @@ import sitios from '../data/sitios.json'
 import { fechaLegible, numero } from '../lib/etiquetas.js'
 import Termino from '../components/Termino.astro'
 import ExploradorEnergia from '../components/ExploradorEnergia.astro'
+import Ref from '../components/Ref.astro'
+import FuentesContexto from '../components/FuentesContexto.astro'
+import BarrasComparacion from '../components/BarrasComparacion.astro'
+import indicadores from '../data/indicadores.json'
+import acontecimientos from '../data/acontecimientos.json'
+import { indice, numerador, valorIndicador } from '../lib/contexto.js'
+import { Content as Acceso } from '../contenido/red-electrica.md'
 
 // El máximo sirve para explorar los criterios publicados. No atribuye a un CPD
 // capacidad de un consumo convencional ni permite sumarla con la de otro nudo.
@@ -49,6 +56,24 @@ const ordenes = [
 const LIMITANTE = { Est_Dem_Nudo: 'Estabilidad del nudo', Est_Dem_Zona: 'Estabilidad de la zona', WSCR_Nudo: 'Cortocircuito del nudo', Din1_Zona: 'Criterio dinámico de la zona', Din2_Zona: 'Criterio dinámico de la zona' }
 const limitante = (n) => n.criterio_limitante_demanda?.split('/').map((c) => LIMITANTE[c] ?? c).join(' · ') ?? n.motivo_no_otorgable ?? 'No publicada'
 const mw = (v) => v == null ? 'No publicado' : `${numero(v)} MW`
+
+const I = indice(indicadores)
+const { ref, lista: listaRed } = numerador()
+const ind = (id) => I.get(id)
+const cifrasRed = [
+  { etiqueta: 'Interconexión', valor: valorIndicador(ind('interconexion-espana')), detalle: 'Objetivo europeo: 15 % en 2030', refs: ref(ind('interconexion-espana')) },
+  { etiqueta: 'Intercambio con Francia', valor: `${numero(ind('interconexion-francia').valor)} MW`, detalle: '5.000 MW con el cable de Bizkaia, construido al 60 %', refs: ref(ind('interconexion-francia')) },
+  { etiqueta: 'Demanda con permiso desde 2022', valor: `${numero(ind('demanda-otorgada-transporte').valor / 1000, 1)} GW`, detalle: 'Red de transporte; ninguna en servicio', refs: ref(ind('demanda-otorgada-transporte')) },
+  { etiqueta: 'Nudos con capacidad para nueva demanda', valor: valorIndicador(ind('nudos-con-capacidad')), detalle: `Febrero de 2026; ${numero(ind('renuncias-rdl-7').valor)} MW devueltos después`, refs: [...ref(ind('nudos-con-capacidad')), ...ref(ind('renuncias-rdl-7'))] },
+  { etiqueta: 'Horas con precio negativo', valor: `${numero(ind('horas-negativas-2026').valor)} h`, detalle: 'Enero a noviembre de 2026, OMIE', refs: ref(ind('horas-negativas-2026')) },
+]
+const barras = (nombre, etiqueta) => indicadores.filter((i) => i.serie === nombre).sort((a, b) => String(a.fecha_dato).localeCompare(String(b.fecha_dato))).map((i) => ({ etiqueta: etiqueta(i), min: i.valor, refs: ref(i) }))
+const inversionRee = barras('inversion-transporte', (i) => String(i.fecha_dato).length > 4 ? '1.er sem. 2026' : String(i.fecha_dato))
+const planesD = indicadores.filter((i) => i.serie === 'planes-distribucion')
+const planesDistribucion = barras('planes-distribucion', (i) => String(i.fecha_dato))
+const limiteD = ind('limite-distribucion')
+const limiteT = ind('limite-transporte')
+const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
 ---
 
 <Base titulo="Red eléctrica" descripcion="Consulta la capacidad de acceso para demanda publicada por Red Eléctrica, por nudo, comunidad y criterio técnico.">
@@ -64,6 +89,26 @@ const mw = (v) => v == null ? 'No publicado' : `${numero(v)} MW`
     )}
     <p class="nota pequeno">MW de acceso, no MW IT. Los márgenes de distintos nudos <Termino id="zona-capacidad">no se suman</Termino>.</p>
     <p class="pequeno silencio">Todos los territorios del CSV; {subestacionesSituadas.length} subestaciones situadas en el mapa. Los nudos sin coordenadas se consultan en la tabla.</p>
+
+    <section id="estado-red" class="estado-red">
+      <h2>Estado de la red</h2>
+      <dl class="cifras">
+        {cifrasRed.map((c) => <div class="cifra"><dt>{c.etiqueta}</dt><dd>{c.valor}<Ref n={c.refs} /><small>{c.detalle}</small></dd></div>)}
+      </dl>
+      <div class="inversion">
+        <div>
+          <h3>Inversión de Red Eléctrica en transporte</h3>
+          <BarrasComparacion filas={inversionRee} unidad="M€" destacar="2025" />
+        </div>
+        <div>
+          <h3>Planes de inversión en distribución</h3>
+          <BarrasComparacion filas={planesDistribucion} unidad="M€" destacar="" />
+        </div>
+      </div>
+      <p class="pequeno">El sistema solo retribuye cada año la inversión hasta el {valorIndicador(limiteD)} del PIB en distribución y el {valorIndicador(limiteT)} en transporte<Ref n={ref(limiteD)} />. El RD 640/2026 suma 10.200 y 7.700 M€ para 2027-2030. Los planes de distribución son previsiones, no inversión ejecutada<Ref n={ref(planesD[0])} />.</p>
+      <p class="pequeno">{apagon.titulo}: {apagon.texto.charAt(0).toLowerCase() + apagon.texto.slice(1)}<Ref n={ref(apagon)} /></p>
+      <FuentesContexto lista={listaRed} titulo="Fuentes del estado de la red" plegable />
+    </section>
 
     <h2 id="nudos">Consultar nudos</h2>
     <details class="ayuda-criterios"><summary>Cómo interpretar la tabla</summary><p class="pequeno silencio">CEP CH: electrónica de potencia con cumplimiento de huecos de tensión. CEP SH: sin cumplimiento. No CEP: consumo sin electrónica de potencia. El orden inicial usa el mayor valor publicado; consulta el criterio aplicable al diseño del consumo.</p><p class="pequeno silencio">Otorgada: permiso concedido. En curso: solicitud pendiente. No acreditan una instalación construida. Un dato no publicado se distingue de cero.</p></details>
@@ -111,12 +156,20 @@ const mw = (v) => v == null ? 'No publicado' : `${numero(v)} MW`
       </table></div>
     </details>}
 
-    <aside class="guia tarjeta"><h2>Entender el acceso a la red</h2><p class="pequeno">Permisos, criterios técnicos, concursos y límites de los datos.</p><a href="/guias/red-electrica">Leer la guía</a><span class="silencio"> · </span><a href="/?capas=lineas,subestaciones">Ver {red.length} subestaciones en el mapa</a></aside>
+    <section id="acceso" class="acceso">
+      <h2>Cómo funciona el acceso</h2>
+      <div class="prosa"><Acceso /></div>
+      <p class="pequeno"><a href="/?capas=lineas,subestaciones">Ver {red.length} subestaciones en el mapa</a></p>
+    </section>
   </div>
 </Base>
 
 <style>
   .metadatos { margin-bottom: 1.2rem; }
+  .estado-red { margin: 1.8rem 0 2.4rem; padding-bottom: .5rem; border-bottom: 1px solid var(--borde); }
+  .estado-red .inversion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 2rem; }
+  .estado-red h3 { font-size: .95rem; margin: .6rem 0 0; }
+  .estado-red > p { max-width: 50rem; }
   .ayuda-criterios { margin-top: -0.35rem; }
   .ayuda-criterios p { max-width: 45rem; }
   .bloque { margin: 0.8rem 0; padding: 0.9rem 0; border-top: 1px solid var(--borde); }
@@ -125,7 +178,7 @@ const mw = (v) => v == null ? 'No publicado' : `${numero(v)} MW`
   .detalle-nudo { font-size: 0.75rem; font-weight: 400; color: var(--tinta-3); margin-top: 0.3rem; }
   .detalle-nudo summary { cursor: pointer; }
   .detalle-nudo p { margin: 0.4rem 0; max-width: 15rem; }
-  .guia { margin: 2rem 0 3rem; }
-  .guia h2 { margin-top: 0; font-size: 1.15rem; }
-  .guia p { margin-bottom: 0.5rem; }
+  .acceso { margin: 2.4rem 0 3rem; }
+  .acceso .prosa { max-width: 46rem; }
+  .acceso .prosa :global(h2) { font-size: 1.1rem; }
 </style>

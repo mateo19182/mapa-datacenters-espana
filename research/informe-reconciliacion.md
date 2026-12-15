@@ -1,6 +1,6 @@
 # Informe de reconciliación
 
-Generado el 2026-11-30 por `npm run reconcile` sobre 221 emplazamientos.
+Generado el 2026-12-15 por `npm run reconcile` sobre 221 emplazamientos.
 
 Nada de lo que sigue se corrige automáticamente: son propuestas para decidir a mano.
 

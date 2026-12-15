@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro'
+import Ref from '../components/Ref.astro'
+import FuentesContexto from '../components/FuentesContexto.astro'
+import indicadores from '../data/indicadores.json'
+import acontecimientos from '../data/acontecimientos.json'
+import litigios from '../data/litigios.json'
+import normativa from '../data/normativa.json'
+import sitios from '../data/sitios.json'
+import { indice, numerador, valorIndicador, fechaDato, ESTADO_LITIGIO_ETIQUETA, ORGANO_ETIQUETA, TEMA_ACONTECIMIENTO_ETIQUETA } from '../lib/contexto.js'
+import { calendarioNormas, tituloNorma } from '../lib/normativa-presentacion.js'
+import { nombreProyecto } from '../lib/nombres.js'
+
+const hoy = new Date().toISOString().slice(0, 10)
+const { ref, lista } = numerador()
+const I = indice(indicadores)
+const S = new Map(sitios.map((s) => [s.id, s]))
+const N = new Map(normativa.map((n) => [n.id, n]))
+
+// Fechas comprometidas por un boletín o un tribunal en los próximos doce meses.
+const limite = `${Number(hoy.slice(0, 4)) + 1}${hoy.slice(4)}`
+const calendario = [
+  ...calendarioNormas(normativa, hoy).map((e) => ({ fecha: e.fecha, texto: e.etiqueta, enlace: `/normativa/${e.normas[0].id}`, origen: tituloNorma(e.normas[0]) })),
+  ...litigios.flatMap((l) => l.hitos.filter((h) => h.previsto && h.fecha > hoy).map((h) => ({ fecha: h.fecha, texto: h.hito, enlace: '#tribunales', origen: `${l.organo} · ${l.recurrente}` }))),
+].filter((e) => e.fecha <= limite).sort((a, b) => a.fecha.localeCompare(b.fecha))
+
+const recursos = litigios.map((l) => ({ ...l, refs: ref(l), ultimo: l.hitos.filter((h) => !h.previsto).at(-1) }))
+const hechos = acontecimientos.filter((a) => a.tema !== 'red').map((a) => ({ ...a, refs: ref(a) }))
+const agua = ['escasez-ebro', 'escasez-tajo'].map((id) => I.get(id)).map((i) => ({ ...i, refs: ref(i) }))
+---
+
+<Base titulo="Riesgo" descripcion="Calendario regulatorio, recursos judiciales, movilizaciones y situación del agua que afectan a los centros de datos en España.">
+  <div class="contenedor riesgo">
+    <h1>Riesgo</h1>
+    <p class="sumario">Lo que puede cambiar las reglas o frenar un proyecto: plazos que vencen, recursos en los tribunales, decisiones políticas y escasez de agua. Solo hechos fechados y con fuente.</p>
+    <nav class="indice-pagina pequeno" aria-label="En esta página"><a href="#calendario">Calendario</a><a href="#tribunales">Tribunales</a><a href="#hechos">Política y sociedad</a><a href="#agua">Agua</a></nav>
+
+    <section id="calendario">
+      <h2>Próximas fechas</h2>
+      <ol class="calendario">
+        {calendario.map((e) => (
+          <li>
+            <time datetime={e.fecha}>{fechaDato(e.fecha)}</time>
+            <p><a href={e.enlace}>{e.texto}</a><span>{e.origen}</span></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="tribunales">
+      <h2>Tribunales</h2>
+      <p class="pequeno silencio">Admitir un recurso no suspende la norma ni el proyecto. Hasta hoy no consta ninguna suspensión cautelar ni sentencia.</p>
+      <div class="tabla-envoltorio"><table class="tabla-fichas">
+        <thead><tr><th>Recurso</th><th>Tribunal</th><th>Estado</th><th>Último hito</th></tr></thead>
+        <tbody>
+          {recursos.map((l) => (
+            <tr id={l.id}>
+              <td>
+                <strong>{l.recurrente}</strong><Ref n={l.refs} />
+                <span class="pequeno objeto">{l.objeto}</span>
+                {(l.proyectos.length > 0 || l.normativa.length > 0) && <span class="pequeno vinculos">{l.proyectos.map((p) => <a href={`/proyecto/${p}`}>{nombreProyecto(S.get(p))}</a>)}{l.normativa.map((n) => <a href={`/normativa/${n}`}>{tituloNorma(N.get(n))}</a>)}</span>}
+              </td>
+              <td data-etiqueta="Tribunal"><abbr title={ORGANO_ETIQUETA[l.organo]}>{l.organo}</abbr></td>
+              <td data-etiqueta="Estado">{ESTADO_LITIGIO_ETIQUETA[l.estado]}</td>
+              <td data-etiqueta="Último hito" class="pequeno"><time datetime={l.ultimo.fecha}>{fechaDato(l.ultimo.fecha)}</time> · {l.ultimo.hito}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="hechos">
+      <h2>Política y sociedad</h2>
+      <ol class="hechos">
+        {hechos.map((a) => (
+          <li>
+            <time datetime={a.fecha}>{fechaDato(a.fecha)}</time>
+            <span class="tema">{TEMA_ACONTECIMIENTO_ETIQUETA[a.tema]}</span>
+            <div><p>{a.titulo}<Ref n={a.refs} /></p>{a.texto && <p class="pequeno silencio">{a.texto}</p>}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="agua">
+      <h2>Agua</h2>
+      <dl class="cifras">
+        {agua.map((i) => <div class="cifra"><dt>{i.etiqueta}</dt><dd>{valorIndicador(i, { unidad: false })}<Ref n={i.refs} /><small>{i.perimetro}. A {fechaDato(i.fecha_dato)}.</small></dd></div>)}
+      </dl>
+      <p class="pequeno silencio">Escenarios de escasez de los planes de sequía de cada cuenca. El Ebro abastece los campus de Zaragoza y Huesca; el Tajo, el de Talavera de la Reina.</p>
+    </section>
+
+    <FuentesContexto lista={lista} plegable />
+  </div>
+</Base>
+
+<style>
+  section { margin-bottom: 2.2rem; }
+  .indice-pagina { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: -.3rem 0 1.4rem; }
+  .calendario, .hechos { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+  .calendario li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--borde); align-items: baseline; }
+  .calendario time, .hechos time { font-variant-numeric: tabular-nums; color: var(--tinta-3); font-size: .82rem; }
+  .calendario p, .hechos p { margin: 0; font-size: .93rem; }
+  .calendario span { display: block; font-size: .76rem; color: var(--tinta-3); }
+  .hechos li { display: grid; grid-template-columns: 7rem 6.5rem 1fr; gap: .2rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--borde); align-items: baseline; }
+  .hechos .tema { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-3); }
+  .hechos .pequeno { margin-top: .15rem; }
+  .objeto { display: block; color: var(--tinta-2); margin-top: .15rem; max-width: 34rem; }
+  .vinculos { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .3rem; }
+  tr:target { background: var(--acento-suave); }
+  @media (max-width: 640px) {
+    .hechos li { grid-template-columns: auto 1fr; }
+    .hechos li > div { grid-column: 1 / -1; }
+    .calendario li { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

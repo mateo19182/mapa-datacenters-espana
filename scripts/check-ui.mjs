@@ -192,7 +192,7 @@ try {
   await comprobar('Inversión: fecha de corte y tesis completa bajo demanda', async () => {
     await ir('/inversion/merlin-properties/')
     assert.equal(await pagina.locator('#informe-completo').evaluate((e) => e.open), false)
-    assert((await pagina.locator('main').innerText()).includes('31 de agosto de 2026'))
+    assert((await pagina.locator('main').innerText()).includes('15 de diciembre de 2026'))
     await ir('/inversion/merlin-properties/#valoracion')
     assert.equal(await pagina.locator('#informe-completo').evaluate((e) => e.open), true)
     assert.equal(await pagina.locator('#valoracion').isVisible(), true)
@@ -268,7 +268,7 @@ try {
   })
   await comprobar('Móvil: datos principales visibles y sin desbordamiento', async () => {
     await pagina.setViewportSize({ width: 390, height: 844 })
-    for (const ruta of ['/proyectos/', '/computo/', '/revision/', '/red-electrica/', '/normativa/', '/proyecto/cluster-tic-galicia-a-coruna-csa/', '/inversion/merlin-properties/', '/datos/']) {
+    for (const ruta of ['/proyectos/', '/computo/', '/revision/', '/red-electrica/', '/normativa/', '/estado/', '/mercado/', '/riesgo/', '/proyecto/qts-calatorao-rhodes/', '/proyecto/cluster-tic-galicia-a-coruna-csa/', '/inversion/merlin-properties/', '/datos/']) {
       await ir(ruta)
       assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, ruta)
     }
