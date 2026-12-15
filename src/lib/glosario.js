@@ -228,6 +228,15 @@ export const TERMINOS = [
     enlace: '/red-electrica',
   },
   {
+    id: 'srap',
+    termino: 'SRAP',
+    alias: ['SRAP', 'Sistema de Reducción Automática de Potencia', 'reducción automática de potencia'],
+    categoria: 'acceso',
+    definicion: 'Sistema de Red Eléctrica que ordena a una instalación habilitada reducir su consumo, hasta cero, cuando se incumplen los criterios de seguridad de la red.',
+    matiz: 'El RD 1032/2026 rebaja la correlación horaria exigida a los centros de datos que se acojan: 60 % de las horas P1 hasta 2028.',
+    enlace: '/normativa/rd-1032-2026',
+  },
+  {
     id: 'capacidad-disponible',
     termino: 'Capacidad disponible',
     alias: ['capacidad disponible', 'margen para nueva demanda'],
@@ -712,6 +721,8 @@ export const TERMINOS = [
     alias: ['adicionalidad', 'renovables adicionales'],
     categoria: 'energia',
     definicion: 'Incorporación de nueva generación renovable asociada a una nueva demanda.',
+    matiz: 'El RD 1032/2026 solo cuenta plantas puestas en servicio como máximo 36 meses antes del contrato ATR del centro, con excepciones.',
+    enlace: '/normativa/rd-1032-2026',
   },
   {
     id: 'bess',
