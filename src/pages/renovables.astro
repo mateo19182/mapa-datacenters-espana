@@ -7,6 +7,7 @@ import { ESTADO_NORMA_ETIQUETA } from '../lib/normativa.js'
 import { tituloNorma } from '../lib/normativa-presentacion.js'
 import ExploradorEnergia from '../components/ExploradorEnergia.astro'
 import Termino from '../components/Termino.astro'
+import { Content as Lectura } from '../contenido/renovables.md'
 
 const tipoEtiqueta = { fotovoltaica: 'Fotovoltaica', eolica: 'Eólica', hibrida: 'Híbrida', bess: 'Baterías' }
 const potenciaEtiqueta = { contratada_ppa: 'Contratada en PPA', instalada_total: 'Cartera instalada', nominal: 'Nominal', pico: 'Pico', no_especificado: 'Tipo no especificado' }
@@ -61,7 +62,6 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
         ))}</tbody>
       </table></div>
     </ExploradorEnergia>
-    <details class="bloque"><summary>Cómo interpretar las magnitudes y el estado</summary><p class="pequeno silencio">MW nominales, MWp y MW contratados describen magnitudes distintas. Los MW de generación no equivalen a MW IT. El estado refleja la fuente en su fecha de verificación.</p></details>
 
     {decreto && <aside class="normativa tarjeta"><h2>Normativa relacionada</h2>
       <p class="pequeno"><a href={`/normativa/${decreto.id}`}>{tituloNorma(decreto)}</a> · {ESTADO_NORMA_ETIQUETA[decreto.estado]}. <span class="silencio">Requisitos y plazos en su ficha.</span></p>
@@ -70,7 +70,11 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
     <details class="bloque"><summary>Contratos por contraparte</summary>
       <div class="tabla-envoltorio"><table><thead><tr><th>Contraparte</th><th class="num">PPA registrados</th></tr></thead><tbody>{contrapartes.filter((c) => c.contratos > 0).map((c) => <tr><td>{c.nombre}</td><td class="num">{c.contratos}</td></tr>)}</tbody></table></div>
     </details>
-    <aside class="guia tarjeta"><h2>Entender los contratos y sus límites</h2><p class="pequeno">PPA físicos y financieros, adicionalidad, almacenamiento y huecos de información.</p><a href="/guias/renovables">Leer la guía</a><span class="silencio"> · </span><a href="/?capas=renovables">Ver activos situables en el mapa</a></aside>
+    <section id="contratos" class="lectura">
+      <h2>Cómo leer los contratos</h2>
+      <div class="prosa"><Lectura /></div>
+      <p class="pequeno"><a href="/?capas=renovables">Ver activos situables en el mapa</a></p>
+    </section>
   </div>
 </Base>
 
@@ -80,11 +84,12 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
   .detalle-activo p, .detalle-activo ul { max-width: 35rem; margin: 0.6rem 0; }
   .detalle-activo ul { padding-left: 1.2rem; }
   .fuentes-activo li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
-  .normativa, .guia { margin: 2rem 0; }
-  .normativa h2, .guia h2 { margin-top: 0; font-size: 1.15rem; }
+  .normativa { margin: 2rem 0; }
+  .normativa h2 { margin-top: 0; font-size: 1.15rem; }
   .normativa p:last-child { margin-bottom: 0; }
-  .guia { margin-bottom: 3rem; }
-  .guia p { margin-bottom: 0.5rem; }
+  .lectura { margin: 2.4rem 0 3rem; }
+  .lectura .prosa { max-width: 46rem; }
+  .lectura .prosa :global(h2) { font-size: 1.1rem; }
   .bloque { border-top: 1px solid var(--borde); padding: 1rem 0; }
   .bloque summary { cursor: pointer; font-family: var(--serif); font-size: 1.1rem; }
   .bloque[open] summary { margin-bottom: 1rem; }

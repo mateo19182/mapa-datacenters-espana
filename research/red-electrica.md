@@ -1,78 +1,48 @@
-# Guía del acceso a la red
-
-El permiso de acceso y la capacidad del centro describen cosas distintas. Esta guía
-explica cómo leerlos; los nudos, sus valores y la fecha del CSV están en
-[Red eléctrica](/red-electrica).
-
 ## Acceso, conexión y suministro
 
-El permiso de acceso reconoce capacidad en la red. El de conexión fija las
-condiciones técnicas para conectarse, incluidas las obras necesarias. Obtenerlos
-no acredita que el centro esté construido o reciba suministro.
+El permiso de acceso reconoce capacidad en la red; el de conexión fija cómo conectarse y qué
+obras hacen falta. Red Eléctrica los tramita en transporte y las distribuidoras en sus redes,
+a veces con un informe de REE por el efecto aguas arriba. Tener ambos permisos no acredita que
+el centro esté construido ni que reciba suministro: eso llega con el acoplamiento y el contrato
+de acceso (ATR).
 
-Red Eléctrica gestiona el acceso en transporte; las distribuidoras, en sus redes.
-Una solicitud en distribución puede necesitar un informe de aceptabilidad de REE
-por su efecto aguas arriba. Por eso, una conexión a menor tensión también puede
-estar limitada por la red de transporte.
-
-El [RD 1183/2020](https://www.boe.es/buscar/act.php?id=BOE-A-2020-17278) regula el
-procedimiento general y la [Circular CNMC 1/2024](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-20760),
-la metodología de demanda. Los cambios, requisitos y plazos se mantienen en sus
-[fichas normativas](/normativa).
-
-## Qué representa cada cifra
-
-| Dato | Qué describe |
+| Cifra | Qué describe |
 | --- | --- |
-| Solicitada o en curso | Capacidad pedida, pendiente de resolver. |
-| Otorgada | Capacidad reconocida en un permiso. |
-| Contratada | Potencia del contrato de acceso a la red. |
-| Disponible | Margen publicado para nuevas solicitudes bajo un criterio técnico. |
-| MW IT | Capacidad de los equipos informáticos del centro. |
+| Solicitada o en curso | Capacidad pedida, pendiente de resolver |
+| Otorgada | Capacidad reconocida en un permiso |
+| Disponible | Margen publicado para nuevas solicitudes bajo un criterio técnico |
+| MW IT | Capacidad de los equipos del centro; no se deduce de las anteriores |
 
-Estas cifras pueden corresponder a fases y fechas diferentes. Un permiso puede
-cubrir el campus completo cuando solo funciona un edificio. Los MW IT excluyen
-refrigeración y otros servicios auxiliares; no se obtiene una magnitud de la otra
-aplicando un PUE supuesto.
+## Qué cambió en 2026
 
-## Cómo leer la tabla de REE
-
-La [publicación oficial](https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso)
-se actualiza por ediciones. En el explorador se conserva la fecha, el código de
-subestación y la fila del CSV original.
-
-- **CEP CH** corresponde a demanda con electrónica de potencia que cumple los
-  requisitos de comportamiento ante huecos de tensión.
-- **CEP SH** corresponde a esa demanda sin cumplimiento de dichos requisitos.
-- **No CEP** corresponde a demanda sin electrónica de potencia en la interfaz.
-
-El orden inicial usa el mayor de los tres valores para explorar la tabla. No es
-una capacidad garantizada para un CPD: hay que consultar el criterio aplicable a
-su diseño. La sección de detalle identifica la limitación publicada por REE.
-
-Los márgenes de distintos nudos pueden compartir restricciones y no se suman.
-Un cero expresa ausencia de margen por el criterio publicado; una celda sin dato
-significa que REE no publica ese valor. Puede haber capacidad reservada a concurso
-u otras vías de tramitación.
+- **Reservar capacidad cuesta dinero.** Desde el [RDL 7/2026](/normativa/rdl-7-2026), quien
+  tiene un permiso de demanda paga cada mes una prestación hasta firmar el contrato ATR. El
+  [RDL 18/2026](/normativa/rdl-18-2026) hace caducar el permiso si el impago de un trimestre
+  supera el 10 % y fija cuatro años, desde el 22 de marzo de 2026, para formalizar el contrato.
+- **Los centros de datos tienen requisitos propios.** Desde 10 MW de potencia de acceso, el
+  permiso exige compromisos de renovables, correlación horaria y eficiencia
+  ([RD 1032/2026](/normativa/rd-1032-2026)). Las solicitudes pendientes tienen hasta el 22 de
+  febrero de 2027 para acreditarlos y los permisos sin conexión, hasta el 22 de mayo.
+- **Nueva tipología de demanda.** Desde el 1 de enero de 2027, el
+  [RD 1064/2026](/normativa/rd-1064-2026) clasifica los centros de datos peninsulares como tipo I
+  (20 a 50 MW de importación) o tipo II (desde 50 MW), con requisitos como soportar huecos de
+  tensión.
 
 ## Concursos y acceso flexible
 
-La prelación temporal es el criterio general de tramitación, con excepciones
-reguladas. Los concursos adjudican capacidad mediante criterios específicos;
-no convierten automáticamente el margen del nudo en un permiso para cualquier
+La regla general es el orden de llegada. Cuando un nudo no da para todos, la capacidad se
+adjudica por [concurso](/normativa/rd-1183-2020) con criterios propios; un centro que no acredite
+los requisitos del RD 1032 queda fuera. El margen de un nudo no es un permiso para cualquier
 solicitante.
 
-El acceso flexible admite restricciones de suministro. Sus modalidades,
-condiciones y fechas de implantación están en la
-[ficha de la resolución de 2026](/normativa/resolucion-acceso-flexible-demanda-2026).
-Disponer de baterías o respaldo no demuestra por sí solo que un CPD sea elegible.
+El [acceso flexible](/normativa/resolucion-acceso-flexible-demanda-2026) concede capacidad a
+cambio de aceptar cortes cuando no hay capacidad firme. e-distribución lo abre el 1 de marzo de
+2027 para los tipos 0 y 1 (más de 30 kV); REE, i-DE y UFD no han publicado fecha. Tener baterías
+o grupos de respaldo no hace elegible a un centro por sí solo.
 
-## Tabla y mapa tienen coberturas distintas
+## Límites de la tabla
 
-Una fila de capacidad puede carecer de coordenadas o de correspondencia con una
-subestación cartográfica. Conserva sus datos en la tabla. La proximidad de un
-centro a una línea o un nudo tampoco demuestra que esté conectado a ellos.
-
-Los valores de REE son agregados por nudo. La atribución de un permiso a un
-proyecto concreto requiere otra fuente que identifique al titular, la instalación
-y su capacidad. La capa de transporte no sustituye los portales de distribución.
+Los márgenes de REE son agregados por nudo y varios nudos pueden compartir una misma restricción,
+así que no se suman. Un cero significa que no hay margen con el criterio publicado; una celda vacía,
+que REE no publica el valor. Que un centro esté cerca de un nudo o una línea no demuestra que se
+conecte a ellos: hace falta una fuente que identifique titular, instalación y capacidad.

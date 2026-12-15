@@ -232,9 +232,8 @@ const ubicacionTexto = [s.ubicacion.municipio, s.ubicacion.provincia, s.ubicacio
               </div>
               {s.potencia.some((p) => p.tipo === 'no_especificado') && (
                 <p class="nota pequeno">
-                  <strong>Cifras sin tipificar.</strong> Alguna fuente da MW sin aclarar si son carga
-                  TI, potencia de conexión o potencia instalada. Se muestran aparte y no se suman con
-                  las demás.
+                  <strong>Cifras sin tipificar.</strong> La fuente no aclara si son MW IT, de conexión o
+                  instalados; se muestran aparte. <a href="/metodologia#cifras">Cómo leer las cifras</a>
                 </p>
               )}
             </>

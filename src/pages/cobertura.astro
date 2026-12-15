@@ -70,12 +70,19 @@ const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)
       </table>
     </div>
     <p class="pequeno silencio">
-      «Con MW tipificados» son las fichas que publican <Termino id="mw-it">carga TI</Termino> o
-      <Termino id="potencia-acceso">potencia de conexión</Termino>, no
+      «Con MW tipificados» son las fichas que publican <Termino id="mw-it">carga TI</Termino>{' '}o{' '}
+      <Termino id="potencia-acceso">potencia de conexión</Termino>, no{' '}
       <Termino id="mw-sin-tipificar">MW sin especificar</Termino>. «Con conexión eléctrica», las que
       identifican <Termino id="subestacion">subestación</Termino> o potencia de acceso.
     </p>
 
+    <h2 id="lectura">Qué no se puede concluir</h2>
+    <ul class="limites">
+      <li>Pocas fichas no significan poca actividad. Aragón publica sus expedientes en un boletín consultable; otras comunidades no, y sus colas de acceso incluyen solicitudes anónimas que no se pueden fichar.</li>
+      <li>Una ficha no es un edificio. Los campus reúnen varios edificios y fases en una sola ficha.</li>
+      <li>Los proyectos paralizados o cancelados solo constan cuando quedó rastro documental; sin él, un proyecto abandonado sigue como anunciado.</li>
+      <li>Las cifras de potencia no son comparables entre sí sin mirar su tipo y su etapa (<a href="/metodologia#cifras">cómo leerlas</a>). La comparación con las consultoras está en <a href="/mercado">Mercado</a>.</li>
+    </ul>
     <p><a href="/revision">Pendientes de revisión</a> reúne las investigaciones y pistas que aún no permiten completar una ficha.</p>
 
     <p class="pequeno"><a href="/metodologia">Criterios de registro</a> · <a href="/datos">Datos y validación</a> · <a href="/actualizaciones">Últimos cambios</a></p>
@@ -84,4 +91,6 @@ const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)
 
 <style>
   .contenedor { padding-bottom: 3rem; }
+  .limites { max-width: 46rem; padding-left: 1.2rem; }
+  .limites li { margin-bottom: .5rem; }
 </style>

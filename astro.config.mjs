@@ -7,6 +7,11 @@ export default defineConfig({
   site: 'https://datacenters.m19182.dev',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
+  // Las guías se integraron en sus páginas de datos.
+  redirects: {
+    '/guias/red-electrica': '/red-electrica#acceso',
+    '/guias/renovables': '/renovables#contratos',
+  },
   build: { format: 'directory' },
   vite: {
     build: {
