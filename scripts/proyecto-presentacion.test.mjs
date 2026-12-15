@@ -92,7 +92,7 @@ test('se omiten previsiones de fase paralizadas sin ocultar aperturas reales ni 
 
 test('los actos de Meta y el diseño de Nostrum no se presentan como aperturas', () => {
   const meta = presentacionProyecto(ficha('meta-talavera-de-la-reina-torrehierro'))
-  assert.equal(meta.cronologia.length, 6)
+  assert.equal(meta.cronologia.length, 7)
   assert.ok(meta.cronologia.every((e) => !e.prevista && !e.titulo.includes('Puesta en servicio')))
   const dir = meta.cronologia.find((e) => e.titulo === 'Declaración de Interés Regional (DIR)')
   assert.equal(dir.fecha, '2022-06-20')

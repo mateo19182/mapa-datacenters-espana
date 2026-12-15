@@ -1,11 +1,11 @@
 # Parte de validación del dataset
 
-Generado el 2026-11-30 por `npm run validate`.
+Generado el 2026-12-15 por `npm run validate`.
 
 - Emplazamientos cargados: **221**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
-- Normas registradas: **20**
+- Normas registradas: **21**
 - Errores: **0** · Avisos: **346**
 
 ## Incidencias por fichero
