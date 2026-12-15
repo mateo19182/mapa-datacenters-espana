@@ -268,7 +268,7 @@ try {
   })
   await comprobar('Móvil: datos principales visibles y sin desbordamiento', async () => {
     await pagina.setViewportSize({ width: 390, height: 844 })
-    for (const ruta of ['/proyectos/', '/computo/', '/revision/', '/red-electrica/', '/normativa/', '/proyecto/cluster-tic-galicia-a-coruna-csa/', '/inversion/merlin-properties/', '/datos/']) {
+    for (const ruta of ['/proyectos/', '/computo/', '/revision/', '/red-electrica/', '/normativa/', '/estado/', '/mercado/', '/riesgo/', '/proyecto/qts-calatorao-rhodes/', '/proyecto/cluster-tic-galicia-a-coruna-csa/', '/inversion/merlin-properties/', '/datos/']) {
       await ir(ruta)
       assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, ruta)
     }

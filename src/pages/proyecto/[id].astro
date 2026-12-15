@@ -9,6 +9,8 @@ import { etiquetaFechaServicio, presentacionProyecto, vinculosEnergiaProyecto } 
 import sitios from '../../data/sitios.json'
 import renovables from '../../data/renovables.json'
 import normativa from '../../data/normativa.json'
+import litigios from '../../data/litigios.json'
+import LitigiosVinculados from '../../components/LitigiosVinculados.astro'
 import {
   ESTADO_ETIQUETA,
   POTENCIA_ETIQUETA,
@@ -50,6 +52,7 @@ export function getStaticPaths() {
 }
 
 const { sitio: s } = Astro.props
+const recursos = litigios.filter((l) => l.proyectos.includes(s.id))
 const presentacion = presentacionProyecto(s)
 const computoVisible = s.computo.map((c) => ({ ...c, proyecto: s.id }))
 
@@ -347,6 +350,13 @@ const ubicacionTexto = [s.ubicacion.municipio, s.ubicacion.provincia, s.ubicacio
               </ul>
               <p class="pequeno"><a href="/renovables">Ver fuentes y datos de energía</a></p>
             </div>
+          </details>
+        )}
+
+        {recursos.length > 0 && (
+          <details class="seccion-plegable" id="tribunales" open>
+            <summary>Recursos judiciales <span>{recursos.length}</span></summary>
+            <div class="contenido-plegable"><LitigiosVinculados litigios={recursos} /></div>
           </details>
         )}
 
