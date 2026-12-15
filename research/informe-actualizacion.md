@@ -1,17 +1,17 @@
 # Cola de revisión de fuentes
 
-Informe generado el 2026-12-14. Última observación técnica: 2026-12-14.
+Informe generado el 2026-12-15. Última observación técnica: 2026-12-14.
 Usa la misma instantánea y los mismos plazos que `/datos/revision.json`.
 Las observaciones técnicas no renuevan las fechas de revisión factual.
 
-- Referencias registradas: **1246**; con observación: **1246**.
+- Referencias registradas: **1262**; con observación: **1246**.
 - Referencias observadas el 2026-12-14: **1246**. Las demás conservan su fecha propia.
 - Cambios de contenido pendientes: **819**.
 - Respuestas 404 o 410: **18**.
 - Bloqueadas para el comprobador: **147**.
 - Fallos de conexión, tiempo o servidor: **75**.
-- Fichas pendientes de revisión: **153** de 241, incluidos proyectos y normas.
-- Hitos previstos vencidos: **1**.
+- Fichas pendientes de revisión: **177** de 242, incluidos proyectos y normas.
+- Hitos previstos vencidos: **2**.
 
 ## Cambios pendientes
 
@@ -1749,6 +1749,14 @@ Después: Podcastak Komunitatea Bereziak Agenda Farmaziak Garraioa Zorion agurra
 |---|---|---|---|---|
 | https://aiaraldea.eus/arakaldo/1772455945438-arakaldon-datu-zentro-bat-eraikitzeko-lehen-urratsak-eman-dituzte- | CPD 4 Arakaldo — centro de datos proyectado en Ugarriza (Arakaldo) | 2026-12-14 | 2026-12-07 | +33 caracteres |
 
+Comparación con la versión aceptada del 2026-11-16.
+Antes: Nivel de alerta de peligro de incendios forestales (NAPIF)
+Después: Índice de Riesgo por Uso del Fuego (IRUF)
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.aragon.es/-/piga-acs-modificacion%201 | ACS DC Infra — Centro de Datos La Puebla de Alfindén | 2026-12-14 | 2026-11-23 | -17 caracteres |
+
 Comparación con una observación anterior del 2026-11-16.
 Antes: Nivel de alerta de peligro de incendios forestales (NAPIF)
 Después: Índice de Riesgo por Uso del Fuego (IRUF)
@@ -1788,6 +1796,14 @@ Después: Índice de Riesgo por Uso del Fuego (IRUF) Cita médica Oficinas de
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.aragon.es/-/proyecto-de-interes-general-de-aragon-sobre-la-implantacion-de-centros-de-datos-en-la-comunidad-autonoma-de-aragon-a-propuesta-de-amazon-data-services-spain | Decreto-ley 1/2008 de Aragón: inversiones de interés autonómico (DIGA y PIGA) | 2026-12-14 | 2026-11-23 | -17 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: PRESUPUESTO ZARAGOZA 2027 El nuevo bus "puerta a puerta" de Zaragoza se
+Después: ZARAGOZA La reliquia de la Expo 2008 de Zaragoza que iniciará su
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.aragondigital.es/articulo/economia/complejo-blackstone-calatorao-requerira-equivalente-8-litros-agua-segundo/20250826080000938861.html | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +306 caracteres |
 
 Comparación con la versión aceptada del 2026-10-26.
 Antes: 12\|10\|2026 60 Seconds with Justin Wolfe Read more 02\|10\|2026 Data centre of
@@ -1861,6 +1877,46 @@ Después: 493 Añadir Brains en Google Tarun Tyagi, de Damac Group, y Brian
 |---|---|---|---|---|
 | https://brainsre.news/asg-iberia-edgnex-damac-suelo-madrid-data-center/ | Edgnex (DAMAC) — Madrid, Vicálvaro | 2026-12-07 | 2026-12-07 | -89 caracteres |
 
+Comparación con una observación anterior del 2026-11-30.
+Antes: 27.11.2026 El alquiler de vivienda en España: guía completa de las 11
+Después: 04.12.2026 El alquiler de vivienda en España: guía completa de las 11
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://brainsre.news/merlin-iniciar-otono-extremadura-obras-centro-datos/ | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-07 | 2026-12-07 | +168 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: BOLETÍN OFICIAL DE ARAGÓN 11 de agosto de 2025 Número 153 csv:
+Después: One moment, please... Loader Loader Please wait while your request is being
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.calatorao.es/wp-content/uploads/2025/08/boa-11082025-proyecto-rhodes-Calatorao.pdf | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +80 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: EMPIEZAN LAS OBRAS DE LOS "DATA CENTENTER" DE BLACKSTONE (QTS) EN CALATORAO
+Después: One moment, please... Loader Loader Please wait while your request is being
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.calatorao.es/empiezan-las-obras-de-los-data-cententer-de-blackstone-qts-en-calatorao/ | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | -5929 caracteres |
+
+Comparación con una observación anterior del 2026-11-02.
+Antes: Tortosa, Palma, Eivissa, Cartagena i Melilla crearan un consorci per reforçar la
+Después: Victòria (7-3) del Roquetenc femení davant el Catalònia L'Informatiu El Bosc de
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.canal21ebre.com/gigafactoria-ia-mora-nova-2028/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-11-09 | 2026-11-09 | -74 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: NAVIDAD Mérida abre al público su tradicional belén municipal en el antiguo
+Después: SEGURIDAD La DGT inicia una campaña especial de vigilancia sobre alcohol y
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.canalextremadura.es/noticias/provinciadecaceres/merlin-properties-solicita-permiso-para-el-movimiento-de-tierras-de-su | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +40 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: Vila-real avanza en la protección de la Alqueria de Puchol y en
 Después: El CAU 24 horas de Castelló inicia su actividad este martes: atención
@@ -1868,6 +1924,14 @@ Después: El CAU 24 horas de Castelló inicia su actividad este martes: atenció
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://castellonplaza.com/castellonplaza/empresas2/la-castellonense-valfortec-proyecta-un-centro-de-datos-en-monforte-del-cid-con-una-inversion-de-hasta-500-millones | Data Center El Lobo — Monforte del Cid (Parque Empresarial Las Norias) | 2026-12-14 | 2026-12-14 | +21 caracteres |
+
+Comparación con la versión aceptada del 2026-11-30.
+Antes: –
+Después: -
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://cgtcatalunya.cat/la-gigafactoria-i-els-centres-de-dades-per-ia-no-aportaran-prosperitat-a-mora-la-nova-i-la-ribera-debre-sino-que-faran-inviable-el-seu-desenvolupament-economic/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-07 | +2 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: turismo gastronómico también se disfruta en nuestros pueblos 07.12.2026 14:27 Asalto a
@@ -1885,6 +1949,14 @@ Después: Descargar Research
 |---|---|---|---|---|
 | https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026 | DATA4 Madrid MAD01 — Alcobendas, Digital Realty BCN1 — Sant Adrià de Besòs, Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6), MERLIN Edged Madrid-Getafe 1 (MAD 01), MERLIN Edged Madrid-Getafe 2, NxN Data Centers — Madrid, entorno del Parque Juan Carlos I, Templus BCN01 — L'Hospitalet de Llobregat (ex Cellnex), Templus BCN02 — Carrer de l'Acer (Zona Franca, Barcelona) | 2026-11-09 | 2026-11-09 | -105 caracteres |
 
+Comparación con la versión aceptada del 2026-11-23.
+Antes: Sin texto en este tramo
+Después: Vídeos relacionados
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://comunica.gva.es/es/detalle?id=389502749&amp;site=373409432 | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-11-30 | +20 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: "El Gobierno socialista y sus miles de colocados recogen sus bártulos, tienen
 Después: "Vivir del independentismo, pero nunca en la independencia; seguramente Puigdemont volverá a
@@ -1892,6 +1964,14 @@ Después: "Vivir del independentismo, pero nunca en la independencia; segurament
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.cope.es/emisoras/extremadura/noticias/extremadura-impulsa-lusitanus-centro-datos-ia-inversion-2-800-millones-20260213_3307782.html | Lusitanus — Mérida (ExpacioMérida) | 2026-12-14 | 2026-12-14 | +14 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: "El Gobierno socialista y sus miles de colocados recogen sus bártulos, tienen
+Después: "Vivir del independentismo, pero nunca en la independencia; seguramente Puigdemont volverá a
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.cope.es/emisoras/extremadura/noticias/sale-informacion-publica-centro-datos-merlin-navalmoral-mata-20260522_3369660.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +14 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: The Critical Power Supplement - out now Home News The Data Center
@@ -1981,6 +2061,14 @@ Después: Read the latest Networking Supplement \| Networking for the AI era Hom
 |---|---|---|---|---|
 | https://www.datacenterdynamics.com/en/news/damacs-edgnex-to-develop-40mw-data-center-in-madrid-spain/ | Edgnex (DAMAC) — Madrid, Vicálvaro | 2026-12-14 | 2026-12-14 | +312 caracteres |
 
+Comparación con una observación anterior del 2026-11-30.
+Antes: Cableado estructurado. Arquitectura de referencia 08 Sep 2026 Telefónica y las grandes
+Después: E Book: Informe sobre Wave Services 01 Sep 2026 Canalink completa el
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/es/noticias/valencia-digital-port-connect-ubicar%C3%A1-en-sagunto-la-estaci%C3%B3n-de-aterrizaje-del-cable-submarino-barracuda/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-12-14 | +68 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: 24 Jun 2026 OHLA liderará la construcción del centro de semiconductores de
 Después: 09 Jul 2026 Ferrovial invertirá 1.000 millones de euros en un campus
@@ -1988,6 +2076,46 @@ Después: 09 Jul 2026 Ferrovial invertirá 1.000 millones de euros en un campus
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.datacenterdynamics.com/es/noticias/galicia-se-estrena-en-el-mapa-de-los-centros-de-datos-con-las-instalaciones-de-curtis/ | Galicia Green Data Center — Curtis-Teixeiro | 2026-12-14 | 2026-12-14 | +60 caracteres |
+
+Comparación con una observación anterior del 2026-11-23.
+Antes: Home News The Mission Critical Power Channel EdgeMode secures power supply for
+Después: Read today: The DCD Cooling Special Home News The Mission Critical Power
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/en/news/edgemode-secures-power-supply-for-15gw-spanish-data-center-platform/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-11-30 | 2026-11-30 | +54 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 17 Sep 2026 SETT invierte 680.000 euros en Nearby Computing para impulsar
+Después: 04 Nov 2026 Box2Bit cede 150 MW a Blackstone y deja Épila:
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/es/noticias/oaktree-refuerza-su-apuesta-por-espa%C3%B1a-con-la-compra-de-cuatro-proyectos-de-centros-de-datos/ | Green DC Córdoba — DC Estate Córdoba | 2026-12-14 | 2026-12-14 | +91 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: The Critical Power Supplement - out now Home News The Investment &amp;
+Después: Read the latest Networking Supplement \| Networking for the AI era Home
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/en/news/edgemode-looks-to-sell-multiple-data-center-development-sites-in-spain/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | 2026-12-14 | +285 caracteres |
+
+Comparación con una observación anterior del 2026-11-30.
+Antes: La expansión de la infraestructura digital redefine el mapa inmobiliario europeo 15
+Después: DCD Studio - Mitos vs. Métricas: La realidad sobre el agua y
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/es/noticias/tres-cantos-refuerza-su-apuesta-por-la-industria-de-los-data-centers/ | MERLIN Edged — Tres Cantos | 2026-12-14 | 2026-12-14 | +46 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 26 Oct 2026 Crusoe desarrollará un centro de datos de 106 MW
+Después: 23 Nov 2026 Granada invierte 70 millones en red para habilitar 100
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacenterdynamics.com/es/noticias/el-campus-dc-malpica-ai-avanza-en-castilla-la-mancha-con-una-inversi%C3%B3n-de-3000-millones/ | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +69 caracteres |
 
 Comparación con una observación anterior del 2026-11-16.
 Antes: Stream now: DCD Broadcast - The evolving connectivity ecosystem Home Product News
@@ -2037,6 +2165,14 @@ Después: Sin texto en este tramo
 |---|---|---|---|---|
 | https://www.datacentermarket.es/datacenter-infrastructure/cantabria-tambien-tendra-su-centro-de-datos/ | Campus Tecnológico de Datos Altamira — Piélagos y Villaescusa | 2026-12-14 | 2026-10-26 | -12 caracteres |
 
+Comparación con una observación anterior del 2026-10-26.
+Antes: Artículos relacionados
+Después: Sin texto en este tramo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datacentermarket.es/sostenibilidad/digital-valley-la-apuesta-de-la-comunidad-valenciana-por-los-data-centers/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-11-02 | -18 caracteres |
+
 Comparación con una observación anterior del 2026-11-30.
 Antes: Kyndryl lanza un marco de IA agentica para Mainframe Nostrum Group impulsa
 Después: Nostrum Group impulsa su expansión global con la incorporación de Les Dunkley
@@ -2061,6 +2197,30 @@ Después: AIR MOVEMENT TECHNOLOGIES SL NOVOTRANS IGORRE SL OLAETXE OPTIKA ZENTRU
 |---|---|---|---|---|
 | https://www.datoscif.es/empresa/cpd-4-arakaldo-sl | CPD 4 Arakaldo — centro de datos proyectado en Ugarriza (Arakaldo) | 2026-12-14 | 2026-12-14 | -34 caracteres |
 
+Comparación con una observación anterior del 2026-12-07.
+Antes: PALMA SL DC ESTATE TOMELLOSO SL BLACK ARTIFICIAL INTELLIGENCE SL DC ESTATE
+Después: MALPICA SL BLACK ARTIFICIAL INTELLIGENCE SL DC ESTATE PALMA SL DC ESTATE
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.datoscif.es/empresa/dc-estate-vianos-sl | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -27 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: AirTrunk plans $20bn investment in Japan data centres December 7, 2026 28
+Después: Apatura submits plans for 550MW Scotland data centre December 14, 2026 28
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://dcnnmagazine.com/build/projects/andalusia-greenlights-e1-26bn-campus-at-malaga-techpark/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | -11 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: última hora 'La bola negra' consigue siete nominaciones a los Globos de
+Después: destacado Once años de cárcel por intentar matar a su pareja y
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.diaridetarragona.com/economia/266313/govern-ratifica-adquisicion-20-mw-reforzar-gigafactoria-ia-mora-nova.html | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +119 caracteres |
+
 Comparación con una observación anterior del 2026-11-30.
 Antes: Actualizado
 Después: Sin texto en este tramo
@@ -2068,6 +2228,30 @@ Después: Sin texto en este tramo
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.diariosur.es/malaga-capital/nuevo-paso-gran-centro-datos-construira-malaga-20260129113128-nt.html | Box2bit Málaga — Polígono Industrial El Viso | 2026-12-07 | 2026-12-07 | +48 caracteres |
+
+Comparación con la versión aceptada del 2026-10-26.
+Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://doe.juntaex.es/ultimosdoe/mostrardoe.php?fecha=20260522&amp;t=o | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-11-23 | -22 caracteres |
+
+Comparación con la versión aceptada del 2026-10-26.
+Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://doe.juntaex.es/ultimosdoe/mostrardoe.php?fecha=20260525&amp;t=o | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-23 | -22 caracteres |
+
+Comparación con la versión aceptada del 2026-10-26.
+Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://doe.juntaex.es/otrosFormatos/html.php?anio=2026&amp;doe=1730o&amp;xml=2026062239 | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-23 | -22 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: L’aiguat deixa al Baix Ebre bancals esborrats, camins destrossats i les coves
@@ -2093,6 +2277,14 @@ Después: Grupo Insur impulsa Parque Hilara, un macroproyecto de regeneración u
 |---|---|---|---|---|
 | https://www.ejeprime.com/industrial/renta-corporacion-invierte-14-millones-en-una-nave-logistica-en-lhospitalet | Renta Corporación — Carretera del Mig, L’Hospitalet de Llobregat | 2026-12-14 | 2026-12-14 | +470 caracteres |
 
+Comparación con una observación anterior del 2026-11-30.
+Antes: Actualizado
+Después: Sin texto en este tramo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elcomercio.es/economia/campus-datos-salas-asturias-proyectos-hermanos-20260804193017-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-14 | +372 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: Atalaya logra el aval ambiental para Touro y apunta a iniciar las
 Después: Cádiz mantiene su apuesta por los cruceros premium con el 63% de
@@ -2102,12 +2294,44 @@ Después: Cádiz mantiene su apuesta por los cruceros premium con el 63% de
 | https://www.elconciso.es/empresas/data-centers-andalucia-edgemode-goenergy-sierradc_0_2006448488.html | Campus TRON — Go Energy, Trigueros (Huelva), Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | 2026-12-14 | +122 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
+Antes: El Gobierno propone abaratar un 5,6% los cargos eléctricos para los hogares
+Después: Benbros recibe autorización para construir en Jerez una megaplanta solar de 105
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elconciso.es/energia/benbros-energy-proyecta-malaga-centro-datos_0_2007048570.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +67 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Atalaya logra el aval ambiental para Touro y apunta a iniciar las
+Después: Cádiz mantiene su apuesta por los cruceros premium con el 63% de
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elconciso.es/empresas/malaga-sur-europa-centros-datos-energia_0_2007787884.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +122 caracteres |
+
+Comparación con la versión aceptada del 2026-10-26.
+Antes: Nova pot convertir-se en l’epicentre europeu de la intel·ligència artificial Oportunitat o
+Después: Nova, possible epicentre de la IA El polígon industrial del Molló, on
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elcritic.cat/reportatges/oportunitat-o-sacrifici-mora-la-nova-busca-convertir-se-en-epicentre-europeu-de-la-intel-ligencia-artificial-263108 | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-11-09 | -135 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
 Antes: Las 5 políticas mejor vestidas en el acto por el Día de
 Después: Bono cobró una comisión del 10% de una ayuda de 17,3 millones
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.eldebate.com/espana/madrid/20260709/ferrovial-abrira-gran-centro-datos-alcobendas-inversion-1000-millones-euros_437786.html | Ferrovial — Campus de centros de datos de Valdelacasa (Alcobendas) | 2026-12-14 | 2026-12-14 | -106 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 2.268 times, 2 visits today) Noticias relacionadas Castilla-La Mancha modifica su Consejo
+Después: 2.278 times, 1 visits today) Noticias relacionadas Ana Alcaide presenta en Toledo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.encastillalamancha.es/economia-cat/mora-toledo-acogera-un-anuncia-un-data-center-con-una-inversion-de-3-000-millones-y-la-creacion-de-1-000-empleos/ | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +4 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: Jueves, 23 de julio de 2026 Boletines Demandas Ofertas Nuestras publicaciones Nosotros
@@ -2141,6 +2365,30 @@ Después: Detenido matrimonio en El Ejido (Almería) que circulaba con su hijo d
 |---|---|---|---|---|
 | https://www.europapress.es/la-rioja/noticia-dominguez-anuncia-espacio-datos-ia-estara-preparado-funcionar-junio-20260521120548.html | Centro de datos para IA en español — Albelda de Iregua | 2026-12-14 | 2026-12-14 | -17 caracteres |
 
+Comparación con la versión aceptada del 2026-12-07.
+Antes: La Guardia Civil llevará a cabo esta semana una campaña especial de
+Después: Detenido matrimonio en El Ejido (Almería) que circulaba con su hijo de
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.europapress.es/aragon/noticia-tsja-admite-recurso-ecologistas-accion-contra-campus-centro-datos-blackstone-calatorao-20261123095441.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +41 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: La Guardia Civil llevará a cabo esta semana una campaña especial de
+Después: Detenido matrimonio en El Ejido (Almería) que circulaba con su hijo de
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.europapress.es/extremadura/noticia-junta-extremadura-formaliza-venta-cuatro-parcelas-centro-datos-badajoz-20261114165907.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | +41 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 18:04 China amplía su capacidad de energía eólica marina 17:43 Negociaciones complicadas
+Después: 21:17 TGT entró en pérdidas en su último ejercicio como empresa familiar
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.expansion.com/empresas/2026/07/13/6a538798e5fdea2b078b456e.html | DC Estate Cáceres — campus de centro de datos en Cáceres, DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -393 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: 18:04 China amplía su capacidad de energía eólica marina 17:43 Negociaciones complicadas
 Después: 21:17 TGT entró en pérdidas en su último ejercicio como empresa familiar
@@ -2156,6 +2404,22 @@ Después: GeoCables Submarine cable distance calculator with real-time network m
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://geocables.com/location/zahara-de-los-atunes-spain | Punto de aterraje Medusa — Zahara de los Atunes (Barbate) | 2026-12-14 | 2026-12-14 | +36 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 21:41 ET LEPAS Brings Elegant Living into Everyday Life in the Middle
+Después: 11:11 ET Opportunitaly at PLAST EURASIA 2026: Italian Innovation Gains Ground In
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.globenewswire.com/news-release/2026/09/04/3356540/0/en/statement-edgemode-confirms-that-the-current-review-process-with-blackberry-aif-and-black-ai-group-will-be-extended-for-up-to-six-months.html | DC Estate Cáceres — campus de centro de datos en Cáceres, Green DC Torrecampo — DC Estate Torrecampo, Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | -820 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 07, 2026 12:05 ET Seeking Discounted Income With The Virtus InfraCap U.S.
+Después: 14, 2026 17:00 ET Kodiak AI Launches Daily Commercial, Driverless Highway Service
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.globenewswire.com/news-release/2026/07/20/3329770/0/en/EdgeMode-Mora-Town-Council-and-other-developers-of-the-DC-MALPICA-AI-300-MW-project-present-a-strategic-investment-of-3-billion-euros-to-the-Castilla-La-Mancha-Regional-Government.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | -654 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: ES EN MARKETS PROJECTS SERVICES About us Careers News &amp; events Ethics
@@ -2187,14 +2451,6 @@ Después: Ya hay fechas para ver a Papá Noel y a los Reyes
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
-| https://www.hoyaragon.es/articulo/noticias-aragon/centro-datos-amazon-teruel-inteligencia-artificial/20260425114638128866.html | AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila | 2026-12-14 | 2026-12-14 | -12 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: El videojuego GTA 6 ingresó en un solo día más dinero del
-Después: Ya hay fechas para ver a Papá Noel y a los Reyes
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
 | https://www.hoyaragon.es/aragon/piga-microsoft-aragon-centro-datos/20251114215413116030.html | Microsoft Región Aragón — Campus La Muela (Centrovía), Microsoft Región Aragón — Campus Villamayor de Gállego, Microsoft Región Aragón — Campus Zaragoza (Área 88/3, Puerto Venecia) | 2026-12-14 | 2026-12-14 | -12 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
@@ -2213,6 +2469,14 @@ Después: Fraude digital en España Suplantación de identidad digital PERSEO: P
 |---|---|---|---|---|
 | https://www.iberdrolaespana.com/sala-comunicacion/noticias/joint-venture-echelon-iberdrola-digital-centros-datos-espana | Echelon Iberdrola Digital Infra — Madrid Sur | 2026-12-14 | 2026-12-07 | -81 caracteres |
 
+Comparación con una observación anterior del 2026-11-23.
+Antes: Dónde vive Florentino Fernández: el pueblo donde se refugia el popular humorista
+Después: Se vende un castillo medieval en León con puente levadizo, capilla privada
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.idealista.com/news/inmobiliario/activos-alternativos/2026/06/11/901439-el-municipio-de-mora-toledo-acogera-un-data-center-tras-una-inversion | Malpica AI 300MW — Mora (Toledo) | 2026-11-30 | 2026-11-30 | -3334 caracteres |
+
 Comparación con la versión aceptada del 2026-12-07.
 Antes: Cantabria will have a Data Center Technology Campus with more than 3,600
 Después: One moment, please... Loader Loader Please wait while your request is being
@@ -2220,6 +2484,14 @@ Después: One moment, please... Loader Loader Please wait while your request is 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://investincantabria.com/en/cantabria-will-have-a-data-center-technology-campus-with-more-than-3600-million-euros/ | Campus Tecnológico de Datos Altamira — Piélagos y Villaescusa | 2026-12-14 | 2026-12-14 | -3561 caracteres |
+
+Comparación con una observación anterior del 2026-10-19.
+Antes: 11.45 EUR -0.41 -3.46%
+Después: Sin texto en este tramo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://ir.merlinproperties.com/en/new-opportunity-in-data-centers/ | MERLIN Edged Madrid-Getafe 1 (MAD 01), MERLIN Edged Madrid-Getafe 2, MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada | 2026-12-14 | 2026-10-26 | +20 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: All All resources News Stay up to date with our latest news
@@ -2229,6 +2501,14 @@ Después: News Stay up to date with our latest news and announcements. Blogs
 |---|---|---|---|---|
 | https://iren.com/resources/news/nostrum-announcement | Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías), Nostrum Data Centers GUA1 — Guadalajara (P.I. El Ruiseñor), Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | +91 caracteres |
 
+Comparación con una observación anterior del 2026-11-30.
+Antes: Tarjeta Andalucía Junta Sesentaycinco Registro de Certificados Energéticos Andaluces Tarjeta de aparcamiento
+Después: Parejas de hecho: registro Registro de Certificados Energéticos Andaluces Registro de Turismo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.juntadeandalucia.es/boja/2026/104/37 | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-07 | -84 caracteres |
+
 Comparación con la versión aceptada del 2026-11-02.
 Antes: Por favor, no incluyas ningún dato personal en el mensaje.
 Después: En caso de que precise una respuesta individualizada, deberá indicar una dirección
@@ -2236,6 +2516,30 @@ Después: En caso de que precise una respuesta individualizada, deberá indicar 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.juntaex.es/w/guardiola-lusitanus-expaciomerida | Lusitanus — Mérida (ExpacioMérida) | 2026-12-14 | 2026-11-09 | +170 caracteres |
+
+Comparación con la versión aceptada del 2026-11-02.
+Antes: Por favor, no incluyas ningún dato personal en el mensaje.
+Después: En caso de que precise una respuesta individualizada, deberá indicar una dirección
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.juntaex.es/w/20251117-el-doe-publica-la-calificacion-como-premia-al-proyecto-de-centro-de-computacion-de-datos-e-inteligencia-artificial-en-badajoz | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-09 | +170 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: 65 followers 3w Report this post 𝗕𝗟𝗔𝗖𝗞 𝗔𝗜 𝗰𝗼𝗻𝘀𝗼𝗹𝗶𝗱𝗮𝘁𝗲𝘀 𝗶𝘁𝘀 𝗱𝗮𝘁𝗮 𝗰𝗲𝗻𝘁𝗿𝗲
+Después: 68 followers 4w Report this post 𝗕𝗟𝗔𝗖𝗞 𝗔𝗜 𝗰𝗼𝗻𝘀𝗼𝗹𝗶𝗱𝗮𝘁𝗲𝘀 𝗶𝘁𝘀 𝗱𝗮𝘁𝗮 𝗰𝗲𝗻𝘁𝗿𝗲
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.linkedin.com/posts/black-a-i_blackai-datacentres-aiinfrastructure-activity-7528046183869612033-mLwr | DC Estate Cáceres — campus de centro de datos en Cáceres, DC Estate Vianos — centro de datos de IA de Vianos (Albacete), Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | 2026-12-14 | +6 caracteres |
+
+Comparación con la versión aceptada del 2026-10-19.
+Antes: Sin texto en este tramo
+Después: Picanya y Torrent - Cartonajes Levante/ PIA
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://mediambient.gva.es/auto/planes-accion-territorial/Proyectos%20Inter%C3%A9s%20Auton%C3%B3mico%20%28PIA%29/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-10-26 | +44 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: Buscador genérico. Texto de búsqueda Otros temas Menú principal Menú Buscador genérico.
@@ -2252,6 +2556,22 @@ Después: 12-13 November, 2026 Salotto Meet us 15 - 18 March, 2027 Capacity
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://medusascs.com/ | Punto de aterraje Medusa — Zahara de los Atunes (Barbate) | 2026-11-09 | 2026-11-09 | -94 caracteres |
+
+Comparación con la versión aceptada del 2026-11-09.
+Antes: La AECC reconoce la estrategia de transformación y gestión responsable de los
+Después: MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.merlinproperties.com/prensa/merlin-incrementa-ingresos-y-ebitda-un-11-7-gracias-a-la-division-de-data-centers-que-alcanza-160-mw-alquilados/ | MERLIN Edged — Tres Cantos | 2026-12-14 | 2026-11-16 | -1 caracteres |
+
+Comparación con la versión aceptada del 2026-11-09.
+Antes: en España hasta la fecha. Una nueva referencia mundial en autoconsumo renovable
+Después: Properties en España hasta la fecha. Una nueva referencia mundial en autoconsumo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.merlinproperties.com/prensa/merlin-aragon-proyecto-autoconsumo-renovable-data-centers/ | MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-11-30 | +10 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: El 43,6% de las ofertas de empleo en Murcia requiere titulados de
@@ -2301,6 +2621,14 @@ Después: 293558805,
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Escatr%C3%B3n%2C+Zaragoza&amp;format=json&amp;limit=1 | Centro de datos de Escatrón — autoconsumo de 402 MW de Repsol, DayOne — campus de centros de datos de IA de Escatrón (junto a la central Peaker) | 2026-12-14 | 2026-12-07 | +0 caracteres |
 
+Comparación con la versión aceptada del 2026-12-07.
+Antes: 296313932,
+Después: 294351652,
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://nominatim.openstreetmap.org/search?q=Puertollano%2C+Ciudad+Real&amp;format=json&amp;limit=1 | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | +0 caracteres |
+
 Comparación con la versión aceptada del 2026-11-23.
 Antes: 291520670,
 Después: 292421421,
@@ -2308,6 +2636,14 @@ Después: 292421421,
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Albelda+de+Iregua%2C+La+Rioja&amp;format=json&amp;limit=1 | Centro de datos para IA en español — Albelda de Iregua | 2026-12-14 | 2026-12-14 | +0 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 295073621,
+Después: 295064616,
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://nominatim.openstreetmap.org/search?q=Vianos%2C+Albacete&amp;format=json&amp;limit=1 | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | +0 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: 291269198,
@@ -2332,6 +2668,22 @@ Después: 297718796, "place_rank": 24, "type": "industrial" }, { "addresstype": 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Expacio+M%C3%A9rida&amp;format=json&amp;limit=2 | Lusitanus — Mérida (ExpacioMérida) | 2026-12-14 | 2026-12-14 | +0 caracteres |
+
+Comparación con la versión aceptada del 2026-11-30.
+Antes: 419080894,
+Después: 418305906,
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://nominatim.openstreetmap.org/search?q=Expacio+Navalmoral&amp;format=json&amp;limit=1 | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +0 caracteres |
+
+Comparación con la versión aceptada del 2026-11-16.
+Antes: 292545345,
+Después: 294439403,
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://nominatim.openstreetmap.org/search?q=Mora%2C+Toledo&amp;format=json&amp;limit=1 | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-07 | +0 caracteres |
 
 Comparación con la versión aceptada del 2026-11-30.
 Antes: 296809824,
@@ -2381,6 +2733,22 @@ Después: Iberdrola and Echelon's Madrid Sur nears FID - Proximo Subscriber Excl
 |---|---|---|---|---|
 | https://www.proximoinfra.com/news/76265/Iberdrola-and-Echelons-Madrid-Sur-nears-FID | Echelon Iberdrola Digital Infra — Madrid Sur | 2026-12-14 | 2026-12-07 | -607 caracteres |
 
+Comparación con la versión aceptada del 2026-11-16.
+Antes: Estudiantes de Salesianos hacen más verde la Dehesa Boyal con la plantación
+Después: El alcalde recogió el reconocimiento del Club Taurino de Puertollano al Ayuntamiento
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.puertollano.es/solaria-invertira-150-millones-en-un-centro-de-datos-en-la-nava-que-creara-90-puestos-de-trabajo/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | -6 caracteres |
+
+Comparación con la versión aceptada del 2026-11-16.
+Antes: El Ayuntamiento de Puertollano y AMIAB colaboran para mejorar el mantenimiento de
+Después: Repsol levanta un abeto luminoso de 20 metros y aporta 130.000 euros
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.puertollano.es/el-pleno-impulsa-los-proyectos-empresariales-del-centro-de-datos-de-solaria-y-la-aceria-verde-de-hydnum-steel/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-07 | -64 caracteres |
+
 Comparación con una observación anterior del 2026-12-07; extracción parcial.
 Antes: rdf:datatype="http://www.w3.org/2001/XMLSchema#long"&gt;9096671858&lt;/triples&gt; &lt;entities xmlns="http://rdfs.org/ns/void#" rdf:datatype="http://www.w3.org/2001/XMLSchema#long"&gt;1029474641&lt;/entities&gt; &lt;properties xmlns="http://rdfs.org/ns/void#" rdf
 Después: rdf:datatype="http://www.w3.org/2001/XMLSchema#long"&gt;9114602829&lt;/triples&gt; &lt;entities xmlns="http://rdfs.org/ns/void#" rdf:datatype="http://www.w3.org/2001/XMLSchema#long"&gt;1032110982&lt;/entities&gt; &lt;properties xmlns="http://rdfs.org/ns/void#" rdf
@@ -2396,6 +2764,14 @@ Después: 11,14 EUR , -27,36% en los últimos 6 meses. Más información sobre
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.rankia.com/blog/bolsa-al-dia/7317729-centros-datos-espana-boom-66-900-millones-euros | CPD de Iberdrola en Toledo — antiguos terrenos de Standard Eléctrica, Echelon Iberdrola Digital Infra — Madrid Sur, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | -482 caracteres |
+
+Comparación con una observación anterior del 2026-10-26.
+Antes: Artículos relacionados
+Después: Sin texto en este tramo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.redestelecom.es/infraestructuras/sagunto-albergara-la-estacion-de-aterrizaje-del-cable-submarino-barracuda/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-11-02 | -8 caracteres |
 
 Comparación con la versión aceptada del 2026-10-26.
 Antes: Artículos relacionados
@@ -2437,6 +2813,14 @@ Después: Societat Muse de WhatsApp: com desconnectar el nou agent d’IA i esbo
 |---|---|---|---|---|
 | https://www.segre.com/ca/comarques/260319/alcarrs-allotjar-el-primer-centre-de-dades-de-lleida-de-12000-m-i-amb-80-llocs-de-treball_1148024.html | Serosense — Data Center de Alcarràs (Lleida) | 2026-12-14 | 2026-12-14 | +41 caracteres |
 
+Comparación con una observación anterior del 2026-11-16.
+Antes: One moment, please... Loader Loader Please wait while your request is being
+Después: Solaria presenta en Puertollano su acuerdo con la japonesa Datasection para desarrollar
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://solariaenergia.com/solaria-presenta-en-puertollano-su-acuerdo-con-la-japonesa-datasection-para-desarrollar-un-centro-de-datos-apoyado-por-el-gobierno-de-castilla-la-mancha/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-11-23 | -1049 caracteres |
+
 Comparación con la versión aceptada del 2026-10-19.
 Antes: Ingenostrum recibe el premio a “Mejor centro de datos de nueva construcción”
 Después: One moment, please... Loader Loader Please wait while your request is being
@@ -2468,6 +2852,14 @@ Después: La Ley de Medidas en Materia de Urbanismo y Vivienda incorpora nuevos
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://urbanismo.castillalamancha.es/actualidad/el-gobierno-regional-aprueba-definitivamente-la-reparcelacion-del-psi-del-futuro-campus | Meta Data Center Campus — Talavera de la Reina (Torrehierro Fase 2) | 2026-12-14 | 2026-11-16 | -140 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Valencia Digital Port Connect to Establish Barracuda Submarine Cable Landing Station in
+Después: One moment, please... Loader Loader Please wait while your request is being
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://valenciadigitalport.com/valencia-digital-port-connect-to-establish-barracuda-submarine-cable-landing-station-in-sagunto/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-12-14 | -15687 caracteres |
 
 Comparación con la versión aceptada del 2026-10-17; extracción parcial.
 Antes: Òdena Òdena inaugura un parc de cal·listènia al Parc de la Font
@@ -2549,22 +2941,6 @@ Después: System-on-Modules (SOMs) Kria SOMs Kria AI Solutions Kria K24 SOM Kria
 |---|---|---|---|---|
 | https://www.amd.com/en/blogs/2026/strengthening-signature-verification/blackfuel--building-a-global-cloud-for-ai-inference.html | Digital Realty BCN1 — Sant Adrià de Besòs | 2026-12-14 | 2026-12-14 | -80 caracteres |
 
-Comparación con la versión aceptada del 2026-11-16.
-Antes: Nivel de alerta de peligro de incendios forestales (NAPIF)
-Después: Índice de Riesgo por Uso del Fuego (IRUF)
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.aragon.es/-/piga-acs-modificacion%201 | ACS DC Infra — Centro de Datos La Puebla de Alfindén | 2026-12-14 | 2026-11-23 | -17 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: PRESUPUESTO ZARAGOZA 2027 El nuevo bus "puerta a puerta" de Zaragoza se
-Después: ZARAGOZA La reliquia de la Expo 2008 de Zaragoza que iniciará su
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.aragondigital.es/articulo/economia/complejo-blackstone-calatorao-requerira-equivalente-8-litros-agua-segundo/20250826080000938861.html | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +306 caracteres |
-
 Comparación con una observación anterior del 2026-11-02.
 Antes: &lt;a href="https://www.linkedin.com/in/fernando-fuentes-fernando-a3878111"&gt;Jefe de Capacitación para Soluciones Cloud&lt;/a&gt;, posee una amplia &lt;strong&gt;experiencia en
 Después: Jefe de Capacitación para Soluciones Cloud, posee una amplia experiencia en áreas
@@ -2645,54 +3021,6 @@ Después: 396 Añadir Brains en Google Merlin prealquila el primer data center q
 |---|---|---|---|---|
 | https://brainsre.news/merlin-prealquila-primer-data-center/ | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-07 | 2026-12-07 | +276 caracteres |
 
-Comparación con una observación anterior del 2026-11-30.
-Antes: 27.11.2026 El alquiler de vivienda en España: guía completa de las 11
-Después: 04.12.2026 El alquiler de vivienda en España: guía completa de las 11
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://brainsre.news/merlin-iniciar-otono-extremadura-obras-centro-datos/ | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-07 | 2026-12-07 | +168 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: BOLETÍN OFICIAL DE ARAGÓN 11 de agosto de 2025 Número 153 csv:
-Después: One moment, please... Loader Loader Please wait while your request is being
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.calatorao.es/wp-content/uploads/2025/08/boa-11082025-proyecto-rhodes-Calatorao.pdf | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +80 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: EMPIEZAN LAS OBRAS DE LOS "DATA CENTENTER" DE BLACKSTONE (QTS) EN CALATORAO
-Después: One moment, please... Loader Loader Please wait while your request is being
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.calatorao.es/empiezan-las-obras-de-los-data-cententer-de-blackstone-qts-en-calatorao/ | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | -5929 caracteres |
-
-Comparación con una observación anterior del 2026-11-02.
-Antes: Tortosa, Palma, Eivissa, Cartagena i Melilla crearan un consorci per reforçar la
-Después: Victòria (7-3) del Roquetenc femení davant el Catalònia L'Informatiu El Bosc de
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.canal21ebre.com/gigafactoria-ia-mora-nova-2028/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-11-09 | 2026-11-09 | -74 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: NAVIDAD Mérida abre al público su tradicional belén municipal en el antiguo
-Después: SEGURIDAD La DGT inicia una campaña especial de vigilancia sobre alcohol y
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.canalextremadura.es/noticias/provinciadecaceres/merlin-properties-solicita-permiso-para-el-movimiento-de-tierras-de-su | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +40 caracteres |
-
-Comparación con la versión aceptada del 2026-11-30.
-Antes: –
-Después: -
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://cgtcatalunya.cat/la-gigafactoria-i-els-centres-de-dades-per-ia-no-aportaran-prosperitat-a-mora-la-nova-i-la-ribera-debre-sino-que-faran-inviable-el-seu-desenvolupament-economic/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-07 | +2 caracteres |
-
 Comparación con una observación anterior del 2026-12-07.
 Antes: Liquidaciones 9/2026 del sector eléctrico y de energías renovables, cogeneración y residuos,
 Después: Casi el 10 % de los cambios de compañía de electricidad y
@@ -2724,22 +3052,6 @@ Después: High Power Density Racks Available Security 24/7/365 Building Security
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.cogentco.com/es/cogent-spain | Cogent Madrid — San Sebastián de los Reyes, Majuelos Nuevos | 2026-12-14 | 2026-12-14 | +35 caracteres |
-
-Comparación con la versión aceptada del 2026-11-23.
-Antes: Sin texto en este tramo
-Después: Vídeos relacionados
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://comunica.gva.es/es/detalle?id=389502749&amp;site=373409432 | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-11-30 | +20 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: "El Gobierno socialista y sus miles de colocados recogen sus bártulos, tienen
-Después: "Vivir del independentismo, pero nunca en la independencia; seguramente Puigdemont volverá a
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.cope.es/emisoras/extremadura/noticias/sale-informacion-publica-centro-datos-merlin-navalmoral-mata-20260522_3369660.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +14 caracteres |
 
 Comparación con la versión aceptada del 2026-11-02.
 Antes: octubre 2026 GRECO II avanza en el desarrollo de tecnologías sostenibles e
@@ -2773,54 +3085,6 @@ Después: 17 Ago 2026 Global Switch inicia las obras de su segundo centro
 |---|---|---|---|---|
 | https://www.datacenterdynamics.com/es/noticias/equinix-inaugura-el-data-center-md5-en-alcobendas-refrigeraci%C3%B3n-sin-consumo-de-agua-para-impulsar-la-ia-en-el-sur-de-europa/ | Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6) | 2026-12-14 | 2026-12-14 | +80 caracteres |
 
-Comparación con una observación anterior del 2026-11-30.
-Antes: Cableado estructurado. Arquitectura de referencia 08 Sep 2026 Telefónica y las grandes
-Después: E Book: Informe sobre Wave Services 01 Sep 2026 Canalink completa el
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/es/noticias/valencia-digital-port-connect-ubicar%C3%A1-en-sagunto-la-estaci%C3%B3n-de-aterrizaje-del-cable-submarino-barracuda/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-12-14 | +68 caracteres |
-
-Comparación con una observación anterior del 2026-11-23.
-Antes: Home News The Mission Critical Power Channel EdgeMode secures power supply for
-Después: Read today: The DCD Cooling Special Home News The Mission Critical Power
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/en/news/edgemode-secures-power-supply-for-15gw-spanish-data-center-platform/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-11-30 | 2026-11-30 | +54 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 17 Sep 2026 SETT invierte 680.000 euros en Nearby Computing para impulsar
-Después: 04 Nov 2026 Box2Bit cede 150 MW a Blackstone y deja Épila:
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/es/noticias/oaktree-refuerza-su-apuesta-por-espa%C3%B1a-con-la-compra-de-cuatro-proyectos-de-centros-de-datos/ | Green DC Córdoba — DC Estate Córdoba | 2026-12-14 | 2026-12-14 | +91 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: The Critical Power Supplement - out now Home News The Investment &amp;
-Después: Read the latest Networking Supplement \| Networking for the AI era Home
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/en/news/edgemode-looks-to-sell-multiple-data-center-development-sites-in-spain/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | 2026-12-14 | +285 caracteres |
-
-Comparación con una observación anterior del 2026-11-30.
-Antes: La expansión de la infraestructura digital redefine el mapa inmobiliario europeo 15
-Después: DCD Studio - Mitos vs. Métricas: La realidad sobre el agua y
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/es/noticias/tres-cantos-refuerza-su-apuesta-por-la-industria-de-los-data-centers/ | MERLIN Edged — Tres Cantos | 2026-12-14 | 2026-12-14 | +46 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 26 Oct 2026 Crusoe desarrollará un centro de datos de 106 MW
-Después: 23 Nov 2026 Granada invierte 70 millones en red para habilitar 100
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacenterdynamics.com/es/noticias/el-campus-dc-malpica-ai-avanza-en-castilla-la-mancha-con-una-inversi%C3%B3n-de-3000-millones/ | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +69 caracteres |
-
 Comparación con una observación anterior del 2026-11-23.
 Antes: 03 Jun 2026 Claro Argentina amplía su capacidad de red en Buenos
 Después: 09 Jul 2026 Krolmap proyecta un campus de centros de datos de
@@ -2836,14 +3100,6 @@ Después: Sin texto en este tramo
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.datacentermarket.es/news/el-cpd-principal-de-arsys-amplia-el-alcance-de-sus-tier-iii/ | Centro de Datos de Arsys — Logroño | 2026-12-14 | 2026-11-02 | -23 caracteres |
-
-Comparación con una observación anterior del 2026-10-26.
-Antes: Artículos relacionados
-Después: Sin texto en este tramo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datacentermarket.es/sostenibilidad/digital-valley-la-apuesta-de-la-comunidad-valenciana-por-los-data-centers/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-11-02 | -18 caracteres |
 
 Comparación con una observación anterior del 2026-11-02.
 Antes: TotalEnergies abastecerá a Data4 con energía renovable en España Temas Centro de
@@ -2886,30 +3142,6 @@ Después: Sin texto en este tramo
 | https://www.datacentermarket.es/sostenibilidad/nlighten-y-shell-espana-impulsan-la-integracion-de-las-renovables-en-los-data-centers/ | ppa-nlighten-shell-madrid | 2026-12-14 | 2026-11-02 | -12 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
-Antes: PALMA SL DC ESTATE TOMELLOSO SL BLACK ARTIFICIAL INTELLIGENCE SL DC ESTATE
-Después: MALPICA SL BLACK ARTIFICIAL INTELLIGENCE SL DC ESTATE PALMA SL DC ESTATE
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.datoscif.es/empresa/dc-estate-vianos-sl | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -27 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: AirTrunk plans $20bn investment in Japan data centres December 7, 2026 28
-Después: Apatura submits plans for 550MW Scotland data centre December 14, 2026 28
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://dcnnmagazine.com/build/projects/andalusia-greenlights-e1-26bn-campus-at-malaga-techpark/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | -11 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: última hora 'La bola negra' consigue siete nominaciones a los Globos de
-Después: destacado Once años de cárcel por intentar matar a su pareja y
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.diaridetarragona.com/economia/266313/govern-ratifica-adquisicion-20-mw-reforzar-gigafactoria-ia-mora-nova.html | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +119 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
 Antes: Blog AI/MLAI InfrastructureColocation Webinars Tech TalkAmericasAI Infrastructure
 Después: Learn how to scale AI while advancing sustainability goals. Reports SustainabilityAI/ML Blog
 
@@ -2932,30 +3164,6 @@ Después: Docs MCP server Availability Zones in the CoreWeave EU-SOUTH super reg
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://docs.coreweave.com/platform/regions/eu-south | MERLIN Edged Barcelona — Parc Logístic de la Zona Franca | 2026-12-14 | 2026-12-14 | +94931 caracteres |
-
-Comparación con la versión aceptada del 2026-10-26.
-Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://doe.juntaex.es/ultimosdoe/mostrardoe.php?fecha=20260522&amp;t=o | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-11-23 | -22 caracteres |
-
-Comparación con la versión aceptada del 2026-10-26.
-Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://doe.juntaex.es/ultimosdoe/mostrardoe.php?fecha=20260525&amp;t=o | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-23 | -22 caracteres |
-
-Comparación con la versión aceptada del 2026-10-26.
-Antes: P�gina Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-Después: Página Web del Diario Oficial de Extremadura Ultimos Diarios Oficiales AVISO: La
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://doe.juntaex.es/otrosFormatos/html.php?anio=2026&amp;doe=1730o&amp;xml=2026062239 | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-23 | -22 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: ESpanix check Múltiples rutas de fibra check Latencia &lt;5ms a principales IXPs
@@ -2997,38 +3205,6 @@ Después: Grupo Insur impulsa Parque Hilara, un macroproyecto de regeneración u
 |---|---|---|---|---|
 | https://www.ejeprime.com/industrial/la-patronal-de-centros-de-datos-presentara-alegaciones-al-nuevo-real-decreto-de-sostenibilidad | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | 2026-12-14 | +1057 caracteres |
 
-Comparación con una observación anterior del 2026-11-30.
-Antes: Actualizado
-Después: Sin texto en este tramo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elcomercio.es/economia/campus-datos-salas-asturias-proyectos-hermanos-20260804193017-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-14 | +372 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: El Gobierno propone abaratar un 5,6% los cargos eléctricos para los hogares
-Después: Benbros recibe autorización para construir en Jerez una megaplanta solar de 105
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elconciso.es/energia/benbros-energy-proyecta-malaga-centro-datos_0_2007048570.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +67 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Atalaya logra el aval ambiental para Touro y apunta a iniciar las
-Después: Cádiz mantiene su apuesta por los cruceros premium con el 63% de
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elconciso.es/empresas/malaga-sur-europa-centros-datos-energia_0_2007787884.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +122 caracteres |
-
-Comparación con la versión aceptada del 2026-10-26.
-Antes: Nova pot convertir-se en l’epicentre europeu de la intel·ligència artificial Oportunitat o
-Después: Nova, possible epicentre de la IA El polígon industrial del Molló, on
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elcritic.cat/reportatges/oportunitat-o-sacrifici-mora-la-nova-busca-convertir-se-en-epicentre-europeu-de-la-intel-ligencia-artificial-263108 | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-11-09 | -135 caracteres |
-
 Comparación con una observación anterior del 2026-12-07.
 Antes: La expansión gasista de Entergy para alimentar el centro de datos de
 Después: Extremadura aumentó en 2025 su consumo energético un 4,43% hasta llegar a
@@ -3052,14 +3228,6 @@ Después: Detenidos un exdirector general de Energía y un exdirector del INAGA 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://elperiodicodelaenergia.com/zelestra-cierra-un-ppa-con-microsoft-para-suministrar-energia-de-dos-plantas-solares-en-aragon-para-sus-centros-de-datos/ | ppa-microsoft-zelestra-aragon | 2026-12-14 | 2026-12-14 | -54 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 2.268 times, 2 visits today) Noticias relacionadas Castilla-La Mancha modifica su Consejo
-Después: 2.278 times, 1 visits today) Noticias relacionadas Ana Alcaide presenta en Toledo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.encastillalamancha.es/economia-cat/mora-toledo-acogera-un-anuncia-un-data-center-con-una-inversion-de-3-000-millones-y-la-creacion-de-1-000-empleos/ | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +4 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: TotalEnergies to Supply Power to Data4 from 30 MW Wind and Solar
@@ -3094,22 +3262,6 @@ Después: 2139 seguidores 5 meses Editado Denunciar esta publicación Nos compla
 | https://es.linkedin.com/posts/oxigen-data-center_oxigendatacenter-uptimeinstitute-tieriii-activity-7480157983025373184-z7sq | Oxigen Data Center ODC2 — Barcelona 22@ | 2026-12-14 | 2026-12-14 | +9690 caracteres |
 
 Comparación con la versión aceptada del 2026-12-07.
-Antes: La Guardia Civil llevará a cabo esta semana una campaña especial de
-Después: Detenido matrimonio en El Ejido (Almería) que circulaba con su hijo de
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.europapress.es/aragon/noticia-tsja-admite-recurso-ecologistas-accion-contra-campus-centro-datos-blackstone-calatorao-20261123095441.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +41 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: La Guardia Civil llevará a cabo esta semana una campaña especial de
-Después: Detenido matrimonio en El Ejido (Almería) que circulaba con su hijo de
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.europapress.es/extremadura/noticia-junta-extremadura-formaliza-venta-cuatro-parcelas-centro-datos-badajoz-20261114165907.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | +41 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
 Antes: Qué supermercados abren en el puente de diciembre 2026: horarios de Mercadona,
 Después: El Gobierno aprobará este martes la subida de las pensiones para 2027,
 
@@ -3124,14 +3276,6 @@ Después: El Gobierno aprobará este martes la subida de las pensiones para 2027
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.europapress.es/economia/noticia-spain-dc-pide-regulacion-centros-datos-proporcionada-no-reste-competitividad-espana-20260827130613.html | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | 2026-12-14 | +33 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 18:04 China amplía su capacidad de energía eólica marina 17:43 Negociaciones complicadas
-Después: 21:17 TGT entró en pérdidas en su último ejercicio como empresa familiar
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.expansion.com/empresas/2026/07/13/6a538798e5fdea2b078b456e.html | DC Estate Cáceres — campus de centro de datos en Cáceres, DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -393 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: 18:04 China amplía su capacidad de energía eólica marina 17:43 Negociaciones complicadas
@@ -3157,22 +3301,6 @@ Después: Sin texto en este tramo
 |---|---|---|---|---|
 | https://www.fundacionctic.org/es/infraestructuras-singulares/datahub | Fundación CTIC, DataHub y CPD de Cabueñes, Gijón | 2026-12-14 | 2026-11-30 | -99 caracteres |
 
-Comparación con una observación anterior del 2026-12-07.
-Antes: 21:41 ET LEPAS Brings Elegant Living into Everyday Life in the Middle
-Después: 11:11 ET Opportunitaly at PLAST EURASIA 2026: Italian Innovation Gains Ground In
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.globenewswire.com/news-release/2026/09/04/3356540/0/en/statement-edgemode-confirms-that-the-current-review-process-with-blackberry-aif-and-black-ai-group-will-be-extended-for-up-to-six-months.html | DC Estate Cáceres — campus de centro de datos en Cáceres, Green DC Torrecampo — DC Estate Torrecampo, Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | -820 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 07, 2026 12:05 ET Seeking Discounted Income With The Virtus InfraCap U.S.
-Después: 14, 2026 17:00 ET Kodiak AI Launches Daily Commercial, Driverless Highway Service
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.globenewswire.com/news-release/2026/07/20/3329770/0/en/EdgeMode-Mora-Town-Council-and-other-developers-of-the-DC-MALPICA-AI-300-MW-project-present-a-strategic-investment-of-3-billion-euros-to-the-Castilla-La-Mancha-Regional-Government.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | -654 caracteres |
-
 Comparación con la versión aceptada del 2026-10-26.
 Páginas con texto distinto: 1, 2.
 Antes: The connection gateway between Africa, America • Located in Sant Adrià de
@@ -3191,6 +3319,14 @@ Después: La Junta ultima la urbanización de suelo de la tercera y última
 | https://granadaeconomica.es/el-cloud-center-andalucia-es-unico-por-tamano-volumen-y-capacidad/ | Trevenque Data Center — Cloud Center Andalucía (Granada) | 2026-12-14 | 2026-12-14 | +156 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
+Antes: El videojuego GTA 6 ingresó en un solo día más dinero del
+Después: Ya hay fechas para ver a Papá Noel y a los Reyes
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.hoyaragon.es/articulo/noticias-aragon/centro-datos-amazon-teruel-inteligencia-artificial/20260425114638128866.html | AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila | 2026-12-14 | 2026-12-14 | -12 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
 Antes: Alicia Asín y María López en el videopódcast de CaixaBank y HOY
 Después: La tecnológica zaragozana TUK Quantum despliega cinco sistemas de inteligencia artificial en
 
@@ -3206,14 +3342,6 @@ Después: Logistics Fiera grants Hines €50M senior loan for 52,000 sqm logisti
 |---|---|---|---|---|
 | https://www.iberian.property/news/logistics/merlin-properties-leases-its-data-centres-in-spain-to-meta/ | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | 2026-12-14 | +28 caracteres |
 
-Comparación con una observación anterior del 2026-11-23.
-Antes: Dónde vive Florentino Fernández: el pueblo donde se refugia el popular humorista
-Después: Se vende un castillo medieval en León con puente levadizo, capilla privada
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.idealista.com/news/inmobiliario/activos-alternativos/2026/06/11/901439-el-municipio-de-mora-toledo-acogera-un-data-center-tras-una-inversion | Malpica AI 300MW — Mora (Toledo) | 2026-11-30 | 2026-11-30 | -3334 caracteres |
-
 Comparación con una observación anterior del 2026-12-07.
 Antes: Triplex de la Once sorteo 3: Resultados de hoy 7 diciembre Juegos
 Después: Resultados del Sorteo 5 Super Once: ganadores y números premiados Aqui los
@@ -3221,14 +3349,6 @@ Después: Resultados del Sorteo 5 Super Once: ganadores y números premiados Aqu
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.infobae.com/espana/agencias/2025/05/13/merlin-invertira-198-millones-en-un-centro-de-datos-en-la-zona-franca-de-barcelona/ | MERLIN Edged Barcelona — Parc Logístic de la Zona Franca | 2026-12-14 | 2026-12-14 | +181 caracteres |
-
-Comparación con una observación anterior del 2026-10-19.
-Antes: 11.45 EUR -0.41 -3.46%
-Después: Sin texto en este tramo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://ir.merlinproperties.com/en/new-opportunity-in-data-centers/ | MERLIN Edged Madrid-Getafe 1 (MAD 01), MERLIN Edged Madrid-Getafe 2, MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada | 2026-12-14 | 2026-10-26 | +20 caracteres |
 
 Comparación con la versión aceptada del 2026-12-07.
 Antes: 13 eventos 10 13 eventos 11 11 eventos 12 1 evento 13
@@ -3245,22 +3365,6 @@ Después: One moment, please... Loader Loader Please wait while your request is 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.jgingenieros.es/fileblog/proyectos/JG_Focus_72_Data_Center_Getafe.pdf | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | 2026-12-14 | +80 caracteres |
-
-Comparación con una observación anterior del 2026-11-30.
-Antes: Tarjeta Andalucía Junta Sesentaycinco Registro de Certificados Energéticos Andaluces Tarjeta de aparcamiento
-Después: Parejas de hecho: registro Registro de Certificados Energéticos Andaluces Registro de Turismo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.juntadeandalucia.es/boja/2026/104/37 | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-07 | -84 caracteres |
-
-Comparación con la versión aceptada del 2026-11-02.
-Antes: Por favor, no incluyas ningún dato personal en el mensaje.
-Después: En caso de que precise una respuesta individualizada, deberá indicar una dirección
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.juntaex.es/w/20251117-el-doe-publica-la-calificacion-como-premia-al-proyecto-de-centro-de-computacion-de-datos-e-inteligencia-artificial-en-badajoz | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-11-09 | +170 caracteres |
 
 Comparación con la versión aceptada del 2026-11-09.
 Antes: El futuro ya está aquí: Harvest Now, Decrypt Later (HNDL) Imagina que
@@ -3318,22 +3422,6 @@ Después: 14 de des. del 2026 Santa Bàrbara Santa Bàrbara presentarà a tres
 |---|---|---|---|---|
 | https://www.laplanaradio.cat/news/amevesaba-alerta-del-que-suposaria-acollir-un-centre-de-dades-de-200-mw-a-santa-barbara/ | Adequa Real Estate — Centro de datos de Santa Bàrbara (Montsià) | 2026-12-14 | 2026-12-14 | +72 caracteres |
 
-Comparación con la versión aceptada del 2026-12-07.
-Antes: 65 followers 3w Report this post 𝗕𝗟𝗔𝗖𝗞 𝗔𝗜 𝗰𝗼𝗻𝘀𝗼𝗹𝗶𝗱𝗮𝘁𝗲𝘀 𝗶𝘁𝘀 𝗱𝗮𝘁𝗮 𝗰𝗲𝗻𝘁𝗿𝗲
-Después: 68 followers 4w Report this post 𝗕𝗟𝗔𝗖𝗞 𝗔𝗜 𝗰𝗼𝗻𝘀𝗼𝗹𝗶𝗱𝗮𝘁𝗲𝘀 𝗶𝘁𝘀 𝗱𝗮𝘁𝗮 𝗰𝗲𝗻𝘁𝗿𝗲
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.linkedin.com/posts/black-a-i_blackai-datacentres-aiinfrastructure-activity-7528046183869612033-mLwr | DC Estate Cáceres — campus de centro de datos en Cáceres, DC Estate Vianos — centro de datos de IA de Vianos (Albacete), Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | 2026-12-14 | +6 caracteres |
-
-Comparación con la versión aceptada del 2026-10-19.
-Antes: Sin texto en este tramo
-Después: Picanya y Torrent - Cartonajes Levante/ PIA
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://mediambient.gva.es/auto/planes-accion-territorial/Proyectos%20Inter%C3%A9s%20Auton%C3%B3mico%20%28PIA%29/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-10-26 | +44 caracteres |
-
 Comparación con la versión aceptada del 2026-10-17.
 Antes: Fatima Gomez
 Después: Faina Gómez
@@ -3349,22 +3437,6 @@ Después: Ismael Clemente nombrado Embajador AIS de la Accesibilidad 2026 Partic
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.merlinproperties.com/dia-a-dia/firmamos-un-contrato-de-18-mw-con-nebius-para-nuestro-date-center-madrid-getafe/ | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | 2026-11-30 | +134 caracteres |
-
-Comparación con la versión aceptada del 2026-11-09.
-Antes: La AECC reconoce la estrategia de transformación y gestión responsable de los
-Después: MERLIN incrementa un 11,9% su beneficio operativo en el tercer trimestre hasta
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.merlinproperties.com/prensa/merlin-incrementa-ingresos-y-ebitda-un-11-7-gracias-a-la-division-de-data-centers-que-alcanza-160-mw-alquilados/ | MERLIN Edged — Tres Cantos | 2026-12-14 | 2026-11-16 | -1 caracteres |
-
-Comparación con la versión aceptada del 2026-11-09.
-Antes: en España hasta la fecha. Una nueva referencia mundial en autoconsumo renovable
-Después: Properties en España hasta la fecha. Una nueva referencia mundial en autoconsumo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.merlinproperties.com/prensa/merlin-aragon-proyecto-autoconsumo-renovable-data-centers/ | MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-11-30 | +10 caracteres |
 
 Comparación con la versión aceptada del 2026-11-09.
 Antes: La AECC reconoce la estrategia de transformación y gestión responsable de los
@@ -3414,14 +3486,6 @@ Después: 292372480,
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Logro%C3%B1o%2C+La+Rioja&amp;format=json&amp;limit=1 | Centro de Datos de Arsys — Logroño | 2026-12-14 | 2026-12-07 | +0 caracteres |
 
-Comparación con la versión aceptada del 2026-12-07.
-Antes: 296313932,
-Después: 294351652,
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://nominatim.openstreetmap.org/search?q=Puertollano%2C+Ciudad+Real&amp;format=json&amp;limit=1 | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | +0 caracteres |
-
 Comparación con una observación anterior del 2026-11-30.
 Antes: 288563256,
 Después: 287410041,
@@ -3437,14 +3501,6 @@ Después: 297691714,
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=C%C3%A1ceres%2C+Extremadura&amp;format=json&amp;limit=1 | DC Estate Cáceres — campus de centro de datos en Cáceres | 2026-12-14 | 2026-12-14 | +0 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 295073621,
-Después: 295064616,
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://nominatim.openstreetmap.org/search?q=Vianos%2C+Albacete&amp;format=json&amp;limit=1 | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | +0 caracteres |
 
 Comparación con la versión aceptada del 2026-11-09.
 Antes: 83260125,
@@ -3462,14 +3518,6 @@ Después: 84158284, "place_rank": 26, "type": "residential" }, { "addresstype": 
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Carrer+25%2C+6%2C+Parc+Logistic+Zona+Franca%2C+Barcelona&amp;format=json&amp;limit=3 | MERLIN Edged Barcelona — Parc Logístic de la Zona Franca | 2026-12-14 | 2026-12-14 | +560 caracteres |
 
-Comparación con la versión aceptada del 2026-11-30.
-Antes: 419080894,
-Después: 418305906,
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://nominatim.openstreetmap.org/search?q=Expacio+Navalmoral&amp;format=json&amp;limit=1 | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +0 caracteres |
-
 Comparación con la versión aceptada del 2026-10-19.
 Antes: 299114279,
 Después: 297528305,
@@ -3477,14 +3525,6 @@ Después: 297528305,
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://nominatim.openstreetmap.org/search?q=Valdecaballeros%2C+Badajoz&amp;format=json&amp;limit=1 | MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada | 2026-12-14 | 2026-12-14 | +0 caracteres |
-
-Comparación con la versión aceptada del 2026-11-16.
-Antes: 292545345,
-Después: 294439403,
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://nominatim.openstreetmap.org/search?q=Mora%2C+Toledo&amp;format=json&amp;limit=1 | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-07 | +0 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: "36.7340284", "36.7367069", "-4.5566982", "-4.5530247" ], "class": "highway", "display_name": "Calle Severo Ochoa, Parque
@@ -3582,30 +3622,6 @@ Después: 36157 Networks 5911 Facilities 76 Campuses 292 Carriers 67468 Connecti
 |---|---|---|---|---|
 | https://www.peeringdb.com/fac/3082 | nLighten Madrid (MAD1) — Calle Lezama | 2026-12-14 | 2026-12-14 | +10 caracteres |
 
-Comparación con la versión aceptada del 2026-11-16.
-Antes: Estudiantes de Salesianos hacen más verde la Dehesa Boyal con la plantación
-Después: El alcalde recogió el reconocimiento del Club Taurino de Puertollano al Ayuntamiento
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.puertollano.es/solaria-invertira-150-millones-en-un-centro-de-datos-en-la-nava-que-creara-90-puestos-de-trabajo/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | -6 caracteres |
-
-Comparación con la versión aceptada del 2026-11-16.
-Antes: El Ayuntamiento de Puertollano y AMIAB colaboran para mejorar el mantenimiento de
-Después: Repsol levanta un abeto luminoso de 20 metros y aporta 130.000 euros
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.puertollano.es/el-pleno-impulsa-los-proyectos-empresariales-del-centro-de-datos-de-solaria-y-la-aceria-verde-de-hydnum-steel/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-07 | -64 caracteres |
-
-Comparación con una observación anterior del 2026-10-26.
-Antes: Artículos relacionados
-Después: Sin texto en este tramo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.redestelecom.es/infraestructuras/sagunto-albergara-la-estacion-de-aterrizaje-del-cable-submarino-barracuda/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-11-02 | -8 caracteres |
-
 Comparación con la versión aceptada del 2026-12-07.
 Antes: 3.0. Diciembre de 2025
 Después: 4.0. Diciembre de 2026
@@ -3645,14 +3661,6 @@ Después: Plataforma HySEA Documentación Manual de Usuario Curso Rápido Formac
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.scbi.uma.es/web/es/recursos/hardware/ | SCBI — Centro de Supercomputación y Bioinnovación de la Universidad de Málaga (Picasso) | 2026-12-14 | 2026-11-09 | -38 caracteres |
-
-Comparación con una observación anterior del 2026-11-16.
-Antes: One moment, please... Loader Loader Please wait while your request is being
-Después: Solaria presenta en Puertollano su acuerdo con la japonesa Datasection para desarrollar
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://solariaenergia.com/solaria-presenta-en-puertollano-su-acuerdo-con-la-japonesa-datasection-para-desarrollar-un-centro-de-datos-apoyado-por-el-gobierno-de-castilla-la-mancha/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-11-23 | -1049 caracteres |
 
 Comparación con una observación anterior del 2026-11-16.
 Antes: One moment, please... Loader Loader Please wait while your request is being
@@ -3774,14 +3782,6 @@ Después: Spring Conference 2027 Uptime Network EMEA Spring Conference 2027 Upti
 |---|---|---|---|---|
 | https://uptimeinstitute.com/uptime-institute-awards/datacenter/oxigen-data-center-2-odc2/2398?l= | Oxigen Data Center ODC2 — Barcelona 22@ | 2026-12-14 | 2026-11-16 | +90 caracteres |
 
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Valencia Digital Port Connect to Establish Barracuda Submarine Cable Landing Station in
-Después: One moment, please... Loader Loader Please wait while your request is being
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://valenciadigitalport.com/valencia-digital-port-connect-to-establish-barracuda-submarine-cable-landing-station-in-sagunto/ | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | 2026-12-14 | -15687 caracteres |
-
 Comparación con una observación anterior del 2026-12-07.
 Antes: socialista Eva Redondo renuncia al acta de senadora territorial tras resultar electa
 Después: jueza de la Dana une a la causa la auditoría de la
@@ -3852,6 +3852,8 @@ Falta texto anterior comparable o la extracción es incompleta. Los hashes antig
 | https://www.thenewbarcelonapost.com/estacion-de-cables-submarinos-de-barcelona-sant-adria-entrara-en-funcionamiento-a-finales-de-2022/ | Barcelona Cable Landing Station — Sant Adrià de Besòs | 2026-12-14 | 2026-11-23 | +93 caracteres |
 | https://www.datacenterdynamics.com/en/news/the-digital-valley-asturias-project-for-a-data-center-in-salas/ | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-10-19 | 2026-10-19 | -16 caracteres |
 | https://www.datacenterdynamics.com/es/noticias/extremadura-acelera-sus-grandes-proyectos-de-centros-de-datos/ | Lusitanus — Mérida (ExpacioMérida), MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-10-26 | 2026-10-26 | -12 caracteres |
+| https://www.datacentermarket.es/datacenter-infrastructure/ingenostrum-presenta-un-nuevo-data-center-en-extremadura-ubicado-en-badajoz/ | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-10-12 | +11 caracteres |
+| https://maps.app.goo.gl/JdzJb9eSPuFwbL7R6 | MERLIN Edged Madrid-Getafe 2 | 2026-12-14 | 2026-10-19 | -4 caracteres |
 | https://www.nortes.me/2024/10/10/la-transformacion-del-pozu-san-jorge-en-un-centro-de-datos-comenzara-en-2025/ | Centro de datos del pozo San Jorge — Caborana (Aller) | 2026-10-17 | 2026-10-17 | +301 caracteres |
 | https://www.nortes.me/2026/08/08/que-es-un-centro-de-datos-como-funciona-y-que-impactos-tiene/ | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-10-17 | 2026-10-17 | +280 caracteres |
 | https://www.talaveravalley.es/el-data-center-de-meta-en-talavera-de-la-reina/ | Meta Data Center Campus — Talavera de la Reina (Torrehierro Fase 2) | 2026-12-14 | 2026-10-12 | +6 caracteres |
@@ -3860,7 +3862,6 @@ Falta texto anterior comparable o la extracción es incompleta. Los hashes antig
 | https://bsai.uib.eu/acces-al-cluster-i-us | UIB — Centro de Supercomputación e IA de las Islas Baleares, TalaIA | 2026-10-26 | 2026-10-26 | -117 caracteres |
 | https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&amp;_notasprensa_notaId=51199 | Real Decreto-ley 7/2026, del Plan Integral de Respuesta a la Crisis en Oriente Medio | 2026-12-14 | 2026-10-17 | +9993 caracteres |
 | https://www.congreso.es/public_oficiales/L15/CONG/DS/PL/DSCD-15-PL-176.PDF | Real Decreto-ley 7/2026, del Plan Integral de Respuesta a la Crisis en Oriente Medio | 2026-12-14 | 2026-10-17 | +396543 bytes |
-| https://www.datacentermarket.es/datacenter-infrastructure/ingenostrum-presenta-un-nuevo-data-center-en-extremadura-ubicado-en-badajoz/ | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-10-12 | +11 caracteres |
 | https://www.datacentermarket.es/sostenibilidad/microsoft-alcanza-un-hito-climatico-global-y-convierte-su-ambicion-verde-en-ventaja-estrategica/ | cartera-microsoft-espana | 2026-12-14 | 2026-10-12 | +5 caracteres |
 | https://www.datacentermarket.es/sostenibilidad/equinix-impulsa-energia-renovable-en-segovia-con-baobab-solar/ | ppa-equinix-ibvogt-baobab-segovia | 2026-12-14 | 2026-10-12 | +5 caracteres |
 | https://www.datacentermarket.es/sostenibilidad/solaria-y-merlin-sellan-una-alianza-para-un-segundo-data-center-con-ppa-hibrido/ | ppa-merlin-solaria-madrid-426mw | 2026-12-14 | 2026-10-12 | +11 caracteres |
@@ -3873,7 +3874,6 @@ Falta texto anterior comparable o la extracción es incompleta. Los hashes antig
 | https://www.google.com/maps/place/NASERTIC+-+Navarra+De+Servicios+Y+Tecnolog%C3%ADas+S+A+-+Sede+Central/data=!4m6!3m5!1s0xd50928c76f41251:0xea376ddddb6b3fc9!8m2!3d42.8178661!4d-1.6598458!16s%2Fg%2F11bx8m50h0 | Nasertic — Centro de Proceso de Datos del Gobierno de Navarra (Pamplona) | 2026-12-14 | 2026-10-19 | -4 caracteres |
 | https://maps.app.goo.gl/16kth7fC5Fvr4ber9 | AIMEN, infraestructura HPC de AM Pilot Factory, O Porriño | 2026-12-14 | 2026-10-19 | -4 caracteres |
 | https://maps.app.goo.gl/BgvaJiwRKVH9Km3B9 | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | 2026-10-19 | -4 caracteres |
-| https://maps.app.goo.gl/JdzJb9eSPuFwbL7R6 | MERLIN Edged Madrid-Getafe 2 | 2026-12-14 | 2026-10-19 | -4 caracteres |
 | https://www.nlighten.com/en/edge-location/madrid/ | nLighten Madrid (MAD1) — Calle Lezama | 2026-10-12 | 2026-10-12 | -39 caracteres |
 | https://www.repsol.com/en/press-room/press-releases/2024/repsol-signs-long-term-renewable-power-purchase-agreement-with-microsoft/index.cshtml | ppa-microsoft-repsol-espana | 2026-12-14 | 2026-10-12 | +26 caracteres |
 | https://www.uib.cat/w/supercomputador?redirect=%2F&amp;title_redirect=UIB | UIB — Centro de Supercomputación e IA de las Islas Baleares, TalaIA | 2026-10-26 | 2026-10-26 | -117 caracteres |
@@ -4000,6 +4000,10 @@ Primera huella del archivo; cambio sin confirmar. La huella anterior solo medía
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
+| https://ir.merlinproperties.com/wp-content/uploads/2026/03/CMD-2026-CNMV-1.pdf | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-10-17 | +10019791 bytes |
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
 | https://panattonieurope.com/media/8440/download/dossier%20PP%20Data%20Center%202.03.2026%20WEB.pdf?v=1 | Panattoni Barcelona Data Center Campus — Parc de l'Alba (Cerdanyola del Vallès) | 2026-12-14 | 2026-10-17 | +5374228 bytes |
 
 | Fuente | Registros | Observado | Detectado | Comparación |
@@ -4022,10 +4026,6 @@ Primera huella del archivo; cambio sin confirmar. La huella anterior solo medía
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://ga-p.com/wp-content/uploads/2026/07/RDL_18_2026_Medidas_Sector_electrico.pdf | Real Decreto-ley 18/2026, de ajuste del Plan Integral de Respuesta a la Crisis en Oriente Medio | 2026-12-14 | 2026-10-17 | +270109 bytes |
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://ir.merlinproperties.com/wp-content/uploads/2026/03/CMD-2026-CNMV-1.pdf | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-10-17 | +10019791 bytes |
 
 <details><summary>miteco.gob.es · 2 referencias</summary>
 
@@ -4620,6 +4620,14 @@ Después: Manage cookie consent To offer the best experiences, we use technologi
 |---|---|---|---|---|
 | https://vqcc.uvigo.es/contact/ | Vigo Quantum Communication Center (VQCC) — Campus de Marcosende, Universidade de Vigo | 2026-12-14 | 2026-10-26 | +1638 caracteres |
 
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Aemet Albert Rivera Festivo España Miguel Ángel Revilla Susana Díaz La bola
+Después: Reunión Sánchez y Feijóo José Manuel Saborido Iván Redondo Paco Castañares Antonio
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.abc.es/economia/gobierno-preve-cambiar-ultima-hora-proyecto-gigafactoria-20261128023435-nt.html | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | -73 caracteres |
+
 Comparación con la versión aceptada del 2026-10-26.
 Antes: Sin texto en este tramo
 Después: VIE001 Energy Efficiency Directive - Report 2025
@@ -4661,6 +4669,14 @@ Después: Utility Provider: e-distribución Ownership: Global Technical Realty o
 | https://baxtel.com/data-center/gtr-barcelona | Global Technical Realty Barcelona — Parc de l'Alba (Cerdanyola del Vallès) | 2026-12-14 | 2026-12-14 | +1874 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
+Antes: Blackberry AIF: Green DC Córdoba Site planned for 2028 and has expansions
+Después: Site planned for 2028 and has expansions through 2030 Lot Size: 307
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://baxtel.com/data-center/edgemode-green-dc-cordoba | Green DC Córdoba — DC Estate Córdoba | 2026-12-14 | 2026-12-14 | +899 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
 Antes: Panattoni: Barcelona 1 Campus: Panattoni: Barcelona Campus Short Code: DC1 Year Planned:
 Después: Campus: Panattoni: Barcelona Campus Short Code: DC1 Year Planned: 2028 Utility Provider:
 
@@ -4691,6 +4707,22 @@ Después: “¿Hay que repetir alineación contra el Sevilla?”; vuelve a escuc
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://cadenaser.com/cantabria/2026/10/12/el-centro-de-datos-altamira-fuera-del-borrador-de-la-planificacion-electrica-cantabria-asegura-que-sigue-siendo-uno-de-los-mejores-proyectos-de-espana-radio-santander/ | Campus Tecnológico de Datos Altamira — Piélagos y Villaescusa | 2026-12-14 | 2026-12-14 | -591 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: El presidente del Colegio de Arquitectos Técnicos asegura que la inmigración formada
+Después: ¿Qué claves hay que tener en cuenta a la hora de comprar
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://cadenaser.com/castillalamancha/2026/01/16/en-via-muerta-un-proyecto-de-quinientos-millones-de-euros-unico-en-europa-y-que-iba-a-crear-cien-empleos-en-puertollano-ser-ciudad-real/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | -85 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: El presidente del Colegio de Arquitectos Técnicos asegura que la inmigración formada
+Después: ¿Qué claves hay que tener en cuenta a la hora de comprar
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://cadenaser.com/castillalamancha/2026/06/29/un-macrocentro-de-datos-para-ia-de-300-mw-pone-el-foco-en-vianos-para-su-desarrollo-tecnologico-radio-albacete/ | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -68 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: 7 2026 Noticias de última hora Marbella, escenario de Quavo: Chris Rey
@@ -4737,6 +4769,14 @@ Después: 350,16% S&amp;P 500-1,04% Petróleo Brent-0,74% Eurostoxx 50-0,23% Val
 |---|---|---|---|---|
 | https://cincodias.elpais.com/companias/2025-11-26/iberdrola-cierra-con-la-irlandesa-echelon-una-alianza-para-operar-centros-de-datos-en-espana.html | CPD de Iberdrola en Toledo — antiguos terrenos de Standard Eléctrica, Echelon Iberdrola Digital Infra — Madrid Sur | 2026-12-07 | 2026-12-07 | -96 caracteres |
 
+Comparación con la versión aceptada del 2026-11-23.
+Antes: 351,63% S&amp;P 5005,01% Petróleo Brent-4,23% Eurostoxx 502,21% Valor del dólar en euros0,65%
+Después: 35-0,12% S&amp;P 500-1,15% Petróleo Brent-0,23% Eurostoxx 50-0,00% Valor del dólar en euros0,42%
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://cincodias.elpais.com/companias/2026-08-10/merlin-arrancara-este-otono-en-extremadura-las-obras-de-su-mayor-centro-de-datos.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +45 caracteres |
+
 Comparación con la versión aceptada del 2026-11-02.
 Antes: Consultas públicas Empezar CFT/DE/050/25 - CPD4GREEN S.L. / REE -ST CASTEJÓN 400
 Después: Cita previa registro Consultas públicas Empezar CFT/DE/050/25 - CPD4GREEN S.L. / REE
@@ -4761,6 +4801,22 @@ Después: Criminalidad Comedor social Dulce tentación Mercado de Navidad Falang
 |---|---|---|---|---|
 | https://www.diariodevalladolid.es/valladolid/260808/285397/tramitan-gran-centro-proceso-datos-1-600-millones-torrelobaton.html | DC Mudarra — Torrelobatón (Valladolid) | 2026-12-14 | 2026-12-14 | +7 caracteres |
 
+Comparación con la versión aceptada del 2026-10-19.
+Antes: 604 Octubre 2026 Portada \| Joanna Chichelnitzky i Pau Fabregat TOTS ELS
+Después: 606 Desembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://directa.cat/entitats-ecologistes-soposen-als-centres-de-dades-a-picassent/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-14 | +1844 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: 605 Novembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
+Después: 606 Desembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://directa.cat/gigafactoria-dia-mora-la-nova-consumira-lelectricitat-180-000-llars/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +1880 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: Elecciones Pedro Sánchez La Primitiva Peticiones Feijóo Sito Miñanco Marlaska Pensiones 2027
 Después: Muere Pasqual Maragall Elecciones GH VIP 9 Pensiones Bono PP Ceuta China
@@ -4769,6 +4825,22 @@ Después: Muere Pasqual Maragall Elecciones GH VIP 9 Pensiones Bono PP Ceuta Chi
 |---|---|---|---|---|
 | https://www.elconfidencial.com/espana/castilla-y-leon/2026-08-01/castilla-y-leon-entra-en-la-carrera-de-los-centros-de-datos-con-un-importante-proyecto-de-1-600-millones_4399021/ | DC Mudarra — Torrelobatón (Valladolid) | 2026-12-14 | 2026-12-14 | +4258 caracteres |
 
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/aragon/economia/especulacion-aragon-centros-datos-box2bit-renuncia-epila-vende-enchufe-blackstone_1_13632639.html | Box2Bit — Campus de centros de procesamiento de datos «Proyecto EPILON» (Épila), QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +762 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/castilla-la-mancha/social/data-center-inteligencia-artificial-puertollano-preve-100-empleos-inversion-500-millones_1_11659102.html | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | +368 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: Rioja será referente en la inteligencia artificial asociada al español con un
 Después: portada de mañana Acceder Sánchez ignora a Feijóo y mantiene su plan
@@ -4776,6 +4848,38 @@ Después: portada de mañana Acceder Sánchez ignora a Feijóo y mantiene su pla
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.eldiario.es/la-rioja/rioja-sera-referente-inteligencia-artificial-asociada-espanol-centro-datos-albelda-iregua_1_12185543.html | Centro de datos para IA en español — Albelda de Iregua | 2026-12-14 | 2026-12-14 | +755 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/castilla-la-mancha/social/proyecto-nuevo-centro-datos-corredor-ecologico-serrania-albacetena-desata-alarma-inviable_1_13427493.html | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -13 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/aragon/economia/forestalia-merlin-socimi-espanola-impulsara-botorrita-centro-datos-adquirido-promotora-renovables_1_13399203.html | Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-12-14 | +732 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/extremadura/economia/junta-otorga-prioridad-autonomica-centro-datos-navalmoral-ampliacion-matadero-fregenal_1_13215547.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +328 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/castilla-la-mancha/provincias/toledo/localidad-toledana-mora-anuncia-gigantesco-centro-datos-100-hectareas-no-necesitaremos-agua_1_13290755.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +112 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
@@ -4799,7 +4903,23 @@ Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rod
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
+| https://www.eldiario.es/extremadura/economia/macrocentro-datos-badajoz-sale-informacion-publica-invertiran-1-900-millones-demandara-170-wm-energia-total_1_13247317.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | +66 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
 | https://www.eldiario.es/aragon/economia/azora-blackstone-centros-datos-absorberan-70-electricidad-consume-hoy-aragon_1_13364372.html | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao), Tillion Aragón — Campus de centros de datos (Villamayor de Gállego) | 2026-12-14 | 2026-12-14 | +552 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
+Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eldiario.es/aragon/economia/tsj-aragon-admite-recurso-ecologistas-macrocentro-datos-calatorao-expropiacion-fincas_1_13684931.html | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +752 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Un joven mata a su compañero de trabajo en Corbán y se
@@ -4834,6 +4954,19 @@ Después: SUSCRIBETE
 
 </details>
 
+<details><summary>eleconomista.es · 2 referencias</summary>
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Suscríbete
+Después: SUSCRIBETE
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.eleconomista.es/energia/noticias/14029153/11/26/valfortec-se-une-a-la-multinacional-sgs-para-su-segundo-data-center-con-100-millones-de-inversion.html | Centro de datos de Valfortec y SGS — Vall d'Alba | 2026-12-14 | 2026-12-14 | +0 caracteres |
+| https://www.eleconomista.es/tecnologia/noticias/14022078/10/26/asi-sera-el-centro-de-datos-del-fondo-de-inversion-de-oman-con-inversion-de-casi-7500-millones-en-zaragoza.html | Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo»), Vantage Data Centers — Campus Data Center Villanueva de Gállego («El Olivar») | 2026-12-14 | 2026-12-14 | +0 caracteres |
+
+</details>
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
 Después: Las Top 100 Mujeres Líderes en España Muere Pasqual Maragall Trump recibe
@@ -4857,6 +4990,14 @@ Después: Page dice que el pacto entre barones ha evitado el "caos" tras
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.elespanol.com/castilla-y-leon/region/zamora/20260829/dilema-monfarracinos-megacentro-datos-empleo-inversion-ruidos-irreversible-impacto-ambiental/1003744364453_0.html | Data Center Hiperescalar IA Zamora — Monfarracinos (polígono Zamora Norte) | 2026-12-14 | 2026-12-14 | -162 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
+Después: Las Top 100 Mujeres Líderes en España Muere Pasqual Maragall Trump recibe
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elespanol.com/eldigitalcastillalamancha/economia/20261118/alcalde-mora-asegura-macrocentro-datos-sigue-adelante-pese-salida-promotora-edgemode/1003744462906_0.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +877 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
@@ -4930,6 +5071,14 @@ Después: 14
 |---|---|---|---|---|
 | https://elperiodicodelaenergia.com/go-energy-invertira-1-500-millones-en-tron-el-primer-campus-ia-verde-hyperscale-de-europa-que-se-desarrollara-en-huelva/ | Campus TRON — Go Energy, Trigueros (Huelva) | 2026-12-14 | 2026-12-14 | -177 caracteres |
 
+Comparación con una observación anterior del 2026-11-30.
+Antes: 47 Radio 24h 📅︎ Otros podcast Asalto 47
+Después: 49 Radio 24h 📅︎ Otros podcast Asalto 49
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.elsaltodiario.com/valencia/organizaciones-sociales-ecologistas-denuncian-impactos-del-futuro-data-center-picassent | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-07 | -47 caracteres |
+
 <details><summary>heraldo.es · 2 referencias</summary>
 
 Comparación con la versión aceptada del 2026-12-07.
@@ -4973,7 +5122,23 @@ Después: Calendario laboral Zaragoza2027 Calendario laboral Aragón Tiempo en A
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
+| https://www.heraldo.es/noticias/aragon/2026/03/14/forestalia-vende-el-66-de-su-macroproyecto-de-centros-de-datos-en-plena-investigacion-1902135.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-12-14 | +21 caracteres |
+
+Comparación con la versión aceptada del 2026-10-19.
+Antes: Programa Fiestas del Pilar Calendario laboral Aragón Tiempo en Aragón Vuelos directos
+Después: Calendario laboral Zaragoza2027 Calendario laboral Aragón Tiempo en Aragón Vuelos directos desde
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
 | https://www.heraldo.es/noticias/aragon/2026/08/29/aragon-mantiene-tramitacion-prioritaria-centros-datos-pese-regulacion-estatal-10-promotores-esperan-su-piga-2047955.html | Decreto-ley 1/2008 de Aragón: inversiones de interés autonómico (DIGA y PIGA), Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | 2026-12-14 | +21 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Híbridos enchufables Balizas V16 Plan Auto+ DGT circular en invierno Minería lunar
+Después: DGT BYD Presidente de la FIA Tranvía de Vélez-Málaga Papá Noel Europa
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.hibridosyelectricos.com/energia/330-nuevos-empleos-1913000000-inversion-esta-ciudad-albergara-mayores-centros-datos-ia-espana_83557_102.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | -340 caracteres |
 
 Comparación con una observación anterior del 2026-11-23.
 Antes: El fallecido de 18 años se llamaba Roberto y era un joven
@@ -4982,6 +5147,14 @@ Después: Mapa \| Los resultados de las elecciones del 29N, municipio a municipi
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.hoy.es/extremadura/centros-datos-nostrum-badajoz-merlin-navalmoral-ultiman-20260828133327-nt.html | Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías), MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-11-30 | 2026-11-30 | -90 caracteres |
+
+Comparación con la versión aceptada del 2026-12-07.
+Antes: Navidad de Ferrero Rocher: Olivenza se queda a las puertas y estos
+Después: El jefe de la Policía Local de Badajoz da positivo en drogas
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.hoy.es/extremadura/centros-datos-badajoz-navalmoral-siguen-adelante-pese-20261127071616-nt.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | -94 caracteres |
 
 Comparación con una observación anterior del 2026-11-23.
 Antes: Navidad Huelva Recreativo Huelva Elecciones generales Huelva Ferias Huelva Alejandro Sanz Narcotráfico
@@ -5007,6 +5180,22 @@ Después: Suscríbete ahora
 |---|---|---|---|---|
 | https://www.jll.com/es-es/newsroom/jll-asesorara-a-nostrum-data-centers | Nostrum Data Centers — Pinto | 2026-12-14 | 2026-12-07 | +39 caracteres |
 
+Comparación con una observación anterior del 2026-11-09.
+Antes: Tarjeta Andalucía Junta Sesentaycinco Registro de Certificados Energéticos Andaluces Tarjeta de aparcamiento
+Después: Parejas de hecho: registro Registro de Certificados Energéticos Andaluces Registro de Turismo
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.juntadeandalucia.es/organismos/consejo/sesion/detalle/661510.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-07 | -84 caracteres |
+
+Comparación con una observación anterior del 2026-11-23.
+Antes: Sucesos Valencia CF Precio de los huevos Elecciones generales Televisión Horóscopo ONCE
+Después: Fallas Valencia CF Sucesos Elecciones generales Televisión Horóscopo Gordo de La Primitiva
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.lasprovincias.es/economia/megacentro-datos-picassent-acceso-potencia-exigida-tras-20260203193335-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-11-30 | 2026-11-30 | +350 caracteres |
+
 Comparación con una observación anterior del 2026-12-07.
 Antes: 7 diciembre 2026 Última Hora Juguetes para niños hospitalizados: la Policía Local
 Después: 14 diciembre 2026 Última Hora Ofreció 8.000 euros para matar a su
@@ -5030,6 +5219,35 @@ Después: 14 de diciembre de 2026 Consuelo Madrigal, primera mujer que recibe la
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://noticias.juridicas.com/base_datos/CCAA/951617-acuerdo-gov-64-2025-de-18-mar-ca-cataluna-marco-estrategico-de-impulso-de.html | Acuerdo GOV/64/2025: marco estratégico de centros de datos en Cataluña | 2026-12-14 | 2026-12-14 | -483 caracteres |
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Conoce los proyectos seleccionados en la convocatoria de ayudas a la producción
+Después: Transición Ecológica reduce las emisiones de CO2 de su sede en más
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://planderecuperacion.gob.es/noticias/conoce-proyecto-espanol-acoger-primeras-gigafactorias-IA-europa-prtr | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +421 caracteres |
+
+Comparación con la versión aceptada del 2026-10-17.
+Antes: Sábado, 17 de octubre
+Después: Lunes, 14 de diciembre
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://pro.aragonhoy.es/presidencia-de-gobierno/gobierno-aragon-aprueba-piga-proyecto-rhodes-qts-106554 | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +1 caracteres |
+
+<details><summary>pta.es · 2 referencias</summary>
+
+Comparación con una observación anterior del 2026-12-07.
+Antes: Sin texto en este tramo
+Después: App para compartir coche en Málaga TechPark
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://www.pta.es/noticias/junta-malaga-techpark-proyectos-data-center-imec/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +44 caracteres |
+| https://www.pta.es/noticias/junta-andalucia-interes-estrategico-data-center-malaga/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +44 caracteres |
+
+</details>
 
 <details><summary>pv-magazine.es · 13 referencias</summary>
 
@@ -5079,6 +5297,14 @@ Después: Navegación principal Inicio Planeamiento Planeamiento \| Información
 |---|---|---|---|---|
 | https://urbanismo.castillalamancha.es/planeamiento/planeamiento-territorial/proyectos-de-singular-interes/meta-data-center-campus | Meta Data Center Campus — Talavera de la Reina (Torrehierro Fase 2) | 2026-12-14 | 2026-11-16 | -2 caracteres |
 
+Comparación con la versión aceptada del 2026-10-19.
+Antes: Gerencia???key.formatter.header.toggle.subsections???
+Después: GerenciaIr a
+
+| Fuente | Registros | Observado | Detectado | Comparación |
+|---|---|---|---|---|
+| https://urbanismo.malaga.eu/anuncios-de-planeamiento/planificacion/planes-parciales/detalle-del-anuncio/TOMA-DE-CONOCIMIENTO-Y-APROBACION-DEL-TEXTO-REFUNDIDO-DE-PLAN-PARCIAL-DE-ORDENACION-DEL-SECTOR-DE-SUELO-URBANIZABLE-SECTORIZADO-SUS-CA.23-EXTENSION-DEL-PTA/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-10-26 | -41 caracteres |
+
 Comparación con una observación anterior del 2026-11-16.
 Antes: Sin texto en este tramo
 Después: Sustainability
@@ -5086,14 +5312,6 @@ Después: Sustainability
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.vaultica.com/spain/ | Vaultica Madrid MAD01 — Alcalá de Henares (Los Salobrales) | 2026-12-14 | 2026-11-23 | +40 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Aemet Albert Rivera Festivo España Miguel Ángel Revilla Susana Díaz La bola
-Después: Reunión Sánchez y Feijóo José Manuel Saborido Iván Redondo Paco Castañares Antonio
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.abc.es/economia/gobierno-preve-cambiar-ultima-hora-proyecto-gigafactoria-20261128023435-nt.html | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | -73 caracteres |
 
 <details><summary>aboutamazon.es · 2 referencias</summary>
 
@@ -5149,44 +5367,12 @@ Después: Year Built: 2023 Utility Provider: i-DE Lot Size: 5 acres Power Operat
 | https://baxtel.com/data-center/equinix-md3x | Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6) | 2026-12-14 | 2026-12-14 | +6551 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
-Antes: Blackberry AIF: Green DC Córdoba Site planned for 2028 and has expansions
-Después: Site planned for 2028 and has expansions through 2030 Lot Size: 307
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://baxtel.com/data-center/edgemode-green-dc-cordoba | Green DC Córdoba — DC Estate Córdoba | 2026-12-14 | 2026-12-14 | +899 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
 Antes: Templus: Barcelona BCN02 Short Code: BCN001 Year Built: 2001 Utility Provider: e-distribución
 Después: Short Code: BCN001 Year Built: 2001 Utility Provider: e-distribución Ownership: Templus does
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://baxtel.com/data-center/atlasedge-barcelona | Templus BCN01 — L'Hospitalet de Llobregat (ex Cellnex), Templus BCN02 — Carrer de l'Acer (Zona Franca, Barcelona) | 2026-12-14 | 2026-12-14 | +1498 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: El presidente del Colegio de Arquitectos Técnicos asegura que la inmigración formada
-Después: ¿Qué claves hay que tener en cuenta a la hora de comprar
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://cadenaser.com/castillalamancha/2026/01/16/en-via-muerta-un-proyecto-de-quinientos-millones-de-euros-unico-en-europa-y-que-iba-a-crear-cien-empleos-en-puertollano-ser-ciudad-real/ | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | -85 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: El presidente del Colegio de Arquitectos Técnicos asegura que la inmigración formada
-Después: ¿Qué claves hay que tener en cuenta a la hora de comprar
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://cadenaser.com/castillalamancha/2026/06/29/un-macrocentro-de-datos-para-ia-de-300-mw-pone-el-foco-en-vianos-para-su-desarrollo-tecnologico-radio-albacete/ | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -68 caracteres |
-
-Comparación con la versión aceptada del 2026-11-23.
-Antes: 351,63% S&amp;P 5005,01% Petróleo Brent-4,23% Eurostoxx 502,21% Valor del dólar en euros0,65%
-Después: 35-0,12% S&amp;P 500-1,15% Petróleo Brent-0,23% Eurostoxx 50-0,00% Valor del dólar en euros0,42%
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://cincodias.elpais.com/companias/2026-08-10/merlin-arrancara-este-otono-en-extremadura-las-obras-de-su-mayor-centro-de-datos.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +45 caracteres |
 
 Comparación con una observación anterior del 2026-11-16.
 Antes: 35-0,07% S&amp;P 500-0,40% Petróleo Brent-1,41% Eurostoxx 50-0,24% Valor del dólar en euros0,09%
@@ -5229,92 +5415,12 @@ Después: 29-N: Resultado electoral Mapa interactivo: así ha votado Gipuzkoa PN
 | https://www.diariovasco.com/economia/donostia-inicia-montaje-ordenador-cuantico-ibm-operativo-20250807000200-nt.html | Centro de Computación Cuántica IBM-Euskadi — edificio Ikerbasque (Donostia-San Sebastián) | 2026-11-30 | 2026-11-30 | -727 caracteres |
 
 Comparación con la versión aceptada del 2026-10-19.
-Antes: 604 Octubre 2026 Portada \| Joanna Chichelnitzky i Pau Fabregat TOTS ELS
-Después: 606 Desembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://directa.cat/entitats-ecologistes-soposen-als-centres-de-dades-a-picassent/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-14 | +1844 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: 605 Novembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
-Después: 606 Desembre 2026 Portada \| Pau Fabregat TOTS ELS NÚMEROS La columna
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://directa.cat/gigafactoria-dia-mora-la-nova-consumira-lelectricitat-180-000-llars/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +1880 caracteres |
-
-Comparación con la versión aceptada del 2026-10-19.
 Antes: Cloud expand_more cloud Cloud IaaS Infraestructura cloud terminal Cloud VPS Servidores virtuales
 Después: calculate Calculadora Veeam language es Español check English Area Cliente Cloud expand_more
 
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://easydatahost.com/nvidia-dgx-spark | DATA4 Madrid MAD01 — Alcobendas | 2026-12-14 | 2026-11-23 | +383 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/aragon/economia/especulacion-aragon-centros-datos-box2bit-renuncia-epila-vende-enchufe-blackstone_1_13632639.html | Box2Bit — Campus de centros de procesamiento de datos «Proyecto EPILON» (Épila), QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +762 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/castilla-la-mancha/social/data-center-inteligencia-artificial-puertollano-preve-100-empleos-inversion-500-millones_1_11659102.html | Centro de datos de Solaria - Puertollano, La Nava II | 2026-12-14 | 2026-12-14 | +368 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/castilla-la-mancha/social/proyecto-nuevo-centro-datos-corredor-ecologico-serrania-albacetena-desata-alarma-inviable_1_13427493.html | DC Estate Vianos — centro de datos de IA de Vianos (Albacete) | 2026-12-14 | 2026-12-14 | -13 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/aragon/economia/forestalia-merlin-socimi-espanola-impulsara-botorrita-centro-datos-adquirido-promotora-renovables_1_13399203.html | Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-12-14 | +732 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/extremadura/economia/junta-otorga-prioridad-autonomica-centro-datos-navalmoral-ampliacion-matadero-fregenal_1_13215547.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | 2026-12-14 | +328 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/castilla-la-mancha/provincias/toledo/localidad-toledana-mora-anuncia-gigantesco-centro-datos-100-hectareas-no-necesitaremos-agua_1_13290755.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +112 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/extremadura/economia/macrocentro-datos-badajoz-sale-informacion-publica-invertiran-1-900-millones-demandara-170-wm-energia-total_1_13247317.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | +66 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
-Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rodríguez Redsys
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eldiario.es/aragon/economia/tsj-aragon-admite-recurso-ecologistas-macrocentro-datos-calatorao-expropiacion-fincas_1_13684931.html | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +752 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Feijóo Pedro Sánchez Poder Judicial Melilla La bola negra Marlaska Frente Amplio
@@ -5323,19 +5429,6 @@ Después: PP Vox Pensiones Sánchez Feijóo Leire Díez Zapatero Ceuta Delcy Rod
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.eldiario.es/aragon/economia/gobierno-azcon-cree-decreto-centros-datos-disenado-hundir-inversiones-aragon_1_13471260.html | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | 2026-12-14 | +554 caracteres |
-
-<details><summary>eleconomista.es · 2 referencias</summary>
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Suscríbete
-Después: SUSCRIBETE
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.eleconomista.es/energia/noticias/14029153/11/26/valfortec-se-une-a-la-multinacional-sgs-para-su-segundo-data-center-con-100-millones-de-inversion.html | Centro de datos de Valfortec y SGS — Vall d'Alba | 2026-12-14 | 2026-12-14 | +0 caracteres |
-| https://www.eleconomista.es/tecnologia/noticias/14022078/10/26/asi-sera-el-centro-de-datos-del-fondo-de-inversion-de-oman-con-inversion-de-casi-7500-millones-en-zaragoza.html | Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo»), Vantage Data Centers — Campus Data Center Villanueva de Gállego («El Olivar») | 2026-12-14 | 2026-12-14 | +0 caracteres |
-
-</details>
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
@@ -5369,14 +5462,6 @@ Después: Page dice que el pacto entre barones ha evitado el "caos" tras
 |---|---|---|---|---|
 | https://www.elespanol.com/valencia/economia/20261117/corte-ingles-inaugura-valencia-centro-datos-maxima-seguridad-mw-potencia-inversion/1003744461533_0.html | Kumo Networks — Paterna (Parque Empresarial Táctica) | 2026-12-14 | 2026-12-14 | -6 caracteres |
 
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
-Después: Las Top 100 Mujeres Líderes en España Muere Pasqual Maragall Trump recibe
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elespanol.com/eldigitalcastillalamancha/economia/20261118/alcalde-mora-asegura-macrocentro-datos-sigue-adelante-pese-salida-promotora-edgemode/1003744462906_0.html | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | 2026-12-14 | +877 caracteres |
-
 Comparación con una observación anterior del 2026-12-07.
 Antes: Lotería Nacional, en directo Las Top 100 Mujeres Líderes en España Malestar
 Después: Las Top 100 Mujeres Líderes en España Muere Pasqual Maragall Trump recibe
@@ -5384,14 +5469,6 @@ Después: Las Top 100 Mujeres Líderes en España Muere Pasqual Maragall Trump r
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.elespanol.com/eldigitalcastillalamancha/economia/20241022/centro-datos-meta-talavera-alimentara-traves-gran-parque-solar-nueva-construccion/895410584_0.html | generacion-meta-talavera | 2026-12-14 | 2026-12-14 | +1300 caracteres |
-
-Comparación con una observación anterior del 2026-11-30.
-Antes: 47 Radio 24h 📅︎ Otros podcast Asalto 47
-Después: 49 Radio 24h 📅︎ Otros podcast Asalto 49
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.elsaltodiario.com/valencia/organizaciones-sociales-ecologistas-denuncian-impactos-del-futuro-data-center-picassent | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | 2026-12-07 | -47 caracteres |
 
 Comparación con la versión aceptada del 2026-11-02.
 Antes: Nine transatlantic systems Built and run by people who have been doing
@@ -5401,30 +5478,6 @@ Después: Ten transatlantic systems Built and run by people who have been doing
 |---|---|---|---|---|
 | https://www.exainfra.net/network/pop-list?c528b115_page=5 | EXA Edge DC Barcelona — Cerdanyola del Vallès | 2026-12-14 | 2026-12-14 | +294 caracteres |
 
-Comparación con la versión aceptada del 2026-10-19.
-Antes: Programa Fiestas del Pilar Calendario laboral Aragón Tiempo en Aragón Vuelos directos
-Después: Calendario laboral Zaragoza2027 Calendario laboral Aragón Tiempo en Aragón Vuelos directos desde
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.heraldo.es/noticias/aragon/2026/03/14/forestalia-vende-el-66-de-su-macroproyecto-de-centros-de-datos-en-plena-investigacion-1902135.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | 2026-12-14 | +21 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Híbridos enchufables Balizas V16 Plan Auto+ DGT circular en invierno Minería lunar
-Después: DGT BYD Presidente de la FIA Tranvía de Vélez-Málaga Papá Noel Europa
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.hibridosyelectricos.com/energia/330-nuevos-empleos-1913000000-inversion-esta-ciudad-albergara-mayores-centros-datos-ia-espana_83557_102.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | -340 caracteres |
-
-Comparación con la versión aceptada del 2026-12-07.
-Antes: Navidad de Ferrero Rocher: Olivenza se queda a las puertas y estos
-Después: El jefe de la Policía Local de Badajoz da positivo en drogas
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.hoy.es/extremadura/centros-datos-badajoz-navalmoral-siguen-adelante-pese-20261127071616-nt.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | 2026-12-14 | -94 caracteres |
-
 Comparación con una observación anterior del 2026-11-30.
 Antes: Resultados elecciones generales 2026 en Granada 2. Mapa \| Los resultados de
 Después: Una riña entre dos familias en un búrguer de Granada moviliza a
@@ -5432,14 +5485,6 @@ Después: Una riña entre dos familias en un búrguer de Granada moviliza a
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.ideal.es/granada/201503/11/mayor-centro-datos-andalucia-20150311135634.html | Trevenque Data Center — Cloud Center Andalucía (Granada) | 2026-12-07 | 2026-12-07 | +175 caracteres |
-
-Comparación con una observación anterior del 2026-11-09.
-Antes: Tarjeta Andalucía Junta Sesentaycinco Registro de Certificados Energéticos Andaluces Tarjeta de aparcamiento
-Después: Parejas de hecho: registro Registro de Certificados Energéticos Andaluces Registro de Turismo
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.juntadeandalucia.es/organismos/consejo/sesion/detalle/661510.html | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-07 | -84 caracteres |
 
 Comparación con la versión aceptada del 2026-11-09.
 Antes: Sin texto en este tramo
@@ -5456,14 +5501,6 @@ Después: CIEn
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261013-referencia-rueda-de-prensa-ministros.aspx | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | 2026-11-09 | +5 caracteres |
-
-Comparación con una observación anterior del 2026-11-23.
-Antes: Sucesos Valencia CF Precio de los huevos Elecciones generales Televisión Horóscopo ONCE
-Después: Fallas Valencia CF Sucesos Elecciones generales Televisión Horóscopo Gordo de La Primitiva
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.lasprovincias.es/economia/megacentro-datos-picassent-acceso-potencia-exigida-tras-20260203193335-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-11-30 | 2026-11-30 | +350 caracteres |
 
 Comparación con una observación anterior del 2026-12-07.
 Antes: Javi García, el aspirante a devolver Terrassa al PSC Sant Just mueve
@@ -5504,35 +5541,6 @@ Después: 14 December \| 23:53:06 Europe / Stockholm Svenska \| English Subgen A
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://mfn.se/all/a/subgenai/subgen-ais-subsidiary-substrate-ai-signs-a-grid-connection-agreement-with-i-de-iberdrola-group-for-its-future-ai-data-centre | Substrate AI — Ciudad de la IA, Torrehierro (Talavera de la Reina) | 2026-12-14 | 2026-12-14 | +1 caracteres |
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Conoce los proyectos seleccionados en la convocatoria de ayudas a la producción
-Después: Transición Ecológica reduce las emisiones de CO2 de su sede en más
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://planderecuperacion.gob.es/noticias/conoce-proyecto-espanol-acoger-primeras-gigafactorias-IA-europa-prtr | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | 2026-12-14 | +421 caracteres |
-
-Comparación con la versión aceptada del 2026-10-17.
-Antes: Sábado, 17 de octubre
-Después: Lunes, 14 de diciembre
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://pro.aragonhoy.es/presidencia-de-gobierno/gobierno-aragon-aprueba-piga-proyecto-rhodes-qts-106554 | QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) | 2026-12-14 | 2026-12-14 | +1 caracteres |
-
-<details><summary>pta.es · 2 referencias</summary>
-
-Comparación con una observación anterior del 2026-12-07.
-Antes: Sin texto en este tramo
-Después: App para compartir coche en Málaga TechPark
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://www.pta.es/noticias/junta-malaga-techpark-proyectos-data-center-imec/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +44 caracteres |
-| https://www.pta.es/noticias/junta-andalucia-interes-estrategico-data-center-malaga/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-12-14 | +44 caracteres |
-
-</details>
 
 Comparación con la versión aceptada del 2026-10-19.
 Antes: Cine TDP Series EN PLAY NO-DO Informativos CLAN MASTERCHEF DOCUMENTALES BENIDORM FEST
@@ -5594,14 +5602,6 @@ Después: Trevenque Digital Marketing Desarrollo web Web Corporativa Comercio el
 | Fuente | Registros | Observado | Detectado | Comparación |
 |---|---|---|---|---|
 | https://www.trevenque.es/quienes-somos/nuestras-sedes/ | Trevenque Data Center — Cloud Center Andalucía (Granada) | 2026-12-14 | 2026-12-14 | -34 caracteres |
-
-Comparación con la versión aceptada del 2026-10-19.
-Antes: Gerencia???key.formatter.header.toggle.subsections???
-Después: GerenciaIr a
-
-| Fuente | Registros | Observado | Detectado | Comparación |
-|---|---|---|---|---|
-| https://urbanismo.malaga.eu/anuncios-de-planeamiento/planificacion/planes-parciales/detalle-del-anuncio/TOMA-DE-CONOCIMIENTO-Y-APROBACION-DEL-TEXTO-REFUNDIDO-DE-PLAN-PARCIAL-DE-ORDENACION-DEL-SECTOR-DE-SUELO-URBANIZABLE-SECTORIZADO-SUS-CA.23-EXTENSION-DEL-PTA/ | Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding | 2026-12-14 | 2026-10-26 | -41 caracteres |
 
 
 ### Mismo texto extraído
@@ -5732,39 +5732,57 @@ La respuesta no permite verificar el contenido. No confirma que el enlace funcio
 | https://actualidad.larioja.org/noticia?n=not-el-gobierno-de-la-rioja-adjudica-a-telefonica-soluciones-de-informatica-y-comunicaciones-de-es | Centro de datos para IA en español — Albelda de Iregua | 2026-12-14 | HTTP 403 |
 | https://cincodias.elpais.com/companias/2025-11-26/iberdrola-cierra-con-la-irlandesa-echelon-una-alianza-para-operar-centros-de-datos-en-espana.html | CPD de Iberdrola en Toledo — antiguos terrenos de Standard Eléctrica, Echelon Iberdrola Digital Infra — Madrid Sur | 2026-12-14 | HTTP 403 |
 | https://datacentremagazine.com/news/avaio-to-build-64-mw-ai-ready-data-centre-campus-in-madrid | AVAIO Digital — Algete Data Hub (Scorpio) | 2026-12-14 | HTTP 403 |
+| https://govern.cat/gov/acords-govern/15021/govern-confia-que-europa-trii-projecte-gigafactoria-ia-mora-nova-es-projecte-solvent | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
+| https://govern.cat/gov/notes-premsa/893080/govern-pas-definitiu-implantar-gigafactoria-europea-dia-mora-nova | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
 | https://govern.cat/salapremsa/notes-premsa/498182/consorci-del-parc-lalba-cerdanyola-del-valles-panattoni-formalitzen-venda-duna-parcella-al-desenvolupament-del-data-center-mes-gran-catalunya | Panattoni Barcelona Data Center Campus — Parc de l'Alba (Cerdanyola del Vallès) | 2026-12-14 | HTTP 403 |
+| https://govern.cat/salapremsa/notes-premsa/893776/aprovat-planejament-urbanistic-gigafactoria-dia-mora-nova-tivissa | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
 | https://panattonieurope.com/es-es/noticias/panattoni-obtiene-licencia-de-obra-para-el-desarrollo-de-su-data-center-de-42-mw-de-potencia-en-barcelona | Panattoni Barcelona Data Center Campus — Parc de l'Alba (Cerdanyola del Vallès) | 2026-12-14 | HTTP 403 |
 | https://primedatacenters.com/locations/madrid/ | Prime Data Centers MAD01 — Alcobendas | 2026-12-14 | HTTP 403 |
 | https://primedatacenters.com/news/prime-madrid-data-center/ | Prime Data Centers MAD01 — Alcobendas | 2026-12-14 | HTTP 403 |
 | https://veuanoia.cat/generalitat-vol-facilitar-installacio-quatre-grans-centres-dades-odena-jorba/ | D-hub Òdena — Can Morera (Adequa Real Estate) | 2026-12-14 | HTTP 403 |
+| https://www.canal21ebre.com/gigafactoria-ia-mora-nova-2028/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
 | https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026 | DATA4 Madrid MAD01 — Alcobendas, Digital Realty BCN1 — Sant Adrià de Besòs, Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6), MERLIN Edged Madrid-Getafe 1 (MAD 01), MERLIN Edged Madrid-Getafe 2, NxN Data Centers — Madrid, entorno del Parque Juan Carlos I, Templus BCN01 — L'Hospitalet de Llobregat (ex Cellnex), Templus BCN02 — Carrer de l'Acer (Zona Franca, Barcelona) | 2026-12-14 | HTTP 403 |
+| https://www.datacenterdynamics.com/en/news/edgemode-secures-power-supply-for-15gw-spanish-data-center-platform/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/renta-corporaci%C3%B3n-to-build-10000-sq-m-data-center-in-barcelona/ | Renta Corporación — Carretera del Mig, L’Hospitalet de Llobregat | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/spains-box2bit-plans-data-center-in-malaga/ | Box2bit Málaga — Polígono Industrial El Viso | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/starwoods-echelon-partners-with-iberdrola-for-spanish-data-center-venture/ | Echelon Iberdrola Digital Infra — Madrid Sur | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/the-digital-valley-asturias-project-for-a-data-center-in-salas/ | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/product-news/nostrum-data-centers-consolidates-its-maturity-with-key-milestones-in-badajoz-guadalajara-and-galicia/ | Nostrum Data Centers GUA1 — Guadalajara (P.I. El Ruiseñor) | 2026-12-14 | HTTP 403 |
-| https://www.datacenterdynamics.com/es/noticias/amazon-refuerza-arag%C3%B3n-con-un-nuevo-data-center-en-teruel/ | AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/cuenta-atr%C3%A1s-para-cc-green-el-macrocentro-de-datos-de-c%C3%A1ceres-avanza-en-su-tramitaci%C3%B3n-y-apunta-a-2028/ | Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías) | 2026-12-14 | HTTP 403 |
+| https://www.datacenterdynamics.com/es/noticias/digital-valley-reabre-el-debate-sobre-sostenibilidad-de-los-data-centers-en-valencia/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/extremadura-acelera-sus-grandes-proyectos-de-centros-de-datos/ | Lusitanus — Mérida (ExpacioMérida), MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/grupo-fotones-impulsa-un-campus-de-datos-de-1150-millones-en-murcia/ | Casiopeia — Grupo Fotones, Murcia (entorno del Campus de Espinardo) | 2026-12-14 | HTTP 403 |
+| https://www.datacenterdynamics.com/es/noticias/o-green-sustituye-a-vantage-en-el-campus-de-centros-de-datos-de-zaragoza/ | Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo») | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/scranton-reconvierte-la-antigua-iberboard-mill-en-un-nuevo-centro-de-datos-en-igualada/ | Iberdata — Alcover (antigua papelera Iberboard Mill) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/valfortec-proyecta-un-campus-de-centros-de-datos-de-300-millones-de-euros-en-alicante/ | Data Center El Lobo — Monforte del Cid (Parque Empresarial Las Norias) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/valladolid-atrae-uno-de-los-mayores-centros-de-datos-de-espa%C3%B1a/ | DC Mudarra — Torrelobatón (Valladolid) | 2026-12-14 | HTTP 403 |
 | https://www.diariosur.es/malaga-capital/nuevo-paso-gran-centro-datos-construira-malaga-20260129113128-nt.html | Box2bit Málaga — Polígono Industrial El Viso | 2026-12-14 | HTTP 403 |
+| https://www.ecologistasenaccion.org/380858/la-gigafactoria-dia-que-es-vol-construir-a-mora-la-nova-si-consumira-aigua-encontra-del-que-informa-el-govern/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
 | https://www.eldiariomontanes.es/economia/ric-reduce-capacidad-fabrica-hidrogeno-sniace-agrega-20250929073646-nt.html | RIC Energy — centro de datos proyectado en los terrenos de Sniace (Torrelavega) | 2026-12-14 | HTTP 403 |
 | https://www.elperiodicodearagon.com/aragon/2025/02/21/repsol-lanza-socio-centro-datos-114536195.html | Centro de datos de Escatrón — autoconsumo de 402 MW de Repsol | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2025/11/14/microsoft-asegura-centros-datos-aragon-123735748.html | Microsoft Región Aragón — Campus La Muela (Centrovía), Microsoft Región Aragón — Campus Villamayor de Gállego, Microsoft Región Aragón — Campus Zaragoza (Área 88/3, Puerto Venecia) | 2026-12-14 | HTTP 406 |
+| https://www.elperiodicodearagon.com/aragon/2026/03/14/merlin-levantara-gran-centro-datos-127939373.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita), MERLIN Properties — Centro de datos «Zaragoza-MAGA» (Magallón), antes «DCM Data» de Forestalia | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/06/09/multinacional-asiatica-dayone-elige-escatron-131169465.html | DayOne — campus de centros de datos de IA de Escatrón (junto a la central Peaker) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/07/08/centro-datos-azora-villamayor-inversiones-aragon-medio-ambiente-132219108.html | Tillion Aragón — Campus de centros de datos (Villamayor de Gállego) | 2026-12-14 | HTTP 406 |
+| https://www.elperiodicodearagon.com/aragon/2026/07/23/merlin-negocia-forestalia-promotores-impulsar-132711147.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/10/29/microsoft-terminara-desescombro-centro-datos-135883116.html | Microsoft Región Aragón — Campus Zaragoza (Área 88/3, Puerto Venecia) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicoextremadura.com/caceres-local/2026/07/29/caceres-expropiaciones-capellanias-suelo-industrial-132874338.html | Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías) | 2026-12-14 | HTTP 406 |
+| https://www.elperiodicoextremadura.com/extremadura/2026/05/22/centro-datos-navalmoral-sale-informacion-130530883.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
+| https://www.elperiodicoextremadura.com/extremadura/2026/08/11/merlin-prepara-septiembre-inicio-megacampus-133253034.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicoextremadura.com/merida/2026/02/22/lusitanus-gigante-solar-mira-ia-merida-soberania-digital-127056258.html | Lusitanus — Mérida (ExpacioMérida) | 2026-12-14 | HTTP 406 |
+| https://www.elperiodicoextremadura.com/navalmoral/2026/07/07/adenex-presenta-alegaciones-proyecto-centro-132178960.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
 | https://www.hoy.es/extremadura/centros-datos-nostrum-badajoz-merlin-navalmoral-ultiman-20260828133327-nt.html | Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías), MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral, MERLIN-Edged Valdecaballeros — terrenos de la central nuclear inacabada, Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | HTTP 403 |
 | https://www.huelva24.com/provincia/condado-campina/1000-empleos-inversion-millonaria-campus-ia-cuenta-20260219190947-nth.html | Campus TRON — Go Energy, Trigueros (Huelva) | 2026-12-14 | HTTP 403 |
+| https://www.idealista.com/news/inmobiliario/activos-alternativos/2026/06/11/901439-el-municipio-de-mora-toledo-acogera-un-data-center-tras-una-inversion | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | HTTP 403 |
 | https://www.informacion.es/economia/2026/07/04/fiebre-centros-datos-llega-alicante-132104596.html | Data Center El Lobo — Monforte del Cid (Parque Empresarial Las Norias) | 2026-12-14 | HTTP 406 |
+| https://www.lacronicabadajoz.com/badajoz/2026/05/26/badajoz-acelera-mayor-salto-tecnologico-130686672.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | HTTP 406 |
 | https://www.laopiniondemalaga.es/malaga/2025/06/06/malaga-tendra-centro-procesamiento-datos-118319315.html | Box2bit Málaga — Polígono Industrial El Viso | 2026-12-14 | HTTP 406 |
 | https://www.laopiniondezamora.es/zamora/2026/08/20/centro-datos-proyectado-zamora-norte-133508111.html | Data Center Hiperescalar IA Zamora — Monfarracinos (polígono Zamora Norte) | 2026-12-14 | HTTP 406 |
 | https://www.laopiniondezamora.es/zamora/2026/08/26/rechazar-centro-datos-creara-cientos-133649396.html | Data Center Hiperescalar IA Zamora — Monfarracinos (polígono Zamora Norte) | 2026-12-14 | HTTP 406 |
+| https://www.lasprovincias.es/economia/megacentro-datos-picassent-acceso-potencia-exigida-tras-20260203193335-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 403 |
+| https://www.levante-emv.com/economia/2025/01/28/centro-datos-picassent-consell-anuncia-complejo-centros-datos-113786298.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 406 |
+| https://www.levante-emv.com/horta/2026/11/24/macrocentro-datos-picassent-digital-valley-en-vilo-ministerio-conselleria-tension-electrica-136577871.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 406 |
+| https://www.levante-emv.com/morvedre/2026/01/25/proyecto-barracuda-unico-telecomunicaciones-toca-tierra-sagunt-125940909.html | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | HTTP 406 |
 | https://www.lne.es/asturias/2026/07/03/primer-supercomputador-asturias-permitira-universidad-132082995.html | Centro de datos del pozo San Jorge — Caborana (Aller) | 2026-12-14 | HTTP 406 |
 | https://www.lne.es/asturias/2026/08/04/campus-virtual-gran-centro-datos-133073634.html | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | HTTP 406 |
 | https://www.lne.es/asturias/2026/08/19/barbon-asegura-centro-datos-salas-133467991.html | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | HTTP 406 |
@@ -5775,48 +5793,31 @@ La respuesta no permite verificar el contenido. No confirma que el enlace funcio
 | https://www.noticiasdenavarra.com/economia/2025/06/23/campus-data-navarra-mayor-centro-9794846.html | Campus Data Navarra — Gazólaz (Cendea de Cizur) | 2026-12-14 | HTTP 406 |
 | https://www.prnewswire.com/news-releases/avaio-digital-achieves-major-development-milestone-at-the-fully-powered-ai-ready-algete-data-hub-in-madrid-spain-302529793.html | AVAIO Digital — Algete Data Hub (Scorpio) | 2026-12-14 | HTTP 403 |
 | https://www.prnewswire.com/news-releases/avaio-digital-alcanza-un-importante-hito-de-desarrollo-en-el-centro-de-datos-de-algete-madrid-espana-302530297.html | AVAIO Digital — Algete Data Hub (Scorpio) | 2026-12-14 | HTTP 403 |
+| https://www.pv-tech.org/edgemode-build-300mw-1-2gwh-solar-plus-storage-portfolio-spanish-data-centres/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | HTTP 403 |
 | https://www.surinenglish.com/malaga/malaga-city/this-what-the-big-data-centre-built-20250611130128-nt.html | Box2bit Málaga — Polígono Industrial El Viso | 2026-12-14 | HTTP 403 |
 | https://cincodias.elpais.com/companias/2026-08-27/el-sector-de-los-centros-de-datos-carga-contra-el-real-decreto-del-gobierno-nos-deja-a-los-pies-de-los-caballos.html | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | HTTP 403 |
 | https://easydatahost.com/gpu-servers | DATA4 Madrid MAD01 — Alcobendas | 2026-12-14 | HTTP 403 |
-| https://govern.cat/gov/acords-govern/15021/govern-confia-que-europa-trii-projecte-gigafactoria-ia-mora-nova-es-projecte-solvent | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
-| https://govern.cat/gov/notes-premsa/893080/govern-pas-definitiu-implantar-gigafactoria-europea-dia-mora-nova | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
-| https://govern.cat/salapremsa/notes-premsa/893776/aprovat-planejament-urbanistic-gigafactoria-dia-mora-nova-tivissa | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
 | https://investors.coreweave.com/news/news-details/2025/The-Mayor-of-Barcelona-Jaume-Collboni-Inaugurates-Data-Center-Hosting-CoreWeaves-Leading-AI-Cloud-Platform-in-Partnership-with-MERLIN-Edged/default.aspx | MERLIN Edged Barcelona — Parc Logístic de la Zona Franca | 2026-12-14 | HTTP 403 |
 | https://mapcarta.com/es/W591288487 | Trevenque Data Center — Cloud Center Andalucía (Granada) | 2026-12-14 | HTTP 403 |
 | https://newsroom.equinix.com/2026-05-22-Equinix-refuerza-su-oferta-en-colocation-con-la-inauguracion-de-MD5-en-Alcobendas | Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6) | 2026-12-14 | HTTP 403 |
-| https://www.canal21ebre.com/gigafactoria-ia-mora-nova-2028/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
-| https://www.datacenterdynamics.com/en/news/edgemode-secures-power-supply-for-15gw-spanish-data-center-platform/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/nebius-signs-18mw-lease-with-merlin-properties-at-spain-data-center-report/ | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/en/news/principal-real-estate-acquires-atlasedge-leased-data-center-in-barcelona-spain/ | Templus BCN02 — Carrer de l'Acer (Zona Franca, Barcelona) | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/features/viaje-al-data-center-de-arsys-en-logro%C3%B1o-evoluci%C3%B3n-t%C3%A9cnica-y-soberan%C3%ADa-desde-la-rioja/ | Centro de Datos de Arsys — Logroño | 2026-12-14 | HTTP 403 |
-| https://www.datacenterdynamics.com/es/noticias/digital-valley-reabre-el-debate-sobre-sostenibilidad-de-los-data-centers-en-valencia/ | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 403 |
+| https://www.datacenterdynamics.com/es/noticias/amazon-refuerza-arag%C3%B3n-con-un-nuevo-data-center-en-teruel/ | AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/el-puerto-de-alicante-contar%C3%A1-con-una-nueva-estaci%C3%B3n-de-amarre-de-cables-submarinos/ | Estación de amarre de cables submarinos del puerto de Alicante (proyecto abandonado) | 2026-12-14 | HTTP 403 |
-| https://www.datacenterdynamics.com/es/noticias/o-green-sustituye-a-vantage-en-el-campus-de-centros-de-datos-de-zaragoza/ | Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo») | 2026-12-14 | HTTP 403 |
 | https://www.datacenterdynamics.com/es/noticias/templus-inaugura-un-campus-de-10-mw-en-barcelona/ | Templus BCN01 — L'Hospitalet de Llobregat (ex Cellnex) | 2026-12-14 | HTTP 403 |
 | https://www.datacentermap.com/spain/barcelona/ | EXA Edge DC Barcelona — Cerdanyola del Vallès | 2026-12-14 | HTTP 429 |
 | https://www.datacentermap.com/spain/barcelona/22at/specs/ | Oxigen Data Center ODC2 — Barcelona 22@ | 2026-12-14 | HTTP 429 |
 | https://www.diariovasco.com/economia/donostia-inicia-montaje-ordenador-cuantico-ibm-operativo-20250807000200-nt.html | Centro de Computación Cuántica IBM-Euskadi — edificio Ikerbasque (Donostia-San Sebastián) | 2026-12-14 | HTTP 403 |
-| https://www.ecologistasenaccion.org/380858/la-gigafactoria-dia-que-es-vol-construir-a-mora-la-nova-si-consumira-aigua-encontra-del-que-informa-el-govern/ | Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) | 2026-12-14 | HTTP 403 |
-| https://www.elperiodicodearagon.com/aragon/2026/03/14/merlin-levantara-gran-centro-datos-127939373.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita), MERLIN Properties — Centro de datos «Zaragoza-MAGA» (Magallón), antes «DCM Data» de Forestalia | 2026-12-14 | HTTP 406 |
-| https://www.elperiodicodearagon.com/aragon/2026/07/23/merlin-negocia-forestalia-promotores-impulsar-132711147.html | Forestalia — Centro de datos «DCM Blue» (Alfamén), proyecto Búfalo, Forestalia — Centro de datos «DCM Dédalo» (Botorrita), proyecto Búfalo, MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/07/24/vantage-reubicara-centro-datos-renunciar-zaragoza-132732543.html | Vantage Data Centers — Campus Data Center Villanueva de Gállego («El Olivar») | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/08/27/gobierno-aragon-alegara-decreto-busca-133703656.html | Proyecto de real decreto de centros de datos (borrador de agosto de 2026) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/10/29/medio-ambiente-autoriza-amazon-gastar-135860245.html | AWS Región Aragón — El Burgo de Ebro (centro existente) | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/11/19/merlin-redobla-apuesta-aragon-segundo-136591195.html | MERLIN Properties — Centro de datos «Zaragoza-MAGA» (Magallón), antes «DCM Data» de Forestalia | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicodearagon.com/aragon/2026/11/21/merlin-levantara-centro-datos-magallon-136677787.html | MERLIN Properties — Centro de datos «Zaragoza-MAGA» (Magallón), antes «DCM Data» de Forestalia | 2026-12-14 | HTTP 406 |
-| https://www.elperiodicoextremadura.com/extremadura/2026/05/22/centro-datos-navalmoral-sale-informacion-130530883.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
-| https://www.elperiodicoextremadura.com/extremadura/2026/08/11/merlin-prepara-septiembre-inicio-megacampus-133253034.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
-| https://www.elperiodicoextremadura.com/navalmoral/2026/07/07/adenex-presenta-alegaciones-proyecto-centro-132178960.html | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | HTTP 406 |
 | https://www.elperiodicomediterraneo.com/castello-provincia/2026/11/23/futuro-centros-datos-castellon-pasa-136675621.html | Centro de datos de Valfortec y SGS — Vall d'Alba | 2026-12-14 | HTTP 406 |
 | https://www.empresia.es/empresa/dc-estate-caceres/evento/25907733/ | DC Estate Cáceres — campus de centro de datos en Cáceres | 2026-12-14 | HTTP 403 |
 | https://www.ideal.es/granada/201503/11/mayor-centro-datos-andalucia-20150311135634.html | Trevenque Data Center — Cloud Center Andalucía (Granada) | 2026-12-14 | HTTP 403 |
-| https://www.idealista.com/news/inmobiliario/activos-alternativos/2026/06/11/901439-el-municipio-de-mora-toledo-acogera-un-data-center-tras-una-inversion | Malpica AI 300MW — Mora (Toledo) | 2026-12-14 | HTTP 403 |
 | https://www.informacion.es/economia/2025/02/05/alicante-pierde-tren-cableado-submarino-114023295.html | Estación de amarre de cables submarinos del puerto de Alicante (proyecto abandonado) | 2026-12-14 | HTTP 406 |
-| https://www.lacronicabadajoz.com/badajoz/2026/05/26/badajoz-acelera-mayor-salto-tecnologico-130686672.html | Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) | 2026-12-14 | HTTP 406 |
-| https://www.lasprovincias.es/economia/megacentro-datos-picassent-acceso-potencia-exigida-tras-20260203193335-nt.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 403 |
-| https://www.levante-emv.com/economia/2025/01/28/centro-datos-picassent-consell-anuncia-complejo-centros-datos-113786298.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 406 |
-| https://www.levante-emv.com/horta/2026/11/24/macrocentro-datos-picassent-digital-valley-en-vilo-ministerio-conselleria-tension-electrica-136577871.html | Digital Valley Comunitat Valenciana — Picassent | 2026-12-14 | HTTP 406 |
-| https://www.levante-emv.com/morvedre/2026/01/25/proyecto-barracuda-unico-telecomunicaciones-toca-tierra-sagunt-125940909.html | Estación de aterraje Barracuda y data center — Sagunto | 2026-12-14 | HTTP 406 |
 | https://www.levante-emv.com/valencia/2022/08/19/centro-datos-marina-necesitara-potencia-73633424.html | Data center de los Docks — Marina de València (proyecto descartado) | 2026-12-14 | HTTP 406 |
 | https://www.levante-emv.com/valencia/2026/06/10/docks-puerto-asoman-ruina-espera-131207443.html | Data center de los Docks — Marina de València (proyecto descartado) | 2026-12-14 | HTTP 406 |
 | https://www.lexology.com/library/detail.aspx?g=1265e9e5-af24-49e9-b353-962a9f17d0db | Real Decreto-ley 7/2026, del Plan Integral de Respuesta a la Crisis en Oriente Medio | 2026-12-14 | HTTP 403 |
@@ -5824,7 +5825,6 @@ La respuesta no permite verificar el contenido. No confirma que el enlace funcio
 | https://www.nlighten.com/wp-content/uploads/2025/01/nLighten_Datasheet_ES_Madrid_MAD1_EN.pdf | nLighten Madrid (MAD1) — Calle Lezama | 2026-12-14 | HTTP 403 |
 | https://www.nlighten.com/wp-content/uploads/2025/12/nLighten_Datasheet_ES_Madrid_MAD1_EN.pdf | nLighten Madrid (MAD1) — Calle Lezama | 2026-12-14 | HTTP 403 |
 | https://www.noticiasdegipuzkoa.eus/sociedad/2025/10/15/vista-inaccesible-bunker-superordenador-cuantico-10216476.html | Centro de Computación Cuántica IBM-Euskadi — edificio Ikerbasque (Donostia-San Sebastián) | 2026-12-14 | HTTP 406 |
-| https://www.pv-tech.org/edgemode-build-300mw-1-2gwh-solar-plus-storage-portfolio-spanish-data-centres/ | Green DC Córdoba — DC Estate Córdoba, Green DC Torrecampo — DC Estate Torrecampo | 2026-12-14 | HTTP 403 |
 | https://www.upf.edu/web/sct-sit/-/correfoc-the-new-upf-supercomputing-cluster-entered-into-operation-on-1-julycorrefoc-new-cluster-operation-1-july | UPF — Clúster de supercomputación Correfoc, Barcelona | 2026-12-14 | HTTP 403 |
 
 ## Comprobación sin resultado
@@ -5869,6 +5869,7 @@ Un fallo de red, tiempo o servidor no demuestra que la página haya desaparecido
 | https://actualidad.asturias.es/documents/533407/0/2026_08_03+NP+Proyecto+Asturias+Digital+Valley.pdf/3c3232de-ad40-2655-b202-e15e3743758e | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | fetch failed |
 | https://actualidad.asturias.es/es/-/datos119 | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | fetch failed |
 | https://brainsre.news/asg-iberia-edgnex-damac-suelo-madrid-data-center/ | Edgnex (DAMAC) — Madrid, Vicálvaro | 2026-12-14 | fetch failed |
+| https://brainsre.news/merlin-iniciar-otono-extremadura-obras-centro-datos/ | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | fetch failed |
 | https://grupovia.net/eventos/arquitectura/barcelona/2025/construccion-de-datacenters-barcelona/ | Global Technical Realty Barcelona — Parc de l'Alba (Cerdanyola del Vallès) | 2026-12-14 | fetch failed |
 | https://lavozdeltrubia.es/2026/11/25/la-confederacion-advierte-de-limitaciones-por-inundabilidad-en-el-terreno-del-futuro-centro-de-datos-de-salas-alertan-los-ecologistas/ | Digital Valley Asturias — Salas (polígono de Nonaya Este) | 2026-12-14 | fetch failed |
 | https://medusascs.com/ | Punto de aterraje Medusa — Zahara de los Atunes (Barbate) | 2026-12-14 | fetch failed |
@@ -5886,7 +5887,6 @@ Un fallo de red, tiempo o servidor no demuestra que la página haya desaparecido
 | https://www.d-hubodena.cat/adequa-presenta-alegacions-pduaeco/ | D-hub Òdena — Can Morera (Adequa Real Estate) | 2026-12-14 | fetch failed |
 | https://www.pctcan.es/buruaga-anuncia-la-compra-por-parte-de-google-de-una-parcela-en-el-pctcan-para-construir-un-centro-de-transmision-de-datos-vinculado-al-cable-submarino-sol/ | Google — estación de entronque del cable Sol en el PCTCAN (Santander) | 2026-12-14 | fetch failed |
 | https://www.serosense.com/actualitat/serosense-adquireix-terrenys-a-alcarras-per-a-la-implantacio-del-primer-data-center-de-lleida/ | Serosense — Data Center de Alcarràs (Lleida) | 2026-12-14 | fetch failed |
-| https://brainsre.news/merlin-iniciar-otono-extremadura-obras-centro-datos/ | MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral | 2026-12-14 | fetch failed |
 | https://brainsre.news/merlin-prealquila-primer-data-center/ | MERLIN Edged Madrid-Getafe 1 (MAD 01) | 2026-12-14 | fetch failed |
 | https://bsai.uib.cat/ | UIB — Centro de Supercomputación e IA de las Islas Baleares, TalaIA | 2026-12-14 | fetch failed |
 | https://bsai.uib.eu/acces-al-cluster-i-us | UIB — Centro de Supercomputación e IA de las Islas Baleares, TalaIA | 2026-12-14 | fetch failed |
@@ -5969,9 +5969,6 @@ Son prioridades editoriales, no vencimientos administrativos.
 | Tillion Aragón — Campus de centros de datos (Villamayor de Gállego) (tillion-villamayor-de-gallego) | en_tramitacion | 2026-10-17 | 2026-10-31 |
 | hscale BCN1 — Parc de l'Alba (Cerdanyola del Vallès) (hscale-cerdanyola-parc-alba) | en_construccion | 2026-10-17 | 2026-10-31 |
 | Proyecto de decreto de calefacción, refrigeración y calor residual (prd-calor-residual-2026) | en_tramitacion | 2026-10-17 | 2026-10-31 |
-| AWS Consolidación Región Aragón — Huesca (ampliación junto a PLHUS) (aws-huesca-plhus-sur) | anunciado | 2026-10-17 | 2026-11-16 |
-| AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila (aws-la-puebla-de-hijar-la-llanada) | anunciado | 2026-10-17 | 2026-11-16 |
-| AWS Consolidación Región Aragón — San Mateo de Gállego «El Boyal» (aws-san-mateo-de-gallego-el-boyal) | anunciado | 2026-10-17 | 2026-11-16 |
 | Ark Data Centres Barcelona — La Maquinista (Sant Andreu) (ark-barcelona-la-maquinista) | anunciado | 2026-10-17 | 2026-11-16 |
 | AtlasEdge Barcelona 2 (BCN002) — Carrer de la Indústria 2B, Sant Joan Despí (atlasedge-sant-adria-barcelona2) | anunciado | 2026-10-17 | 2026-11-16 |
 | CPD de Iberdrola en Toledo — antiguos terrenos de Standard Eléctrica (iberdrola-toledo-benquerencia) | anunciado | 2026-10-17 | 2026-11-16 |
@@ -6070,12 +6067,40 @@ Son prioridades editoriales, no vencimientos administrativos.
 | Acuerdo GOV/64/2025: marco estratégico de centros de datos en Cataluña (cataluna-acuerdo-gov-64-2025) | en_vigor | 2026-09-01 | 2026-11-30 |
 | Real Decreto 1183/2020, de acceso y conexión a las redes eléctricas (rd-1183-2020) | en_vigor | 2026-09-01 | 2026-11-30 |
 | Real Decreto 640/2026, de planes de inversión de las redes eléctricas (rd-640-2026) | en_vigor | 2026-09-01 | 2026-11-30 |
+| ACS DC Infra — Centro de Datos La Puebla de Alfindén (acs-la-puebla-de-alfinden-centro-datos) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| CESGA — nuevo centro de datos de A Sionlla (Santiago de Compostela) (cesga-santiago-a-sionlla) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Campus SP01 — Alto Infrastructure, Escúzar (Granada) (alto-infrastructure-escuzar-sp01) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Centro de Datos en la Extensión del PTA de Málaga — Saltburn Holding (saltburn-malaga-pta-extension) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Centro de Proceso de Datos 'El Palenque' — Junta de Andalucía, Isla de la Cartuja (junta-andalucia-sevilla-cpd-el-palenque) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Centro de datos de Solaria - Puertollano, La Nava II (solaria-datasection-puertollano) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Copiapo — Campus Data Center San Mateo de Gállego («CDC San Mateo») (copiapo-san-mateo-de-gallego-cdc) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| DC Estate Vianos — centro de datos de IA de Vianos (Albacete) (dc-estate-vianos-albacete) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Digital Valley Comunitat Valenciana — Picassent (digital-valley-picassent) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Estación de aterraje Barracuda y data center — Sagunto (vdpc-sagunto-barracuda) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Gigafactoria de IA — polígono El Molló (Móra la Nova y Tivissa) (gigafactoria-ia-mora-la-nova-tivissa) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Goodman MAD01 — Madrid (antigua fábrica Iveco-Pegaso) (goodman-madrid-mad01-pegaso) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Green DC Córdoba — DC Estate Córdoba (edgemode-cordoba-green-dc) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| MERLIN Edged Madrid-Getafe 2 (merlin-edged-getafe-2) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| MERLIN Edged — Bilbao-Arasur Data Center Campus (Rivabellosa) (merlin-edged-ribera-baja-arasur) | parcialmente_operativo | 2026-11-30 | 2026-12-14 |
+| MERLIN Edged — Tres Cantos (merlin-edged-tres-cantos) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| MERLIN Properties — Campus de Centros de Datos «Zaragoza-WIND» (Botorrita) (merlin-botorrita-zaragoza-wind) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| MERLIN-Edged Navalmoral de la Mata — Expacio Navalmoral (merlin-edged-navalmoral-de-la-mata) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Malpica AI 300MW — Mora (Toledo) (edgemode-mora-malpica-ai) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Nostrum Evergreen — Badajoz (Plataforma Logística del Suroeste Europeo) (ingenostrum-badajoz-nostrum-evergreen) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| NxN Data Centers Nx01 — València (Vara de Quart) (nxn-valencia-vara-de-quart-nx01) | en_construccion | 2026-11-30 | 2026-12-14 |
+| QTS/Blackstone — Campus data center «Proyecto Rhodes» (Calatorao) (qts-calatorao-rhodes) | en_tramitacion | 2026-11-30 | 2026-12-14 |
+| Quetta Data Centers — Molins de Rei (quetta-molins-de-rei) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Rubix Data Centers (Submer) — Flix, antigua planta de Ercros (rubix-submer-flix) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Templus CEU01 — Ceuta, Muelle de la Puntilla (templus-ceuta-ceu01) | en_construccion | 2026-11-30 | 2026-12-14 |
+| Consulta europea sobre estándares mínimos para centros de datos (consulta-estandares-minimos-centros-datos-2026) | consulta_previa | 2026-11-30 | 2026-12-14 |
+| Etiquetado europeo de centros de datos: acto adoptado de 2026 (reglamento-etiquetado-centros-datos-2026) | adoptada_en_control | 2026-11-30 | 2026-12-14 |
 
 ## Previsiones vencidas
 
 | Fecha prevista | Registro | Hito |
 |---|---|---|
 | 2026-09 | NxN Data Centers — Madrid, entorno del Parque Juan Carlos I | Apertura anunciada en la nota de abril |
+| 2026-12-14 | Consulta europea sobre estándares mínimos para centros de datos | Fin del plazo publicado para presentar aportaciones |
 
 Tras contrastar los hechos, actualizar la ficha y su fecha factual. Aceptar una
 huella de contenido requiere revisión explícita con `npm run refresh -- --aceptar "URL"`.

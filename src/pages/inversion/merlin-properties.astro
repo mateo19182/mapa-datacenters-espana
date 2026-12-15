@@ -3,19 +3,7 @@ import Base from '../../layouts/Base.astro'
 import sitios from '../../data/sitios.json'
 import Termino from '../../components/Termino.astro'
 
-const idsMerlin = [
-  'merlin-edged-getafe-mad01',
-  'merlin-edged-getafe-2',
-  'merlin-edged-tres-cantos',
-  'merlin-barcelona-zona-franca',
-  'merlin-edged-ribera-baja-arasur',
-  'merlin-botorrita-zaragoza-wind',
-  'merlin-edged-navalmoral-de-la-mata',
-  'merlin-edged-valdecaballeros',
-]
-
-const sitiosMerlin = idsMerlin.map((id) => sitios.find((sitio) => sitio.id === id)).filter(Boolean)
-const porId = new Map(sitiosMerlin.map((sitio) => [sitio.id, sitio]))
+const porId = new Map(sitios.map((sitio) => [sitio.id, sitio]))
 
 const estado = {
   operativo: 'Operativo',
@@ -26,20 +14,22 @@ const estado = {
   anunciado: 'Anunciado',
 }
 
+// MW IT del informe 9M26 de MERLIN; la ficha enlazada conserva las demás lecturas.
 const activos = [
-  { id: 'merlin-edged-getafe-mad01', corto: 'Getafe 1', mw: '20', capa: 'Fase I', certeza: 'alta' },
-  { id: 'merlin-barcelona-zona-franca', corto: 'Barcelona', mw: '15 / 22', capa: 'Fase I', certeza: 'alta' },
-  { id: 'merlin-edged-ribera-baja-arasur', corto: 'Arasur', mw: '118 / 300', capa: 'Fases I–III', certeza: 'media' },
-  { id: 'merlin-edged-getafe-2', corto: 'Getafe 2', mw: '20 / 48', capa: 'Fase II', certeza: 'media' },
-  { id: 'merlin-edged-tres-cantos', corto: 'Tres Cantos', mw: 's/d', capa: 'Fase II', certeza: 'media' },
-  { id: 'merlin-botorrita-zaragoza-wind', corto: 'Zaragoza WIND', mw: '144', capa: 'Fase III', certeza: 'alta' },
-  { id: 'merlin-edged-navalmoral-de-la-mata', corto: 'Navalmoral', mw: '20 / hasta 1.400', capa: 'Opción', certeza: 'baja' },
-  { id: 'merlin-edged-valdecaballeros', corto: 'Valdecaballeros', mw: 'hasta 1.000', capa: 'Opción', certeza: 'baja' },
+  { id: 'merlin-edged-getafe-mad01', corto: 'Getafe 1', mw: '20 (+6)', capa: 'Fase I', lectura: 'Alquilado; genera caja desde noviembre de 2026.' },
+  { id: 'merlin-barcelona-zona-franca', corto: 'Barcelona', mw: '22', capa: 'Fase I', lectura: 'Operativo tras la repotenciación.' },
+  { id: 'merlin-edged-ribera-baja-arasur', corto: 'Arasur', mw: '22 + 96', capa: 'Fases I y II', lectura: 'Arasur 02 se entrega en diciembre de 2026 y Arasur 01 en diciembre de 2027, ambos alquilados. Arasur 04-05 (162 MW) sale del plan por retrasos eléctricos.' },
+  { id: 'merlin-edged-getafe-2', corto: 'Getafe 2', mw: '48', capa: 'Fase II', lectura: 'Demolición; licencia de obra prevista en el primer trimestre de 2027. Reservado.' },
+  { id: 'merlin-edged-tres-cantos', corto: 'Tres Cantos', mw: '30', capa: 'Fase II', lectura: 'Urbanización en curso; 20 MW reservados.' },
+  { id: 'merlin-botorrita-zaragoza-wind', corto: 'Zaragoza-WIND', mw: '144', capa: 'Fase III', lectura: 'Potencia concedida; PIGA en consultas previas. Obra prevista en el tercer trimestre de 2027.' },
+  { id: 'forestalia-magallon-dcm-data', corto: 'Zaragoza-MAGA', mw: '96', capa: 'Fase III', lectura: 'Nuevo en noviembre de 2026; DIGA solicitada.' },
+  { id: 'merlin-edged-navalmoral-de-la-mata', corto: 'Navalmoral', mw: '20 / 1.400', capa: 'Fase III y opción', lectura: 'Licencia prevista para noviembre, no concedida a 30 de noviembre: espera la declaración de impacto ambiental.' },
+  { id: 'merlin-edged-valdecaballeros', corto: 'Valdecaballeros', mw: 'hasta 1.000', capa: 'Fuera de MEGA', lectura: 'Sin expediente ambiental ni urbanístico.' },
 ].map((activo) => ({ ...activo, sitio: porId.get(activo.id) }))
 
-const precio = 13.40
-const nta = 15.99
-const ffo = 0.55
+const precio = 11.02
+const nta = 16.13
+const ffo = 0.58
 const dividendo = 0.42
 const descuentoNta = ((nta - precio) / nta) * 100
 const pFfo = precio / ffo
@@ -51,11 +41,11 @@ const decimal = (valor, decimales = 1) => valor.toLocaleString('es-ES', {
 })
 
 const fases = [
-  { nombre: 'Fase I', mw: 64, inversion: 614, gri: 97, estabilizacion: '2027', color: 'var(--m-verde)' },
-  { nombre: 'Fase II', mw: 254, inversion: 2756, gri: 397, estabilizacion: '2030', color: 'var(--m-cian)' },
-  { nombre: 'Fase III', mw: 406, inversion: 4406, gri: 646, estabilizacion: '2032', color: 'var(--m-ambar)' },
+  { nombre: 'Fase I', mw: 64, inversion: 614, gri: 97, renta: 126, estabilizacion: '2027', color: 'var(--m-verde)' },
+  { nombre: 'Fase II', mw: 254, inversion: 2756, gri: 403, renta: 132, estabilizacion: '2030', color: 'var(--m-cian)' },
+  { nombre: 'Fase III', mw: 386, inversion: 4302, gri: 626, renta: 135, estabilizacion: '2031', color: 'var(--m-ambar)' },
 ]
-
+const mwMax = Math.max(...fases.map((fase) => fase.mw))
 const totalMw = fases.reduce((total, fase) => total + fase.mw, 0)
 const totalInversion = fases.reduce((total, fase) => total + fase.inversion, 0)
 const totalGri = fases.reduce((total, fase) => total + fase.gri, 0)
@@ -69,7 +59,7 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
 
 <Base
   titulo="MERLIN Properties · Tesis de inversión"
-  descripcion="Análisis técnico de MERLIN Properties: valoración, Plan MEGA, cartera española de centros de datos, financiación, riesgos y sensibilidad."
+  descripcion="Análisis técnico de MERLIN Properties: valoración, Plan MEGA, cartera española de centros de datos, regulación, riesgos y sensibilidad."
 >
   <article class="informe-merlin">
     <header class="portada">
@@ -80,24 +70,22 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
             <div class="portada-meta">
               <span class="terminal">BME: MRL</span>
               <span>Nota de inversión</span>
-              <span>Análisis del 31 agosto 2026</span>
+              <span>Análisis del 15 diciembre 2026</span>
             </div>
             <h1>MERLIN Properties</h1>
             <p class="titular">Exposición a infraestructura digital dentro de una <Termino id="socimi">SOCIMI</Termino> diversificada</p>
-
           </div>
           <aside class="veredicto" aria-label="Conclusión de inversión">
             <p class="veredicto-cabecera">
               <span class="veredicto-etiqueta">Evaluación</span>
-              <strong>Selectiva</strong>
+              <strong>Selectiva, más barata</strong>
             </p>
             <p class="veredicto-texto">
-              La cartera está diversificada y el balance presenta un <Termino id="ltv">LTV</Termino> bajo. La acción cotiza a un precio razonable frente a la{' '}
-              <Termino id="epra-nta">NTA</Termino>, pero exigente frente al <Termino id="ffo">FFO</Termino> actual.
-              La tesis requiere ejecutar, energizar y alquilar la Fase II y la Fase III.
+              La operativa mejora (guía de <Termino id="ffo">FFO</Termino> elevada, Fase I cobrando, deuda refinanciada) y la acción cae un 18% desde agosto.
+              El descuento frente a la <Termino id="epra-nta">NTA</Termino> pasa del 16% al 32%. El mercado descuenta el riesgo regulatorio y de red de las fases II y III.
             </p>
             <dl>
-              <div><dt>Horizonte</dt><dd>2027–2032</dd></div>
+              <div><dt>Horizonte</dt><dd>2027–2031</dd></div>
             </dl>
           </aside>
         </div>
@@ -110,7 +98,7 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
         <a href="#valoracion">Valoración</a>
         <a href="#mega">Plan MEGA</a>
         <a href="#activos">Activos</a>
-        <a href="#tecnica">Técnica</a>
+        <a href="#regulacion">Regulación</a>
         <a href="#riesgos">Riesgos</a>
         <a href="#fuentes">Fuentes</a>
       </div>
@@ -131,7 +119,7 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
         <div class="metrica">
           <span><Termino id="ffo">Rentabilidad FFO</Termino></span>
           <strong>{decimal(rentabilidadFfo)}%</strong>
-          <small>Es la inversa del múltiplo anterior</small>
+          <small>Inversa del múltiplo anterior</small>
         </div>
         <div class="metrica">
           <span>Distribución 2025</span>
@@ -140,39 +128,38 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
         </div>
         <div class="metrica">
           <span><Termino id="ltv">LTV</Termino></span>
-          <strong>24,5%</strong>
-          <small>Tras la ampliación de capital</small>
+          <strong>24,9%</strong>
+          <small>25,1% proforma tras amortizar el bono</small>
         </div>
       </section>
 
       <p class="corte-datos">
-        Fotografía de mercado del 31 de agosto de 2026. Cuentas a 30 de junio de 2026.
-        Las fichas de proyecto enlazadas conservan su propia fecha de verificación.
+        Cierre bursátil del 15 de diciembre de 2026 (€13,40 el 31 de agosto). Cuentas a 30 de septiembre de 2026; la NTA no incorpora
+        nueva tasación en el trimestre. Las fichas de proyecto enlazadas conservan su propia fecha de verificación.
       </p>
 
       <section class="claves-resumen" aria-label="Supuestos y riesgos principales">
         <div>
           <h2>Qué debe cumplirse</h2>
           <ul>
-            <li>Alcanzar €97 millones de renta estabilizada en la Fase I en 2027.</li>
-            <li>Entregar en calendario los 160 MW alquilados o prealquilados.</li>
+            <li>Cobrar en 2027 los €97 millones estabilizados de la Fase I y entregar Arasur 02 y 01 en plazo.</li>
+            <li>Convertir los 206 MW en negociación avanzada en contratos firmados.</li>
           </ul>
         </div>
         <div>
           <h2>Riesgos principales</h2>
           <ul>
-            <li>Retrasos en red, licencias o equipos que desplazan rentas y reducen la <Termino id="tir">TIR</Termino>.</li>
-            <li>Nuevas ampliaciones de capital que diluyen el FFO por acción antes de estabilizar rentas.</li>
+            <li>El RD 1032/2026, que MERLIN recurre ante el Supremo, encarece o retrasa los campus aún sin conexión.</li>
+            <li>La red: Arasur 04-05 (162 MW) ya ha salido del plan por retrasos en las infraestructuras eléctricas.</li>
           </ul>
         </div>
       </section>
 
       <details class="informe-completo" id="informe-completo">
-        <summary>Leer la tesis completa <span>Plan MEGA, valoración, activos, riesgos y fuentes</span></summary>
+        <summary>Leer la tesis completa <span>Valoración, Plan MEGA, activos, regulación, riesgos y fuentes</span></summary>
         <div class="marco-tesis">
-          <p class="corte-datos">Análisis, no asesoramiento financiero.</p>
+          <p class="corte-datos">Análisis de información pública, no asesoramiento financiero.</p>
         </div>
-
 
         <section id="tesis" class="seccion seccion-dos">
           <div class="titulo-lateral">
@@ -181,34 +168,30 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
           </div>
           <div class="contenido">
             <p class="entradilla">
-              MERLIN combina oficinas, centros comerciales, logística y data centers. Estos últimos representan €2.103 millones de{' '}
-              <Termino id="gav">GAV</Termino>, un 15,6% del total, y explicaron cerca del 80% de la creación de valor del primer semestre.
-              El negocio digital aportó solo €28,1 millones de rentas brutas en esos seis meses. La valoración ha anticipado el flujo.
+              MERLIN combina oficinas, centros comerciales, logística y centros de datos. Los centros de datos aportaron €46,5 millones de rentas brutas
+              en nueve meses, frente a €19,1 millones un año antes: un 10,5% de las rentas del grupo. La valoración ya anticipaba ese flujo; la cotización ha dejado de hacerlo.
             </p>
-
             <div class="tesis-grid">
               <div class="caso caso-favor">
-                <p class="caso-titulo">Otros supuestos</p>
+                <p class="caso-titulo">A favor</p>
                 <ul>
-                  <li>La potencia concedida en Arasur y Zaragoza tendría que convertirse en edificios operativos.</li>
-                  <li>El coste de capital tendría que quedar muy por debajo del 14,4%–15,8% de <Termino id="yield-on-cost">yield on cost</Termino> bruto.</li>
+                  <li>160 MW IT alquilados, 206 MW en negociación avanzada y 68 MW reservados sobre 704 MW de plan.</li>
+                  <li>Refinanciación de €3.750 millones a 100 puntos básicos: sin vencimientos en tres años.</li>
                 </ul>
               </div>
               <div class="caso caso-contra">
-                <p class="caso-titulo">Otros riesgos</p>
+                <p class="caso-titulo">En contra</p>
                 <ul>
-                  <li>Unos pocos <Termino id="hiperescalar">hiperescaladores</Termino> concentran capacidad y poder de negociación.</li>
-                  <li>Las opciones extremeñas de 1 GW se valoran como proyecto firme cuando aún no lo son.</li>
+                  <li>Unos pocos <Termino id="hiperescalar">hiperescaladores</Termino> y neoclouds concentran los contratos.</li>
+                  <li>La Fase III depende de permisos que aún no existen: PIGA en Zaragoza, DIGA en Magallón y licencia en Navalmoral.</li>
                 </ul>
               </div>
             </div>
-
             <div class="lectura-clave">
               <span>Análisis</span>
               <p>
-                A €13,40, la acción ofrece un margen razonable frente al valor neto de activos, pero no
-                frente al beneficio recurrente de 2026. La valoración exige asumir una diferencia sustancial
-                entre el FFO de 2030 y el actual. La cotización anticipa un cambio que todavía no aparece en el flujo.
+                A €11,02 la acción cotiza a 19 veces el FFO de 2026 y con un 32% de descuento sobre NTA. En agosto el FFO parecía caro;
+                ahora la pregunta es si la NTA de €16,13 resistirá la próxima tasación con el decreto en vigor y menos MW en el plan.
               </p>
             </div>
           </div>
@@ -217,26 +200,24 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
         <section id="valoracion" class="seccion seccion-dos">
           <div class="titulo-lateral">
             <span>02</span>
-            <h2>Valoración: descuento sobre NTA, prima sobre FFO</h2>
+            <h2>Valoración: descuento sobre NTA, múltiplo moderado sobre FFO</h2>
           </div>
           <div class="contenido">
             <div class="valoracion-comparada">
               <div>
                 <span class="kicker">Balance</span>
-                <strong>0,84× NTA</strong>
+                <strong>{decimal(precio / nta, 2)}× NTA</strong>
                 <p>
-                  La acción cotiza con un descuento del 16,2% frente a €15,99 de EPRA NTA por acción. Ese
-                  descuento solo protege si la tasación es conservadora y el desarrollo crea valor. Si los
-                  yields de salida suben o el capex se desvía, el NTA puede bajar antes de que el descuento cierre.
+                  El descuento protege si la tasación es conservadora. Si los yields de salida suben o cumplir el decreto exige contratar renovable
+                  nueva o almacenamiento sin renta adicional, la NTA puede bajar antes de que el descuento se cierre.
                 </p>
               </div>
               <div>
                 <span class="kicker">Caja</span>
-                <strong>24,4× FFO</strong>
+                <strong>{decimal(pFfo)}× FFO</strong>
                 <p>
-                  La guía de €340 millones equivale a €0,55 por acción. El múltiplo no es bajo para una
-                  inmobiliaria. La cotización incorpora renta futura. En el semestre, el FFO total subió 8,0%,
-                  pero cayó 1,8% por acción tras la ampliación de capital.
+                  La guía sube a €0,58 por acción. El FFO por acción crece un 1,7% en nueve meses: la ampliación de marzo (de 564 a 620 millones de
+                  acciones) absorbe casi todo el crecimiento del FFO total, del 11,9%.
                 </p>
               </div>
             </div>
@@ -245,32 +226,27 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
               <div class="puente-escala"><span>€0</span><span>€8</span><span>€16</span></div>
               <div class="puente-fila">
                 <span>Precio</span>
-                <div><i style={`width:${(precio / 16) * 100}%`}></i><b>€{decimal(precio, 2)}</b></div>
+                <div><i style={`width:${(precio / 16.5) * 100}%`}></i><b>€{decimal(precio, 2)}</b></div>
               </div>
               <div class="puente-fila nta">
                 <span>EPRA NTA</span>
-                <div><i style={`width:${(nta / 16) * 100}%`}></i><b>€{decimal(nta, 2)}</b></div>
+                <div><i style={`width:${(nta / 16.5) * 100}%`}></i><b>€{decimal(nta, 2)}</b></div>
               </div>
             </div>
 
-            <h3>Capacidad del balance para financiar la inversión</h3>
+            <h3>Balance a septiembre</h3>
             <div class="balance-grid">
               <dl>
-                <div><dt><Termino id="gav">GAV</Termino> total</dt><dd>€13.508m</dd></div>
-                <div><dt>Deuda neta</dt><dd>€3.394m</dd></div>
-                <div><dt>Liquidez</dt><dd>€2.571m</dd></div>
+                <div><dt><Termino id="gav">GAV</Termino> total</dt><dd>€13.657m</dd></div>
+                <div><dt>NTA</dt><dd>€10.003m</dd></div>
+                <div><dt>Liquidez</dt><dd>€2.484m</dd></div>
               </dl>
               <dl>
-                <div><dt>Coste medio de deuda</dt><dd>2,71%</dd></div>
-                <div><dt>Deuda a tipo fijo</dt><dd>99,8%</dd></div>
-                <div><dt>Vencimiento medio</dt><dd>4,0 años</dd></div>
+                <div><dt>Refinanciación</dt><dd>€3.750m</dd></div>
+                <div><dt>Vencimiento medio</dt><dd>5,3 años</dd></div>
+                <div><dt>Rating</dt><dd>BBB+ / Baa1</dd></div>
               </dl>
             </div>
-            <p class="nota-analista">
-              El <Termino id="ltv">LTV</Termino> bajo es una ventaja real, pero se logró en parte con €768 millones de capital nuevo.
-              Las acciones pasaron de unos 564 a 620 millones, cerca de un 10% más. El balance puede absorber{' '}
-              <Termino id="capex">capex</Termino>; el accionista asume la <Termino id="dilucion">dilución</Termino>.
-            </p>
           </div>
         </section>
 
@@ -281,9 +257,9 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
           </div>
           <div class="contenido">
             <p class="entradilla">
-              Las tres fases suman {totalMw} <Termino id="mw-it">MW IT</Termino>, €{decimal(totalInversion / 1000)} mil millones de
-              inversión y €{decimal(totalGri / 1000, 2)} mil millones de renta bruta estabilizada. Estas no son
-              magnitudes actuales, sino objetivos corporativos condicionados a construir y alquilar la cartera.
+              En noviembre el plan baja de 724 a {totalMw} <Termino id="mw-it">MW IT</Termino>: entra Zaragoza-MAGA (96 MW) y salen los 162 MW de
+              Arasur 04-05. Suma €{decimal(totalInversion / 1000)} mil millones de inversión y €{decimal(totalGri / 1000, 2)} mil millones de renta bruta
+              estabilizada. Son objetivos corporativos, no rentas actuales.
             </p>
 
             <div class="fases" aria-label="Fases del Plan MEGA">
@@ -291,10 +267,12 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
                 <article style={`--fase:${fase.color}`}>
                   <div class="fase-cabecera"><span>{fase.nombre}</span><b>{fase.estabilizacion}</b></div>
                   <strong>{fase.mw} MW</strong>
-                  <div class="fase-barra"><i style={`width:${(fase.mw / 406) * 100}%`}></i></div>
+                  <div class="fase-barra"><i style={`width:${(fase.mw / mwMax) * 100}%`}></i></div>
                   <dl>
                     <div><dt>Inversión</dt><dd>€{fase.inversion.toLocaleString('es-ES')}m</dd></div>
+                    <div><dt>Coste por MW</dt><dd>€{decimal(fase.inversion / fase.mw)}m</dd></div>
                     <div><dt><Termino id="gri">GRI</Termino> estabilizado</dt><dd>€{fase.gri}m</dd></div>
+                    <div><dt>Renta</dt><dd>€{fase.renta}/kW/mes</dd></div>
                     <div><dt><Termino id="yield-on-cost">YoC</Termino> bruto</dt><dd>{decimal((fase.gri / fase.inversion) * 100)}%</dd></div>
                   </dl>
                 </article>
@@ -303,10 +281,9 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
 
             <h3>Sensibilidad del valor al coste y a la renta capturada</h3>
             <p>
-              La matriz calcula la relación entre el <Termino id="yield-on-cost">yield on cost</Termino> bruto del plan,
-              {decimal(ycTotal)}%, y un <Termino id="yield-salida">yield de salida</Termino>. Después ajusta el resultado por el porcentaje de renta efectivamente capturada.
-              Un resultado de 2,1× significa que el valor bruto estabilizado sería 2,1 veces el coste,
-              antes de financiación, impuestos, retrasos y valor temporal del dinero. No es un precio objetivo.
+              La matriz compara el <Termino id="yield-on-cost">yield on cost</Termino> bruto del plan, {decimal(ycTotal)}%, con un
+              <Termino id="yield-salida">yield de salida</Termino>, ajustado por la renta efectivamente capturada. Un 2,1× significa un valor bruto
+              estabilizado de 2,1 veces el coste, antes de financiación, impuestos, retrasos y valor temporal. No es un precio objetivo.
             </p>
             <div class="matriz-envoltorio">
               <table class="matriz">
@@ -324,9 +301,8 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
               </table>
             </div>
             <p class="nota-analista">
-              El <Termino id="spread-desarrollo">spread de desarrollo</Termino> es amplio en papel, pero la Fase III no estabiliza
-              hasta 2032. Seis años de obra, comercialización y capital inmovilizado reducen el valor de
-              comparar directamente el yield on cost con el yield de salida.
+              La matriz no incluye el coste de cumplir el RD 1032/2026 (renovable nueva, correlación horaria o baterías), que MERLIN no ha publicado
+              en sus resultados. La Fase III no estabiliza hasta 2031.
             </p>
           </div>
         </section>
@@ -334,18 +310,17 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
         <section id="activos" class="seccion seccion-dos">
           <div class="titulo-lateral">
             <span>04</span>
-            <h2>Activos en España: operativos, en desarrollo y opcionales</h2>
+            <h2>Activos en España</h2>
           </div>
           <div class="contenido">
             <p class="entradilla">
-              El registro del proyecto identifica ocho emplazamientos vinculados a MERLIN en España.
-              La tabla mantiene cifras discrepantes cuando las fuentes no permiten reconciliarlas. "Hasta 1 GW"
-              describe el máximo publicado para un campus, no MW operativos ni renta contratada.
+              Nueve emplazamientos españoles del registro vinculados a MERLIN. Las cifras son MW IT del informe 9M26; Lisboa (200 MW) queda fuera del registro.
+              «Hasta 1 GW» describe el máximo publicado para un campus, no MW operativos ni renta contratada.
             </p>
             <div class="activos-tabla-envoltorio">
               <table class="activos-tabla">
                 <thead>
-                  <tr><th>Emplazamiento</th><th>Estado</th><th>MW publicados</th><th>Capa</th><th>Lectura</th></tr>
+                  <tr><th>Emplazamiento</th><th>Estado</th><th>MW IT</th><th>Capa</th><th>Situación</th></tr>
                 </thead>
                 <tbody>
                   {activos.map((activo) => (
@@ -354,119 +329,71 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
                       <td><span class={`estado estado-${activo.sitio?.estado}`}>{estado[activo.sitio?.estado] ?? activo.sitio?.estado}</span></td>
                       <td class="numero">{activo.mw}</td>
                       <td>{activo.capa}</td>
-                      <td><span class={`certeza certeza-${activo.certeza}`}>{activo.certeza}</span></td>
+                      <td>{activo.lectura}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <div class="no-sumar">
-              <div class="no-sumar-signo">≠</div>
-              <div>
-                <h3>Magnitudes que no deben sumarse</h3>
-                <p>
-                  En Arasur, 118 MW de capacidad crítica publicada y 300 MW de capacidad potencial son
-                  dos vistas del mismo campus. En Barcelona, 15 MW de potencia del centro y 22 MW de
-                  capacidad eléctrica total miden cosas distintas. En Botorrita, 227,4 MW de demanda
-                  garantizada no son los 144 MW IT del edificio. Sumarlas inflaría la cartera.
-                </p>
-              </div>
-            </div>
-
             <h3>Composición de la cartera</h3>
             <div class="calidad">
-              <div><span>Renta visible</span><strong>160 MW</strong><p>Alquilados o prealquilados en julio de 2026.</p></div>
-              <div><span>Obra corporativa</span><strong>724 MW</strong><p>Plan MEGA, fases I a III en Iberia.</p></div>
-              <div><span>Opcionalidad</span><strong>2,4 GW</strong><p>Máximos publicados para Navalmoral y Valdecaballeros. No forman parte de MEGA.</p></div>
+              <div><span>Renta contratada</span><strong>160 MW</strong><p>Alquilados a 30 de septiembre de 2026.</p></div>
+              <div><span>Plan MEGA</span><strong>{totalMw} MW</strong><p>Fases I a III en España y Lisboa.</p></div>
+              <div><span>Opcionalidad</span><strong>2,4 GW</strong><p>Máximos de Navalmoral y Valdecaballeros, más 162 MW de Arasur aplazados.</p></div>
             </div>
           </div>
         </section>
 
-        <section id="tecnica" class="seccion seccion-dos">
+        <section id="regulacion" class="seccion seccion-dos">
           <div class="titulo-lateral">
             <span>05</span>
-            <h2>Infraestructura y ejecución</h2>
+            <h2>Regulación y política</h2>
           </div>
           <div class="contenido">
-            <div class="diagrama" aria-label="Cadena física y económica del centro de datos">
-              <div><span>Red 220/400 kV</span><small>Permiso y subestación</small></div>
-              <b>→</b>
-              <div><span>Edificio</span><small>Transformación y respaldo</small></div>
-              <b>→</b>
-              <div><span>Sala IT</span><small>MW críticos y refrigeración</small></div>
-              <b>→</b>
-              <div><span>Inquilino</span><small>Contrato y renta por MW</small></div>
-            </div>
-
-            <div class="tecnica-grid">
-              <article>
-                <span>01 / potencia</span>
-                <h3>La conexión eléctrica limita el proyecto</h3>
-                <p>
-                  Sin energía, un edificio no genera renta. Getafe 1 está equipado y alquilado, pero
-                  espera conexiones para generar flujo completo en el cuarto trimestre de 2026. Red
-                  Eléctrica evalúa la capacidad nodal y zonal con criterios estáticos, dinámicos y de
-                  cortocircuito. Disponer de suelo no equivale a tener acceso.
-                </p>
-              </article>
-              <article>
-                <span>02 / refrigeración</span>
-                <h3><Termino id="pue">PUE</Termino> 1,15 y <Termino id="wue">WUE</Termino> 0,00 son objetivos de diseño</h3>
-                <p>
-                  Edged usa circuitos con glicol, enfriadoras de aire y refrigeración secundaria cerrada.
-                  El sistema admite hasta 500 kW por pasillo caliente y, en Getafe, hasta 200 kW por rack
-                  con refrigeración líquida. La documentación recoge las declaraciones del operador,
-                  no mediciones independientes anuales.
-                </p>
-              </article>
-              <article>
-                <span>03 / densidad</span>
-                <h3>La IA eleva la densidad y la concentración</h3>
-                <p>
-                  Para Barcelona se anunció un despliegue de 10.224 GPU NVIDIA H200 de CoreWeave;
-                  el inventario completo instalado no está confirmado. Nebius contrató 18 MW en Getafe.
-                  Las cargas de alta densidad favorecen los edificios preparados para líquido, pero
-                  concentran grandes bloques de capacidad en pocos clientes con ciclos tecnológicos cortos.
-                </p>
-              </article>
-              <article>
-                <span>04 / mercado</span>
-                <h3>La cartera anunciada no es oferta entregada</h3>
-                <p>
-                  Colliers estima 385 MW IT operativos en Iberia y más de 2.900 MW en proyectos anunciados hasta 2030.
-                  El paso de una categoría a otra depende de licencias, red y equipos. MERLIN
-                  tiene contratos y potencia en varios nodos, una posición mejor que la de un banco de suelo.
-                </p>
-              </article>
-            </div>
+            <ul class="lista-regulacion">
+              <li>
+                <strong>RD 1032/2026.</strong> En vigor desde el 22 de noviembre; los campus de MERLIN sin conexión deben acreditar sus requisitos antes
+                del 22 de febrero o del 22 de mayo de 2027. Qué exige y cómo se aplica: <a href="/normativa/rd-1032-2026">análisis de la norma</a>.
+              </li>
+              <li>
+                <strong>Recurso.</strong> MERLIN Properties, MERLIN Logística, MERLIN Edged y Parc Logistic de la Zona Franca lo recurren ante el Supremo.
+                El auto de 24 de noviembre rechazó la suspensión urgente y tramita la cautelar por la vía ordinaria, con decisión previsible antes del 22 de febrero.
+              </li>
+              <li>
+                <strong>Política.</strong> El PP, ganador de las elecciones del 29 de noviembre, ha prometido derogar el decreto. Hasta que haya Gobierno y
+                se apruebe otra norma, los plazos siguen corriendo.
+              </li>
+              <li>
+                <strong>Red.</strong> Red Eléctrica suspendió la admisión de solicitudes de acceso el 26 de noviembre para recalcular capacidades con la
+                planificación H2030; prevé reanudarla el 27 de enero de 2027. Ver <a href="/red-electrica">red eléctrica</a>.
+              </li>
+            </ul>
           </div>
         </section>
 
         <section id="riesgos" class="seccion seccion-dos">
           <div class="titulo-lateral">
             <span>06</span>
-            <h2>Registro de riesgos para el accionista</h2>
+            <h2>Riesgos para el accionista</h2>
           </div>
           <div class="contenido">
             <div class="riesgos">
-              <article><span class="impacto impacto-alto">Alto</span><h3>Financiación y dilución</h3><p>El programa de €7.776 millones equivale a cerca del 94% de la capitalización bursátil actual. La ampliación de marzo cubrió parte de la Fase III. No cubre la financiación de todo el plan. El indicador a vigilar es el FFO por acción, no solo el FFO total.</p></article>
-              <article><span class="impacto impacto-alto">Alto</span><h3>Ejecución eléctrica</h3><p>La potencia concedida, la infraestructura ejecutada y la conexión energizada son hitos distintos. Cada trimestre de retraso aplaza renta y aumenta el coste financiero sin cambiar el MW anunciado.</p></article>
-              <article><span class="impacto impacto-medio">Medio</span><h3>Concentración de clientes</h3><p>Los contratos de 48 MW reducen el riesgo de vacío, pero concentran una exposición importante en un inquilino. La calidad del crédito, las garantías, la duración, los escaladores y las opciones de salida importan más que el porcentaje prealquilado por sí solo.</p></article>
-              <article><span class="impacto impacto-medio">Medio</span><h3>Yield de salida</h3><p>Los data centers en operación se tasan con un yield bruto del 6,2%. Si sube 100 puntos básicos, el valor capitalizado de una renta constante se reduce en torno a un 14%.</p></article>
-              <article><span class="impacto impacto-medio">Medio</span><h3>Activos tradicionales</h3><p>El 84% del GAV no es digital. Oficinas, retail y logística siguen determinando ocupación, renta y deuda. La tesis sobre MERLIN no es una inversión pura en data centers.</p></article>
-              <article><span class="impacto impacto-bajo">Vigilar</span><h3>Promesas de eficiencia</h3><p>Los <Termino id="pue">PUE</Termino> y <Termino id="wue">WUE</Termino> de diseño pueden ayudar en permisos y costes, pero no sustituyen series operativas. El inversor debería exigir consumo medido, disponibilidad y coste de mantenimiento por instalación.</p></article>
+              <article><span class="impacto impacto-alto">Alto</span><h3>Regulación</h3><p>Si el decreto sigue vigente, los campus sin conexión necesitan renovable nueva o baterías. Es coste sin renta adicional y afecta sobre todo a la Fase III.</p></article>
+              <article><span class="impacto impacto-alto">Alto</span><h3>Ejecución eléctrica</h3><p>Potencia concedida, infraestructura ejecutada y conexión energizada son hitos distintos. Arasur 04-05 muestra que un retraso eléctrico puede sacar MW del plan.</p></article>
+              <article><span class="impacto impacto-medio">Medio</span><h3>Concentración de clientes</h3><p>Contratos de 48 MW llenan edificios enteros con un solo inquilino. Importan más el crédito, las garantías y la duración que el porcentaje prealquilado.</p></article>
+              <article><span class="impacto impacto-medio">Medio</span><h3>Activos tradicionales</h3><p>Oficinas, retail y logística siguen siendo cerca del 90% de las rentas. MERLIN no es una inversión pura en centros de datos.</p></article>
             </div>
 
             <div class="monitor">
               <h3>Cuadro de mando trimestral</h3>
               <ol>
-                <li><span>MW energizados</span><b>frente a MW equipados y alquilados</b></li>
-                <li><span>FFO por acción</span><b>frente a crecimiento de FFO total</b></li>
-                <li><span><Termino id="capex">Capex</Termino> acumulado</span><b>frente a presupuesto por fase</b></li>
-                <li><span>GRI digital</span><b>frente a €97m / €397m / €646m estabilizados</b></li>
-                <li><span>Deuda y capital</span><b>LTV, coste y nuevas acciones</b></li>
-                <li><span>Contratos</span><b>MW, contraparte, fecha RFS y garantías</b></li>
+                <li><span>Contratos</span><b>MW firmados frente a los 206 MW en negociación</b></li>
+                <li><span>FFO por acción</span><b>frente a la guía de €0,58</b></li>
+                <li><span>Entregas</span><b>Arasur 02 (dic-2026), Arasur 01 y Lisboa 01-02 (dic-2027)</b></li>
+                <li><span>Permisos</span><b>PIGA de Zaragoza-WIND, DIGA de MAGA, licencia de Navalmoral</b></li>
+                <li><span>Decreto</span><b>auto de cautelares y decisión del nuevo Gobierno</b></li>
+                <li><span>NTA</span><b>próxima tasación frente a €16,13</b></li>
               </ol>
             </div>
           </div>
@@ -474,36 +401,33 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
 
         <section class="conclusion">
           <span>Conclusión</span>
-          <h2>La tesis depende de rentas futuras y ejecución</h2>
+          <h2>La operativa cumple; el precio descuenta el riesgo regulatorio</h2>
           <p>
-            MERLIN ofrece exposición cotizada y diversificada a la infraestructura digital ibérica. El
-            balance es conservador y la Fase I ya prueba demanda real. A €13,40, la acción no es barata
-            respecto al flujo de 2026. La tesis exige aceptar seis años de construcción, más capital y
-            una dependencia alta de la potencia y de grandes clientes.
+            MERLIN ha elevado su guía, cobra de la Fase I y ha refinanciado la deuda. La acción cae porque las fases II y III dependen de red,
+            permisos y un decreto recurrido. Con un 32% de descuento sobre NTA, la tesis gana si el decreto se suaviza o los contratos se firman;
+            pierde si la próxima tasación incorpora coste regulatorio y menos MW.
           </p>
           <div class="conclusion-regla">
-            <div><small>Escenario favorable</small><strong>Precio bajo NTA</strong><span>con FFO por acción creciente</span></div>
-            <div><small>Escenario adverso</small><strong>múltiplo al alza</strong><span>sin entregar MW ni renta</span></div>
+            <div><small>Escenario favorable</small><strong>Descuento que se cierra</strong><span>con contratos firmados y decreto suavizado</span></div>
+            <div><small>Escenario adverso</small><strong>NTA a la baja</strong><span>por coste regulatorio y MW aplazados</span></div>
           </div>
         </section>
 
         <section id="fuentes" class="fuentes-informe">
           <h2>Fuentes y método</h2>
           <p>
-            Las cuentas y objetivos corporativos proceden de MERLIN y la CNMV. Los datos físicos de cada
-            emplazamiento proceden de las fichas documentales de este proyecto, que separan MW IT, potencia
-            total y acceso a red. Los cálculos de descuento, múltiplos y sensibilidad son propios.
+            Las cuentas y el Plan MEGA proceden de MERLIN. Los datos físicos de cada emplazamiento proceden de sus fichas en el registro, que separan
+            MW IT, potencia total y acceso a red. Descuento, múltiplos y sensibilidad son cálculos propios.
           </p>
           <ol>
-            <li><a href="https://ir.merlinproperties.com/wp-content/uploads/2026/07/Informe-de-resultados-6M26-1.pdf" rel="noopener">MERLIN, informe de resultados 6M 2026</a>. GAV, NTA, FFO, balance, rentas y Plan MEGA.</li>
-            <li><a href="https://www.merlinproperties.com/prensa/merlin-incrementa-ingresos-y-ebitda-un-11-7-gracias-a-la-division-de-data-centers-que-alcanza-160-mw-alquilados/" rel="noopener">MERLIN, resultados del primer semestre de 2026</a>. 160 MW alquilados o prealquilados y estado de las fases.</li>
-            <li><a href="https://www.cnmv.es/webservices/verdocumento/ver?t=%7Bc44b40c9-67cb-41db-8f93-e2d14acfbb67%7D" rel="noopener">CNMV, resultados 3M 2026</a>. Ampliación de capital de €768 millones.</li>
-            <li><a href="https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso" rel="noopener">Red Eléctrica, capacidad de acceso de demanda</a>. Metodología nodal y zonal actualizada a agosto de 2026.</li>
-            <li><a href="https://www.colliers.com/es-es/research/data-center-snapshot-iberian-region-oct-2025-mar-2026" rel="noopener">Colliers, Iberian Data Center Snapshot</a>. Capacidad operativa y pipeline ibérico.</li>
-            <li><a href="https://stockanalysis.com/quote/bme/MRL/history/" rel="noopener">BME:MRL, histórico de cotización</a>. Cierre de €13,40 a 31 de agosto de 2026.</li>
-            <li><a href="/metodologia">Metodología del registro</a> y <a href="/datos">descarga de datos</a>. Definiciones, cobertura y límites.</li>
+            <li><a href="https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf" rel="noopener">MERLIN, resumen ejecutivo 9M26</a>. Rentas, FFO, NTA, Plan MEGA por fase y estado de cada activo.</li>
+            <li><a href="https://ir.merlinproperties.com/merlin-incrementa-un-119-su-beneficio-operativo-en-el-tercer-trimestre-hasta-e2745-millones-y-eleva-su-prevision-para-2026/" rel="noopener">MERLIN, nota de resultados 9M26</a>. Guía, refinanciación, LTV y liquidez.</li>
+            <li><a href="https://www.lawandtrends.com/noticias/administrativo/el-tribunal-supremo-rechaza-paralizar-de-urgencia-el-decreto-de-centros-de-datos-1.html" rel="noopener">EFE, auto del Supremo de 24 de noviembre de 2026</a>. Recurso de MERLIN y vía cautelar.</li>
+            <li><a href="/normativa/rd-1032-2026">Real Decreto 1032/2026</a> en el registro normativo.</li>
+            <li><a href="https://finance.yahoo.com/quote/MRL.MC/history/" rel="noopener">Yahoo Finance, histórico de MRL.MC</a>. Cierre de €11,02 el 15 de diciembre de 2026.</li>
+            <li><a href="/metodologia">Metodología del registro</a> y <a href="/datos">descarga de datos</a>.</li>
           </ol>
-          <p class="fecha-cierre">Corte del análisis: 31 de agosto de 2026 · Versión 1.0</p>
+          <p class="fecha-cierre">Corte del análisis: 15 de diciembre de 2026 · Versión 2.0</p>
         </section>
       </details>
     </div>
@@ -541,7 +465,6 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
   .portada-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .7fr); gap: 70px; align-items: start; }
   .titular { color: #c3d0d0; font: 1.15rem/1.4 var(--serif); }
   .portada h1 { color: white; font: 500 clamp(3.4rem, 8.4vw, 7.4rem)/.84 var(--serif); letter-spacing: -.055em; margin: 20px 0 32px; }
-  .tesis-corta { max-width: 700px; font-size: 1.08rem; color: #c3d0d0; margin: 0; }
   .veredicto { border-top: 3px solid var(--m-verde); background: #0c252e; padding: 24px; box-shadow: 0 28px 70px rgb(0 0 0 / .22); }
   .veredicto-cabecera { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
   .veredicto-etiqueta { color: #8fa4a6; text-transform: uppercase; font-size: .68rem; letter-spacing: .14em; }
@@ -631,25 +554,11 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
   .estado-en_tramitacion, .estado-anunciado { background: #e3e2e8; color: #5b5870; }
   .certeza { text-transform: uppercase; letter-spacing: .05em; border: 1px solid; }
   .certeza-alta { color: #28713f; }.certeza-media { color: #906621; }.certeza-baja { color: #9b4438; }
-  .no-sumar { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; background: var(--m-noche); color: #cbd7d5; padding: 25px; margin: 22px 0; }
-  .no-sumar-signo { color: var(--m-ambar); font: 500 3.5rem/1 var(--serif); }
-  .no-sumar h3 { color: white; margin: 0 0 8px; }
-  .no-sumar p { margin: 0; font-size: .85rem; }
   .calidad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .calidad > div { border-top: 3px solid var(--m-cian); padding: 15px 3px; }
   .calidad span { display: block; color: var(--m-gris); text-transform: uppercase; font-size: .65rem; letter-spacing: .08em; }
   .calidad strong { display: block; font: 500 2rem var(--serif); }
   .calidad p { font-size: .72rem; color: var(--m-gris); margin: 3px 0; }
-  .diagrama { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 12px; align-items: center; background: var(--m-noche); padding: 22px; color: white; }
-  .diagrama div { border-top: 2px solid var(--m-verde); padding-top: 10px; }
-  .diagrama span { display: block; font: 600 .78rem var(--mono); }
-  .diagrama small { display: block; color: #89a0a2; font-size: .65rem; }
-  .diagrama b { color: var(--m-cian); }
-  .tecnica-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--m-linea); border: 1px solid var(--m-linea); margin-top: 20px; }
-  .tecnica-grid article { background: var(--m-papel); padding: 24px; }
-  .tecnica-grid article > span { color: #7e8e8c; font: .65rem var(--mono); text-transform: uppercase; }
-  .tecnica-grid h3 { margin: 10px 0 8px; }
-  .tecnica-grid p { font-size: .82rem; margin: 0; }
   .riesgos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .riesgos article { background: var(--m-papel); border: 1px solid var(--m-linea); padding: 20px; }
   .impacto { display: inline-block; font-size: .61rem; text-transform: uppercase; letter-spacing: .08em; padding: 3px 7px; color: white; }
@@ -698,12 +607,10 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
     .seccion-dos { display: block; }
     .titulo-lateral { display: flex; gap: 12px; align-items: baseline; margin-bottom: 20px; }
     .titulo-lateral h2 { font-size: 1.45rem; }
-    .tesis-grid, .valoracion-comparada, .balance-grid, .tecnica-grid, .riesgos, .calidad { grid-template-columns: 1fr; }
+    .tesis-grid, .valoracion-comparada, .balance-grid, .riesgos, .calidad { grid-template-columns: 1fr; }
     .lectura-clave { grid-template-columns: 1fr; gap: 8px; }
     .fases article { display: block; }
-    .diagrama { grid-template-columns: 1fr; }
-    .diagrama b { transform: rotate(90deg); justify-self: center; }
-    .monitor ol { grid-template-columns: 1fr; }
+        .monitor ol { grid-template-columns: 1fr; }
     .conclusion { margin-left: 0; padding: 38px 24px; }
     .conclusion-regla { grid-template-columns: 1fr; }
   }
@@ -746,7 +653,6 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
   .terminal { color: var(--acento); border-color: var(--borde-fuerte); padding: .1rem .45rem; }
   .portada h1 { color: var(--tinta); font: 600 clamp(2rem, 1.5rem + 2vw, 3rem)/1.08 var(--serif); letter-spacing: -.02em; margin: .5rem 0 0; }
   .titular { color: var(--tinta-2); font: 1.15rem/1.4 var(--serif); margin: .5rem 0 0; max-width: 44ch; text-wrap: balance; }
-  .tesis-corta { color: var(--tinta-2); max-width: 46rem; font-size: .92rem; line-height: 1.6; margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--borde); }
   .veredicto { background: var(--papel-2); border: 1px solid var(--borde); border-top: 3px solid var(--acento); box-shadow: none; padding: .9rem 1rem 1rem; align-self: start; }
   .veredicto-etiqueta, .veredicto dt { color: var(--tinta-3); }
   .veredicto-cabecera { gap: .2rem; margin: 0 0 .5rem; }
@@ -767,16 +673,14 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
   .seccion { padding-top: 2rem; padding-bottom: 2rem; }
   .seccion-dos { grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; }
   .titulo-lateral h2, .contenido h3, .entradilla { color: var(--tinta); }
-  .lectura-clave, .no-sumar, .diagrama { background: var(--papel-2); color: var(--tinta-2); border: 1px solid var(--borde); }
-  .lectura-clave span, .no-sumar-signo, .diagrama b { color: var(--acento); }
-  .no-sumar h3, .diagrama { color: var(--tinta); }
-  .diagrama div { border-color: var(--acento); }
-  .diagrama small { color: var(--tinta-3); }
+  .lectura-clave { background: var(--papel-2); color: var(--tinta-2); border: 1px solid var(--borde); }
+  .lectura-clave span { color: var(--acento); }
   .nota-analista { background: var(--aviso-fondo); }
   .conclusion { background: var(--papel-2); border: 1px solid var(--borde); border-top: 3px solid var(--acento); padding: 1.5rem 1.7rem; margin: 0 0 4rem; }
   .conclusion h2 { font: 600 1.55rem/1.25 var(--serif); letter-spacing: -.01em; margin: .45rem 0 .8rem; }
   .conclusion-regla { border-color: var(--borde-fuerte); }
   .fuentes-informe { padding-top: 2rem; }
+  .lista-regulacion { padding-left: 1.1rem; display: grid; gap: .7rem; font-size: .88rem; max-width: 52rem; }
   .claves-resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 1.3rem 0; }
   .claves-resumen h2 { font: 600 .85rem var(--sans); margin: 0 0 .4rem; }
   .claves-resumen ul { margin: 0; padding-left: 1.1rem; color: var(--tinta-2); font-size: .82rem; }
@@ -785,7 +689,6 @@ const matriz = [0.75, 0.9, 1].map((captura) => ({
   .informe-completo > summary { padding: 1rem 0; font-size: .95rem; font-weight: 600; color: var(--acento); cursor: pointer; }
   .informe-completo > summary span { display: block; font-size: .75rem; color: var(--tinta-3); font-weight: 400; margin-top: .2rem; }
   .marco-tesis { max-width: 52rem; }
-  .marco-tesis .tesis-corta { margin-top: 0; border: 0; padding-top: .5rem; }
   @media (max-width: 950px) {
     .portada-grid { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 0; }
     .veredicto { max-width: 34rem; }

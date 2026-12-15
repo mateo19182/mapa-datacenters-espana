@@ -186,6 +186,7 @@ const FASES_QUE_SON_HITOS = new Map([
     'Declaración de Impacto Ambiental',
     'Aprobación definitiva del PSI',
     'Información pública en materia de expropiación forzosa',
+    'Aprobación definitiva del proyecto de expropiación',
     'Reparcelación urbanística definitiva',
   ])],
 ])

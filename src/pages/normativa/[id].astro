@@ -7,11 +7,14 @@ import sitios from '../../data/sitios.json'
 import { tituloNorma } from '../../lib/normativa-presentacion.js'
 import { fechaLegible, slug } from '../../lib/etiquetas.js'
 import { AMBITO_ETIQUETA, RANGO_ETIQUETA, ESTADO_NORMA_ETIQUETA, MATERIA_ETIQUETA, ROL_ETIQUETA, POSTURA_ETIQUETA, VINCULO_NORMA_ETIQUETA } from '../../lib/normativa.js'
+import litigios from '../../data/litigios.json'
+import LitigiosVinculados from '../../components/LitigiosVinculados.astro'
 
 export function getStaticPaths() {
   return normativa.map((n) => ({ params: { id: n.id }, props: { norma: n } }))
 }
 const { norma: n } = Astro.props
+const recursos = litigios.filter((l) => l.normativa.includes(n.id))
 const hoy = new Date().toISOString().slice(0, 10)
 const pendiente = ['consulta_previa', 'audiencia_publica', 'en_tramitacion', 'propuesta'].includes(n.estado)
 const bajoControl = n.estado === 'adoptada_en_control'
@@ -88,6 +91,8 @@ const vinculo = (v) => {
         </tr>)}</tbody>
       </table></div>
     </section>}
+
+    {recursos.length > 0 && <section id="tribunales"><h2>Recursos judiciales</h2><LitigiosVinculados litigios={recursos} /></section>}
 
     {hitos.length > 0 && <section id="hitos"><h2>Cronología</h2>
       <ol class="hitos">{[...futuros, ...pasados.slice(0, 3)].map((h) => <li class:list={['hito', h.fecha > hoy && 'futuro']}><p class="fecha"><time datetime={h.fecha}>{fechaLegible(h.fecha)}</time>{(h.fecha > hoy || h.previsto) && <span class="por-venir">{h.fecha > hoy ? 'Previsto' : 'Previsto, sin confirmar'}</span>}</p><p>{h.hito}{refs(h.fuentes).length > 0 && <sup>{refs(h.fuentes).map((r, i) => <>{i > 0 && ','}<a href={`#fuente-${n.fuentes[r - 1].id}`}>{r}</a></>)}</sup>}</p></li>)}</ol>

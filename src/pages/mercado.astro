@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro'
+import Ref from '../components/Ref.astro'
+import FuentesContexto from '../components/FuentesContexto.astro'
+import BarrasComparacion from '../components/BarrasComparacion.astro'
+import GraficoOmie from '../components/GraficoOmie.astro'
+import Termino from '../components/Termino.astro'
+import indicadores from '../data/indicadores.json'
+import conciliacion from '../data/conciliacion.json'
+import omie from '../data/omie-mensual.json'
+import resumen from '../data/resumen.json'
+import { indice, serie, rango, numerador, valorIndicador, fechaDato } from '../lib/contexto.js'
+import { numero } from '../lib/etiquetas.js'
+
+const I = indice(indicadores)
+const { ref, lista } = numerador()
+const SERIES = { espana: 'capacidad-operativa-espana', madrid: 'capacidad-operativa-madrid', cataluna: 'capacidad-operativa-barcelona', aragon: 'capacidad-operativa-aragon' }
+const bloques = conciliacion.ambitos.map((a) => {
+  const lecturas = serie(indicadores, SERIES[a.id]).sort((x, y) => String(y.fecha_dato).localeCompare(String(x.fecha_dato)))
+  return { ...a, lecturas, rango: lecturas.length ? rango(lecturas) : null }
+})
+const B = Object.fromEntries(bloques.map((b) => [b.id, b]))
+const mw = (v) => `${numero(v, 1)} MW`
+const conTipo = (b) => b.mw_it + b.mw_sin_tipo
+const hiperescala = B.espana.hiperescala_sin_it
+const aragonColliers = I.get('capacidad-aragon-colliers')
+
+const rentas = serie(indicadores, 'rentas-iberia').sort((a, b) => (a.valor_min ?? a.valor) - (b.valor_min ?? b.valor))
+const filas = (nombre) => serie(indicadores, nombre).map((i) => ({ etiqueta: i.ambito, min: i.valor ?? i.valor_min, max: i.valor_max ?? null, refs: ref(i) }))
+const suelo = filas('suelo-con-potencia')
+const construccion = filas('coste-construccion')
+const yieldIb = I.get('rentabilidad-hiperescala-iberia')
+const yieldFl = I.get('rentabilidad-hiperescala-flapd')
+const anunciado = I.get('anunciado-iberia-cbre')
+const actual = I.get('actual-iberia-cbre')
+const cartera = I.get('cartera-espana-colliers')
+const prevision = I.get('capacidad-espana-2030-spaindc')
+const neoclouds = I.get('neoclouds-iberia-cbre')
+const inversion = I.get('inversion-espana-spaindc')
+const ppaSolar = I.get('ppa-solar-espana')
+const ppaHibrido = I.get('ppa-hibrido-espana')
+const pool = I.get('pool-noviembre-2026')
+const poolDic = I.get('pool-diciembre-2026')
+const poolPrev = I.get('pool-noviembre-2025')
+const omieRef = ref(pool)
+const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
+---
+
+<Base titulo="Mercado" descripcion="Capacidad de los centros de datos en España según cada consultora y según el registro, rentas, suelo, coste de construcción y precio de la energía.">
+  <div class="contenedor mercado">
+    <h1>Mercado</h1>
+    <p class="sumario">Cuánta capacidad hay, cuánto se anuncia y cuánto cuesta. Cada consultora mide un perímetro distinto: se publican todas las lecturas, sin promediarlas.</p>
+
+    <section id="capacidad">
+      <h2>Capacidad en servicio</h2>
+      <div class="ambitos">
+        {bloques.map((b) => (
+          <div class="ambito">
+            <h3>{b.etiqueta}</h3>
+            {b.rango && <p class="rango">{b.rango.min === b.rango.max ? numero(b.rango.min) : `${numero(b.rango.min)}–${numero(b.rango.max)}`} <span>MW</span></p>}
+            <table class="lecturas">
+              <tbody>
+                {b.lecturas.map((l) => (
+                  <tr>
+                    <th scope="row">{(l.origen ?? l.fuentes[0].editor)}<Ref n={ref(l)} /><span>{l.perimetro}</span></th>
+                    <td class="num">{numero(l.valor)} <small>{l.unidad}</small><span>{fechaDato(l.fecha_dato)}</span></td>
+                  </tr>
+                ))}
+                <tr class="registro">
+                  <th scope="row">Este registro<span>{b.con_mw_it} de {b.emplazamientos} centros comerciales en servicio publican MW IT</span></th>
+                  <td class="num">{numero(b.mw_it, 1)} <small>MW IT</small><span>+{numero(b.mw_sin_tipo, 1)} MW sin tipificar</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="subtitulo">Por qué no coinciden</h3>
+      <ul class="razones">
+        <li><strong>El registro no rellena huecos.</strong> Solo {B.espana.con_mw_it} de los {B.espana.emplazamientos} centros comerciales en servicio publican su <Termino id="mw-it">potencia IT</Termino>; suman {mw(B.espana.mw_it)}. Otros {B.espana.con_mw_sin_tipo} dan {mw(B.espana.mw_sin_tipo)} sin decir de qué tipo, y {B.espana.sin_cifra_it} no dan ninguna cifra.</li>
+        <li><strong>La hiperescala propia no publica MW IT.</strong> Los {hiperescala.filter((id) => id.startsWith('aws-')).length} campus de AWS en servicio en Aragón solo declaran grupos electrógenos. Colliers estima {valorIndicador(aragonColliers)} en Aragón<Ref n={ref(aragonColliers)} />: sumados a lo que el registro sí tiene ({mw(conTipo(B.espana))}, con las cifras sin tipificar), dan {mw(conTipo(B.espana) + aragonColliers.valor)}, entre los {numero(B.espana.rango.min)} y {numero(B.espana.rango.max)} MW de las consultoras.</li>
+        <li><strong>Madrid y Cataluña cuadran si se cuentan las cifras sin tipificar</strong>, que no son necesariamente MW IT: {mw(conTipo(B.madrid))} en Madrid frente a {numero(B.madrid.rango.min)}–{numero(B.madrid.rango.max)} MW, y {mw(conTipo(B.cataluna))} en Cataluña frente a {numero(B.cataluna.rango.min)}–{numero(B.cataluna.rango.max)} MW del mercado de Barcelona.</li>
+        <li><strong>Cada consultora define su perímetro.</strong> SpainDC cuenta colocation e hiperescala comerciales; CBRE, la capacidad disponible para alquilar; JLL da «potencia instalada» sin tipificar. Las fechas de corte van de diciembre de 2025 a junio de 2026.</li>
+      </ul>
+    </section>
+
+    <section id="anunciado">
+      <h2>Anunciado y construido</h2>
+      <dl class="cifras">
+        <div class="cifra"><dt>Anunciado en España y Portugal</dt><dd>{numero(anunciado.valor / 1000, 1)} GW IT<Ref n={ref(anunciado)} /><small>CBRE solo considera activo el 43 %</small></dd></div>
+        <div class="cifra"><dt>Instalado y en obra en España y Portugal</dt><dd>{numero(actual.valor / 1000, 1)} GW IT<Ref n={ref(actual)} /><small>{actual.perimetro}</small></dd></div>
+        <div class="cifra"><dt>Cartera en España hasta 2029</dt><dd>{numero(cartera.valor)} MW IT<Ref n={ref(cartera)} /><small>Colliers, {fechaDato(cartera.fecha_dato)}</small></dd></div>
+        <div class="cifra"><dt>Previsión para 2030</dt><dd>{numero(prevision.valor)} MW IT<Ref n={ref(prevision)} /><small>SpainDC, escenarios de 1,8 a 2,9 GW</small></dd></div>
+        <div class="cifra"><dt>Contratado por neoclouds en 12 meses</dt><dd>{valorIndicador(neoclouds)}<Ref n={ref(neoclouds)} /><small>España y Portugal</small></dd></div>
+        <div class="cifra"><dt>Inversión prevista 2026-2030</dt><dd>{numero(inversion.valor / 1000, 1)} mil M€<Ref n={ref(inversion)} /><small>SpainDC, directa e indirecta</small></dd></div>
+      </dl>
+      <p class="pequeno silencio">En el registro, las {previstaIt.sitios_con_dato} fichas que publican capacidad IT prevista suman {numero(previstaIt.total_mw / 1000, 1)} GW IT. <a href="/proyectos">Ver proyectos</a>.</p>
+    </section>
+
+    <section id="precios">
+      <h2>Alquiler, suelo y construcción</h2>
+      <div class="tabla-envoltorio rentas"><table>
+        <thead><tr><th>Producto</th><th>Contrato tipo</th><th class="num">€/kW/mes</th></tr></thead>
+        <tbody>{rentas.map((r) => <tr><td>{r.etiqueta.replace(', más de', '')}</td><td class="pequeno">{r.perimetro}</td><td class="num">{r.valor != null ? `> ${numero(r.valor)}` : `${numero(r.valor_min)}–${numero(r.valor_max)}`}<Ref n={ref(r)} /></td></tr>)}</tbody>
+      </table></div>
+      <p class="pequeno silencio">Rentas en España y Portugal sin la energía, que se factura aparte. CBRE, junio de 2026.</p>
+
+      <h3 class="subtitulo">Suelo con conexión a la red</h3>
+      <BarrasComparacion filas={suelo} unidad="M€/MW IT" />
+      <h3 class="subtitulo">Coste de construcción</h3>
+      <BarrasComparacion filas={construccion} unidad="€/W" destacar="Madrid" />
+      <p class="pequeno">Rentabilidad de un activo de hiperescala alquilado: {valorIndicador(yieldIb)} en España y Portugal frente a {valorIndicador(yieldFl)} en FLAP-D<Ref n={ref(yieldIb)} />.</p>
+    </section>
+
+    <section id="energia">
+      <h2>Energía</h2>
+      <dl class="cifras">
+        <div class="cifra"><dt>Mercado mayorista, noviembre</dt><dd>{valorIndicador(pool)}<Ref n={omieRef} /><small>{valorIndicador(poolPrev)} un año antes; {numero(poolDic.valor, 2)} del 1 al 14 de diciembre</small></dd></div>
+        <div class="cifra"><dt>PPA solar</dt><dd>{valorIndicador(ppaSolar)}<Ref n={ref(ppaSolar)} /><small>Con baterías, {valorIndicador(ppaHibrido)}</small></dd></div>
+      </dl>
+      <GraficoOmie meses={omie.meses} referencias={[{ etiqueta: 'PPA solar', valor: ppaSolar.valor }, { etiqueta: 'PPA con baterías', valor: ppaHibrido.valor }]}>
+        Media mensual del mercado diario, zona española, calculada con los ficheros de OMIE<Ref n={omieRef} />. La solar abarata las horas centrales y deja precios negativos en primavera; el gas marca las horas sin sol.
+      </GraficoOmie>
+    </section>
+
+    <FuentesContexto lista={lista} plegable />
+  </div>
+</Base>
+
+<style>
+  .ambitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1rem; }
+  #anunciado .cifras { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  #anunciado .cifra { border-bottom: 1px solid var(--borde); }
+  .ambito { border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem 1rem .4rem; min-width: 0; }
+  .ambito h3 { margin: 0; font-size: 1rem; }
+  .rango { font-family: var(--serif); font-size: 1.6rem; margin: .1rem 0 .4rem; font-variant-numeric: tabular-nums; }
+  .rango span { font-size: .9rem; color: var(--tinta-3); }
+  .lecturas { font-size: .85rem; }
+  .lecturas th, .lecturas td { background: none; position: static; text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--tinta); font-weight: 500; padding: .45rem 0; }
+  .lecturas td { padding-left: .6rem; white-space: nowrap; }
+  .lecturas th span, .lecturas td span { display: block; font-weight: 400; font-size: .74rem; color: var(--tinta-3); white-space: normal; }
+  .lecturas small { color: var(--tinta-3); font-size: .72rem; }
+  .lecturas tr:hover { background: none; }
+  .lecturas tr:last-child th { border-bottom: 0; }
+  .lecturas .registro th, .lecturas .registro td { border-top: 1px solid var(--borde-fuerte); color: var(--acento); }
+  .subtitulo { margin: 1.6rem 0 .3rem; font-size: 1rem; }
+  .razones { max-width: 50rem; padding-left: 1.1rem; font-size: .92rem; display: grid; gap: .45rem; }
+  .rentas { max-width: 40rem; }
+  section { margin-bottom: 2.2rem; }
+</style>

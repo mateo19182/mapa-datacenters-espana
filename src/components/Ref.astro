@@ -1,0 +1,9 @@
+---
+// Llamada a nota: los números de fuente de un dato, enlazados a la bibliografía de la página.
+const { n = [] } = Astro.props
+---
+{n.length > 0 && <sup class="ref">{n.map((x, i) => <>{i > 0 && ','}<a href={`#fuente-ctx-${x}`} aria-label={`Fuente ${x}`}>{x}</a></>)}</sup>}
+<style>
+  .ref { font-size: .68em; margin-left: .1em; font-family: var(--sans); font-weight: 400; }
+  .ref a { text-decoration: none; }
+</style>

@@ -20,7 +20,7 @@ const discrepancia = (lectura) => `Las fuentes discrepan. ${lectura.base === 'su
     </dd></div>
   })}</dl>
   {etapas.length > 1 && <details class="otras-etapas"><summary>Capacidad en otras etapas</summary>
-    <p class="pequeno silencio">Las cifras pueden solaparse. El objetivo del campus puede incluir la capacidad que ya funciona; las etapas no se suman.</p>
+    <p class="pequeno silencio">Las cifras pueden solaparse. El objetivo del campus puede incluir la capacidad que ya funciona; las etapas no se suman. <a href="/metodologia#cifras">Cómo leer las cifras</a></p>
     <div class="tabla-envoltorio"><table><thead><tr><th>Etapa de la cifra</th>{tipos.map((tipo) => <th class="num">{POTENCIA_ETIQUETA[tipo]}</th>)}</tr></thead><tbody>
       {etapas.filter((e) => e !== principal).map((etapa) => <tr><th scope="row">{ETAPAS_CAPACIDAD[etapa]}</th>{tipos.map((tipo) => {
         const lectura = grupos[etapa][tipo]
