@@ -462,3 +462,25 @@ Los grupos pueden solaparse y nunca se suman. Los JSON declaran
 `etapa_resumen_potencia: operativa`, `potencia_por_etapa` y un
 `resumen_potencia_documentada` de todas las lecturas. Las carteras declaran
 `etapa_potencia: operativa` y excluyen emplazamientos cancelados.
+
+## Contexto del sector
+
+`data/contexto/indicadores.yaml` guarda cifras de terceros que no se atribuyen a un
+emplazamiento: capacidad según cada consultora, precios, red, inversión en redes y agua.
+Cada indicador declara `tema`, `valor` o `valor_min`/`valor_max`, `unidad`, `ambito`,
+`perimetro`, `fecha_dato` y fuentes con `cita` literal obligatoria. Las lecturas de una
+misma magnitud comparten `serie` y nunca se promedian. `origen` nombra a quien produce la
+cifra cuando la publica otro (SpainDC citado por Forbes). Una cifra derivada aquí, como
+una media de OMIE, explica el cálculo en `calculo`.
+
+`data/contexto/acontecimientos.yaml` registra hechos fechados (política, tribunales,
+sociedad, regulación, red) y `data/contexto/omie-mensual.yaml`, el precio medio mensual y
+las horas con precio negativo calculados con los ficheros diarios de OMIE.
+
+`data/litigios.yaml` registra recursos judiciales con `organo`, `recurrente`, `contra`,
+`objeto`, `estado`, `hitos` y vínculos a `proyectos` y `normativa`. Admitir un recurso no
+suspende nada: el estado solo cambia con una resolución citada.
+
+La exportación genera además `conciliacion.json`: por ámbito, los MW IT publicados por los
+centros comerciales en servicio, aparte las cifras sin tipificar y los emplazamientos sin
+cifra. `/mercado` lo compara con las consultoras sin rellenar huecos.

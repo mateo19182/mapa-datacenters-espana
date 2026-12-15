@@ -1,0 +1,71 @@
+---
+// Precio medio mensual del mercado diario (barras) y horas con precio negativo,
+// con los PPA solares como referencia. Una sola escala por panel.
+import { numero } from '../lib/etiquetas.js'
+const { meses = [], referencias = [] } = Astro.props
+
+const W = 720, H1 = 190, H2 = 70, IZQ = 44, DER = 12, ARR = 14, SEP = 34, ABJ = 26
+const ancho = (W - IZQ - DER) / meses.length
+const maxP = Math.ceil(Math.max(...meses.map((m) => m.precio_medio), ...referencias.map((r) => r.valor)) / 50) * 50
+const maxN = Math.ceil(Math.max(...meses.map((m) => m.horas_negativas)) / 50) * 50
+const yP = (v) => ARR + H1 - (v / maxP) * H1
+const y2 = ARR + H1 + SEP
+const yN = (v) => y2 + (v / maxN) * H2
+const ticksP = Array.from({ length: maxP / 50 + 1 }, (_, i) => i * 50)
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const etiqueta = (m) => `${MES[Number(m.mes.slice(5)) - 1]} ${m.mes.slice(2, 4)}`
+const ultimo = meses.at(-1)
+const minimo = meses.reduce((a, m) => (m.precio_medio < a.precio_medio ? m : a))
+---
+<figure class="grafico-omie">
+  <svg viewBox={`0 0 ${W} ${y2 + H2 + ABJ}`} role="img" aria-labelledby="omie-titulo omie-desc">
+    <title id="omie-titulo">Precio mayorista medio por mes y horas con precio negativo</title>
+    <desc id="omie-desc">{`De ${etiqueta(meses[0])} a ${etiqueta(ultimo)}. Mínimo de ${numero(minimo.precio_medio, 2)} €/MWh en ${etiqueta(minimo)}; ${numero(ultimo.precio_medio, 2)} €/MWh en ${etiqueta(ultimo)}.`}</desc>
+    {ticksP.map((t) => <g><line class="rejilla" x1={IZQ} x2={W - DER} y1={yP(t)} y2={yP(t)} /><text class="eje" x={IZQ - 6} y={yP(t) + 3} text-anchor="end">{t}</text></g>)}
+    <text class="eje" x={IZQ} y={ARR - 4}>€/MWh</text>
+    {meses.map((m, i) => (
+      <rect class="barra" x={IZQ + i * ancho + 1.5} y={yP(m.precio_medio)} width={ancho - 3} height={ARR + H1 - yP(m.precio_medio)}>
+        <title>{`${etiqueta(m)}: ${numero(m.precio_medio, 2)} €/MWh`}</title>
+      </rect>
+    ))}
+    {referencias.map((r) => (
+      <g>
+        <line class="referencia" x1={IZQ} x2={W - DER} y1={yP(r.valor)} y2={yP(r.valor)} />
+      </g>
+    ))}
+    <text class="valor" x={IZQ + (meses.length - 1) * ancho + ancho / 2} y={yP(ultimo.precio_medio) - 5} text-anchor="middle">{numero(ultimo.precio_medio, 0)}</text>
+    <text class="eje" x={IZQ} y={y2 - 6}>Horas con precio negativo</text>
+    <line class="rejilla" x1={IZQ} x2={W - DER} y1={y2} y2={y2} />
+    <text class="eje" x={IZQ - 6} y={y2 + 3} text-anchor="end">0</text>
+    <line class="rejilla" x1={IZQ} x2={W - DER} y1={yN(maxN)} y2={yN(maxN)} />
+    <text class="eje" x={IZQ - 6} y={yN(maxN) + 3} text-anchor="end">{maxN} h</text>
+    {meses.map((m, i) => (
+      <rect class="barra-negativa" x={IZQ + i * ancho + 1.5} y={y2} width={ancho - 3} height={yN(m.horas_negativas) - y2}>
+        <title>{`${etiqueta(m)}: ${numero(m.horas_negativas, 2)} h con precio negativo`}</title>
+      </rect>
+    ))}
+    {meses.map((m, i) => (i % 3 === 0 || (i === meses.length - 1 && i % 3 > 1)) && <text class="eje" x={IZQ + i * ancho + ancho / 2} y={y2 + H2 + 16} text-anchor="middle">{etiqueta(m)}</text>)}
+  </svg>
+  <figcaption class="pequeno silencio">{referencias.length > 0 && <span class="leyenda-ppa"><span class="trazo" aria-hidden="true"></span>{referencias.map((r) => `${r.etiqueta}, ${numero(r.valor, 2)} €/MWh`).join(' · ')}. </span>}<slot /></figcaption>
+  <details>
+    <summary>Ver los datos</summary>
+    <div class="tabla-envoltorio"><table>
+      <thead><tr><th>Mes</th><th class="num">€/MWh</th><th class="num">Horas negativas</th></tr></thead>
+      <tbody>{[...meses].reverse().map((m) => <tr><td>{etiqueta(m)}</td><td class="num">{numero(m.precio_medio, 2)}</td><td class="num">{numero(m.horas_negativas, 2)}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+</figure>
+<style>
+  .grafico-omie { margin: 1rem 0 1.5rem; max-width: 52rem; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .rejilla { stroke: var(--borde); stroke-width: 1; }
+  .eje { fill: var(--tinta-3); font-size: 10px; font-family: var(--sans); }
+  .barra { fill: var(--acento); }
+  .barra:hover, .barra-negativa:hover { opacity: .75; }
+  .barra-negativa { fill: var(--construccion); }
+  .referencia { stroke: var(--op); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .trazo { display: inline-block; width: 1.4rem; margin-right: .35rem; vertical-align: middle; border-top: 2px dashed var(--op); }
+  .valor { fill: var(--tinta); font-size: 11px; font-weight: 600; font-family: var(--sans); }
+  figcaption { margin-top: .4rem; }
+  table { max-width: 24rem; }
+</style>

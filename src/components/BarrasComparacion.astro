@@ -1,0 +1,36 @@
+---
+// Comparación horizontal de un mismo indicador entre mercados. Un rango se
+// dibuja como barra hasta el mínimo y tramo claro hasta el máximo.
+import Ref from './Ref.astro'
+import { numero } from '../lib/etiquetas.js'
+const { filas = [], unidad = '', destacar = 'Iberia' } = Astro.props
+const max = Math.max(...filas.map((f) => f.max ?? f.min))
+const pct = (v) => `${(v / max) * 100}%`
+---
+<ul class="barras">
+  {filas.map((f) => (
+    <li class:list={[f.etiqueta === destacar && 'destacada']}>
+      <span class="nombre">{f.etiqueta}</span>
+      <span class="pista" aria-hidden="true">
+        <span class="tramo-min" style={`width:${pct(f.min)}`}></span>
+        {f.max != null && f.max !== f.min && <span class="tramo-rango" style={`left:${pct(f.min)};width:calc(${pct(f.max)} - ${pct(f.min)})`}></span>}
+      </span>
+      <span class="valor">{numero(f.min, 2)}{f.max != null && f.max !== f.min && `–${numero(f.max, 2)}`} {unidad}<Ref n={f.refs} /></span>
+    </li>
+  ))}
+</ul>
+<style>
+  .barras { list-style: none; padding: 0; margin: .6rem 0 1.4rem; max-width: 44rem; display: grid; gap: .35rem; }
+  .barras li { display: grid; grid-template-columns: 7rem 1fr 9.5rem; gap: .7rem; align-items: center; font-size: .86rem; }
+  .pista { position: relative; height: .7rem; background: var(--papel-2); border-radius: 2px; }
+  .tramo-min, .tramo-rango { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; }
+  .tramo-min { background: var(--borde-fuerte); }
+  .tramo-rango { background: var(--borde-fuerte); opacity: .45; }
+  .destacada .tramo-min, .destacada .tramo-rango { background: var(--acento); }
+  .destacada .nombre, .destacada .valor { font-weight: 600; }
+  .valor { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  @media (max-width: 520px) {
+    .barras li { grid-template-columns: 5.5rem 1fr; }
+    .valor { grid-column: 2; text-align: left; font-size: .8rem; }
+  }
+</style>

@@ -14,6 +14,7 @@ import { estadoFuente, prepararRevision } from './revision.mjs'
 import { informeFuentes } from './source-report.mjs'
 import { informeSeguimiento, fusionarHistorial } from './source-review.mjs'
 import { createHash } from 'node:crypto'
+import { cargarContexto, conciliarRegistro } from './contexto.mjs'
 
 // src/data alimenta las páginas en tiempo de build; public/datos se sirve tal
 // cual al navegador (mapa) y es además la descarga de datos abiertos.
@@ -509,6 +510,12 @@ escribir('actuaciones.json', actuaciones)
 escribir('capacidad.json', capacidad)
 escribir('renovables.json', renovables)
 escribir('normativa.json', normativa)
+const contexto = cargarContexto(RAIZ, { sitios, normativa })
+escribir('indicadores.json', contexto.indicadores)
+escribir('acontecimientos.json', contexto.acontecimientos)
+escribir('litigios.json', contexto.litigios)
+escribir('omie-mensual.json', contexto.omie)
+escribir('conciliacion.json', { generado: new Date().toISOString().slice(0, 10), ambitos: conciliarRegistro(sitios) })
 escribir('fuentes.json', [...todasLasFuentes.values()].sort((a, b) => b.usos.length - a.usos.length))
 escribir('resumen.json', resumen)
 escribir('computo.json', inventarioComputo(sitios))
@@ -601,7 +608,7 @@ copyFileSync(join(RAIZ, 'build/datacenters.db'), join(PUBLICO, 'datacenters.db')
 // para que Astro los renderice como páginas. Se generan, no se editan a mano.
 const CONTENIDO = join(RAIZ, 'src/contenido')
 mkdirSync(CONTENIDO, { recursive: true })
-for (const doc of ['red-electrica', 'renovables', 'cobertura', 'clusters-ia']) {
+for (const doc of ['red-electrica', 'renovables', 'clusters-ia']) {
   const origen = join(RAIZ, `research/${doc}.md`)
   writeFileSync(
     join(CONTENIDO, `${doc}.md`),

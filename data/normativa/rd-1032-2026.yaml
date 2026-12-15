@@ -224,6 +224,18 @@ hitos:
   - fecha: "2026-11-22"
     hito: "Entrada en vigor; empiezan los plazos transitorios de tres, seis y doce meses"
     fuentes: [src-boe, src-dt3, src-dt5]
+  - fecha: "2026-11-24"
+    hito: "SpainDC recurre el real decreto ante el Tribunal Supremo y pide su suspensión cautelar"
+    fuentes: [src-spaindc-recurso]
+  - fecha: "2026-11-20"
+    hito: "El PP anuncia que, si gobierna, derogará el real decreto y lo sustituirá por otra regulación"
+    fuentes: [src-democrata-pp]
+  - fecha: "2026-12-03"
+    hito: >-
+      El Supremo admite a trámite los recursos de MERLIN, el Gobierno de Aragón y SpainDC y abre piezas
+      separadas de medidas cautelares; la norma sigue vigente. Las Cortes de Aragón piden su derogación
+      en una proposición no de ley del PP
+    fuentes: [src-dcd-supremo, src-democrata-aragon]
   - fecha: "2028-12-31"
     previsto: true
     hito: >-
@@ -273,6 +285,16 @@ actores:
       Resuelve los conflictos de acceso contra denegaciones fundadas en el real decreto y evalúa sus
       requisitos cada dos años, consultando a las comunidades autónomas.
     fuentes: [src-da5]
+  - nombre: "SpainDC (Asociación Española de Data Centers)"
+    rol: destinatario
+    postura: contraria
+    resumen: >-
+      Ha recurrido el real decreto ante el Tribunal Supremo y solicitado su suspensión cautelar. El
+      recurso no suspende la norma.
+    cita: >-
+      ha presentado este martes, 24 de noviembre, su recurso ante el Tribunal Supremo [...] y ha
+      solicitado su suspensión cautelar
+    fuentes: [src-spaindc-recurso]
 afecta:
   - tipo: registro
     ref: null
@@ -299,10 +321,10 @@ incertidumbres:
       «más de 10 MW» frente a «igual o superior a 10 MW»; de seis meses para los proyectos en tramitación
       y tres si esperan concurso, cuando el BOE da tres meses a las solicitudes pendientes y a las
       suspendidas por concurso y seis a los permisos otorgados sin conexión; y del 70 % en P1 y P2 en la
-      vía SRAP, frente al 70 % en P1 y 60 % en P2. Aquí se registra el BOE. La referencia también atribuye
-      a las sanciones una posible suspensión de tres años del acceso; el artículo 10 remite a las leyes
-      sancionadoras y no fija ese plazo, que no se ha verificado.
-    fuentes: [src-moncloa, src-dt3, src-dt5, src-dt1, src-art10]
+      vía SRAP, frente al 70 % en P1 y 60 % en P2. Aquí se registra el BOE. La suspensión de hasta tres
+      años del acceso que menciona la referencia no está en este real decreto: el artículo 10 remite a las
+      leyes sancionadoras y la fija el RDL 41/2026 (un año en infracciones graves, tres en muy graves).
+    fuentes: [src-moncloa, src-dt3, src-dt5, src-dt1, src-art10, src-rdl41]
   - campo: plazos
     descripcion: >-
       Los plazos de tres, seis y doce meses cuentan desde el 22 de noviembre de 2026; el texto no da su
@@ -329,7 +351,7 @@ incertidumbres:
       entidades del sector público estatal que sean operadores críticos. En instalaciones cuya actividad
       principal no es de centro de datos, solo computa la potencia de acceso destinada a esa actividad.
     fuentes: [src-art2]
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-15"
 fuentes:
   - id: src-boe
     url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24439"
@@ -613,3 +635,52 @@ fuentes:
       El Consejo de Ministros ha aprobado el Real Decreto por el que se regulan los requisitos de
       sostenibilidad energética, medioambiental y de resiliencia y soberanía digital aplicables a los
       centros de datos
+  - id: src-rdl41
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24438"
+    titulo: "Real Decreto-ley 41/2026, de 20 de noviembre, preámbulo"
+    editor: "BOE"
+    tipo: oficial
+    fecha_publicacion: "2026-11-21"
+    fecha_consulta: "2026-12-15"
+    cita: >-
+      Se incorpora como sanción accesoria la suspensión de los permisos de acceso y conexión, por un
+      periodo no superior a tres años en las infracciones muy graves y a un año en las graves.
+  - id: src-dcd-supremo
+    url: "https://bebeez.eu/2026/12/04/spains-supreme-court-accepts-spaindcs-appeals-against-nations-new-data-center-decree/"
+    titulo: "Spain's Supreme Court accepts SpainDC's appeals against nation's new 'Data Center Decree'"
+    editor: "DCD, reproducido por BeBeez"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-12-04"
+    fecha_consulta: "2026-12-15"
+    cita: >-
+      The Supreme Court of Spain has agreed to hear the appeals filed by Merlin Properties, the Government
+      of Aragon, and the Spanish Association of Data Centers (SpainDC) [...] The regulation remains in
+      effect while the appeals are pending.
+  - id: src-democrata-pp
+    url: "https://www.democrata.es/en/economy/madrid-and-aragon-insist-that-the-pp-will-overturn-the-data-center-royal-decree-if-it-governs/"
+    titulo: "Madrid and Aragon insist that the PP will overturn the data center royal decree if it governs"
+    editor: "Demócrata (Agencias)"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-12-15"
+    cita: >-
+      Alberto Nadal, who already indicated last Friday that his party will repeal the rule and replace it
+      with alternative regulation
+  - id: src-democrata-aragon
+    url: "https://www.democrata.es/en/aragon/the-cortes-of-aragon-call-for-repealing-the-royal-decree-on-data-centers/"
+    titulo: "The Cortes of Aragon call for repealing the Royal Decree on data centers"
+    editor: "Demócrata"
+    tipo: prensa_general
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-15"
+    cita: >-
+      The initiative came from the PP through a non-legislative motion, which has been adopted despite the
+      votes against from the groups of the Aragonese left.
+  - id: src-spaindc-recurso
+    url: "https://spaindc.com/spaindc-recurre-ante-el-tribunal-supremo-el-real-decreto-y-solicita-su-suspension-cautelar/"
+    titulo: "SpainDC recurre ante el Tribunal Supremo el Real Decreto y solicita su suspensión cautelar"
+    editor: "SpainDC"
+    tipo: asociacion
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-12-07"
+    cita: "ha presentado este martes, 24 de noviembre, su recurso ante el Tribunal Supremo [...] y ha solicitado su suspensión cautelar"

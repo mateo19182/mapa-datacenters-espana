@@ -12,6 +12,7 @@ import {
   normalizarNorma,
   revisarCoherenciaNorma,
 } from './schema.mjs'
+import { cargarContexto } from './contexto.mjs'
 
 export const RAIZ = fileURLToPath(new URL('..', import.meta.url))
 export const DIR_SITIOS = join(RAIZ, 'data/sites')
@@ -321,8 +322,13 @@ export function cargarTodo() {
     if (nudos.length) se.nudos = nudos
   }
 
+  const contexto = cargarContexto(RAIZ, { sitios: sitios.sitios, normativa: normativa.normas })
+
   return {
     sitios: sitios.sitios,
+    indicadores: contexto.indicadores,
+    acontecimientos: contexto.acontecimientos,
+    litigios: contexto.litigios,
     red: subestaciones,
     actuaciones,
     capacidad,
@@ -333,6 +339,7 @@ export function cargarTodo() {
       ...red.incidencias.map((i) => ({ ...i, fichero: `red/${i.fichero}` })),
       ...renovables.incidencias.map((i) => ({ ...i, fichero: `renovables/${i.fichero}` })),
       ...normativa.incidencias.map((i) => ({ ...i, fichero: `normativa/${i.fichero}` })),
+      ...contexto.incidencias,
     ],
   }
 }

@@ -1,0 +1,847 @@
+# Indicadores de contexto: cifras de terceros que no se atribuyen a un emplazamiento.
+# Cada cifra conserva su perímetro, la fecha del dato y la cita literal que la sostiene.
+# Las lecturas de una misma magnitud comparten `serie`; no se promedian ni se suman.
+
+# --- capacidad ----------------------------------------------------------------
+
+- id: capacidad-espana-colliers
+  tema: mercado
+  serie: capacidad-operativa-espana
+  etiqueta: Capacidad IT en servicio
+  valor: 360
+  unidad: MW IT
+  ambito: España
+  perimetro: Centros de datos en servicio según Colliers (Madrid, Barcelona, Aragón y otras ubicaciones)
+  fecha_dato: 2026-03
+  destacado: true
+  fuentes:
+    - id: colliers-snapshot-2026-03
+      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
+      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+      editor: Colliers
+      tipo: consultora
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: In Spain, this is reflected in 360 MW IT currently operational and 2,780 MW IT in pipeline expected to be ready-for-service by 2029.
+
+- id: capacidad-espana-spaindc
+  tema: mercado
+  origen: SpainDC
+  serie: capacidad-operativa-espana
+  etiqueta: Capacidad IT instalada
+  valor: 439
+  unidad: MW IT
+  ambito: España
+  perimetro: Centros comerciales, colocation e hiperescala (SpainDC, Informe anual 2025)
+  fecha_dato: 2025-12
+  nota: Un 24 % más que los 355 MW de 2024, según el mismo informe.
+  fuentes:
+    - id: forbes-spaindc-2026-03-25
+      url: https://forbes.es/economia/896049/
+      titulo: Los centros de datos captarán 66.900 millones y superarán 16.000 empleos en España hasta 2030, según SpainDC
+      editor: Forbes España
+      tipo: prensa_general
+      fecha_publicacion: "2026-03-25"
+      fecha_consulta: "2026-12-15"
+      cita: la potencia IT instalada en centros de datos comerciales ('colocation' e 'hyperscale') se situó en 439 megavatios (MW) al cierre de dicho año, lo que implica un crecimiento del 24% respecto a los 355 MW del 2024.
+
+- id: cartera-espana-colliers
+  tema: mercado
+  serie: cartera-espana
+  etiqueta: Cartera con entrada en servicio prevista hasta 2029
+  valor: 2780
+  unidad: MW IT
+  ambito: España
+  perimetro: Proyectos en cartera según Colliers
+  fecha_dato: 2026-03
+  fuentes:
+    - id: colliers-snapshot-2026-03
+      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
+      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+      editor: Colliers
+      tipo: consultora
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: In Spain, this is reflected in 360 MW IT currently operational and 2,780 MW IT in pipeline expected to be ready-for-service by 2029.
+
+- id: capacidad-espana-2030-spaindc
+  tema: mercado
+  origen: SpainDC
+  serie: cartera-espana
+  etiqueta: Capacidad prevista en 2030, escenario tendencial
+  valor: 2537
+  unidad: MW IT
+  ambito: España
+  perimetro: Proyección de SpainDC; sus escenarios van de 1,8 a 2,9 GW
+  fecha_dato: 2025-12
+  fuentes:
+    - id: forbes-spaindc-2026-03-25
+      url: https://forbes.es/economia/896049/
+      titulo: Los centros de datos captarán 66.900 millones y superarán 16.000 empleos en España hasta 2030, según SpainDC
+      editor: Forbes España
+      tipo: prensa_general
+      fecha_publicacion: "2026-03-25"
+      fecha_consulta: "2026-12-15"
+      cita: En caso de mantenerse la tendencia actual, la capacidad podría alcanzar los 2.537 MW para 2030 y, así, multiplicaría por seis la escala actual del mercado.
+
+- id: anunciado-iberia-cbre
+  tema: mercado
+  serie: anunciado-iberia
+  etiqueta: Capacidad anunciada en proyectos
+  valor: 10500
+  unidad: MW IT
+  ambito: Iberia
+  perimetro: Todo lo anunciado en España y Portugal, con o sin capital identificable
+  fecha_dato: 2026-06
+  nota: CBRE solo clasifica como «activo» el 43 %, ligado a proyectos con capital institucional identificable.
+  destacado: true
+  fuentes:
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: According to our research, total power capacity announced for data center projects in Iberia reaches 10.5 GW. However, only 43% of this capacity can be classified as "active", meaning it is linked to identifiable projects backed by institutional capital.
+
+- id: actual-iberia-cbre
+  tema: mercado
+  serie: anunciado-iberia
+  etiqueta: Instalado y en construcción
+  valor: 1400
+  unidad: MW IT
+  ambito: Iberia
+  perimetro: Colocation 727 MW, hiperescala propia 265 MW y gigafactorías de IA 398 MW
+  fecha_dato: 2026-06
+  fuentes:
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: As of today, active capacity stands at 1.4 GW IT with a clear dominance of Colocation developments (727 MW IT) followed by Hyperscale self-builds (265 MW IT) and Gigafactory deployments (398 MW IT). [...] Current Market Size includes Installed Capacity and Under Construction
+
+- id: capacidad-madrid-colliers
+  tema: mercado
+  serie: capacidad-operativa-madrid
+  etiqueta: Capacidad IT en servicio
+  valor: 175
+  unidad: MW IT
+  ambito: Madrid
+  perimetro: Oferta en servicio del mercado de Madrid; 49 centros
+  fecha_dato: 2026-03
+  nota: Colliers sitúa la capacidad planificada en 1.413 MW IT.
+  destacado: true
+  fuentes:
+    - id: colliers-snapshot-2026-03
+      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
+      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+      editor: Colliers
+      tipo: consultora
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: Over the past six months, Madrid's total supply has increased from 162 MW IT to 175 MW IT, driven by the commissioning of the first building of Data4's campus in San Agustín de Guadalix (12 MW IT). Total planned capacity has increased from 1,028 MW IT to 1,413 MW IT.
+
+- id: capacidad-madrid-jll
+  tema: mercado
+  serie: capacidad-operativa-madrid
+  etiqueta: Potencia instalada
+  valor: 165
+  unidad: MW
+  ambito: Madrid
+  perimetro: EMEA Mid-Year Data Centre Report 2026 de JLL; segundo mercado europeo fuera de FLAP-D, tras Milán (230 MW)
+  fecha_dato: 2026
+  fuentes:
+    - id: jll-madrid-2026-10-08
+      url: https://www.jll.com/es-es/newsroom/madrid-alcanza-los-165-mw-de-potencia-instalada
+      titulo: Madrid alcanza los 165 MW de potencia instalada y refuerza su posición como hub europeo de centros de datos
+      editor: JLL
+      tipo: consultora
+      fecha_publicacion: "2026-10-08"
+      fecha_consulta: "2026-12-15"
+      cita: El mercado de centros de datos de Madrid cuenta ya con 165 MW de potencia instalada, lo que la sitúa como el segundo mayor mercado europeo fuera del núcleo FLAP-D —Fráncfort, Londres, Ámsterdam, París y Dublín—, solo por detrás de Milán, que cuenta con 230 MW.
+
+- id: capacidad-madrid-cbre
+  tema: mercado
+  serie: capacidad-operativa-madrid
+  etiqueta: Capacidad instalada
+  valor: 224
+  unidad: MW IT
+  ambito: Madrid
+  perimetro: Capacidad operativa disponible para alquilar; 228 MW IT más en construcción hasta 2027
+  fecha_dato: 2026-06
+  fuentes:
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: "224 MW IT Installed Capacity in Madrid · 228 MW IT Under Construction in Madrid (up to 2027) · 1.3 GW IT Potential Market Size. Source: CBRE Research, as of June 2026. [...] Installed Capacity – Operational capacity currently available to lease."
+
+- id: mercado-madrid-cw
+  tema: mercado
+  serie: mercado-total-madrid
+  etiqueta: Capacidad total de mercado
+  valor: 538
+  unidad: MW
+  ambito: Madrid
+  perimetro: Cifra agregada de Cushman & Wakefield; la nota no la desglosa en operativo y en desarrollo
+  fecha_dato: 2026-06
+  nota: La misma nota prevé 1.105 MW en 2030.
+  fuentes:
+    - id: cw-madrid-2026-06
+      url: https://www.cushmanwakefield.com/en/spain/news/2026/06/madrid-ranks-among-the-top-five-data-center-markets-in-emea
+      titulo: Madrid ranks among the top five data center markets in EMEA
+      editor: Cushman & Wakefield
+      tipo: consultora
+      fecha_publicacion: "2026-06-15"
+      fecha_consulta: "2026-12-15"
+      cita: Madrid currently accounts for a total market capacity of 538 MW and could reach 1,105 MW by 2030.
+
+- id: capacidad-barcelona-colliers
+  tema: mercado
+  serie: capacidad-operativa-barcelona
+  etiqueta: Capacidad IT en servicio
+  valor: 42
+  unidad: MW IT
+  ambito: Barcelona
+  perimetro: Oferta en servicio del mercado de Barcelona
+  fecha_dato: 2026-03
+  fuentes:
+    - id: colliers-snapshot-2026-03
+      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
+      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+      editor: Colliers
+      tipo: consultora
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: "Barcelona · 42 MW IT · Current Supply"
+
+- id: capacidad-barcelona-cbre
+  tema: mercado
+  serie: capacidad-operativa-barcelona
+  etiqueta: Capacidad instalada
+  valor: 59
+  unidad: MW IT
+  ambito: Barcelona
+  perimetro: Capacidad instalada a 2025; 48 MW IT más en construcción hasta 2027
+  fecha_dato: 2025
+  fuentes:
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: "59 MW IT Installed Capacity in Barcelona · 48 MW IT Under Construction in Barcelona (up to 2027) · 281 MW IT Potential Market Size [...] increasing from 14 MW in 2019 to 59 MW in 2025."
+
+- id: capacidad-aragon-colliers
+  tema: mercado
+  serie: capacidad-operativa-aragon
+  etiqueta: Capacidad IT en servicio
+  valor: 108
+  unidad: MW IT
+  ambito: Aragón
+  perimetro: Oferta en servicio en Aragón; la cartera alcanza 3.461 MW IT
+  fecha_dato: 2026-03
+  fuentes:
+    - id: colliers-snapshot-2026-03
+      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
+      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+      editor: Colliers
+      tipo: consultora
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: "Aragón · 108 MW IT · Current Supply [...] total pipeline capacity has increased from 2,790 MW IT to 3,461 MW IT"
+
+- id: inversion-espana-spaindc
+  tema: mercado
+  origen: SpainDC
+  etiqueta: Inversión prevista 2026-2030, escenario tendencial
+  valor: 66900
+  unidad: M€
+  ambito: España
+  perimetro: Inversión directa e indirecta según SpainDC; 43.000 M€ en el escenario restrictivo y 79.000 M€ en el favorable
+  fecha_dato: 2025-12
+  fuentes:
+    - id: forbes-spaindc-2026-03-25
+      url: https://forbes.es/economia/896049/
+      titulo: Los centros de datos captarán 66.900 millones y superarán 16.000 empleos en España hasta 2030, según SpainDC
+      editor: Forbes España
+      tipo: prensa_general
+      fecha_publicacion: "2026-03-25"
+      fecha_consulta: "2026-12-15"
+      cita: En un escenario tendencial, con crecimiento continuo del mercado, se alcanzaría la cifra mencionada de 66.900 millones de euros de inversión total entre 2026 y 2030 [...] uno restrictivo [...] reduciría esos datos a 43.000 millones y a 1,8 GW, mientras que uno favorable los aumentaría a 79.000 millones y a 2,9 GW
+
+- id: neoclouds-iberia-cbre
+  tema: mercado
+  etiqueta: Capacidad contratada por neoclouds en los últimos 12 meses
+  valor_min: 350
+  valor_max: 500
+  unidad: MW
+  ambito: Iberia
+  perimetro: Contratación de proveedores de GPU en la nube (neoclouds) en España y Portugal
+  fecha_dato: 2026-06
+  fuentes:
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: According to our data, we can confidently say that Neoclouds have secured between 350MW and 500MW of capacity in Iberia during the last 12 months.
+
+# --- precios ------------------------------------------------------------------
+
+- id: renta-hiperescala-iberia
+  tema: precios
+  serie: rentas-iberia
+  etiqueta: Hiperescala
+  valor_min: 105
+  valor_max: 110
+  unidad: €/kW/mes + energía
+  ambito: Iberia
+  perimetro: Arrendamientos de más de 100 MW, 10-20 años
+  fecha_dato: 2026-06
+  destacado: true
+  fuentes: &cbre-rentas
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: "Leased capacity >100 MW | 5 – 50 MW | 5 – 20 MW | <2 MW [...] Rent Level (€/kW/month) €105 - €110 | €125 - €135 | €110 - €125 | > €165"
+
+- id: renta-neocloud-iberia
+  tema: precios
+  serie: rentas-iberia
+  etiqueta: Neocloud
+  valor_min: 125
+  valor_max: 135
+  unidad: €/kW/mes + energía
+  ambito: Iberia
+  perimetro: Arrendamientos de 5 a 50 MW, 5-10 años
+  fecha_dato: 2026-06
+  fuentes: *cbre-rentas
+
+- id: renta-mayorista-iberia
+  tema: precios
+  serie: rentas-iberia
+  etiqueta: Colocation mayorista
+  valor_min: 110
+  valor_max: 125
+  unidad: €/kW/mes + energía
+  ambito: Iberia
+  perimetro: Arrendamientos de 5 a 20 MW, 5-7 años
+  fecha_dato: 2026-06
+  fuentes: *cbre-rentas
+
+- id: renta-minorista-iberia
+  tema: precios
+  serie: rentas-iberia
+  etiqueta: Colocation minorista, más de
+  valor: 165
+  unidad: €/kW/mes
+  ambito: Iberia
+  perimetro: Menos de 2 MW, contratos flexibles por rack o por kW
+  fecha_dato: 2026-06
+  fuentes: *cbre-rentas
+
+- id: suelo-iberia
+  tema: precios
+  serie: suelo-con-potencia
+  etiqueta: Suelo con conexión a la red
+  valor_min: 0.75
+  valor_max: 1.25
+  unidad: M€/MW IT
+  ambito: Iberia
+  fecha_dato: 2026-06
+  nota: Las operaciones estratégicas en zonas prime rondan los 2 M€/MW IT.
+  fuentes: &cbre-suelo
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: "Average Powered Land Value: Iberia €0.75 – €1.25 Mn / MW IT; Frankfurt €2.5 – €3.0 Mn / MW IT; London £2.3 - £2.8 Mn / MW IT; Amsterdam €2.0 - €2.3 Mn / MW IT; Paris €2.0 – €2.3 Mn / MW IT"
+
+- id: suelo-francfort
+  tema: precios
+  serie: suelo-con-potencia
+  etiqueta: Suelo con conexión a la red
+  valor_min: 2.5
+  valor_max: 3.0
+  unidad: M€/MW IT
+  ambito: Fráncfort
+  fecha_dato: 2026-06
+  fuentes: *cbre-suelo
+
+- id: suelo-amsterdam
+  tema: precios
+  serie: suelo-con-potencia
+  etiqueta: Suelo con conexión a la red
+  valor_min: 2.0
+  valor_max: 2.3
+  unidad: M€/MW IT
+  ambito: Ámsterdam
+  fecha_dato: 2026-06
+  fuentes: *cbre-suelo
+
+- id: suelo-paris
+  tema: precios
+  serie: suelo-con-potencia
+  etiqueta: Suelo con conexión a la red
+  valor_min: 2.0
+  valor_max: 2.3
+  unidad: M€/MW IT
+  ambito: París
+  fecha_dato: 2026-06
+  fuentes: *cbre-suelo
+
+- id: construccion-madrid
+  tema: precios
+  serie: coste-construccion
+  etiqueta: Coste medio de construcción
+  valor: 8.3
+  unidad: €/W
+  ambito: Madrid
+  perimetro: Centro de datos convencional refrigerado por aire, índice 2025
+  fecha_dato: 2025
+  fuentes: &cbre-construccion
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: "Data Center Average Construction Costs by euro per watt (€/W): London €10.0/W; Frankfurt €9.6/W; Paris €9.0/W; Amsterdam €9.0/W; Lisbon €8.5/W; Dublin €8.3/W; Madrid €8.3/W"
+
+- id: construccion-francfort
+  tema: precios
+  serie: coste-construccion
+  etiqueta: Coste medio de construcción
+  valor: 9.6
+  unidad: €/W
+  ambito: Fráncfort
+  fecha_dato: 2025
+  fuentes: *cbre-construccion
+
+- id: construccion-londres
+  tema: precios
+  serie: coste-construccion
+  etiqueta: Coste medio de construcción
+  valor: 10.0
+  unidad: €/W
+  ambito: Londres
+  fecha_dato: 2025
+  fuentes: *cbre-construccion
+
+- id: construccion-paris
+  tema: precios
+  serie: coste-construccion
+  etiqueta: Coste medio de construcción
+  valor: 9.0
+  unidad: €/W
+  ambito: París
+  fecha_dato: 2025
+  fuentes: *cbre-construccion
+
+- id: rentabilidad-hiperescala-iberia
+  tema: precios
+  serie: rentabilidad-hiperescala
+  etiqueta: Rentabilidad de un activo de hiperescala estabilizado
+  valor_min: 5.5
+  valor_max: 6.25
+  unidad: "%"
+  ambito: Iberia
+  fecha_dato: 2026-06
+  fuentes: &cbre-yield
+    - id: cbre-iberia-2026
+      url: https://f.tlcollect.com/fr2/226/41742/Iberian_Data_Center_Market_Report_2026_CBRE.pdf
+      titulo: State of the Iberian Data Center Market, julio de 2026 (copia alojada por tlcollect.com)
+      editor: CBRE
+      tipo: consultora
+      fecha_publicacion: "2026-07"
+      fecha_consulta: "2026-12-15"
+      cita: At the moment, the yield observed for stabilized Hyperscale leased assets in Iberian market stands in the 5.50% - 6.25% range compared to core FLAPD at 4.50% - 5.50%.
+
+- id: rentabilidad-hiperescala-flapd
+  tema: precios
+  serie: rentabilidad-hiperescala
+  etiqueta: Rentabilidad de un activo de hiperescala estabilizado
+  valor_min: 4.5
+  valor_max: 5.5
+  unidad: "%"
+  ambito: FLAP-D
+  fecha_dato: 2026-06
+  fuentes: *cbre-yield
+
+- id: ppa-solar-espana
+  tema: precios
+  serie: ppa-espana
+  etiqueta: Precio medio de un PPA solar
+  valor: 30.93
+  unidad: €/MWh
+  ambito: España
+  perimetro: Contratos solares independientes, tercer trimestre (LevelTen); -7,7 % interanual
+  fecha_dato: 2026-09
+  destacado: true
+  fuentes: &pv-ppa
+    - id: pv-magazine-ppa-2026-10-29
+      url: https://www.pv-magazine.com/2026/10/29/spain-solar-ppa-prices-fall-to-e30-93-mwh-as-bess-gains-ground/
+      titulo: Spain solar PPA prices fall to €30.93/MWh as BESS gains ground
+      editor: pv magazine
+      tipo: prensa_especializada
+      fecha_publicacion: "2026-10-29"
+      fecha_consulta: "2026-12-15"
+      cita: Average prices for standalone solar power purchase agreements (PPAs) in Spain fell 7.7% year on year to €30.93 ($34.46)/MWh in the third quarter of 2026, while hybrid solar-and-storage contracts reached €48/MWh.
+
+- id: ppa-hibrido-espana
+  tema: precios
+  serie: ppa-espana
+  etiqueta: Precio de un PPA solar con baterías
+  valor: 48
+  unidad: €/MWh
+  ambito: España
+  perimetro: Contratos híbridos solar y almacenamiento, tercer trimestre (LevelTen)
+  fecha_dato: 2026-09
+  fuentes: *pv-ppa
+
+# --- red ----------------------------------------------------------------------
+
+- id: interconexion-espana
+  tema: red
+  etiqueta: Nivel de interconexión eléctrica
+  valor: 3.11
+  unidad: "%"
+  ambito: España
+  perimetro: Capacidad de intercambio respecto a la capacidad instalada; el objetivo europeo es el 15 % en 2030
+  fecha_dato: 2026
+  nota: Era del 3,62 % en 2025. La Comisión atribuye la bajada a mantenimientos y al aumento de la solar instalada.
+  destacado: true
+  fuentes:
+    - id: comision-informe-pais-2026
+      url: https://data.consilium.europa.eu/doc/document/ST-10125-2026-ADD-1/en/pdf
+      titulo: 2026 Country Report - Spain, SWD(2026) 209 (documento del Consejo 10125/26 ADD 1)
+      editor: Comisión Europea
+      tipo: oficial
+      fecha_publicacion: "2026-06-08"
+      fecha_consulta: "2026-12-15"
+      cita: As of 2026, Spain's interconnection level is 3.11%, compared with 3.62% in 2025. This decrease is linked to a temporary reduction in available alternating current due to planned maintenance as well as rapid solar capacity expansion which has impacted the denominator.
+
+- id: interconexion-francia
+  tema: red
+  etiqueta: Capacidad de intercambio con Francia
+  valor: 2800
+  unidad: MW
+  ambito: España
+  perimetro: Pasará a 5.000 MW con el cable del golfo de Bizkaia, construido al 60 %
+  fecha_dato: 2026-08
+  fuentes:
+    - id: ree-bizkaia-2026-08
+      url: https://www.ree.es/en/press-office/press-release/news/press-release-interconnections/2026/08/red-electrica-begins-laying-submarine-cable-bay-bizkaia-interconnection-france
+      titulo: Red Eléctrica begins laying the submarine cable for the Bay of Bizkaia interconnection with France
+      editor: Red Eléctrica
+      tipo: oficial
+      fecha_publicacion: "2026-08"
+      fecha_consulta: "2026-12-15"
+      cita: Construction of the interconnection is now 60% complete overall. Once operational, it will increase electricity exchange capacity between the two countries from 2,800 to 5,000 megawatts (MW).
+
+- id: demanda-otorgada-transporte
+  tema: red
+  etiqueta: Demanda nueva con permiso en la red de transporte desde 2022
+  valor: 11800
+  unidad: MW de acceso
+  ambito: España
+  perimetro: Permisos concedidos desde la planificación de 2022; ninguno en servicio. Todos los tipos de consumo, no solo centros de datos
+  fecha_dato: 2026-02
+  destacado: true
+  fuentes: &ree-demanda
+    - id: ree-capacidades-demanda-2026-02
+      url: https://www.ree.es/en/press-office/news/press-release/2026/02/red-elctrica-publishes-demand-access-capacities-for-the-transmission-grid
+      titulo: Red Eléctrica publishes demand access capacities for the transmission grid
+      editor: Red Eléctrica
+      tipo: oficial
+      fecha_publicacion: "2026-02"
+      fecha_consulta: "2026-12-15"
+      cita: Since 2022, a total of 11.8 GW of access capacity for demand has already been granted on the transmission grid alone, though none of it is yet in service. [...] The published figures show that the transmission grid still has capacity for new demand at 25% of its nodes.
+
+- id: nudos-con-capacidad
+  tema: red
+  etiqueta: Nudos de transporte con capacidad para nueva demanda
+  valor: 25
+  unidad: "%"
+  ambito: España
+  perimetro: Primera publicación de capacidades de demanda de Red Eléctrica
+  fecha_dato: 2026-02
+  fuentes: *ree-demanda
+
+- id: renuncias-rdl-7
+  tema: red
+  etiqueta: Acceso de demanda devuelto para no pagar la reserva de capacidad
+  valor: 1040
+  unidad: MW de acceso
+  ambito: España
+  perimetro: 16 instalaciones de consumo, red de transporte, renuncias hasta el 22 de junio de 2026 (RDL 7/2026)
+  fecha_dato: 2026-06
+  fuentes:
+    - id: ree-renuncias-2026-07-01
+      url: https://www.ree.es/sites/default/files/2026-07/0107_NP%20CapacidadesDemanda.pdf
+      titulo: 16 instalaciones de consumo renuncian a sus permisos de acceso y conexión de más de 1 GW de capacidad concedida en la red de transporte
+      editor: Red Eléctrica
+      tipo: oficial
+      fecha_publicacion: "2026-07-01"
+      fecha_consulta: "2026-12-15"
+      cita: En aplicación del Real Decreto Ley 7/2026, 16 instalaciones han renunciado a los permisos de acceso otorgados, lo que ha supuesto un desistimiento total de 1.040 MW en la red de transporte
+
+- id: horas-negativas-2026
+  tema: red
+  etiqueta: Horas con precio mayorista negativo, enero-noviembre
+  valor: 704.75
+  unidad: h
+  ambito: España
+  perimetro: Mercado diario de OMIE, zona española; 571 h en el primer semestre
+  fecha_dato: 2026-11
+  calculo: Suma de los periodos con precio marginal español menor que cero en los ficheros diarios marginalpdbc de OMIE, del 1 de enero al 30 de noviembre de 2026; cada periodo cuartohorario cuenta 0,25 h.
+  destacado: true
+  fuentes: &omie
+    - id: omie-marginalpdbc
+      url: https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc&filename=marginalpdbc_20261115.1
+      titulo: Precios marginales del mercado diario en España (ficheros marginalpdbc)
+      editor: OMIE
+      tipo: oficial
+      fecha_publicacion: null
+      fecha_consulta: "2026-12-15"
+      cita: "MARGINALPDBC; año; mes; día; periodo; precio Portugal; precio España (€/MWh). Ejemplo, 15-11-2026, periodo 1: 2026;11;15;1;132.34;132.34;"
+
+- id: pool-noviembre-2026
+  tema: precios
+  serie: precio-mayorista
+  etiqueta: Precio medio del mercado mayorista, noviembre
+  valor: 167.89
+  unidad: €/MWh
+  ambito: España
+  perimetro: Media aritmética de los periodos del mercado diario de OMIE, zona española
+  fecha_dato: 2026-11
+  calculo: Media de todos los periodos del 1 al 30 de noviembre de 2026 en los ficheros marginalpdbc de OMIE.
+  destacado: true
+  fuentes: *omie
+
+- id: pool-noviembre-2025
+  tema: precios
+  serie: precio-mayorista
+  etiqueta: Precio medio del mercado mayorista, noviembre de 2025
+  valor: 58.65
+  unidad: €/MWh
+  ambito: España
+  perimetro: Media aritmética de los periodos del mercado diario de OMIE, zona española
+  fecha_dato: 2025-11
+  calculo: Media de todos los periodos del 1 al 30 de noviembre de 2025 en los ficheros marginalpdbc de OMIE.
+  fuentes: *omie
+
+- id: pool-diciembre-2026
+  tema: precios
+  serie: precio-mayorista
+  etiqueta: Precio medio del mercado mayorista, 1-14 de diciembre
+  valor: 216.77
+  unidad: €/MWh
+  ambito: España
+  perimetro: Media aritmética de los periodos del mercado diario de OMIE, zona española
+  fecha_dato: 2026-12-14
+  calculo: Media de todos los periodos del 1 al 14 de diciembre de 2026 en los ficheros marginalpdbc de OMIE.
+  fuentes: *omie
+
+- id: pool-febrero-2026
+  tema: precios
+  serie: precio-mayorista
+  etiqueta: Precio medio del mercado mayorista, febrero
+  valor: 16.41
+  unidad: €/MWh
+  ambito: España
+  perimetro: El mes más barato de 2026; 130 horas con precio negativo
+  fecha_dato: 2026-02
+  calculo: Media de todos los periodos de febrero de 2026 en los ficheros marginalpdbc de OMIE.
+  fuentes: *omie
+
+# --- inversión en redes ---------------------------------------------------------
+
+- id: inversion-ree-2020
+  tema: inversion_red
+  serie: inversion-transporte
+  etiqueta: Inversión de Red Eléctrica en la red de transporte
+  valor: 383
+  unidad: M€
+  ambito: España
+  fecha_dato: 2020
+  fuentes:
+    - id: redeia-resultados-2020
+      url: https://redeia.com/sites/default/files/paragraph/2021/06/file/240221_NP_Plan_Estrat._y_resultados_2020.pdf
+      titulo: Plan Estratégico 2021-2025 y resultados de 2020 del Grupo Red Eléctrica
+      editor: Redeia
+      tipo: empresa
+      fecha_publicacion: "2021-02-24"
+      fecha_consulta: "2026-12-15"
+      cita: las inversiones realizadas por el Grupo se han elevado hasta los 895 millones de euros, de los que 383 millones se han destinado al desarrollo de la red de transporte en España.
+
+- id: inversion-ree-2024
+  tema: inversion_red
+  serie: inversion-transporte
+  etiqueta: Inversión de Red Eléctrica en la red de transporte
+  valor: 976
+  unidad: M€
+  ambito: España
+  fecha_dato: 2024
+  calculo: 1.424 M€ de 2025 menos el aumento de 448 M€ que da la misma nota.
+  fuentes: &redeia-2025
+    - id: redeia-resultados-2025
+      url: https://www.redeia.com/sites/default/files/paragraph/2026/02/file/2602_NP_Resultados_Redeia_2025.pdf
+      titulo: Redeia pulveriza su récord de inversiones con 1.551 millones de euros para hacer posible la transición
+      editor: Redeia
+      tipo: empresa
+      fecha_publicacion: "2026-02-26"
+      fecha_consulta: "2026-12-15"
+      cita: 'la partida destinada por el TSO español al desarrollo y refuerzo de la red de transporte ha mantenido un crecimiento sostenido: su inversión se ha incrementado en 448 millones, llegando así a los 1.424 millones de euros.'
+
+- id: inversion-ree-2025
+  tema: inversion_red
+  serie: inversion-transporte
+  etiqueta: Inversión de Red Eléctrica en la red de transporte
+  valor: 1424
+  unidad: M€
+  ambito: España
+  fecha_dato: 2025
+  destacado: true
+  fuentes: *redeia-2025
+
+- id: inversion-ree-2026-s1
+  tema: inversion_red
+  serie: inversion-transporte
+  etiqueta: Inversión de Red Eléctrica en la red de transporte, primer semestre
+  valor: 551
+  unidad: M€
+  ambito: España
+  fecha_dato: 2026-06
+  fuentes:
+    - id: redeia-resultados-2026-s1
+      url: https://www.redeia.com/sites/default/files/paragraph/2026/07/file/0729_NP_Resultados_1S_2026.pdf
+      titulo: Redeia incrementa un 12% su inversión en redes para la industria y la transición energética en España
+      editor: Redeia
+      tipo: empresa
+      fecha_publicacion: "2026-07-29"
+      fecha_consulta: "2026-12-15"
+      cita: de enero a junio se han destinado 630,9 millones de euros a la operación y el transporte del sistema eléctrico español [...] De este volumen, 551 millones de euros se han destinado a desarrollar la red de transporte
+
+- id: planes-distribucion-2024
+  tema: inversion_red
+  serie: planes-distribucion
+  etiqueta: Inversión en distribución prevista en los planes
+  valor: 2078
+  unidad: M€
+  ambito: España
+  perimetro: Planes de inversión presentados por las distribuidoras; no es inversión ejecutada
+  fecha_dato: 2024
+  fuentes: &cnmc-planes
+    - id: cnmc-memoria-distribucion-2025
+      url: https://www.cnmc.es/sites/default/files/6336672.pdf
+      titulo: Memoria de la propuesta de circular de metodología de retribución de la distribución (CIR/DE/006/24)
+      editor: CNMC
+      tipo: oficial
+      fecha_publicacion: "2025-07-07"
+      fecha_consulta: "2026-12-15"
+      cita: un total de inversiones anuales en distribución acordes a las declaradas en los últimos planes de inversión presentados a la CNMC por las distribuidoras para 2024 (2.078 M€), 2025 (1.917M€), y 2026 (2.270M€)
+
+- id: planes-distribucion-2025
+  tema: inversion_red
+  serie: planes-distribucion
+  etiqueta: Inversión en distribución prevista en los planes
+  valor: 1917
+  unidad: M€
+  ambito: España
+  perimetro: Planes de inversión presentados por las distribuidoras; no es inversión ejecutada
+  fecha_dato: 2025
+  fuentes: *cnmc-planes
+
+- id: planes-distribucion-2026
+  tema: inversion_red
+  serie: planes-distribucion
+  etiqueta: Inversión en distribución prevista en los planes
+  valor: 2270
+  unidad: M€
+  ambito: España
+  perimetro: Planes de inversión presentados por las distribuidoras; no es inversión ejecutada
+  fecha_dato: 2026
+  fuentes: *cnmc-planes
+
+- id: limite-distribucion
+  tema: inversion_red
+  serie: limite-inversion
+  etiqueta: Límite de inversión retribuida en distribución
+  valor: 0.13
+  unidad: "% del PIB"
+  ambito: España
+  perimetro: Inversión puesta en servicio cada año con derecho a retribución con cargo al sistema
+  fecha_dato: 2026-07
+  nota: El RD 640/2026 lo eleva en 10.200 M€ para 2027-2030 (1.020, 2.550, 3.060 y 3.570 M€ por año).
+  fuentes: &boe-640
+    - id: boe-rd-640-2026
+      url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16661
+      titulo: Real Decreto 640/2026, de 29 de julio, por el que se regulan los planes de inversión de las redes de transporte y distribución de energía eléctrica
+      editor: BOE
+      tipo: oficial
+      fecha_publicacion: "2026-07-31"
+      fecha_consulta: "2026-12-15"
+      cita: "Art. 7.1: será igual al 0,13 por ciento del PIB nominal de España previsto para ese año. Art. 13.1: será igual al 0,065 por ciento del PIB nominal de España previsto para ese año. DA 2.ª: incremento [...] de 10.200 millones de euros [...] 1.020 millones de euros para el año 2027, 2.550 millones de euros para el año 2028, 3.060 [...] DA 3.ª: [...] de 7.700 millones de euros [...] 700 millones de euros para el año 2027, 1.850 millones de euros para el año 2028, 2.300 [...]"
+
+- id: limite-transporte
+  tema: inversion_red
+  serie: limite-inversion
+  etiqueta: Límite de inversión retribuida en transporte
+  valor: 0.065
+  unidad: "% del PIB"
+  ambito: España
+  perimetro: Inversión puesta en servicio cada año con derecho a retribución con cargo al sistema
+  fecha_dato: 2026-07
+  nota: El RD 640/2026 lo eleva en 7.700 M€ para 2027-2030 (700, 1.850, 2.300 y 2.850 M€ por año).
+  fuentes: *boe-640
+
+# --- agua ---------------------------------------------------------------------
+
+- id: escasez-ebro
+  tema: agua
+  etiqueta: Unidades del Ebro en emergencia por escasez
+  valor: 3
+  unidad: unidades territoriales
+  ambito: España
+  perimetro: Gállego-Cinca; Irati, Arga y Ega; Huerva. Además, 6 unidades del Ebro en sequía prolongada
+  fecha_dato: 2026-10-31
+  fuentes: &miteco-sequia
+    - id: miteco-sequia-2026-11
+      url: https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/observatorio-nacional-de-la-sequia/2611-Informe_SE_nov_2026.pdf
+      titulo: Informe mensual de seguimiento de la situación de sequía y escasez, noviembre de 2026
+      editor: MITECO, Dirección General del Agua
+      tipo: oficial
+      fecha_publicacion: "2026-11"
+      fecha_consulta: "2026-12-15"
+      cita: En la demarcación del Ebro se mantienen en escenario de Emergencia las UTE de Cuencas del Gállego-Cinca y la de Cuencas del Irati, Arga y Ega y además pasa a este escenario la UTE de Cuenca del Huerva. [...] En la demarcación del Tajo, se mantienen en Alerta las UTE de Abastecimiento del sistema Cáceres y del Sistema Santa Lucía, y se incorporan a este escenario las UTE de Abastecimiento de la Mancomunidad de Aguas del Sorbe y del Sistema Béjar.
+
+- id: escasez-tajo
+  tema: agua
+  etiqueta: Unidades del Tajo en alerta por escasez
+  valor: 4
+  unidad: unidades territoriales
+  ambito: España
+  perimetro: Cáceres, Santa Lucía, Sorbe y Béjar; ninguna en emergencia
+  fecha_dato: 2026-10-31
+  fuentes: *miteco-sequia
