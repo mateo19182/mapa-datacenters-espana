@@ -46,7 +46,7 @@ export const exposicionesInversion = [
     resumen: 'Combina desarrollo propio con Turner y una cartera global de construcción digital.',
     pregunta: '¿Cuánto valor queda en ACS después de compartir su plataforma con GIP de BlackRock?',
     href: '/inversion/acs',
-    fuente: 'https://pressroom.grupoacs.com/noticias/acs-net-profit-510-million-1h2026',
+    fuente: 'https://www.articulo14.es/economia/acs-gana-789-millones-hasta-septiembre-un-205-mas-impulsada-por-turner-y-los-centros-de-datos-20261111.html',
     operadores: [
       { nombre: 'ACS Digital & Energy', slug: 'acs-digital-energy' },
       { nombre: 'ACS Digital Infrastructure Development', slug: 'acs-digital-infrastructure-development-s-l-grupo-acs' },
@@ -78,7 +78,7 @@ export const exposicionesInversion = [
     resumen: 'Los acuerdos de data center y PPA pueden cambiar el perfil de una solar mucho más pequeña que Iberdrola.',
     pregunta: '¿Los MW anunciados acabarán como activos propios, contratos de energía o ambos?',
     href: '/inversion/solaria',
-    fuente: 'https://solariaenergia.com/en/solaria-exceeds-forecasts-with-record-ebitda-of-e266-million-32-and-increases-its-net-profit-to-e137-million-55-in-2025/',
+    fuente: 'https://solariaenergia.com/solaria-dispara-un-52-su-beneficio-hasta-125-millones-impulsada-por-el-negocio-de-centros-de-datos/',
     operadores: [{ nombre: 'DataSection', slug: 'data-section' }],
   },
   {
