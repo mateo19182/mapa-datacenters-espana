@@ -1,0 +1,55 @@
+id: ciudad-autonoma-melilla-cpd-centro-tecnologico
+nombre: "CPD de la Ciudad Autónoma de Melilla — Centro Tecnológico"
+alias: ["CPD Centro Tecnológico Melilla", "Centro Tecnológico en TIC de Melilla"]
+tipo: edificio
+operador: "Ciudad Autónoma de Melilla"
+modelo: corporativo
+
+ubicacion:
+  municipio: Melilla
+  provincia: Melilla
+  ccaa: Melilla
+  direccion: "Centro Tecnológico, calle Fuerte de San Miguel 1, 52001 Melilla"
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-licitacion]
+
+estado: operativo
+estado_detalle: >-
+  Centro público de proceso de datos de la Ciudad Autónoma de Melilla. El
+  pliego de renovación y ampliación de almacenamiento y redundancia identifica
+  expresamente un CPD existente en el Centro Tecnológico de Fuerte de San Miguel,
+  separado del CPD del Palacio de la Asamblea. Esta ficha corresponde solo al
+  primero: no suma al Palacio ni representa una oferta de colocación comercial.
+estado_fuentes: [src-licitacion, src-boe-servidores]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: El expediente no publica una cifra de potencia eléctrica o de TI atribuida a este emplazamiento.
+    fuentes: [src-licitacion]
+  - campo: ubicacion
+    descripcion: Se registra la dirección del Centro Tecnológico indicada en el pliego, sin un punto verificado del edificio.
+    fuentes: [src-licitacion]
+
+confianza: alta
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-licitacion
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=7b79bf55-c41b-4f82-aa16-a9661a15ddde&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=6"
+    titulo: "Pliego para renovar almacenamiento y redundancia de los CPD de Melilla"
+    editor: Ciudad Autónoma de Melilla / Plataforma de Contratación del Sector Público
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "ubicados en el Centro Tecnológico, calle Fuerte de San Miguel 1, y Palacio de la Asamblea"
+  - id: src-boe-servidores
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2014-19476"
+    titulo: "Formalización del suministro de almacenamiento y servidores para el CPD de Melilla"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Suministro de sistemas de almacenamiento y servidores para el centro de proceso de datos de la Ciudad Autónoma de Melilla"
