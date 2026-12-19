@@ -477,21 +477,29 @@ hallazgos:
         titulo: Ayuntamiento de Tres Cantos, acuerdo 334/2025 sobre la UE-5, data center campus de 45 MW en primera fase
         primaria: true
   - id: madrid-cpd-expedientes-sin-ficha-20261207
-    titulo: Revisar tres expedientes madrileños de CPD sin ficha
+    titulo: Revisar los planes de Henares Digital Campus y la AAI de Cignus P2DC
     tipo: proyecto
     estado: detected
     prioridad: media
     detectado: 2026-12-07
     revisar_antes: 2027-01-06
     motivo: >-
-      La prensa local de finales de noviembre cita DATA DELTA I en Torrejón de Velasco (104,9375 MW de
-      acceso en 400 kV, plan especial en consultas ambientales), Henares Digital Campus de Ignis en
-      Torres de la Alameda y Loeches (expedientes SIA-26/010 y SIA-26/081) y Cignus P2DC en Daganzo, con
-      información pública de AAI en el BOCM de 14 de abril de 2026 (26-IPPC-00071.6/25). Ninguno tiene
-      ficha con esos nombres. Los expedientes son anteriores al periodo.
+      El portal autonómico documenta los PEI Henares Digital Campus de las fases 1 (SIA 26/010)
+      y 2 (SIA 26/081) en consultas de evaluación ambiental estratégica. El primero abarca
+      Torres de la Alameda y Loeches; el segundo incorpora San Fernando de Henares. Sus ámbitos
+      incluyen conexiones exteriores, así que la lista de municipios no identifica las parcelas
+      de los CPD. La Aceleradora Urbanística los presenta como instrumentos asociados al mismo
+      proyecto, no como prueba de un único recinto físico. Cignus P2DC, en Daganzo, tiene
+      información pública de AAI (26-IPPC-00071.6/25). Data Delta I se ha verificado separadamente
+      y tiene propuesta de ficha en revisión.
     siguiente_paso: >-
-      Leer el BOCM de 14 de abril y los expedientes ambientales de la Comunidad de Madrid; comprobar
-      alias en las fichas existentes antes de crear altas. Las cifras de acceso y diseño no son MW IT.
+      Recuperar el Documento Inicial Estratégico y la cartografía del PEI de fase 1, así como el
+      Documento de Ordenación, Resumen Ejecutivo y Cartografía del PEI de fase 2. Contrastar qué
+      parcelas y edificios corresponden a cada fase, incluidas las denominaciones Tessera I y
+      Tria I que cita la prensa, y excluir los suelos de las líneas exteriores antes de dar de
+      alta o agrupar emplazamientos. Verificar en el documento técnico la demanda por unidad
+      y el acceso concedido; no convertir los 112 MW de demanda por edificio atribuidos por
+      la prensa en MW IT. Revisar por separado la AAI de Cignus y sus alias.
     enlaces:
       - href: /cobertura
         texto: Cobertura pendiente
@@ -501,6 +509,18 @@ hallazgos:
         primaria: true
       - url: https://aqui.madrid/vivienda-centros-de-datos-madrid-plan-electrico/
         titulo: aqui.madrid, centros de datos y plan eléctrico en Madrid, 29 de noviembre de 2026
+        primaria: false
+      - url: https://www.comunidad.madrid/transparencia/sia-26010-plan-especial-infraestructuras-henares-digital-campus-varios-municipios
+        titulo: Comunidad de Madrid, consulta ambiental del PEI Henares Digital Campus Fase 1 (SIA 26/010)
+        primaria: true
+      - url: https://www.comunidad.madrid/transparencia/sia-26081-plan-especial-infraestructuras-henares-digital-campus-fase-2-infraestructura-centro
+        titulo: Comunidad de Madrid, consulta ambiental del PEI Henares Digital Campus Fase 2 (SIA 26/081)
+        primaria: true
+      - url: https://www.comunidad.madrid/urbanismo/aceleradora-urbanistica
+        titulo: Comunidad de Madrid, Aceleradora Urbanística identifica los dos PEI de Henares Digital Campus
+        primaria: true
+      - url: https://www.economiadigital.es/empresas/ignis-invertira-1-350-millones-campus-centros-datos-madrid.html
+        titulo: Economía Digital, demanda eléctrica y nombres de la fase 2 (19 de diciembre de 2026)
         primaria: false
   - id: cnmc-conflictos-demanda-cpd-sin-registrar-20261207
     titulo: Revisar tres conflictos de acceso de CPD resueltos por la CNMC
