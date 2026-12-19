@@ -9,7 +9,7 @@ import indicadores from '../data/indicadores.json'
 import conciliacion from '../data/conciliacion.json'
 import omie from '../data/omie-mensual.json'
 import resumen from '../data/resumen.json'
-import { indice, serie, rango, numerador, valorIndicador, fechaDato } from '../lib/contexto.js'
+import { indice, serie, numerador, valorIndicador, fechaDato } from '../lib/contexto.js'
 import { numero } from '../lib/etiquetas.js'
 
 const I = indice(indicadores)
@@ -17,11 +17,10 @@ const { ref, lista } = numerador()
 const SERIES = { espana: 'capacidad-operativa-espana', madrid: 'capacidad-operativa-madrid', cataluna: 'capacidad-operativa-barcelona', aragon: 'capacidad-operativa-aragon' }
 const bloques = conciliacion.ambitos.map((a) => {
   const lecturas = serie(indicadores, SERIES[a.id]).sort((x, y) => String(y.fecha_dato).localeCompare(String(x.fecha_dato)))
-  return { ...a, lecturas, rango: lecturas.length ? rango(lecturas) : null }
+  return { ...a, lecturas }
 })
 const B = Object.fromEntries(bloques.map((b) => [b.id, b]))
 const mw = (v) => `${numero(v, 1)} MW`
-const conTipo = (b) => b.mw_it + b.mw_sin_tipo
 const hiperescala = B.espana.hiperescala_sin_it
 const aragonColliers = I.get('capacidad-aragon-colliers')
 
@@ -57,7 +56,6 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
         {bloques.map((b) => (
           <div class="ambito">
             <h3>{b.etiqueta}</h3>
-            {b.rango && <p class="rango">{b.rango.min === b.rango.max ? numero(b.rango.min) : `${numero(b.rango.min)}–${numero(b.rango.max)}`} <span>MW</span></p>}
             <table class="lecturas">
               <tbody>
                 {b.lecturas.map((l) => (
@@ -68,7 +66,7 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
                 ))}
                 <tr class="registro">
                   <th scope="row">Este registro<span>{b.con_mw_it} de {b.emplazamientos} centros comerciales en servicio publican MW IT</span></th>
-                  <td class="num">{numero(b.mw_it, 1)} <small>MW IT</small><span>+{numero(b.mw_sin_tipo, 1)} MW sin tipificar</span></td>
+                  <td class="num">{b.con_mw_it ? <>{numero(b.mw_it, 1)} <small>MW IT</small></> : <small>Sin dato de MW IT</small>}{b.con_mw_sin_tipo > 0 && <span>{numero(b.mw_sin_tipo, 1)} MW sin tipificar</span>}</td>
                 </tr>
               </tbody>
             </table>
@@ -79,9 +77,9 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
       <h3 class="subtitulo">Por qué no coinciden</h3>
       <ul class="razones">
         <li><strong>El registro no rellena huecos.</strong> Solo {B.espana.con_mw_it} de los {B.espana.emplazamientos} centros comerciales en servicio publican su <Termino id="mw-it">potencia IT</Termino>; suman {mw(B.espana.mw_it)}. Otros {B.espana.con_mw_sin_tipo} dan {mw(B.espana.mw_sin_tipo)} sin decir de qué tipo, y {B.espana.sin_cifra_it} no dan ninguna cifra.</li>
-        <li><strong>La hiperescala propia no publica MW IT.</strong> Los {hiperescala.filter((id) => id.startsWith('aws-')).length} campus de AWS en servicio en Aragón solo declaran grupos electrógenos. Colliers estima {valorIndicador(aragonColliers)} en Aragón<Ref n={ref(aragonColliers)} />: sumados a lo que el registro sí tiene ({mw(conTipo(B.espana))}, con las cifras sin tipificar), dan {mw(conTipo(B.espana) + aragonColliers.valor)}, entre los {numero(B.espana.rango.min)} y {numero(B.espana.rango.max)} MW de las consultoras.</li>
-        <li><strong>Madrid y Cataluña cuadran si se cuentan las cifras sin tipificar</strong>, que no son necesariamente MW IT: {mw(conTipo(B.madrid))} en Madrid frente a {numero(B.madrid.rango.min)}–{numero(B.madrid.rango.max)} MW, y {mw(conTipo(B.cataluna))} en Cataluña frente a {numero(B.cataluna.rango.min)}–{numero(B.cataluna.rango.max)} MW del mercado de Barcelona.</li>
-        <li><strong>Cada consultora define su perímetro.</strong> SpainDC cuenta colocation e hiperescala comerciales; CBRE, la capacidad disponible para alquilar; JLL da «potencia instalada» sin tipificar. Las fechas de corte van de diciembre de 2025 a junio de 2026.</li>
+        <li><strong>Aragón ilustra el límite del registro.</strong> Los {hiperescala.filter((id) => id.startsWith('aws-')).length} campus operativos de AWS no publican MW IT en sus fichas. Colliers estima {valorIndicador(aragonColliers)} para el mercado aragonés<Ref n={ref(aragonColliers)} />. Es una referencia externa, no un dato para repartir entre fichas o sumar al registro.</li>
+        <li><strong>Los MW sin tipificar no son MW IT.</strong> Se muestran aparte y no sirven para cerrar la diferencia con las estimaciones de potencia IT.</li>
+        <li><strong>Cada consultora define su perímetro y fecha de corte.</strong> SpainDC cuenta colocation e hiperescala comerciales; CBRE, capacidad disponible para alquilar; JLL publica potencia instalada sin tipificar. Colliers mide mercados y su dato de Barcelona no equivale al de toda Cataluña.</li>
       </ul>
     </section>
 
@@ -117,10 +115,10 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
       <h2>Energía</h2>
       <dl class="cifras">
         <div class="cifra"><dt>Mercado mayorista, noviembre</dt><dd>{valorIndicador(pool)}<Ref n={omieRef} /><small>{valorIndicador(poolPrev)} un año antes; {numero(poolDic.valor, 2)} del 1 al 14 de diciembre</small></dd></div>
-        <div class="cifra"><dt>PPA solar</dt><dd>{valorIndicador(ppaSolar)}<Ref n={ref(ppaSolar)} /><small>Con baterías, {valorIndicador(ppaHibrido)}</small></dd></div>
+        <div class="cifra"><dt>Ofertas PPA solares en España (P25)</dt><dd>{valorIndicador(ppaSolar)}<Ref n={ref(ppaSolar)} /><small>Con baterías, {valorIndicador(ppaHibrido)}. LevelTen, 3T 2026.</small></dd></div>
       </dl>
-      <GraficoOmie meses={omie.meses} referencias={[{ etiqueta: 'PPA solar', valor: ppaSolar.valor }, { etiqueta: 'PPA con baterías', valor: ppaHibrido.valor }]}>
-        Media mensual del mercado diario, zona española, calculada con los ficheros de OMIE<Ref n={omieRef} />. La solar abarata las horas centrales y deja precios negativos en primavera; el gas marca las horas sin sol.
+      <GraficoOmie meses={omie.meses} referencias={[{ etiqueta: 'Ofertas PPA solares (P25)', valor: ppaSolar.valor }, { etiqueta: 'Ofertas PPA con baterías (P25)', valor: ppaHibrido.valor }]}>
+        Las barras muestran la media mensual del mercado diario en la zona española (OMIE)<Ref n={omieRef} />. Las líneas muestran el percentil 25 de las ofertas PPA en la plataforma LevelTen en España (3T 2026), no precios de contratos firmados ni medias de OMIE.
       </GraficoOmie>
     </section>
 
@@ -134,8 +132,6 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
   #anunciado .cifra { border-bottom: 1px solid var(--borde); }
   .ambito { border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem 1rem .4rem; min-width: 0; }
   .ambito h3 { margin: 0; font-size: 1rem; }
-  .rango { font-family: var(--serif); font-size: 1.6rem; margin: .1rem 0 .4rem; font-variant-numeric: tabular-nums; }
-  .rango span { font-size: .9rem; color: var(--tinta-3); }
   .lecturas { font-size: .85rem; }
   .lecturas th, .lecturas td { background: none; position: static; text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--tinta); font-weight: 500; padding: .45rem 0; }
   .lecturas td { padding-left: .6rem; white-space: nowrap; }
