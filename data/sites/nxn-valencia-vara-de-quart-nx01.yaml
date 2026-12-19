@@ -24,13 +24,14 @@ estado_detalle: >-
   Licencia municipal de obras y actividad concedida el 28/02/2025 por el Ayuntamiento de
   València. InfraRed ya declaraba obras iniciadas el 16/12/2025; la primera piedra
   se colocó el 02/02/2026 y Economía 3 volvió a informar de construcción en abril de 2026.
-  Apertura anunciada para marzo de 2027 (Levante-EMV) o primer semestre de 2027 (Economía 3);
-  la web del operador, consultada el 30/11/2026, mantiene la inauguración en 2027 sin mes.
+  El Ayuntamiento situó la apertura en el primer semestre de 2027. La prensa ha publicado
+  previsiones de marzo y, más recientemente, de abril de 2027. La web de NxN confirma que las
+  obras avanzan y anuncia la inauguración en 2027 sin concretar mes; no consta apertura.
   El 16/12/2025 el gestor de infraestructuras InfraRed Capital Partners adquirió la mayoría
   accionarial de NxN, plataforma constituida en 2023 como sociedad conjunta de Nethits
   Telecom Group y Adequita Capital.
-estado_fuentes: [src-1, src-2, src-3, src-7, src-web-20261130]
-fecha_puesta_en_servicio: "2027-03"
+estado_fuentes: [src-1, src-2, src-3, src-7, src-web-20261130, src-ajuntament-20260202, src-levante-20261203]
+fecha_puesta_en_servicio: "2027"
 
 potencia:
   - tipo: no_especificado
@@ -62,8 +63,9 @@ potencia:
     fuentes: [src-6]
     nota: >-
       Data Center Market: «Cuenta con permisos de acceso y conexión a la red por hasta 6MW
-      de energía». Es potencia de acceso, no carga TI: no se suma a los 5 MW ni los
-      sustituye.
+      de energía». Es una lectura de prensa de 2025 sin expediente de acceso localizado.
+      La ficha comercial del operador usa MVA, no MW; no se equiparan ni se suman estas
+      dos lecturas y ninguna sustituye a los 5 MW de TI.
   - tipo: conexion_red
     valor_mw: null
     valor_mva: 6
@@ -79,9 +81,9 @@ potencia:
 fases:
   - nombre: "Nx01 (fase única anunciada)"
     estado: en_construccion
-    fecha_puesta_en_servicio: "2027-03"
+    fecha_puesta_en_servicio: "2027"
     superficie_m2: 6500
-    fuentes: [src-1, src-2, src-3]
+    fuentes: [src-1, src-ajuntament-20260202, src-web-20261130, src-levante-20261203]
 
 superficie_construida_m2: 6500
 inversion_anunciada_eur: 60000000
@@ -118,18 +120,19 @@ empleo:
 incertidumbres:
   - campo: fecha_puesta_en_servicio
     descripcion: >-
-      Levante-EMV (02/02/2026) fija la apertura en marzo de 2027; Economía 3 (30/04/2026)
-      la sitúa en el primer semestre de 2027 sin concretar mes. La web del operador
-      (consultada el 30/11/2026) solo dice «inauguración en 2027».
-    fuentes: [src-2, src-3, src-web-20261130]
+      Levante-EMV dio marzo de 2027 en febrero y abril de 2027 en diciembre. El Ayuntamiento
+      y Economía 3 hablaron del primer semestre de 2027. Como NxN solo publica el año,
+      se registra 2027 sin mes y se conservan las previsiones de prensa como antecedentes.
+    fuentes: [src-2, src-3, src-ajuntament-20260202, src-levante-20261203, src-web-20261130]
   - campo: potencia
     descripcion: >-
       Las fuentes generalistas dan «5 MW» sin tipo. DatacenterDynamics (02/02/2026) los
       llama «5 MW de potencia IT» y Data Center Market (03/03/2025) y El Confidencial hablan
       de «6MW de potencia» y de «permisos de acceso y conexión a la red por hasta 6MW». Se
-      registran las tres lecturas por separado: 5 MW sin tipo, 5 MW IT y 6 MW de acceso. No
-      se ha localizado el expediente de acceso y conexión que fije los MW concedidos. La web
-      del operador da la potencia de red en MVA («6 MVA»), que no se convierte a MW.
+      conservan las lecturas por separado: 5 MW sin tipo, 5 MW IT y 6 MW de acceso según
+      prensa, sin expediente localizado que fije los MW concedidos. La cifra de red publicada
+      por NxN es 6 MVA. No equivale a 6 MW, no confirma la lectura anterior y no se suma
+      a los MW de TI.
     fuentes: [src-2, src-3, src-4, src-5, src-6, src-web-20261130]
 
 confianza: media
@@ -198,3 +201,17 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-11-30"
     cita: "El nuevo Datacenter Nx01 en Valencia dispondrá de 6.500 metros cuadrados y más de 6 MVA de potencia. [...] 6 MVA de la red nacional con 100% de energía verde [...] Las obras de nuestro nuevo datacenter en Valencia avanzan rápidamente para su inauguración en 2027"
+  - id: src-ajuntament-20260202
+    url: "https://www.valencia.es/es/-/primer-centro-de-datos-val%C3%A8ncia"
+    titulo: "El Ayuntamiento respalda la puesta en marcha del primer centro de datos de la ciudad"
+    editor: "Ajuntament de València"
+    tipo: oficial
+    fecha_publicacion: "2026-02-02"
+    fecha_consulta: "2026-12-19"
+    cita: "prevé abrir sus puertas en el primer semestre de 2027"
+  - id: src-levante-20261203
+    url: "https://www.levante-emv.com/valencia/2026/12/03/primer-superalmacen-datos-informaticos-valencia-137106279.html"
+    titulo: "El primer gran centro de datos de València en Vara de Quart prevé funcionar en abril"
+    editor: "Levante-EMV"
+    tipo: prensa_general
+    fecha_publicacion: "2026-12-03"
