@@ -150,9 +150,10 @@ const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
     </details>}
 
     {conConexion.length > 0 && <details class="bloque" id="conexiones"><summary>Proyectos con subestación documentada · {conConexion.length}</summary>
-      <div class="tabla-envoltorio"><table class="tabla-fichas">
-        <thead><tr><th>Proyecto</th><th>Subestación</th><th>kV</th><th>MW solicitados</th><th>MW concedidos</th></tr></thead>
-        <tbody>{conConexion.map((s) => <tr><td><a href={`/proyecto/${s.id}`}>{s.nombre}</a></td><td data-etiqueta="Subestación">{s.conexion_electrica.subestacion}</td><td data-etiqueta="kV">{s.conexion_electrica.tension_kv ?? 'No publicado'}</td><td data-etiqueta="MW solicitados">{numero(s.conexion_electrica.mw_solicitados, 1) ?? 'No publicado'}</td><td data-etiqueta="MW concedidos">{numero(s.conexion_electrica.mw_concedidos, 1) ?? 'No publicado'}</td></tr>)}</tbody>
+      <p class="pequeno silencio" id="conexiones-procedencia">Las cifras proceden de las fuentes de cada ficha, incluida documentación del promotor, y no acreditan que el suministro esté en servicio.</p>
+      <div class="tabla-envoltorio"><table class="tabla-fichas" aria-describedby="conexiones-procedencia">
+        <thead><tr><th>Proyecto</th><th>Subestación</th><th>kV</th><th>MW solicitados</th><th>MW concedidos según ficha</th></tr></thead>
+        <tbody>{conConexion.map((s) => <tr><td><a href={`/proyecto/${s.id}/#conexion-electrica`}>{s.nombre}</a></td><td data-etiqueta="Subestación">{s.conexion_electrica.subestacion}</td><td data-etiqueta="kV">{s.conexion_electrica.tension_kv ?? 'No publicado'}</td><td data-etiqueta="MW solicitados">{numero(s.conexion_electrica.mw_solicitados, 1) ?? 'No publicado'}</td><td data-etiqueta="MW concedidos según ficha">{numero(s.conexion_electrica.mw_concedidos, 1) ?? 'No publicado'}</td></tr>)}</tbody>
       </table></div>
     </details>}
 
