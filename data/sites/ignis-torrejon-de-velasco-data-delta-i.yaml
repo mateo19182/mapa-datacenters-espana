@@ -1,0 +1,103 @@
+id: ignis-torrejon-de-velasco-data-delta-i
+nombre: "IGNIS Data Delta I — Torrejón de Velasco"
+alias: ["CPD Data Delta I", "IGNIS Data Delta I"]
+tipo: campus
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Torrejón de Velasco"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  direccion: "Parcelas 16, 17, 18, 19, 60 y 64 del polígono 020"
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-madrid-die, src-madrid-plano]
+
+estado: en_tramitacion
+estado_detalle: >-
+  IGNIS Data Dio, S.L.U. promueve dos edificios de centros de datos. La Comunidad
+  de Madrid publica el borrador del Plan Especial de Infraestructuras (SIA 26/121)
+  en fase de consultas de evaluación ambiental estratégica a administraciones
+  afectadas y personas interesadas. No equivale a aprobación del plan,
+  licencia de obras ni inicio de construcción.
+estado_fuentes: [src-madrid-expediente, src-madrid-promotor, src-madrid-plano]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 104.9375
+    ambito: campus
+    referencia: "Acceso y conexión de demanda en Torrejón de Velasco 400 kV"
+    estado_asociado: en_tramitacion
+    fuentes: [src-madrid-die]
+    nota: >-
+      Permiso declarado por el promotor en el Documento Inicial Estratégico
+      publicado en el expediente. Es capacidad de demanda en la red de transporte,
+      no potencia IT ni suministro en servicio.
+
+conexion_electrica:
+  subestacion: "Torrejón de Velasco 400 kV (Red Eléctrica)"
+  tension_kv: 400
+  titular_red: "Red Eléctrica"
+  mw_concedidos: 104.9375
+  nota: >-
+    El permiso se declara en el expediente de planeamiento. El borrador distingue
+    el nudo de transporte de la línea soterrada de 220 kV entre la SET Torrejón
+    de Velasco Renovables y la SET Delta I del campus.
+  fuentes: [src-madrid-die]
+
+enlaces_proyecto: ["https://www.comunidad.madrid/transparencia/sia-26121-plan-especial-infraestructuras-data-delta-i-referente-infraestructura-del-centro-proceso"]
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      Se documentan parcelas y plano; no se fija un punto de mapa sin verificar
+      su georreferenciación. No se coloca el centroide del casco urbano.
+    fuentes: [src-madrid-die, src-madrid-plano]
+  - campo: potencia
+    descripcion: >-
+      No consta potencia IT ni reparto de capacidad de acceso entre los edificios.
+      No se infiere un reparto paritario ni se considera conexión en servicio.
+    fuentes: [src-madrid-die, src-madrid-plano]
+  - campo: estado
+    descripcion: >-
+      No consta el cierre de la evaluación ambiental, aprobación definitiva del plan,
+      comienzo de obra ni fecha de puesta en servicio en el expediente consultado.
+    fuentes: [src-madrid-expediente]
+  - campo: operador
+    descripcion: "El borrador identifica a la promotora; no confirma el operador futuro ni la propiedad final."
+    fuentes: [src-madrid-promotor]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-madrid-expediente
+    url: "https://www.comunidad.madrid/transparencia/sia-26121-plan-especial-infraestructuras-data-delta-i-referente-infraestructura-del-centro-proceso"
+    titulo: "SIA 26/121 — Plan Especial de Infraestructuras Data Delta I"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Documento en fase de consulta"
+  - id: src-madrid-die
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/ii_documento_inicial_estrategico.pdf#page=9"
+    titulo: "Data Delta I — Documento Inicial Estratégico, apartado 2.1.1"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "permiso de acceso y conexión para una capacidad de 104,9375 MW de demanda"
+  - id: src-madrid-promotor
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/i_documentacion_informativa.pdf#page=7"
+    titulo: "Data Delta I — Documentación informativa, apartado 1.1.2"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Presenta la iniciativa la sociedad IGNIS DATA DIO, S.L.U."
+  - id: src-madrid-plano
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/iii_planos_ordenacion.pdf#page=2"
+    titulo: "Data Delta I — Planta de detalle del campus, plano O-3"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Centro de Datos: Edificio A [...] Centro de Datos: Edificio B"
