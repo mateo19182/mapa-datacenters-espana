@@ -188,6 +188,7 @@ const FASES_QUE_SON_HITOS = new Map([
     'Información pública en materia de expropiación forzosa',
     'Aprobación definitiva del proyecto de expropiación',
     'Reparcelación urbanística definitiva',
+    'Anuncio de remisión de la certificación de reparcelación al Registro',
   ])],
 ])
 const FASES_SIN_FECHA_DE_APERTURA = new Map([
