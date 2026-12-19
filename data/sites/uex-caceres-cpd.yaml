@@ -1,0 +1,52 @@
+id: uex-caceres-cpd
+nombre: "Universidad de Extremadura — CPD Cáceres"
+alias:
+  - "CPD UEx Cáceres"
+tipo: edificio
+operador: "Universidad de Extremadura"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cáceres"
+  provincia: "Cáceres"
+  ccaa: Extremadura
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-1, src-2]
+
+estado: operativo
+estado_detalle: >-
+  La Universidad documenta equipos de cómputo y almacenamiento instalados en su CPD de Cáceres, que presta servicio a sus aplicaciones y servicios TIC corporativos. ReCalUEx renovó recursos en los dos CPD universitarios; son emplazamientos distintos, no dos nombres de un mismo centro.
+estado_fuentes: [src-1, src-2]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "La documentación consultada no publica capacidad TI ni fecha de puesta en servicio del CPD."
+    fuentes: [src-1, src-2]
+  - campo: ubicacion
+    descripcion: "La documentación confirma el municipio; no se atribuye al CPD la dirección de las oficinas universitarias."
+    fuentes: [src-1, src-2]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-1
+    url: "https://vrdigital.unex.es/estructura/proyectos-unidigital/recaluex/"
+    titulo: "ReCalUEx: Renovación y ampliación de los recursos de cálculo y almacenamiento de los CPDs de la UEx"
+    editor: "Universidad de Extremadura"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "La UEx dispone de equipos de cómputo [...] y almacenamiento en Red instalados en los Centros de Proceso de Datos (CPDs) de Badajoz y Cáceres."
+  - id: src-2
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=2025-54c7308d-d3c0-4eeb-b099-55f95bb725dc&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=1"
+    titulo: "Acta de la mesa de contratación SE.027/2024"
+    editor: "Universidad de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2025-04-01"
+    fecha_consulta: "2026-12-19"
+    cita: "centros de procesamiento de datos de Badajoz y Cáceres de la Universidad de Extremadura"

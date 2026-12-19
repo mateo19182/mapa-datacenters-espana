@@ -1,0 +1,70 @@
+id: ciemat-trujillo-ceta
+nombre: "CIEMAT — Centro Extremeño de Tecnologías Avanzadas (CETA)"
+alias: ["CETA-CIEMAT", "CPD CIEMAT Trujillo", "Nodo Turgalium de la RES"]
+tipo: edificio
+operador: "CIEMAT"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Trujillo
+  provincia: Cáceres
+  ccaa: Extremadura
+  direccion: "Conventual de San Francisco, calle Sola, 1"
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-1, src-2]
+
+estado: operativo
+estado_detalle: >-
+  Centro de procesamiento de datos del CIEMAT en Trujillo que aloja el nodo Turgalium de la
+  Red Española de Supercomputación. El CIEMAT distingue este emplazamiento del CPD que
+  alberga Xula en Moncloa. No corresponde al CPD CénitS de la ciudad de Cáceres.
+estado_fuentes: [src-1, src-2]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "El CIEMAT documenta el alojamiento y la actividad del centro, no su capacidad eléctrica ni IT."
+    fuentes: [src-1, src-2]
+  - campo: ubicacion
+    descripcion: "Se indica la dirección pública del CETA; no se fija un punto exacto para el CPD."
+    fuentes: [src-1]
+
+  - campo: estado
+    descripcion: >-
+      El BOE de 1 de diciembre publica la formalización de un contrato de servicios para
+      redactar el proyecto y tramitar la solicitud de licencia de obra de un nuevo CPD
+      en el CETA. No documenta una licencia concedida, obras iniciadas, un segundo
+      emplazamiento ni una puesta en servicio. Este expediente no sustituye la evidencia
+      sobre el CPD existente que aloja Turgalium.
+    fuentes: [src-2, src-3]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-1
+    url: "https://www.ciemat.es/es/w/ceta"
+    titulo: "Centro Extremeño de Tecnologías Avanzadas (CETA)"
+    editor: "CIEMAT"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Conventual de San Francisco, calle Sola, 1 [...] Trujillo (Cáceres)"
+  - id: src-2
+    url: "https://www.ciemat.es/es/w/el-ciemat-acoge-la-20%C2%AA-jornada-de-usuarios-de-la-red-espa%C3%B1ola-de-supercomputaci%C3%B3n-jures26"
+    titulo: "El CIEMAT acoge la 20.ª Jornada de Usuarios de la Red Española de Supercomputación"
+    editor: "CIEMAT"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Los supercomputadores Xula y Turgalium [...] en los campus del CIEMAT en Moncloa y Trujillo."
+  - id: src-3
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39744"
+    titulo: "BOE-B-2026-39744 — Contrato de servicios de proyecto y trámites de licencia de un nuevo CPD en el CETA"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-12-01"
+    fecha_consulta: "2026-12-19"
+    cita: "Redacción del proyecto básico y de ejecución y trámites asociados a la solicitud de licencia de obra [...] Expediente: 305034."
