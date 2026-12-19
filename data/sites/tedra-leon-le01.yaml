@@ -1,0 +1,43 @@
+id: tedra-leon-le01
+nombre: "Tedra — LE01 León"
+alias:
+  - "Tedra LE01"
+  - "Tedra Data Center León"
+tipo: edificio
+operador: "Tedra"
+modelo: colocation
+
+ubicacion:
+  municipio: "León"
+  provincia: "León"
+  ccaa: "Castilla y León"
+  direccion: "Calle La Cepeda, 10, 24008 León"
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-operador]
+
+estado: operativo
+estado_detalle: "Centro de datos propio del operador en su sede de León. Ofrece colocation y housing con elección de operador de telecomunicaciones; aloja el nodo principal de Tedra Cloud y su centro de operaciones. No se atribuyen a LE01 las instalaciones de otras ciudades que el operador enumera en su red."
+estado_fuentes: [src-operador]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia IT o de acceso a red en las fuentes consultadas."
+    fuentes: [src-operador]
+  - campo: ubicacion
+    descripcion: "Se conserva la dirección publicada sin asignar un punto no verificado."
+    fuentes: [src-operador]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://tedra.com/es/datacenters/"
+    titulo: "Data centers de Tedra, ficha LE01"
+    editor: "Tedra"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "LE01 | León — Sede central C. La Cepeda, 10 | Carrier Neutral: elija libremente su operador. Colocation, housing y nodo principal de Tedra Cloud."

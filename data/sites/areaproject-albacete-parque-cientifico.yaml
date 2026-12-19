@@ -1,0 +1,57 @@
+id: areaproject-albacete-parque-cientifico
+nombre: "Area Project — Centro de proceso de datos de Albacete"
+alias:
+  - "Área Project CPD"
+  - "Centro de datos del Parque Científico y Tecnológico de Castilla-La Mancha (Albacete)"
+tipo: edificio
+operador: "Area Project Solutions, S.L."
+modelo: colocation
+
+ubicacion:
+  municipio: "Albacete"
+  provincia: "Albacete"
+  ccaa: "Castilla-La Mancha"
+  direccion: "Edificio I+D Empresas, Parque Científico y Tecnológico de Castilla-La Mancha, paseo de la Innovación, 3, 02006 Albacete"
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-operador, src-ubicacion]
+
+estado: operativo
+estado_detalle: "CPD comercial del Parque Científico y Tecnológico de Castilla-La Mancha en Albacete, creado en 2009 por Area Project y el Parque. El operador ofrece housing, alojamiento y servicios cloud. Su dossier histórico documenta 100 m² de espacio técnico en el edificio principal, no la superficie construida total ni una medición actual."
+estado_fuentes: [src-operador, src-dossier]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia IT o de acceso a red en las fuentes consultadas."
+    fuentes: [src-operador]
+  - campo: ubicacion
+    descripcion: "Se conserva la dirección publicada sin asignar un punto no verificado."
+    fuentes: [src-operador, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://cpd.areaproject.com/"
+    titulo: "Centro de proceso de datos de Area Project"
+    editor: "Area Project"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Area Project junto al Parque Científico y Tecnológico de Castilla-La Mancha ejecutó en 2009 la creación del Centro de Proceso de Datos."
+  - id: src-ubicacion
+    url: "https://www.areaproject.com/aps/resources/source/secciones/calidad/areaproject-iso-27001-24-27.pdf#page=1"
+    titulo: "Certificado de gestión de la seguridad de la información, sede y alcance del CPD"
+    editor: "AENOR / Area Project"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Paseo de la Innovación, 3, Edificio I+D Empresas Parque Científico y Tecnológico de Albacete."
+  - id: src-dossier
+    url: "https://www.areaproject.com/areaproject/resources/source/areas/centro-proceso-datos/dossier-cpd-areaproject-2015-02-06.pdf#page=3"
+    titulo: "Centro de datos en Albacete, dossier del operador (p. 3)"
+    editor: "Area Project"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "100m² de espacio técnico en el edificio principal del Parque Científico y Tecnológico de Albacete."

@@ -1,0 +1,50 @@
+id: soastel-zaragoza-malpica
+nombre: "Soastel — Centro de datos de Zaragoza"
+alias:
+  - "CPD Soastel"
+  - "Grupo Soastel Data Center"
+tipo: edificio
+operador: "Grupo Soastel"
+modelo: colocation
+
+ubicacion:
+  municipio: "Zaragoza"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  direccion: "Polígono Malpica, calle F, parcela 57, nave 20, 50016 Zaragoza (dirección publicada en la ficha del CPD)"
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-operador, src-servicios]
+
+estado: operativo
+estado_detalle: "Sala técnica dedicada del operador en Zaragoza, diseñada a partir de 2021 para alojar sus servidores en producción. El operador anuncia housing, alojamiento de nodos y servicios cloud con acceso físico individual para clientes. La fecha de diseño no es una fecha de puesta en servicio."
+estado_fuentes: [src-operador, src-servicios]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia IT o de acceso a red en las fuentes consultadas."
+    fuentes: [src-operador]
+  - campo: ubicacion
+    descripcion: "Se conserva la dirección publicada sin asignar un punto no verificado."
+    fuentes: [src-operador, src-servicios]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://soastel.com/operador/cpd-data-center-propio"
+    titulo: "CPD propio y housing profesional de Soastel"
+    editor: "Grupo Soastel"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "En 2021 decidimos abordar este reto y diseñar desde cero una sala técnica con nuestros servidores actuales en producción."
+  - id: src-servicios
+    url: "https://soastel.com/data/cpd"
+    titulo: "Servicios y contacto del CPD Soastel en Zaragoza"
+    editor: "Grupo Soastel"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Polígono Malpica, calle F, parcela 57, nave 20. 50016 Zaragoza – Spain."
