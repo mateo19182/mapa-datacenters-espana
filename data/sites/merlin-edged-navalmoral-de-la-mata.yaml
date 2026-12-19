@@ -100,10 +100,10 @@ potencia:
   - tipo: it
     valor_mw: 1400
     ambito: campus
-    referencia: "Capacidad total pretendida a largo plazo (200 MW en una primera etapa y 1,2 GW adicionales)"
+    referencia: "Hasta 1,4 GW IT en el escenario de desarrollo completo del campus"
     estado_asociado: anunciado
     fecha_dato: "2026-08-10"
-    fuentes: [src-cincodias, src-pex-1400]
+    fuentes: [src-cincodias, src-pex-1400, src-merlin-presentacion-202611]
     nota: >-
       Cinco Días atribuye a fuentes de la empresa la intención de alcanzar 1,4 GW con 14.000 millones
       de inversión a largo plazo, frente al 1 GW de capacidad IT que anunció la compañía en enero de
@@ -111,6 +111,9 @@ potencia:
       siguiente, con la misma cifra: «1.400 megavatios —MW— destinados solo a los equipos
       informáticos». Con ese respaldo la cifra se tipifica como IT, de modo que pasa a ser una
       lectura rival del 1 GW de enero de 2025 sobre el mismo campus y no una magnitud distinta.
+      En noviembre MERLIN lo confirma como potencial a las densidades de diseño actuales:
+      200 MW IT de diseño en los dos primeros edificios y 1,2 GW IT de ampliación potencial.
+      No acredita compromiso de ejecución, autorizaciones ni energización para todo el campus.
   - tipo: conexion_red
     valor_mw: 29
     ambito: campus
@@ -173,7 +176,8 @@ incertidumbres:
     descripcion: >-
       Conviven cifras heterogéneas y no sumables: 1 GW de capacidad TI del campus (compañía, enero
       2025), 1,4 GW de capacidad IT como objetivo a largo plazo (fuentes de la empresa citadas por
-      Cinco Días y por El Periódico Extremadura, agosto 2026), 288 MW de demanda total y 192 MW de
+      Cinco Días y por El Periódico Extremadura, agosto 2026; confirmado como potencial por MERLIN
+      en noviembre), 288 MW de demanda total y 192 MW de
       demanda crítica repartida en 16 salas técnicas de 12 MW IT (expediente ambiental, mayo 2026),
       200 MW de primer tramo y 1,2 GW de ampliación posterior según prensa, y solo 29 MW de potencia
       eléctrica efectivamente asegurada en agosto de 2026.
@@ -187,7 +191,7 @@ incertidumbres:
       expediente la publica como demanda y no como carga TI del campus, y multiplicar 12 por 16 para
       derivarla sería rellenar un hueco. El resultado es que el agregado de este emplazamiento lo
       fija un objetivo empresarial a largo plazo, no el proyecto sometido a autorización.
-    fuentes: [src-merlin, src-cope, src-brains, src-cincodias, src-pex-aai, src-pex-1400]
+    fuentes: [src-merlin, src-cope, src-brains, src-cincodias, src-pex-aai, src-pex-1400, src-merlin-presentacion-202611]
   - campo: inversion_anunciada_eur
     descripcion: "La información pública de la AAI cita 1.600 millones de euros, cifra que coincide con
       la declaración PREMIA; la prensa habla además de 400 millones para la primera fase, de 2.000
@@ -422,3 +426,11 @@ fuentes:
     fecha_consulta: 2026-10-17
     cita: se someten a información pública la solicitud de autorización ambiental integrada y el estudio
       de impacto ambiental
+  - id: src-merlin-presentacion-202611
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Presentacion-corporativa-11_26-4.pdf#page=52"
+    titulo: "Presentación corporativa de MERLIN Properties, noviembre de 2026 (p. 52)"
+    editor: "MERLIN Properties SOCIMI"
+    tipo: empresa
+    fecha_publicacion: "2026-11"
+    fecha_consulta: "2026-12-19"
+    cita: "Con las densidades actuales, capacidad para converger en un campus de 1,4 GW IT."
