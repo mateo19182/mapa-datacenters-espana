@@ -1,0 +1,44 @@
+id: ultreia-vigo-cidade-universitaria
+nombre: "Ultreia Comunicaciones — Vigo (Cidade Universitaria)"
+alias: ["Datacenter Ultreia Vigo"]
+tipo: edificio
+operador: "Ultreia Comunicaciones, S.L."
+propietario: null
+modelo: colocation
+ubicacion:
+  municipio: "Vigo"
+  provincia: "Pontevedra"
+  ccaa: "Galicia"
+  direccion: "Centro Comercial Cidade Universitaria, local B1B, 36310 Vigo"
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-1]
+estado: operativo
+estado_detalle: "Ultreia identifica su sede como un centro de datos físico propio y ofrece alojamiento de equipos y nube local. Se registra la instalación física, no sus servicios cloud ni las redes de terceros."
+estado_fuentes: [src-1, src-2]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican MW de TI ni potencia de acceso."
+    fuentes: [src-1]
+  - campo: ubicacion
+    descripcion: "La dirección está publicada; no se fija una coordenada de edificio sin verificar el punto exacto."
+    fuentes: [src-1]
+confianza: media
+ultima_verificacion: "2026-12-19"
+fuentes:
+  - id: src-1
+    url: "https://www.ultreia.es/contacto/"
+    titulo: "Ubicación de Ultreia Comunicaciones"
+    editor: "Ultreia Comunicaciones, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Sede en el Centro Comercial Cidade Universitaria, con datacenter propio."
+  - id: src-2
+    url: "https://www.ultreia.es/infraestructura/"
+    titulo: "Infraestructura y alojamiento de Ultreia Comunicaciones"
+    editor: "Ultreia Comunicaciones, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "nube local, datacenter físico y sysadmin en Vigo"
