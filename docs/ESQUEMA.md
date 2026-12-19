@@ -390,8 +390,8 @@ La ficha separa tres cosas que se confunden constantemente:
 id: prd-centros-datos-sostenibles     # kebab-case, igual que el nombre del fichero
 titulo: "…"                           # nombre corto, el que se lee en listas
 titulo_oficial: "…"                   # el del boletín, entero
-ambito: estatal                       # europeo | estatal | autonomico
-ccaa: [Aragón]                        # obligatorio si y solo si es autonómica
+ambito: estatal                       # europeo | estatal | autonomico | municipal
+ccaa: [Aragón]                        # obligatorio en autonómicas y municipales
 rango: proyecto_real_decreto          # ver RANGOS_NORMA
 estado: audiencia_publica             # ver ESTADOS_NORMA
 boletin: BOE
@@ -427,6 +427,8 @@ antecedente y enlaza la norma aprobada en `relacionadas`.
 de potencia de tecnología de la información son magnitudes distintas y la norma
 que las usa no las traduce entre sí: aquí tampoco. Es la misma regla que impide
 sumar MW IT con MW de conexión.
+
+**El ámbito municipal no se extiende a toda la comunidad.** `ccaa` indica dónde está el municipio; no convierte la ficha en una norma autonómica ni vincula por sí solo todos sus proyectos.
 
 **`afecta[]` es lo que une la sección con el mapa.** El vínculo lo declara la
 norma, no se deduce de la ubicación de un proyecto: por eso la ficha de un

@@ -45,7 +45,7 @@ const ordenes = [
     {calendario.length > 0 && <section class="calendario" id="calendario" aria-labelledby="proximas-fechas"><h2 id="proximas-fechas">Próximas fechas publicadas</h2>
       <ul class="fechas">{calendario.map((h) => <li><time datetime={h.fecha}>{fechaLegible(h.fecha)}</time><div><p>{h.etiqueta}</p><span class="normas-fecha">{h.normas.map((n, i) => <>{i > 0 && ' · '}<a href={`/normativa/${n.id}#hitos`}>{tituloNorma(n)}</a></>)}</span></div></li>)}</ul>
     </section>}
-    <details class="bloque"><summary>Alcance del registro</summary><p class="pequeno">Normas europeas, estatales y autonómicas. Los permisos de proyectos concretos figuran en sus fichas.</p></details>
+    <details class="bloque"><summary>Alcance del registro</summary><p class="pequeno">Normas europeas, estatales, autonómicas y municipales. Los permisos de proyectos concretos figuran en sus fichas.</p></details>
   </div>
 </Base>
 

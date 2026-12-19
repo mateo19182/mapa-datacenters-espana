@@ -6,6 +6,7 @@ export const AMBITO_ETIQUETA = {
   europeo: 'Europeo',
   estatal: 'Estatal',
   autonomico: 'Autonómico',
+  municipal: 'Municipal',
 }
 
 export const RANGO_ETIQUETA = {
@@ -27,6 +28,7 @@ export const RANGO_ETIQUETA = {
   decreto_ley_autonomico: 'Decreto-ley autonómico',
   decreto_autonomico: 'Decreto autonómico',
   acuerdo_gobierno: 'Acuerdo de Gobierno',
+  acuerdo_municipal: 'Acuerdo municipal',
 }
 
 export const ESTADO_NORMA_ETIQUETA = {
