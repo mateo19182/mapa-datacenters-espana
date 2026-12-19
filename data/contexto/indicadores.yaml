@@ -8,21 +8,22 @@
   tema: mercado
   serie: capacidad-operativa-espana
   etiqueta: Capacidad IT en servicio
-  valor: 360
+  valor: 425
   unidad: MW IT
   ambito: España
-  perimetro: Centros de datos en servicio según Colliers (Madrid, Barcelona, Aragón y otras ubicaciones)
-  fecha_dato: 2026-03
+  perimetro: Estimación del registro a partir de los mercados españoles que analiza Colliers, sin Lisboa
+  fecha_dato: 2026-09
+  nota: Suma aproximada de Madrid (212), Barcelona (63), Aragón (108) y el resto de España (unos 42); no incluye Lisboa (25).
   destacado: true
   fuentes:
-    - id: colliers-snapshot-2026-03
-      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
-      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+    - id: colliers-snapshot-2026-09
+      url: https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026
+      titulo: Data Centers Iberian Region Snapshot, septiembre de 2026
       editor: Colliers
       tipo: consultora
-      fecha_publicacion: null
-      fecha_consulta: "2026-12-15"
-      cita: In Spain, this is reflected in 360 MW IT currently operational and 2,780 MW IT in pipeline expected to be ready-for-service by 2029.
+      fecha_publicacion: "2026-10-08"
+      fecha_consulta: "2026-12-19"
+      cita: "Madrid (212), Barcelona (63), Aragón (108), resto de España (~42); Lisboa (25)."
 
 - id: capacidad-espana-spaindc
   tema: mercado
@@ -128,22 +129,21 @@
   tema: mercado
   serie: capacidad-operativa-madrid
   etiqueta: Capacidad IT en servicio
-  valor: 175
+  valor: 212
   unidad: MW IT
   ambito: Madrid
-  perimetro: Oferta en servicio del mercado de Madrid; 49 centros
-  fecha_dato: 2026-03
-  nota: Colliers sitúa la capacidad planificada en 1.413 MW IT.
+  perimetro: Oferta en servicio del mercado de Madrid
+  fecha_dato: 2026-09
   destacado: true
   fuentes:
-    - id: colliers-snapshot-2026-03
-      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
-      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+    - id: colliers-snapshot-2026-09
+      url: https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026
+      titulo: Data Centers Iberian Region Snapshot, septiembre de 2026
       editor: Colliers
       tipo: consultora
-      fecha_publicacion: null
-      fecha_consulta: "2026-12-15"
-      cita: Over the past six months, Madrid's total supply has increased from 162 MW IT to 175 MW IT, driven by the commissioning of the first building of Data4's campus in San Agustín de Guadalix (12 MW IT). Total planned capacity has increased from 1,028 MW IT to 1,413 MW IT.
+      fecha_publicacion: "2026-10-08"
+      fecha_consulta: "2026-12-19"
+      cita: "Madrid: 212 MW IT."
 
 - id: capacidad-madrid-jll
   tema: mercado
@@ -207,20 +207,20 @@
   tema: mercado
   serie: capacidad-operativa-barcelona
   etiqueta: Capacidad IT en servicio
-  valor: 42
+  valor: 63
   unidad: MW IT
   ambito: Barcelona
-  perimetro: Oferta en servicio del mercado de Barcelona
-  fecha_dato: 2026-03
+  perimetro: Oferta en servicio del mercado de Barcelona, no de toda Cataluña
+  fecha_dato: 2026-09
   fuentes:
-    - id: colliers-snapshot-2026-03
-      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
-      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+    - id: colliers-snapshot-2026-09
+      url: https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026
+      titulo: Data Centers Iberian Region Snapshot, septiembre de 2026
       editor: Colliers
       tipo: consultora
-      fecha_publicacion: null
-      fecha_consulta: "2026-12-15"
-      cita: "Barcelona · 42 MW IT · Current Supply"
+      fecha_publicacion: "2026-10-08"
+      fecha_consulta: "2026-12-19"
+      cita: "Barcelona: 63 MW IT."
 
 - id: capacidad-barcelona-cbre
   tema: mercado
@@ -248,17 +248,17 @@
   valor: 108
   unidad: MW IT
   ambito: Aragón
-  perimetro: Oferta en servicio en Aragón; la cartera alcanza 3.461 MW IT
-  fecha_dato: 2026-03
+  perimetro: Oferta en servicio en Aragón
+  fecha_dato: 2026-09
   fuentes:
-    - id: colliers-snapshot-2026-03
-      url: https://go.colliers.com/rs/427-KXE-423/images/Colliers_DC_Snapshot_Oct25_Mar26_.pdf
-      titulo: Data Centers Iberian Region Snapshot, October 2025 - March 2026
+    - id: colliers-snapshot-2026-09
+      url: https://www.colliers.com/es-es/news/data-centers-iberian-region-snapshot-septiembre-2026
+      titulo: Data Centers Iberian Region Snapshot, septiembre de 2026
       editor: Colliers
       tipo: consultora
-      fecha_publicacion: null
-      fecha_consulta: "2026-12-15"
-      cita: "Aragón · 108 MW IT · Current Supply [...] total pipeline capacity has increased from 2,790 MW IT to 3,461 MW IT"
+      fecha_publicacion: "2026-10-08"
+      fecha_consulta: "2026-12-19"
+      cita: "Aragón: 108 MW IT."
 
 - id: inversion-espana-spaindc
   tema: mercado
@@ -491,33 +491,33 @@
 - id: ppa-solar-espana
   tema: precios
   serie: ppa-espana
-  etiqueta: Precio medio de un PPA solar
+  etiqueta: Percentil 25 de las ofertas de PPA solar
   valor: 30.93
   unidad: €/MWh
   ambito: España
-  perimetro: Contratos solares independientes, tercer trimestre (LevelTen); -7,7 % interanual
+  perimetro: Ofertas solares sin almacenamiento en la plataforma LevelTen, tercer trimestre de 2026
   fecha_dato: 2026-09
   destacado: true
-  fuentes: &pv-ppa
-    - id: pv-magazine-ppa-2026-10-29
-      url: https://www.pv-magazine.com/2026/10/29/spain-solar-ppa-prices-fall-to-e30-93-mwh-as-bess-gains-ground/
-      titulo: Spain solar PPA prices fall to €30.93/MWh as BESS gains ground
-      editor: pv magazine
-      tipo: prensa_especializada
-      fecha_publicacion: "2026-10-29"
-      fecha_consulta: "2026-12-15"
-      cita: Average prices for standalone solar power purchase agreements (PPAs) in Spain fell 7.7% year on year to €30.93 ($34.46)/MWh in the third quarter of 2026, while hybrid solar-and-storage contracts reached €48/MWh.
+  fuentes: &levelten-ppa
+    - id: levelten-ppa-q3-2026
+      url: https://www.leveltenenergy.com/post/operational-projects-40-of-europes-ppa-offers
+      titulo: LevelTen Energy PPA Price Index, tercer trimestre de 2026
+      editor: LevelTen Energy
+      tipo: empresa
+      fecha_publicacion: "2026-10-22"
+      fecha_consulta: "2026-12-19"
+      cita: "Spain: solar P25 €30.93/MWh; hybrid P25 €48.00/MWh."
 
 - id: ppa-hibrido-espana
   tema: precios
   serie: ppa-espana
-  etiqueta: Precio de un PPA solar con baterías
+  etiqueta: Percentil 25 de las ofertas de PPA solar con baterías
   valor: 48
   unidad: €/MWh
   ambito: España
-  perimetro: Contratos híbridos solar y almacenamiento, tercer trimestre (LevelTen)
+  perimetro: Ofertas híbridas solares con almacenamiento en la plataforma LevelTen, tercer trimestre de 2026
   fecha_dato: 2026-09
-  fuentes: *pv-ppa
+  fuentes: *levelten-ppa
 
 # --- red ----------------------------------------------------------------------
 
