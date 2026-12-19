@@ -1,0 +1,60 @@
+id: ticnext-cordoba
+nombre: "TICNEXT — centro de datos de Córdoba"
+alias: ["Córdoba Datacenter", "Axentio"]
+tipo: edificio
+operador: "TICNEXT"
+modelo: colocation
+
+ubicacion:
+  municipio: Córdoba
+  provincia: Córdoba
+  ccaa: Andalucía
+  direccion: null
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-operador, src-directorio]
+
+estado: operativo
+estado_detalle: >-
+  TICNEXT anuncia un CPD propio en Córdoba y comercializa alojamiento físico para
+  servidores en la ciudad. El directorio de centros de datos identifica el mismo
+  operador como Córdoba Datacenter. Se registra un emplazamiento, sin atribuirle
+  una dirección postal o una cifra de potencia sin verificar.
+estado_fuentes: [src-operador, src-housing]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      Data Center Map indica avenida de la Torrecilla 16. El operador publica una
+      dirección de contacto en el Parque Joyero, pero no dice que sea la sala de
+      colocación. Se conserva solo el municipio.
+    fuentes: [src-directorio, src-housing]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://ticnext.com/"
+    titulo: "TICNEXT — servicios de centro de datos"
+    editor: TICNEXT
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Disponemos de un CPD propio en Córdoba."
+  - id: src-housing
+    url: "https://ticnext.com/data-center/housing/"
+    titulo: "Servicio de alojamiento de servidores en Córdoba"
+    editor: TICNEXT
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Servicio de housing en Córdoba"
+  - id: src-directorio
+    url: "https://www.datacentermap.com/c/crdoba-datacenter-axentio/"
+    titulo: "Córdoba Datacenter // TICNEXT"
+    editor: Data Center Map
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "CORDOBA DATACENTER // TICNEXT Av. de la Torrecilla, 16"
