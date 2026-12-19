@@ -1,0 +1,83 @@
+id: junta-andalucia-sevilla-cpd-tarfia
+nombre: "CPD Tarfia — CICA, Sevilla"
+alias: ["CPD CICA", "Centro Informático Científico de Andalucía", "Hércules"]
+tipo: edificio
+operador: "Agencia Digital de Andalucía / SANDETEL"
+modelo: corporativo
+
+ubicacion:
+  municipio: Sevilla
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Edificio CICA, calle Tarfia s/n, campus de Reina Mercedes"
+  lat: 37.35883333333334
+  lon: -5.988888888888889
+  precision: exacta
+  fuentes: [src-cica-edificio, src-junta-ubicacion]
+
+estado: operativo
+estado_detalle: >-
+  El CPD público de Tarfia está en el edificio del CICA, en el campus de Reina Mercedes.
+  Los pliegos de SANDETEL lo identifican como un centro en explotación distinto del CPD
+  Zoco en Tomares. El CICA ofrece el sistema Hércules a la comunidad investigadora y
+  académica. No es un centro de colocación comercial ni el CPD El Palenque, cuya
+  consolidación futura no acredita el cierre de Tarfia.
+estado_fuentes: [src-junta-operacion, src-cica-hpc]
+
+potencia: []
+
+computo:
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: Hércules
+    unidades: 232
+    tipo_unidad: nodo
+    nodos: 232
+    estado: operativo
+    fuentes: [src-cica-hpc]
+    nota: >-
+      El CICA publica 11.136 núcleos, 47,5 TB de memoria, 1 PB de almacenamiento y 855 TFLOPS.
+      No especifica precisión ni prueba para esa última cifra; se conserva como descripción,
+      sin tipificar el rendimiento ni convertirlo a potencia eléctrica.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se ha verificado la potencia eléctrica o de TI del emplazamiento.
+    fuentes: [src-cica-hpc, src-junta-operacion]
+  - campo: superficie_construida_m2
+    descripcion: La superficie publicada corresponde al edificio del CICA, no a la zona técnica del CPD.
+    fuentes: [src-cica-edificio]
+
+confianza: alta
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-cica-edificio
+    url: "https://www.cica.es/el-cica/instalaciones-e-infraestructura/"
+    titulo: "Instalaciones e infraestructura del CICA"
+    editor: "Centro Informático Científico de Andalucía"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "en la Calle Tarfia s/n, dentro del Campus Universitario de Reina Mercedes"
+  - id: src-junta-ubicacion
+    url: "https://www.juntadeandalucia.es/sites/default/files/2022-05/ANEXO%20T%C3%89CNICO.pdf#page=5"
+    titulo: "Anexo técnico de alojamiento: ubicación del CPD Tarfia"
+    editor: Junta de Andalucía
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "CPD-Tarfia (EDIFICIO CICA) […] 37°21'31.8\u0022N 5°59'20.0\u0022W"
+  - id: src-junta-operacion
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/390245#page=4"
+    titulo: "Pliego de renovación de SAI de CPD gestionados por SANDETEL, EXPT26-00026"
+    editor: Junta de Andalucía / SANDETEL
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "servicio de operación y mantenimiento de los CPD instalados en los edificios ZOCO y CICA"
+  - id: src-cica-hpc
+    url: "https://www.cica.es/servicios/supercomputacion/"
+    titulo: "Supercomputación — sistema Hércules"
+    editor: "Centro Informático Científico de Andalucía"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "232 nodos de cómputo, con un total de 47,5 terabytes de RAM, 11.136 núcleos"
