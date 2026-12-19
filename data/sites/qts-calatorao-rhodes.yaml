@@ -72,18 +72,25 @@ fases:
       donde también podrían implantarse usos logísticos. Plazo estimado de 7 años.
 
 conexion_electrica:
-  subestacion: "SE Rhodes (nueva), alimentada desde la SE Calatorao 220 kV de Red Eléctrica de España
-    mediante cuatro líneas subterráneas"
+  subestacion: "SE Rhodes (nueva), alimentada desde la SE Calatorao 220 kV de Red Eléctrica de España"
   tension_kv: 220
   titular_red: "Red Eléctrica de España — SE Calatorao 220 kV"
   mw_solicitados: null
   mw_concedidos: null
-  fuentes: [src-1]
+  fuentes: [src-1, src-boa-20261001-red, src-bopz-20261203-red]
   nota: >-
     Además de la línea aéreo-subterránea de 220 kV entre la SE Calatorao 220 kV (REE) y la SE
     Rhodes, con centro de medida junto a la subestación, el PIGA incluye una línea subterránea de 15
     kV desde la SE La Almunia hasta el ámbito urbanizado (excluida la demanda del centro de datos),
-    que discurre por La Almunia de Doña Godina, Alfamén y Calatorao.
+    que discurre por La Almunia de Doña Godina, Alfamén y Calatorao. El BOA del 1 de octubre
+    de 2026 sometió a información pública la solicitud de autorizaciones previa y de
+    construcción del expediente ZA-SP-ENE-AT-2025-354 para el enlace a 220 kV: describe
+    tres circuitos y tramos aéreos y soterrados, frente a las cuatro líneas subterráneas
+    del documento inicial. No es una concesión de acceso. Por separado, el BOPZ del 3 de
+    diciembre de 2026 publicó la autorización previa y de construcción de la reposición
+    y el soterramiento parcial de una línea preexistente de 45 kV (ZA-SP-ENE-AT-2026-177);
+    no es la autorización del enlace de 220 kV, la puesta en servicio ni un permiso de obra
+    de los edificios.
 
 superficie_parcela_m2: 2234088
 inversion_anunciada_eur: 13471000000
@@ -396,3 +403,19 @@ fuentes:
       filial CPD Edge Solutions, planteó un conflicto de acceso ante la CNMC después de que Red
       Eléctrica le denegara en diciembre de 2023 el acceso para consumo en el nudo Calatorao 220 kV.
       La empresa terminó obteniendo 150 MW de conexión, que ahora transfiere a Blackstone."
+  - id: src-boa-20261001-red
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1468336060606"
+    titulo: "Información pública de la solicitud de autorización de la conexión SET Calatorao–SET Rhodes (ZA-SP-ENE-AT-2025-354)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-10-01"
+    fecha_consulta: "2026-12-19"
+    cita: "Longitud: 2.750 metros soterrados y 370 metros aéreos [...] Conductor: 3 circuitos"
+  - id: src-bopz-20261203-red
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1477792740505"
+    titulo: "Autorización previa y de construcción de la reposición de la LAAT de 45 kV La Almunia–Secto. Épila, etapa 1 (ZA-SP-ENE-AT-2026-177)"
+    editor: "Boletín Oficial de la Provincia de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-19"
+    cita: "reposición y soterramiento parcial LAAT 45kV La Almunia-Secto. Épila"
