@@ -2,13 +2,28 @@
 import Base from '../layouts/Base.astro'
 import Listado from '../components/Listado.astro'
 import regiones from '../data/regiones.json'
+import sitios from '../data/sitios.json'
 import { numero } from '../lib/etiquetas.js'
-const ordenes = [{ valor: 'nombre', etiqueta: 'Comunidad' }, { valor: 'emplazamientos', etiqueta: 'Más emplazamientos', numerico: true, direccion: 'desc' }, { valor: 'it', etiqueta: 'Más MW IT operativos', numerico: true, direccion: 'desc' }]
+const sinTerritorioPlanificado = sitios.filter((s) =>
+  s.estado !== 'cancelado' && !s.ubicacion.ccaa && s.potencia_por_etapa?.prevista?.it?.valor_mw != null,
+)
+const mwItPrevistosSinTerritorio = sinTerritorioPlanificado.reduce(
+  (total, s) => total + s.potencia_por_etapa.prevista.it.valor_mw,
+  0,
+)
+const ordenes = [{ valor: 'nombre', etiqueta: 'Territorio' }, { valor: 'emplazamientos', etiqueta: 'Más emplazamientos', numerico: true, direccion: 'desc' }, { valor: 'it', etiqueta: 'Más MW IT operativos', numerico: true, direccion: 'desc' }]
 ---
-<Base titulo="Comunidades" descripcion="Centros de datos documentados por comunidad autónoma, con operadores y cobertura de los MW IT operativos.">
+<Base titulo="Comunidades" descripcion="Centros de datos documentados por territorio, con operadores y cobertura de los MW IT operativos.">
   <div class="contenedor">
     <h1>Comunidades</h1>
-    <p class="sumario">{regiones.length} comunidades con emplazamientos documentados. <a href="/cobertura">Ver cobertura</a>.</p>
+    <p class="sumario">{regiones.length} territorios con emplazamientos documentados. <a href="/cobertura">Ver cobertura</a>.</p>
+    {sinTerritorioPlanificado.length > 0 && (
+      <p class="pequeno silencio">
+        El total nacional incluye {numero(mwItPrevistosSinTerritorio, 3)} MW IT previstos sin territorio asignado en
+        {' '}{sinTerritorioPlanificado.map((s, i) => <>{i > 0 ? ', ' : ''}<a href={`/proyecto/${s.id}`}>{s.nombre}</a></>)}.
+        Esos MW no se incluyen en los totales territoriales.
+      </p>
+    )}
     <Listado nombre="comunidades" ordenes={ordenes}>
       <div class="rejilla">{regiones.map((r) => <article class="tarjeta region" data-list-item data-busca={`${r.nombre} ${r.operadores.join(' ')}`} data-nombre={r.nombre} data-emplazamientos={r.emplazamientos} data-it={r.potencia.it.sitios_con_dato ? r.potencia.it.total_mw : ''}>
         <h2><a href={`/region/${r.slug}`}>{r.nombre}</a></h2>
@@ -18,7 +33,7 @@ const ordenes = [{ valor: 'nombre', etiqueta: 'Comunidad' }, { valor: 'emplazami
           <dt>Operadores</dt><dd>{r.operadores.length}</dd>
         </dl>
       </article>)}</div>
-      <p class="pequeno silencio">Capacidad operativa documentada. Consulta otras etapas en la ficha de cada comunidad.</p>
+      <p class="pequeno silencio">La cobertura de los MW IT operativos se calcula sobre todos los emplazamientos no cancelados, incluidos los que aún no operan. Consulta otras etapas en la ficha de cada territorio.</p>
     </Listado>
   </div>
 </Base>
