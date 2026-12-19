@@ -176,7 +176,7 @@ try {
     await ir('/red-electrica/')
     const bloque = pagina.locator('#conexiones')
     await bloque.locator('summary').click()
-    assert((await bloque.getByRole('table').innerText()).includes('MW concedidos según ficha'))
+    assert.equal((await bloque.locator('th').last().textContent())?.trim(), 'MW concedidos según ficha')
     assert((await bloque.locator('#conexiones-procedencia').innerText()).includes('documentación del promotor'))
     const enlace = bloque.getByRole('link', { name: 'IGNIS Data Delta I — Torrejón de Velasco' })
     assert.equal(await enlace.getAttribute('href'), '/proyecto/ignis-torrejon-de-velasco-data-delta-i/#conexion-electrica')
