@@ -1,0 +1,56 @@
+id: civicos-san-cristobal-de-la-laguna-dclaguna
+nombre: "Civicos Networking DCLAGUNA — San Cristóbal de La Laguna"
+alias: ["DC La Laguna", "Civicos Networking La Laguna"]
+tipo: edificio
+operador: "Civicos Networking"
+modelo: colocation
+
+ubicacion:
+  municipio: San Cristóbal de La Laguna
+  provincia: Santa Cruz de Tenerife
+  ccaa: Canarias
+  direccion: "Calle La Isa 2, 38205 San Cristóbal de La Laguna"
+  lat: 28.475976
+  lon: -16.312445
+  precision: aproximada
+  fuentes: [src-fac]
+
+estado: operativo
+estado_detalle: >-
+  Civicos distingue DCLAGUNA de su emplazamiento en Arrecife en la política de
+  interconexión y en su perfil de red. La ficha de instalación identifica una
+  sede propia de Civicos en La Laguna. El operador ofrece colocación de servidores
+  en su red de centros; no publica un desglose eléctrico del emplazamiento.
+estado_fuentes: [src-operador, src-asn, src-fac]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: Punto facilitado por el directorio de interconexión, no verificado como puerta exacta de la instalación.
+    fuentes: [src-fac]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://civicos.com/centro-de-datos.html?catid=2&id=557%3Apolitica-peering&view=article"
+    titulo: "Política de interconexión de Civicos Networking"
+    editor: Civicos Networking
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Poseemos centros de datos en Europa (DC Laguna, DC Arrecife"
+  - id: src-asn
+    url: "https://www.peeringdb.com/asn/210350"
+    titulo: "Perfil de red de Civicos Networking"
+    editor: "PeeringDB / Civicos Networking"
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "San Cristóbal de La Laguna (Tenerife) Arrecife (Lanzarote)"
+  - id: src-fac
+    url: "https://www.peeringdb.com/fac/1181"
+    titulo: "Civicos Networking DCLAGUNA — ficha de instalación"
+    editor: "PeeringDB / Civicos Networking"
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "La Isa, 2 […] 28.475976 -16.312445"
