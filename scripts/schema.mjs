@@ -887,7 +887,7 @@ export function revisarCoherencia(sitio) {
 //   · quién la empuja y quién no    → `actores[]`, con postura y cita
 // ---------------------------------------------------------------------------
 
-export const AMBITOS_NORMA = ['europeo', 'estatal', 'autonomico']
+export const AMBITOS_NORMA = ['europeo', 'estatal', 'autonomico', 'municipal']
 
 // El rango importa porque determina quién puede cambiarla y con qué facilidad:
 // un proyecto de real decreto se reescribe en una tarde de audiencia pública;
@@ -911,6 +911,7 @@ export const RANGOS_NORMA = [
   'decreto_ley_autonomico',
   'decreto_autonomico',
   'acuerdo_gobierno',
+  'acuerdo_municipal',
 ]
 
 // `en_vigor` y `aplicable` no son lo mismo: un reglamento europeo puede estar en
@@ -1092,11 +1093,12 @@ export function revisarCoherenciaNorma(norma) {
   if (norma.estado.startsWith('en_vigor') && !norma.fecha_publicacion) {
     problemas.push({ nivel: 'aviso', msg: 'consta en vigor pero no tiene fecha de publicación' })
   }
-  if (norma.ambito === 'autonomico' && norma.ccaa.length === 0) {
-    problemas.push({ nivel: 'error', msg: 'una norma autonómica tiene que decir de qué comunidad es' })
+  const ambitoTerritorial = ['autonomico', 'municipal'].includes(norma.ambito)
+  if (ambitoTerritorial && norma.ccaa.length === 0) {
+    problemas.push({ nivel: 'error', msg: 'una norma autonómica o municipal tiene que decir de qué comunidad es' })
   }
-  if (norma.ambito !== 'autonomico' && norma.ccaa.length > 0) {
-    problemas.push({ nivel: 'aviso', msg: 'declara comunidad autónoma sin ser una norma autonómica' })
+  if (!ambitoTerritorial && norma.ccaa.length > 0) {
+    problemas.push({ nivel: 'aviso', msg: 'declara comunidad autónoma sin ser una norma autonómica o municipal' })
   }
 
   const huerfanas = norma.fuentes.filter((f) => !refs.some(([, l]) => l.includes(f.id)))
