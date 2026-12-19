@@ -1,0 +1,86 @@
+id: cignus-daganzo-de-arriba
+nombre: "Cignus P2DC — Daganzo de Arriba"
+alias:
+  - "Centro de datos de Cignus en Daganzo"
+tipo: edificio
+operador: null
+propietario: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Daganzo de Arriba"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  direccion: "Polígono 1, parcelas 184, 182, 181, 10180 y 1180, entre la calle Pedro Duque y la M-100"
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-aai]
+
+estado: en_tramitacion
+estado_detalle: >-
+  El proyecto lo promueve Cignus P2DC, S. L. El BOCM del 14 de abril de 2026
+  somete a información pública la solicitud inicial de autorización ambiental
+  integrada con evaluación de impacto ambiental (26-IPPC-00071.6/25). En el
+  expediente municipal 5483/2025, el Pleno acordó el 22 de julio de 2026
+  aprobar inicialmente el plan especial y el proyecto eléctrico asociado.
+  El BOCM del 14 de agosto abrió la exposición pública por 45 días hábiles.
+  Son trámites distintos; no acreditan autorización definitiva del centro ni obras.
+estado_fuentes: [src-aai, src-plan]
+
+potencia: []
+fases: []
+
+conexion_electrica:
+  subestacion: "SE Garena (derivación) y SE Perales (reductora proyectada en el recinto)"
+  tension_kv: 220
+  fuentes: [src-plan, src-alcance]
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      La solicitud enumera las parcelas y el documento de alcance sitúa
+      el centro al sur del núcleo, entre este y la M-100. No se usa un pin
+      municipal como si fuese la ubicación del centro.
+    fuentes: [src-aai, src-alcance]
+  - campo: potencia
+    descripcion: >-
+      El documento de alcance menciona un CPD de 70 MW y un recinto de
+      98.418 m² con la subestación reductora Perales. No desglosa allí la
+      carga de TI ni acredita los MW de acceso concedidos. La línea de
+      220 kV indica tensión, no capacidad en MW.
+    fuentes: [src-alcance, src-plan]
+  - campo: estado
+    descripcion: >-
+      El anuncio municipal contempla aprobación definitiva del acuerdo
+      en ausencia de alegaciones. No se ha verificado si hubo alegaciones,
+      resolución ambiental definitiva, licencia o inicio de obra. La
+      identificación del promotor no confirma quién operará el centro.
+    fuentes: [src-plan, src-aai]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-aai
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/04/14/BOCM-20260414-31.PDF"
+    titulo: "BOCM-20260414-31 · Información pública de la solicitud de AAI del centro de datos de Cignus"
+    editor: "Boletín Oficial de la Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-04-14"
+    fecha_consulta: "2026-12-19"
+    cita: "Polígono 1: parcelas 184, 182, 181, 10180 y 1180"
+  - id: src-plan
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/08/14/BOCM-20260814-46.PDF"
+    titulo: "BOCM-20260814-46 · Aprobación inicial del plan especial de infraestructuras de Cignus en Daganzo"
+    editor: "Boletín Oficial de la Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-08-14"
+    fecha_consulta: "2026-12-19"
+    cita: "Proyecto SE Garena, Se Perales, Línea de 220kV Interconexión"
+  - id: src-alcance
+    url: "https://www.comunidad.madrid/sites/default/files/doc/medio-ambiente/25-130_260206s_ayto_resoluc.pdf#page=5"
+    titulo: "Documento de alcance del estudio ambiental estratégico del plan especial de Daganzo (SIA 25/130, p. 5)"
+    editor: "Dirección General de Transición Energética y Economía Circular"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Centro de Proceso de Datos de 70 MW"
