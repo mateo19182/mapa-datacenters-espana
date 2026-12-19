@@ -23,7 +23,7 @@ const cifras = [
   { etiqueta: 'Anunciado en España y Portugal', valor: `${numero(I.get('anunciado-iberia-cbre').valor / 1000, 1)} GW IT`, detalle: `${numero(I.get('actual-iberia-cbre').valor / 1000, 1)} GW IT instalados o en obra (CBRE)`, refs: [...ref(I.get('anunciado-iberia-cbre'))] },
   { etiqueta: 'Demanda con permiso de acceso en transporte desde 2022', valor: `${numero(I.get('demanda-otorgada-transporte').valor / 1000, 1)} GW`, detalle: 'Todos los consumos; ninguno en servicio', refs: ref(I.get('demanda-otorgada-transporte')) },
   { etiqueta: 'Precio mayorista, noviembre', valor: valorIndicador(I.get('pool-noviembre-2026')), detalle: `${valorIndicador(I.get('pool-noviembre-2025'), { unidad: false })} €/MWh en noviembre de 2025`, refs: ref(I.get('pool-noviembre-2026')) },
-  { etiqueta: 'PPA solar', valor: valorIndicador(I.get('ppa-solar-espana')), detalle: 'Tercer trimestre de 2026', refs: ref(I.get('ppa-solar-espana')) },
+  { etiqueta: 'Ofertas PPA solares en España (P25)', valor: valorIndicador(I.get('ppa-solar-espana')), detalle: 'LevelTen, tercer trimestre de 2026', refs: ref(I.get('ppa-solar-espana')) },
   { etiqueta: 'Interconexión eléctrica', valor: valorIndicador(I.get('interconexion-espana')), detalle: 'Objetivo europeo: 15 % en 2030', refs: ref(I.get('interconexion-espana')) },
   { etiqueta: 'Inversión de Red Eléctrica en transporte', valor: valorIndicador(I.get('inversion-ree-2025')), detalle: `2025; ${valorIndicador(I.get('inversion-ree-2020'))} en 2020`, refs: [...ref(I.get('inversion-ree-2025')), ...ref(I.get('inversion-ree-2020'))] },
 ]
