@@ -122,14 +122,15 @@ computo:
   - tipo: qpu
     modalidad: instalado
     sistema: "EuroQCS-Spain (cuántico analógico)"
-    modelo: "Cúbits superconductores tipo fluxonium, de Qilimanjaro Quantum Tech"
+    modelo: "QGreen, cúbits superconductores tipo fluxonium, de Qilimanjaro Quantum Tech"
+    unidades: 10
+    tipo_unidad: qubit
     estado: operativo
-    fecha_dato: "2026-05-28"
-    fuentes: [src-4]
+    fecha_dato: "2026-12-19"
+    fuentes: [src-4, src-res-mn5]
     nota: >-
-      Ninguna fuente publica el número de cúbits de este sistema, así que el recuento queda
-      vacío. Codificación analógica de la información, complementaria a los dos sistemas
-      digitales del mismo emplazamiento.
+      La ficha de la RES atribuye 10 cúbits al equipo analógico QGreen. El recuento corresponde
+      a ese procesador, no a los sistemas digitales que comparte el emplazamiento.
 
 incertidumbres:
   - campo: potencia
@@ -154,6 +155,14 @@ incertidumbres:
       generación como «not fully defined», anterior a que se concretara como la partición de IA
       con aceleradores Blackwell.
     fuentes: [src-1, src-6]
+  - campo: computo
+    descripcion: >-
+      BSC publica un pico de 19 EFlop/s FP4 para la ampliación de IA. La RES publica
+      por separado 28,8 EFlop/s FP4 para entrenamiento y 11,5 para inferencia. Se dejan
+      las cifras por partición como referencia: no consta una base de medición común
+      que permita sumarlas y sustituir la cifra del BSC. El inventario de aceleradores
+      conserva un único registro para no contarlos dos veces.
+    fuentes: [src-6, src-res-mn5]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas corresponden al edificio principal del BSC. La capilla de
@@ -259,3 +268,10 @@ fuentes:
       Telefonica, to upgrade MareNostrum 5 as part of the BSC AI Factory initiative. [...] The
       BSC AI Factory [...] will be co-funded with a total budget of around EUR 129 000 000 for
       the acquisition, delivery, installation and maintenance of the system.
+  - id: src-res-mn5
+    url: "https://res2.bsc.es/es/sobre-la-res/nodos/marenostrum-5-bsc"
+    titulo: "MareNostrum 5 (BSC) — ficha del nodo RES"
+    editor: "Red Española de Supercomputación (RES)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "QGreen: 10 Qubits [...] 28,8 FP4 EFlop/s [...] 11,5 FP4 EFlop/s"
