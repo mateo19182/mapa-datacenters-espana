@@ -1,0 +1,45 @@
+id: altia-vigo-lagoas-marcosende
+nombre: "Altia — Data Center Vigo (As Lagoas-Marcosende)"
+alias: ["Altia Data Center Vigo","CPD Altia Vigo"]
+tipo: edificio
+operador: "Altia Consultores, S.A."
+propietario: null
+modelo: colocation
+ubicacion:
+  municipio: "Vigo"
+  provincia: "Pontevedra"
+  ccaa: "Galicia"
+  direccion: "Lugar Lagoas, Marcosende, parcela 32, Campus Universitario de Vigo, 36310 Vigo"
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-1]
+estado: operativo
+estado_detalle: "El certificado de calidad de Altia identifica la parcela 32 como su Data Center Vigo y describe el alcance de colocation, housing y hosting. No es el laboratorio universitario VQCC ni la oficina de Altia en la ciudad."
+estado_fuentes: [src-1, src-2]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican MW de TI ni potencia de acceso."
+    fuentes: [src-1]
+  - campo: ubicacion
+    descripcion: "La dirección está publicada; no se fija una coordenada de edificio sin verificar el punto exacto."
+    fuentes: [src-1]
+confianza: media
+ultima_verificacion: "2026-12-19"
+fuentes:
+  - id: src-1
+    url: "https://www.altia.es/documentos/certificados/2024-05/9001_CAST-ALTIA_CONSULTORES_signed#page=2"
+    titulo: "Certificado de Altia, anexo de centros, Data Center Vigo"
+    editor: "Altia Consultores, S.A."
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Lugar Lagoas, Marcosende. parcela 32, Campus Universitario de Vigo"
+  - id: src-2
+    url: "https://www.atlantico.net/vigo/altia-opera-data-center-vigo-80-actividad_1_20240717-2749094.html"
+    titulo: "Altia presenta su actividad en el centro de datos de Vigo"
+    editor: "Atlántico"
+    tipo: prensa_general
+    fecha_publicacion: "2024-07-17"
+    fecha_consulta: "2026-12-19"
+    cita: "el ‘data center’ de Vigo, con 2.500 metros cuadrados"
