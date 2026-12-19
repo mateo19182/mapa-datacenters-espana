@@ -52,13 +52,39 @@ fases:
 
 superficie_parcela_m2: 469300
 inversion_anunciada_eur: 843713567.42
-enlaces_proyecto: []
+enlaces_proyecto:
+  - "https://www.aragon.es/-/aws-consolidacion"
 
 agua:
+  circuito: hibrido
+  sistema: "Aire exterior la mayor parte del año, con evaporación directa cuando hace falta."
+  consumo_m3_ano: 68436
   wue_l_kwh: 0.08
-  fuentes: [src-boa-20261203-piga]
+  nota: >-
+    Previsión de diseño, no consumo medido. La cifra anual del campus procede de la tabla 12
+    e incluye usos no refrigerantes. El WUE corresponde al planteamiento general del PIGA.
+  fuentes: [src-boa-20261203-piga, src-memoria-agua]
+
+energia:
+  - consumo_gwh_ano: 2158.46
+    referencia: "Consumo eléctrico anual medio previsto del campus completamente construido"
+    fecha_dato: "2026-08"
+    fuentes: [src-memoria-energia]
+    nota: "Tabla 11 del PIGA. Previsión, no consumo medido ni potencia."
 
 incertidumbres:
+  - campo: conexion_electrica
+    descripcion: >-
+      La memoria prevé 300 MW de conexión para las cargas finales. De los 238 MW que afirma asegurados para Walqa 2 en SET Esquedas 220 kV, prevé destinar 112 MW a PLHUS 2 y 126 MW a Walqa 2. Los 112 MW son parte de la asignación a Walqa 2, no una concesión nueva e independiente a PLHUS 2 ni suministro energizado.
+      Las magnitudes son de conexión eléctrica, no MW IT.
+    fuentes: [src-memoria-red]
+  - campo: estado
+    descripcion: >-
+      El PIGA y la documentación para la AAI y la evaluación de impacto ambiental se
+      sometieron conjuntamente a información pública, expediente INAGA/500301/02/2026/09614.
+      La memoria prevé iniciar algunos elementos de los tres campus en 2027, sujeto a
+      permisos, demanda y contratistas. No acredita inicio efectivo en este emplazamiento.
+    fuentes: [src-anuncio-ambiental-20261203, src-memoria-energia]
   - campo: ubicacion
     descripcion: >-
       No se publican coordenadas ni referencias catastrales. Solo consta la descripción
@@ -79,13 +105,6 @@ incertidumbres:
       en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
     fuentes: [src-2]
-  - campo: agua
-    descripcion: >-
-      Ninguna fuente publica consumo de agua, sistema de refrigeración ni origen del recurso
-      para este emplazamiento. El Acuerdo se limita a mencionar que el plan comprende "las
-      conexiones externas para infraestructuras de agua y energía". El expediente ambiental
-      todavía no se ha tramitado.
-    fuentes: [src-2]
   - campo: ubicacion
     descripcion: >-
       La Orden de aprobación inicial sitúa el sector «PLHUS 2» a unos 5 km al suroeste del centro de
@@ -102,20 +121,9 @@ incertidumbres:
       Inversión del PIGA atribuida a Huesca en el informe de sostenibilidad económica, sin IVA. El
       total del plan es 5.775.637.907,75 € sin IVA.
     fuentes: [src-boa-20261203-piga]
-  - campo: energia
-    descripcion: >-
-      El consumo anual medio previsto de 15.533,22 GWh corresponde a los tres campus del PIGA juntos;
-      no se reparte por campus. La Orden no publica potencia de acceso ni MW IT. Incluye la
-      subestación HUE1HV de 220-20 kV.
-    fuentes: [src-boa-20261203-piga]
-  - campo: agua
-    descripcion: >-
-      Los 0,08 L/kWh son el consumo previsto por el promotor para el conjunto del plan. Deja desfasada
-      la nota anterior según la cual ninguna fuente publicaba datos de agua; no hay cifra en m³/año.
-    fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-07
+ultima_verificacion: 2026-12-19
 
 fuentes:
   - id: src-1
@@ -151,3 +159,32 @@ fuentes:
       843.713.567,42 € (sin IVA). [...] con un consumo previsto de 0,08 L/kWh [...] El consumo
       energético anual medio previsto para los tres campus, una vez estén completamente construidos,
       es 15.533,22 GWh de electricidad al año.
+  - id: src-anuncio-ambiental-20261203
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1477769371212"
+    titulo: "Información pública conjunta del PIGA Consolidación de AWS en Aragón y su documentación ambiental"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-19"
+    cita: "Huesca: INAGA/500301/02/2026/09614"
+  - id: src-memoria-red
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, §6.2.1, pp. 96"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "los 112 MW restantes se destinarán al campus de Huesca"
+  - id: src-memoria-energia
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 11 y §6.2.2, pp. 96–97"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Huesca: 2.158,46 GWh/año"
+  - id: src-memoria-agua
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 12, p. 102"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Huesca: 68.436,00 m³/año"
