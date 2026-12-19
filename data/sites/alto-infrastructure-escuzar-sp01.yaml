@@ -29,7 +29,10 @@ estado_detalle: >-
   19 de noviembre de 2026 Cuerva, la distribuidora, informó de que avanza la obtención de
   autorizaciones para habilitar una conexión de 40 MW por la actual subestación de Escúzar
   132/66/20 kV, ya ha comprado el material y sitúa la primera fase operativa en el segundo
-  trimestre de 2027. A 30 de noviembre la web del operador mantiene octubre de 2027.
+  trimestre de 2027. Alto y SANJOSE anunciaron el 14 de diciembre de 2026 la selección de
+  SANJOSE Constructora para ejecutar las infraestructuras y la envolvente del edificio inicial.
+  Ambos mantienen la entrega prevista para octubre de 2027; el anuncio no marca el inicio de
+  la obra, ya comunicado en junio, ni acredita suministro o puesta en servicio.
 estado_fuentes:
   - src-2
   - src-3
@@ -37,6 +40,9 @@ estado_fuentes:
   - src-sp01-20261017
   - src-cuerva-20261119
   - src-sp01-20261130
+  - src-alto-inicio-20260629
+  - src-alto-sanjose-20261214
+  - src-sanjose-sp01-20261214
 
 potencia:
   - tipo: it
@@ -134,8 +140,13 @@ fases:
       - src-1
       - src-3
       - src-4
-    nota: Previsión actual de RFO en octubre de 2027. Las fuentes iniciales hablaban de junio, verano o
-      Q3 de 2027; no se conserva como otro edificio una segunda fila de la misma primera fase.
+      - src-alto-sanjose-20261214
+      - src-sanjose-sp01-20261214
+    nota: >-
+      Alto mantiene el RFO previsto para octubre de 2027. El contrato con SANJOSE corresponde al
+      edificio inicial de 10 MW y ambas partes prevén su entrega en ese mismo mes; entrega de obra
+      y puesta en servicio son hitos distintos. Las fuentes anteriores hablaban de junio, verano
+      o Q3 de 2027 y no representan otro edificio.
   - nombre: Fase Ib — 25 MW IT acumulados
     estado: anunciado
     fecha_puesta_en_servicio: 2028-01
@@ -272,8 +283,9 @@ incertidumbres:
     descripcion: >-
       La nota de Cuerva de 19 de noviembre de 2026 sitúa la primera fase operativa en el segundo
       trimestre de 2027; la web del operador consultada el 30 de noviembre mantiene el RFO de la fase
-      Ia en octubre de 2027. Se conserva el calendario del operador y se registra la discrepancia.
-    fuentes: [src-cuerva-20261119, src-sp01-20261130]
+      Ia en octubre de 2027. El anuncio de SANJOSE del 14 de diciembre mantiene octubre de 2027
+      como entrega prevista. Se conserva el calendario del operador y la discrepancia con Cuerva.
+    fuentes: [src-cuerva-20261119, src-sp01-20261130, src-sanjose-sp01-20261214]
   - campo: empleo
     descripcion: >-
       Cuerva atribuye a Alto Infrastructure entre 80 y 100 empleos directos a plena operación, frente
@@ -399,3 +411,27 @@ fuentes:
       por la que se concede autorización administrativa previa y de construcción para la instalación
       de transporte de energía eléctrica denominada nueva subestación Saleres 220 kV en los términos
       municipales de El Valle y Villamena (Granada)
+  - id: src-alto-inicio-20260629
+    url: "https://altoinfrastructure.com/es/news/first-stone"
+    titulo: "Alto Infrastructure inicia las obras de su centro de datos de IA en Granada"
+    editor: "Alto Infrastructure"
+    tipo: empresa
+    fecha_publicacion: "2026-06-29"
+    fecha_consulta: "2026-12-19"
+    cita: "ha iniciado la construcción de SP01"
+  - id: src-alto-sanjose-20261214
+    url: "https://altoinfrastructure.com/es/news/sanjose-phase-1"
+    titulo: "SANJOSE construirá la fase I de SP01"
+    editor: "Alto Infrastructure"
+    tipo: empresa
+    fecha_publicacion: "2026-12-14"
+    fecha_consulta: "2026-12-19"
+    cita: "una primera fase de 10 MW, con entrega prevista en octubre de 2027"
+  - id: src-sanjose-sp01-20261214
+    url: "https://gruposanjose.biz/n_SANJOSE-construira-la-Fase-I-de-SP01-el-centro-de-datos-para-IA-de-Alto-Infrastructure-en-Escuzar-Granada_2049"
+    titulo: "SANJOSE construirá la Fase I de SP01 en Escúzar, Granada"
+    editor: "Grupo SANJOSE"
+    tipo: empresa
+    fecha_publicacion: "2026-12-14"
+    fecha_consulta: "2026-12-19"
+    cita: "El contrato incluye toda la infraestructura y la envolvente del edificio"
