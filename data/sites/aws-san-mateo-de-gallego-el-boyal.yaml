@@ -64,13 +64,39 @@ conexion_electrica:
 
 superficie_parcela_m2: 2941300
 inversion_anunciada_eur: 2656502660.96
-enlaces_proyecto: []
+enlaces_proyecto:
+  - "https://www.aragon.es/-/aws-consolidacion"
 
 agua:
+  circuito: hibrido
+  sistema: "Aire exterior la mayor parte del año, con evaporación directa cuando hace falta."
+  consumo_m3_ano: 431835.41
   wue_l_kwh: 0.08
-  fuentes: [src-boa-20261203-piga]
+  nota: >-
+    Previsión de diseño, no consumo medido. La cifra anual del campus procede de la tabla 12
+    e incluye usos no refrigerantes. El WUE corresponde al planteamiento general del PIGA.
+  fuentes: [src-boa-20261203-piga, src-memoria-agua]
+
+energia:
+  - consumo_gwh_ano: 7361.9
+    referencia: "Consumo eléctrico anual medio previsto del campus completamente construido"
+    fecha_dato: "2026-08"
+    fuentes: [src-memoria-energia]
+    nota: "Tabla 11 del PIGA. Previsión, no consumo medido ni potencia."
 
 incertidumbres:
+  - campo: conexion_electrica
+    descripcion: >-
+      La primera fase de suministro requiere 300 MW desde SET Peñaflor 220 kV; la memoria de agosto indica que AWS prevé participar en el concurso de capacidad, sin asignación publicada para este campus. La ampliación necesita otros 500 MW y depende de refuerzos antes de solicitar formalmente el acceso a REE.
+      Las magnitudes son de conexión eléctrica, no MW IT.
+    fuentes: [src-memoria-red]
+  - campo: estado
+    descripcion: >-
+      El PIGA y la documentación para la AAI y la evaluación de impacto ambiental se
+      sometieron conjuntamente a información pública, expediente INAGA/500301/02/2026/09615.
+      La memoria prevé iniciar algunos elementos de los tres campus en 2027, sujeto a
+      permisos, demanda y contratistas. No acredita inicio efectivo en este emplazamiento.
+    fuentes: [src-anuncio-ambiental-20261203, src-memoria-energia]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas registradas son el centroide municipal de San Mateo de Gállego
@@ -92,13 +118,6 @@ incertidumbres:
       en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
     fuentes: [src-3]
-  - campo: agua
-    descripcion: >-
-      Ninguna fuente publica consumo de agua, sistema de refrigeración ni origen del recurso
-      para este emplazamiento. El Acuerdo se limita a mencionar que el plan comprende "las
-      conexiones externas para infraestructuras de agua y energía". El expediente ambiental
-      todavía no se ha tramitado.
-    fuentes: [src-3]
   - campo: superficie_parcela_m2
     descripcion: >-
       La Orden de aprobación inicial da para el nuevo sector «El Boyal» un ámbito transformado de
@@ -111,18 +130,6 @@ incertidumbres:
       sostenibilidad económica, sin IVA. El total del plan es 5.775.637.907,75 € sin IVA y
       6.867.474.591,83 € con IVA. No incluye el compromiso global de 33.700 millones de AWS en España.
     fuentes: [src-boa-20261203-piga]
-  - campo: energia
-    descripcion: >-
-      El consumo anual medio previsto de 15.533,22 GWh corresponde a los tres campus del PIGA juntos
-      (San Mateo, La Puebla de Híjar y Huesca) una vez construidos; no se reparte por campus. La Orden
-      no publica potencia de acceso ni MW IT.
-    fuentes: [src-boa-20261203-piga]
-  - campo: agua
-    descripcion: >-
-      Los 0,08 L/kWh son el consumo previsto por el promotor para el conjunto del plan, con
-      refrigeración por aire exterior y agua solo puntual. Sustituye en la práctica a la nota anterior
-      según la cual ninguna fuente publicaba datos de agua; no hay cifra en m³/año.
-    fuentes: [src-boa-20261203-piga]
   - campo: conexion_electrica
     descripcion: >-
       El expediente incluye las subestaciones SMG2HV, SMG3HV y SMG4HV de 220-20 kV y una red de alta
@@ -131,7 +138,7 @@ incertidumbres:
     fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-07
+ultima_verificacion: 2026-12-19
 
 fuentes:
   - id: src-1
@@ -173,3 +180,32 @@ fuentes:
       Mateo de Gállego [...] San Mateo de Gállego: 2.656.502.660,96 € (sin IVA). [...] con un consumo
       previsto de 0,08 L/kWh [...] El consumo energético anual medio previsto para los tres campus,
       una vez estén completamente construidos, es 15.533,22 GWh de electricidad al año.
+  - id: src-anuncio-ambiental-20261203
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1477769371212"
+    titulo: "Información pública conjunta del PIGA Consolidación de AWS en Aragón y su documentación ambiental"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-19"
+    cita: "San Mateo de Gállego: INAGA/500301/02/2026/09615"
+  - id: src-memoria-red
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, §6.2.1, pp. 94"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "se requiere una conexión eléctrica de 300 MW para satisfacer las cargas iniciales del campus"
+  - id: src-memoria-energia
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 11 y §6.2.2, pp. 96–97"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "San Mateo de Gállego: 7.361,90 GWh/año"
+  - id: src-memoria-agua
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 12, p. 102"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "San Mateo de Gállego: 431.835,41 m³/año"
