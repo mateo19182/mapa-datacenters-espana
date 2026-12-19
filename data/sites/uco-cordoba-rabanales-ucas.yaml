@@ -1,0 +1,78 @@
+id: uco-cordoba-rabanales-ucas
+nombre: "Universidad de Córdoba — CPD Rabanales (UCAS)"
+alias: ["UCAS UCO", "HPC Universidad de Córdoba", "CPD Ramón y Cajal"]
+tipo: edificio
+operador: "Universidad de Córdoba"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: "Córdoba"
+  provincia: "Córdoba"
+  ccaa: "Andalucía"
+  direccion: "Edificio Ramón y Cajal, Campus de Rabanales"
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-ucas-hpc]
+
+estado: operativo
+estado_detalle: >-
+  La Universidad de Córdoba ubica el equipamiento de la Unidad de Computación
+  Avanzada y Supercomputación (UCAS) en su CPD del edificio Ramón y Cajal.
+  La unidad ofrece acceso remoto para investigación. Es un emplazamiento
+  universitario distinto de los centros comerciales de Córdoba.
+estado_fuentes: [src-ucas-hpc, src-ucas-servicio]
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: NVIDIA DGX-2
+    operador_computo: "Universidad de Córdoba (UCAS)"
+    modelo: "NVIDIA Tesla V100"
+    unidades: 16
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ucas-hpc, src-ucas-servicio]
+    nota: >-
+      Inventario publicado sin fecha de revisión: 512 GB de memoria GPU agregada
+      del sistema. No es un recuento en tiempo real. No incluye el DGX B200
+      descrito en el expediente 2025/00110.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se publica potencia IT ni de acceso para esta instalación.
+    fuentes: [src-ucas-hpc]
+  - campo: computo
+    descripcion: >-
+      La ficha de equipamiento de UCAS no está fechada. El expediente de
+      suministro e instalación de un DGX B200 no acredita su recepción,
+      puesta en servicio o sustitución del DGX-2.
+    fuentes: [src-ucas-hpc, src-uco-b200]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+fuentes:
+  - id: src-ucas-hpc
+    url: "https://www.uco.es/ucas/?page_id=42"
+    titulo: "Equipamiento del HPC"
+    editor: "Universidad de Córdoba (UCAS)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "equipado con 16 tarjetas Tesla V100"
+  - id: src-ucas-servicio
+    url: "https://www.uco.es/ucas/?page_id=52"
+    titulo: "Quiénes somos, Unidad de Computación Avanzada y Supercomputación"
+    editor: "Universidad de Córdoba (UCAS)"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "Ofrece servicios de computación avanzada e informática de alto rendimiento"
+  - id: src-uco-b200
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=w2sBoUW8a%2B%2BpMYXzjgE6f09OmWU3n2mFsLg1OdZdK45ikkbAIXcedKtZj2d5TAyCQwVyOLcBleO3Vk2vYLnkGZTgmu5ct4FvV2VUm1XHSo145ClyWkoJ44mKM70IFcOu&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "Acuerdo de inicio del expediente 2025/00110, suministro e instalación DGX B200"
+    editor: "Universidad de Córdoba"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "adquirir e instalar un sistema de computación de altas prestaciones (NVIDIA DGX B200)"
