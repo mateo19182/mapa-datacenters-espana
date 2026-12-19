@@ -30,8 +30,10 @@ estado_detalle: >-
   Chozas. El 21 de agosto de 2026 el DOCM publicó la aprobación definitiva de la reparcelación
   urbanística y el 26 de agosto de 2026 la Junta otorgó la autorización definitiva, de modo que Meta
   ya puede presentar los proyectos constructivos y pedir licencia de obra al Ayuntamiento. Las obras
-  no han comenzado a 31 de agosto de 2026.
-estado_fuentes: [src-psi, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-reparcelacion]
+  no habían comenzado a 31 de agosto de 2026. El 11 de diciembre, la Junta anunció la expedición y
+  remisión al Registro de la Propiedad de la certificación administrativa de reparcelación. El
+  anuncio no acredita la inscripción de las fincas, una licencia de obra ni el inicio físico.
+estado_fuentes: [src-psi, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-reparcelacion, src-jccm-20261211-certificacion]
 
 potencia:
   - tipo: conexion_red
@@ -135,8 +137,17 @@ fases:
       Aprobada definitivamente por el Gobierno regional el 11 de agosto de 2026 y
       publicada en el DOCM el 21 de agosto; autorización definitiva de la Junta el
       26 de agosto de 2026. Zarza Networks debía constituir una garantía de
-      1.089.554 euros en diez días.
-    fuentes: [src-jccm-reparcelacion, src-elespanol-repar, src-eldiario-2026]
+      1.089.554 euros en diez días. La Junta confirmó que Zarza Networks constituyó
+      la garantía urbanística el 2 de septiembre de 2026.
+    fuentes: [src-jccm-reparcelacion, src-elespanol-repar, src-eldiario-2026, src-jccm-20260905-garantia]
+  - nombre: "Anuncio de remisión de la certificación de reparcelación al Registro"
+    estado: permisos_concedidos
+    fecha_puesta_en_servicio: "2026-12-11"
+    nota: >-
+      Fecha del anuncio de la Junta sobre la expedición y remisión de la certificación
+      necesaria para inscribir las fincas de la reparcelación. No acredita la
+      inscripción efectiva, licencia de obra, inicio de obras ni puesta en servicio.
+    fuentes: [src-jccm-20261211-certificacion]
   - nombre: "Fase 1 de obra — subestación interior y conexión de alta tensión"
     estado: anunciado
     nota: >-
@@ -500,3 +511,23 @@ fuentes:
       Urbanismo aprueba definitivamente el proyecto de expropiación. La aprobación de este proyecto
       implica la declaración de urgente ocupación de los bienes y derechos afectados [...] Proyecto de
       suministro de energía [...] 13 /01/ 2027 a las 10:00 horas.
+  - id: src-jccm-20260905-garantia
+    url: "https://www.castillalamancha.es/node/1009069"
+    titulo: "El Gobierno regional impulsa la materialización del Meta Data Center Campus tras la constitución de la garantía urbanística por parte de la promotora"
+    editor: "Gobierno de Castilla-La Mancha"
+    tipo: oficial
+    fecha_publicacion: "2026-09-05"
+    fecha_consulta: "2026-12-19"
+    cita: >-
+      ha formalizado el pasado 2 de septiembre la garantía vinculada a la monetización del
+      49% del aprovechamiento urbanístico de titularidad municipal
+  - id: src-jccm-20261211-certificacion
+    url: "https://www.castillalamancha.es/actualidad/notasdeprensa/emiliano-garcia-page-confia-en-que-las-primeras-leyes-del-nuevo-parlamento-sean-las-relacionadas-con"
+    titulo: "Emiliano García-Page confía en que las primeras leyes del nuevo Parlamento sean las relacionadas con vivienda y suelo"
+    editor: "Gobierno de Castilla-La Mancha"
+    tipo: oficial
+    fecha_publicacion: "2026-12-11"
+    fecha_consulta: "2026-12-19"
+    cita: >-
+      expedición y remisión al Registro de la Propiedad de la certificación administrativa
+      necesaria para inscribir las fincas del proyecto de reparcelación
