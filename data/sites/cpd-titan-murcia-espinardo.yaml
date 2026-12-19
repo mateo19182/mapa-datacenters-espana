@@ -1,0 +1,91 @@
+id: cpd-titan-murcia-espinardo
+nombre: "CPD Titán — Murcia (Espinardo)"
+alias: ["CPD Titan", "Titan Datacenter"]
+tipo: edificio
+operador: "CPD Titán"
+modelo: colocation
+
+ubicacion:
+  municipio: "Murcia"
+  provincia: "Murcia"
+  ccaa: "Región de Murcia"
+  direccion: "Avenida Canal del Taibilla, 11, 30100 Espinardo"
+  lat: 38.029681
+  lon: -1.163561
+  precision: aproximada
+  fuentes: [src-peeringdb, src-fremm, src-instalaciones]
+
+estado: operativo
+estado_detalle: >-
+  Instalación de colocation y alojamiento de equipos de clientes en Espinardo. La
+  Oficina Acelera Pyme de FREMM documenta una visita a las instalaciones y sus
+  servicios; el operador comercializa espacio en rack y PeeringDB identifica el
+  edificio como una instalación de interconexión diferenciada. No es Kumo/KIO
+  MUR1, ubicado en el campus universitario de Espinardo, ni el campus proyectado
+  Casiopeia. El operador publica 1.400 m² y un máximo de 120 armarios de diseño,
+  no un recuento de armarios ocupados.
+estado_fuentes: [src-fremm, src-instalaciones, src-servicios, src-peeringdb, src-kumo]
+
+potencia: []
+superficie_construida_m2: 1400
+enlaces_proyecto: ["https://cpdtitan.com/centro-de-datos-titan/", "https://www.peeringdb.com/fac/14310"]
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      La web comercial alude a más de un megavatio eléctrico sin detallar si es
+      acometida, potencia instalada o alguna otra magnitud. No se incorpora a
+      los totales; no consta la potencia IT ni la de acceso concedida.
+    fuentes: [src-portada]
+  - campo: ubicacion
+    descripcion: >-
+      Coordenadas de la ficha física de PeeringDB, no de la ficha de organización.
+      La dirección se confirma mediante la visita de FREMM; la precisión del
+      pin se considera aproximada.
+    fuentes: [src-fremm, src-peeringdb]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+fuentes:
+  - id: src-instalaciones
+    url: "https://cpdtitan.com/centro-de-datos-titan/"
+    titulo: "Centro de datos Titán — instalaciones y capacidad de alojamiento"
+    editor: "CPD Titán"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Sus 1400 m² pueden albergar hasta 120 armarios"
+  - id: src-servicios
+    url: "https://cpdtitan.com/servicios/"
+    titulo: "CPD Titán — servicios de housing y conectividad"
+    editor: "CPD Titán"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "CPD Titán ofrece alojamiento de calidad para tu servidor."
+  - id: src-portada
+    url: "https://cpdtitan.com/"
+    titulo: "CPD Titán — presentación del centro"
+    editor: "CPD Titán"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "más de un Megavatios eléctrico"
+  - id: src-fremm
+    url: "https://acelerapyme.fremm.es/agenda/3306/visita-tecnologica-conoce-que-es-un-data-center-de-la-mano-de-titan-cpd"
+    titulo: "FREMM — visita tecnológica a las instalaciones de TITÁN CPD"
+    editor: "Oficina Acelera Pyme de FREMM"
+    tipo: asociacion
+    fecha_consulta: "2026-12-19"
+    cita: "Canal del Taibilla, 11"
+  - id: src-peeringdb
+    url: "https://www.peeringdb.com/fac/14310"
+    titulo: "PeeringDB — CPD Titan, instalación 14310"
+    editor: "PeeringDB"
+    tipo: asociacion
+    fecha_consulta: "2026-12-19"
+    cita: "Avenida Canal del Taibilla 11 · 38.029681, -1.163561"
+  - id: src-kumo
+    url: "https://www.kumonetworks.es/contacto/"
+    titulo: "Kumo Networks — dirección de la instalación de Murcia"
+    editor: "Kumo Networks"
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Calle Santiago Navarro, 8, 30100, Espinardo (Murcia)"
