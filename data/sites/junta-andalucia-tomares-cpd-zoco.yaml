@@ -1,0 +1,54 @@
+id: junta-andalucia-tomares-cpd-zoco
+nombre: "CPD Zoco — Junta de Andalucía, Tomares"
+alias: ["CPD Sede ZOCO", "CPD SANDETEL Tomares"]
+tipo: edificio
+operador: "Agencia Digital de Andalucía / SANDETEL"
+modelo: corporativo
+
+ubicacion:
+  municipio: Tomares
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Edificio Zoco, Avenida de la Arboleda s/n, 41940 Tomares"
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-junta-operacion]
+
+estado: operativo
+estado_detalle: >-
+  Centro público de proceso de datos en la sede Zoco de SANDETEL. El pliego de
+  2026 lo identifica como un CPD en explotación, en una sede física distinta de
+  Tarfia. Es infraestructura corporativa de la Junta de Andalucía, no una mera
+  oficina de la agencia ni el nuevo CPD El Palenque.
+estado_fuentes: [src-junta-operacion, src-junta-almacenamiento]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Los pliegos de infraestructura no acreditan una cifra comparable de potencia de TI u operativa.
+    fuentes: [src-junta-operacion, src-junta-almacenamiento]
+  - campo: ubicacion
+    descripcion: Se conserva la dirección del pliego, sin un punto verificado del edificio.
+    fuentes: [src-junta-operacion]
+
+confianza: alta
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-junta-operacion
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/390245#page=4"
+    titulo: "Pliego de renovación de SAI de CPD gestionados por SANDETEL, EXPT26-00026"
+    editor: Junta de Andalucía / SANDETEL
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "CPD ZOCO […] ubicado en la sede social sita en Avenida de la Arboleda s/n de Tomares"
+  - id: src-junta-almacenamiento
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/367082#page=16"
+    titulo: "Pliego de almacenamiento para las sedes CICA y Zoco"
+    editor: Junta de Andalucía / Agencia Digital de Andalucía
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "CPD-ZOCO […] Avenida de la Arboleda s/n, 41940 Tomares (Sevilla)"
