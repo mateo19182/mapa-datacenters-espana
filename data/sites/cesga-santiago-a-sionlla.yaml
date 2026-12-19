@@ -30,13 +30,15 @@ estado_detalle: >-
   FinisTerrae IV y dos ordenadores cuánticos IQM, Radiance de 54 cúbits y Spark de 5. La nota de la
   Xunta de ese día habla de equipos «que se van a adquirir». A 30 de noviembre de 2026 la ficha del
   contrato de FinisTerrae IV no publica recepción, y no se ha localizado confirmación de apertura del
-  edificio ni de traslado de FinisTerrae III/Qmio.
+  edificio ni de traslado de FinisTerrae III/Qmio. El proyecto de presupuestos de 2027 señala la
+  puesta en servicio de FinisTerrae IV como objetivo de ese año, no como un hito ya alcanzado.
 estado_fuentes:
   - src-1
   - src-2
   - src-adjudicacion-ft4
   - src-presentacion-20260612
   - src-xunta-20260612
+  - src-xunta-presupuestos-2027
 
 potencia:
   - tipo: it
@@ -56,9 +58,9 @@ potencia:
 fases:
   - nombre: "Edificio y equipamiento (FinisTerrae IV + cuántico)"
     estado: en_construccion
-    fecha_puesta_en_servicio: "2026"
+    fecha_puesta_en_servicio: null
     superficie_m2: 2700
-    fuentes: [ src-1 ]
+    fuentes: [ src-1, src-xunta-presupuestos-2027 ]
 
 superficie_parcela_m2: 9100
 superficie_construida_m2: 2700
@@ -84,20 +86,26 @@ computo:
       número de aceleradores ni rendimiento del superordenador que se adquirirá, así que el registro
       queda sin recuento: consta la existencia del proyecto, no su tamaño.
     modalidad: previsto
-  - tipo: cpu_hpc
+  - tipo: gpu
     ambito: sistema
     sistema: FinisTerrae IV
+    unidades: 492
+    tipo_unidad: acelerador
+    nodos: 123
     estado: anunciado
     modalidad: adquirido
     fecha_dato: 2026-03-17
     fuentes:
       - src-adjudicacion-ft4
       - src-contrato-ft4
+      - src-xunta-presupuestos-2027
     nota: >-
       Contrato CTS-2025-0021 formalizado con Fsas Technologies el 17 de marzo de 2026 por
       25.133.684,40 euros. La ficha publica modificaciones de junio de 2026, sin recepción o
       puesta en servicio confirmada. La fecha corresponde al contrato, no al inventario físico.
-      No es el supercomputador separado de la futura factoría 1HealthAI.
+      Los 123 nodos y 492 GPU son las especificaciones publicadas en el proyecto de presupuestos
+      para 2027, que no detalla el modelo de GPU ni confirma que estén instaladas. No es el
+      supercomputador separado de la futura factoría 1HealthAI.
   - tipo: qpu
     ambito: sistema
     sistema: Nuevo sistema cuántico CESGA, IQM Radiance
@@ -151,6 +159,13 @@ incertidumbres:
       Las fichas institucionales y la guía técnica de esos sistemas no son inventarios del
       nuevo edificio. Tampoco acreditan su permanencia en Campus Sur en octubre de 2026.
     fuentes: [src-computo, src-cuantica, src-docs, src-contacto-sede, src-visita-ft3, src-jornada-qmio]
+  - campo: fecha_puesta_en_servicio
+    descripcion: >-
+      La previsión de 2026 de la comunicación inicial se refería a la finalización de la obra.
+      El proyecto de presupuestos de 2027 prevé la puesta en servicio de FinisTerrae IV ese año,
+      pero no acredita la apertura del edificio, la recepción de los equipos ni la entrada en
+      servicio de la fase completa, que incluye equipamiento cuántico.
+    fuentes: [ src-1, src-xunta-presupuestos-2027 ]
   - campo: computo
     descripcion: FinisTerrae IV y los equipos IQM anunciados para la renovación son distintos del
       proyecto 1HealthAI. Faltan confirmaciones de recepción y servicio. Los 54 y 5 cúbits son
@@ -315,3 +330,12 @@ fuentes:
       jornada de presentación de los nuevos equipamientos del CESGA [...] el nuevo superordenador y
       los dos nuevos ordenadores cuánticos que se van a adquirir [...] el ordenador cuántico de menor
       capacidad (5 cúbits) [...] el de mayor capacidad (54 cúbits)
+  - id: src-xunta-presupuestos-2027
+    url: "https://orzamentos.xunta.gal/orzamentos/2027/PR/LIBROS/FUNDACIONS_FR04.PDF#page=8"
+    titulo: "Proxecto de orzamentos 2027 — Fundacións (CESGA, p. 8 del PDF)"
+    editor: "Xunta de Galicia"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: >-
+      En supercomputación, a principal actuación de 2027 será a posta en servizo do Finisterrae IV.
+      [...] cunha arquitectura de 123 nodos e 492 unidades de procesamento gráfico de altas prestacións.
