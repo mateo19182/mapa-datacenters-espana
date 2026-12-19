@@ -1,0 +1,67 @@
+id: civicos-arrecife-dcarrecife
+nombre: "Civicos Networking DCARRECIFE — Arrecife"
+alias: ["DC Arrecife", "Civicos Networking Lanzarote"]
+tipo: edificio
+operador: "Civicos Networking"
+modelo: colocation
+
+ubicacion:
+  municipio: Arrecife
+  provincia: Las Palmas
+  ccaa: Canarias
+  direccion: "Calle Nuestra Señora de los Volcanes, Arrecife"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-fac, src-directorio]
+
+estado: operativo
+estado_detalle: >-
+  Emplazamiento comercial de Civicos Networking en Lanzarote, identificado por
+  separado de La Laguna por la política de interconexión del operador y su
+  perfil de red. El directorio comercial distingue el nodo de Arrecife. No se
+  asigna una cifra estimada de potencia ni se extrapola capacidad de otros sitios.
+estado_fuentes: [src-operador, src-asn, src-fac]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      PeeringDB publica el número 6 de la calle Nuestra Señora de los Volcanes,
+      mientras Data Center Map publica el 4. Se registra la calle sin número y
+      sin punto de edificio.
+    fuentes: [src-fac, src-directorio]
+
+confianza: media
+ultima_verificacion: "2026-12-19"
+
+fuentes:
+  - id: src-operador
+    url: "https://civicos.com/centro-de-datos.html?catid=2&id=557%3Apolitica-peering&view=article"
+    titulo: "Política de interconexión de Civicos Networking"
+    editor: Civicos Networking
+    tipo: empresa
+    fecha_consulta: "2026-12-19"
+    cita: "Poseemos centros de datos en Europa (DC Laguna, DC Arrecife"
+  - id: src-asn
+    url: "https://www.peeringdb.com/asn/210350"
+    titulo: "Perfil de red de Civicos Networking"
+    editor: "PeeringDB / Civicos Networking"
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "San Cristóbal de La Laguna (Tenerife) Arrecife (Lanzarote)"
+  - id: src-fac
+    url: "https://www.peeringdb.com/fac/11568"
+    titulo: "Civicos Networking DCARRECIFE — ficha de instalación"
+    editor: "PeeringDB / Civicos Networking"
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "Calle Ntra. Sra. de los Volcanes, 6 […] Arrecife, Lanzarote"
+  - id: src-directorio
+    url: "https://www.datacentermap.com/spain/arrecife/civicos-networking-lanzarote/"
+    titulo: "Civicos Networking — Arrecife"
+    editor: Data Center Map
+    tipo: otro
+    fecha_consulta: "2026-12-19"
+    cita: "Calle Nuestra Señora de los Volcanes, 4"
