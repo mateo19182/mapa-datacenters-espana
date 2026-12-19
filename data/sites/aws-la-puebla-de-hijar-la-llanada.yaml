@@ -36,20 +36,7 @@ estado_fuentes:
   - src-dcd-20260427
   - src-boa-20261203-piga
 
-potencia:
-  - tipo: no_especificado
-    valor_mw: 100
-    ambito: campus
-    referencia: "Potencia eléctrica garantizada según la prensa para el emplazamiento de La Puebla de Híjar"
-    estado_asociado: anunciado
-    fecha_dato: "2026-04-25"
-    fuentes:
-      - src-2
-      - src-dcd-20260427
-    nota: >-
-      Dato de prensa, no confirmado por fuente oficial. La fuente escribe "la compañía tiene
-      garantizados 100 megavatios de potencia eléctrica" sin precisar si es carga TI o
-      potencia de acceso a red.
+potencia: []
 
 fases:
   - nombre: "Fase 1"
@@ -69,13 +56,39 @@ fases:
 
 superficie_parcela_m2: 3285900
 inversion_anunciada_eur: 2275421679.37
-enlaces_proyecto: []
+enlaces_proyecto:
+  - "https://www.aragon.es/-/aws-consolidacion"
 
 agua:
+  circuito: hibrido
+  sistema: "Aire exterior la mayor parte del año, con evaporación directa cuando hace falta."
+  consumo_m3_ano: 410204
   wue_l_kwh: 0.08
-  fuentes: [src-boa-20261203-piga]
+  nota: >-
+    Previsión de diseño, no consumo medido. La cifra anual del campus procede de la tabla 12
+    e incluye usos no refrigerantes. El WUE corresponde al planteamiento general del PIGA.
+  fuentes: [src-boa-20261203-piga, src-memoria-agua]
+
+energia:
+  - consumo_gwh_ano: 6012.86
+    referencia: "Consumo eléctrico anual medio previsto del campus completamente construido"
+    fecha_dato: "2026-08"
+    fuentes: [src-memoria-energia]
+    nota: "Tabla 11 del PIGA. Previsión, no consumo medido ni potencia."
 
 incertidumbres:
+  - campo: conexion_electrica
+    descripcion: >-
+      La memoria documenta dos acuerdos de conexión de 100 MW cada uno para el suministro inicial, desde SET Híjar y SET Escatrón a 132 kV, formalizados en enero de 2026 según la promotora. La ampliación requiere otros 500 MW y refuerzos antes de solicitar formalmente el acceso a REE. No se han localizado los acuerdos originales ni se acredita energización.
+      Las magnitudes son de conexión eléctrica, no MW IT.
+    fuentes: [src-memoria-red]
+  - campo: estado
+    descripcion: >-
+      El PIGA y la documentación para la AAI y la evaluación de impacto ambiental se
+      sometieron conjuntamente a información pública, expediente INAGA/500301/02/2026/09616.
+      La memoria prevé iniciar algunos elementos de los tres campus en 2027, sujeto a
+      permisos, demanda y contratistas. No acredita inicio efectivo en este emplazamiento.
+    fuentes: [src-anuncio-ambiental-20261203, src-memoria-energia]
   - campo: superficie_parcela_m2
     descripcion: >-
       El Acuerdo de 25 de marzo de 2026 da una superficie total de 328,59 ha y a la vez
@@ -91,12 +104,10 @@ incertidumbres:
     fuentes: [src-1, src-3]
   - campo: potencia
     descripcion: >-
-      Los 100 MW proceden solo de prensa; ninguna fuente oficial publica potencia para este
-      emplazamiento.
-    fuentes:
-      - src-1
-      - src-2
-      - src-dcd-20260427
+      La prensa publicó 100 MW sin tipificar. La memoria del PIGA describe dos conexiones
+      iniciales de distribución de 100 MW cada una. No se suman ambas referencias ni se
+      interpretan como carga TI.
+    fuentes: [src-2, src-dcd-20260427, src-memoria-red]
   - campo: empleo
     descripcion: >-
       El Acuerdo de 25 de marzo de 2026 no publica ninguna cifra de empleo ni de inversión
@@ -106,13 +117,6 @@ incertidumbres:
       Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se registran
       en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
-    fuentes: [src-4]
-  - campo: agua
-    descripcion: >-
-      Ninguna fuente publica consumo de agua, sistema de refrigeración ni origen del recurso
-      para este emplazamiento. El Acuerdo se limita a mencionar que el plan comprende "las
-      conexiones externas para infraestructuras de agua y energía". El expediente ambiental
-      todavía no se ha tramitado.
     fuentes: [src-4]
   - campo: superficie_parcela_m2
     descripcion: >-
@@ -125,18 +129,6 @@ incertidumbres:
       Inversión del PIGA atribuida a La Puebla de Híjar en el informe de sostenibilidad económica, sin
       IVA. El total del plan es 5.775.637.907,75 € sin IVA.
     fuentes: [src-boa-20261203-piga]
-  - campo: energia
-    descripcion: >-
-      El consumo anual medio previsto de 15.533,22 GWh corresponde a los tres campus del PIGA juntos;
-      no se reparte por campus. La Orden no publica potencia de acceso ni MW IT, así que no confirma
-      los 100 MW de prensa.
-    fuentes: [src-boa-20261203-piga]
-  - campo: agua
-    descripcion: >-
-      Los 0,08 L/kWh son el consumo previsto por el promotor para el conjunto del plan, con
-      refrigeración por aire exterior y agua solo puntual. Deja desfasada la nota anterior según la
-      cual ninguna fuente publicaba datos de agua; no hay cifra en m³/año.
-    fuentes: [src-boa-20261203-piga]
   - campo: conexion_electrica
     descripcion: >-
       El expediente incluye redes de alta tensión hacia Híjar y hacia Escatrón y las subestaciones
@@ -144,7 +136,7 @@ incertidumbres:
     fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-07
+ultima_verificacion: 2026-12-19
 
 fuentes:
   - id: src-1
@@ -203,3 +195,32 @@ fuentes:
       Puebla de Hijar [...] La Puebla de Híjar: 2.275.421.679,37 € (sin IVA). [...] con un consumo
       previsto de 0,08 L/kWh [...] El consumo energético anual medio previsto para los tres campus,
       una vez estén completamente construidos, es 15.533,22 GWh de electricidad al año.
+  - id: src-anuncio-ambiental-20261203
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1477769371212"
+    titulo: "Información pública conjunta del PIGA Consolidación de AWS en Aragón y su documentación ambiental"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-03"
+    fecha_consulta: "2026-12-19"
+    cita: "La Puebla de Híjar: INAGA/500301/02/2026/09616"
+  - id: src-memoria-red
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, §6.2.1, pp. 95–96"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "100 MW de SET Híjar y 100 MW de SET Escatrón 132 kV"
+  - id: src-memoria-energia
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 11 y §6.2.2, pp. 96–97"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "La Puebla de Híjar: 6.012,86 GWh/año"
+  - id: src-memoria-agua
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa"
+    titulo: "Consolidación de AWS en Aragón, tomo I.1, tabla 12, p. 102"
+    editor: "AWS / Arup, expediente del Gobierno de Aragón"
+    tipo: oficial
+    fecha_consulta: "2026-12-19"
+    cita: "La Puebla de Híjar: 410.204,00 m³/año"
