@@ -1,0 +1,124 @@
+id: iis-la-fe-valencia-cpd-hpc
+nombre: "IIS La Fe — Centro de Procesamiento de Datos de Alto Rendimiento (València)"
+alias:
+  - "CPD-HPC IIS La Fe"
+  - "CPD Imaging La Fe"
+  - "Nodo Imaging La Fe"
+tipo: edificio
+operador: "Fundación para la Investigación del Hospital Universitario y Politécnico La Fe"
+modelo: corporativo
+
+ubicacion:
+  municipio: "València"
+  provincia: "Valencia"
+  ccaa: "Comunidad Valenciana"
+  direccion: "Complejo Hospital La Fe, avenida Fernando Abril Martorell 106, València"
+  lat: 39.4439
+  lon: -0.3729
+  precision: aproximada
+  fuentes: [src-hospital, src-mapa-hospital]
+
+estado: operativo
+estado_detalle: >-
+  El IIS La Fe inauguró el CPD-HPC en febrero de 2026 para investigación sanitaria y
+  computación aplicada a imagen médica. Los pliegos de soporte y de ampliación documentan
+  al menos 24 GPU instaladas, como suma de tres equipos distintos, no como inventario completo
+  ni recuento en tiempo real. Es infraestructura de investigación, no comercial.
+estado_fuentes: [src-apertura, src-soporte, src-ampliacion]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CPD-HPC IIS La Fe"
+    modelo: "NVIDIA A100"
+    unidades: 16
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2026-11"
+    fuentes: [src-soporte]
+    nota: >-
+      Dos sistemas DGX A100 de ocho GPU de 80 GB cada uno, identificados en el pliego de
+      mantenimiento como equipos instalados. El pliego no abarca el inventario completo del centro.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CPD-HPC IIS La Fe"
+    modelo: "NVIDIA H100"
+    unidades: 8
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ampliacion, src-nvidia-h100]
+    nota: >-
+      El pliego de ampliación de 2026 identifica un DGX H100 instalado. El número de GPU
+      corresponde a la configuración de ese equipo según NVIDIA, no al total del CPD.
+
+enlaces_proyecto:
+  - "https://www.iislafe.es/es/sociedad/noticias/3634/el-iis-la-fe-inaugura-un-centro-de-supercomputacion-para-impulsar-la-investigacion-en-salud-y-el-diagnostico-con-inteligencia-artificial"
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El expediente AMARCO/2026/HLAFE/0018/BAS prevé dos servidores adicionales con ocho
+      aceleradores cada uno. No se acredita recepción, instalación ni modelo definitivo;
+      no se incorporan a los recuentos de hardware instalado.
+    fuentes: [src-ampliacion]
+  - campo: potencia
+    descripcion: >-
+      No se publica la potencia TI del emplazamiento en las fuentes consultadas. Las
+      especificaciones eléctricas de un servidor no representan la potencia del CPD.
+    fuentes: [src-ampliacion]
+  - campo: ubicacion
+    descripcion: El punto representa el recinto sanitario, no un edificio o sala del CPD confirmado.
+    fuentes: [src-hospital, src-mapa-hospital]
+
+confianza: media
+ultima_verificacion: "2026-12-20"
+
+fuentes:
+  - id: src-apertura
+    url: "https://www.iislafe.es/es/sociedad/noticias/3634/el-iis-la-fe-inaugura-un-centro-de-supercomputacion-para-impulsar-la-investigacion-en-salud-y-el-diagnostico-con-inteligencia-artificial"
+    titulo: "El IIS La Fe inaugura un centro de supercomputación"
+    editor: "IIS La Fe"
+    tipo: oficial
+    fecha_publicacion: "2026-02-09"
+    fecha_consulta: "2026-12-20"
+    cita: "El IIS La Fe inaugura un centro de supercomputación para impulsar la investigación en salud"
+  - id: src-hospital
+    url: "https://lafe.san.gva.es/es/como-llegar"
+    titulo: "Cómo llegar al Hospital Universitario y Politécnico La Fe"
+    editor: "Generalitat Valenciana — Conselleria de Sanidad"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Avenida Fernando Abril Martorell, nº 106"
+  - id: src-mapa-hospital
+    url: "https://mapcarta.com/es/W1551984848"
+    titulo: "Cartografía del recinto del Hospital La Fe (OpenStreetMap, vía Mapcarta)"
+    editor: "Mapcarta"
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "Latitud 39.44394° [...] Longitud-0.37288°"
+  - id: src-soporte
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=wpLsuPhvZIaEgF0Oj4DPkuNOio6tHGTK82VQYnK0d47ng2%2FuZhcC1CpdFBbjwiZCtE8ei3NEIBSKPxhsC2z%2BTW12hIKWH3oXskjy0XHqquD3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "CMAYOR/2026/HLAFE/0026 — pliego técnico de soporte de las DGX A100"
+    editor: "Fundación para la Investigación del Hospital La Fe — PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2026-11-27"
+    fecha_consulta: "2026-12-20"
+    cita: "Dos (2) sistemas NVIDIA DGX A100 (8 GPU NVIDIA A100 Tensor Core de 80 GB por sistema)"
+  - id: src-ampliacion
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=QLxjY%2FesykDDah%2FUvJf3ALD9y6hMXScTHlWmO3c%2FVFzOBNnwpk7z3n6y%2FE6eC0581ayTdNyHamquoPqFAiQgV1Y3%2FKfW5pgX2uHnqKe4jcQC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "AMARCO/2026/HLAFE/0018/BAS — pliego técnico, pp. 1 y 3"
+    editor: "Fundación para la Investigación del Hospital La Fe — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "ya instalada en el IIS La Fe. Esta se compone de dos sistemas NVIDIA DGX A100, un sistema NVIDIA DGX H100"
+  - id: src-nvidia-h100
+    url: "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
+    titulo: "Introduction to NVIDIA DGX H100/H200 Systems"
+    editor: "NVIDIA"
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "8x NVIDIA H100 GPUs"
