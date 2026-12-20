@@ -1,0 +1,51 @@
+id: seintec-seva-sant-miquel-de-balenya
+nombre: "Seintec — Sant Miquel de Balenyà (Seva)"
+alias: ["Datacenter de Seintec en Osona"]
+tipo: edificio
+operador: "Seintec Systems, S.L."
+propietario: null
+modelo: colocation
+ubicacion:
+  municipio: "Seva"
+  provincia: "Barcelona"
+  ccaa: "Cataluña"
+  direccion: "Carretera de Taradell, 12, 08554 Sant Miquel de Balenyà"
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-2, src-3]
+estado: operativo
+estado_detalle: "Seintec opera en Sant Miquel de Balenyà una instalación propia de alojamiento, cloud privado y respaldo. El operador describe una sala de servidores de 150 m²; esa superficie no es una medida de potencia."
+estado_fuentes: [src-1, src-2]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican MW de TI ni potencia de acceso para este emplazamiento."
+    fuentes: [src-1, src-2]
+  - campo: ubicacion
+    descripcion: "El operador publica la dirección del CPD y el ayuntamiento confirma el municipio; no se fijan coordenadas de edificio sin verificar el punto."
+    fuentes: [src-2, src-3]
+confianza: media
+ultima_verificacion: "2026-12-20"
+fuentes:
+  - id: src-1
+    url: "https://seintec.net/es/datacenter-barcelona"
+    titulo: "Datacenter propio en Barcelona para infraestructura cloud empresarial"
+    editor: "Seintec Systems, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "El datacenter de Seintec es una instalación propia en Sant Miquel de Balenyà, provincia de Barcelona, donde alojamos cloud privado, servidores, copias de seguridad y plataformas de continuidad."
+  - id: src-2
+    url: "https://seintec.net/es/proveedor-cloud-datacenter-ciberseguridad"
+    titulo: "Quién es Seintec Systems"
+    editor: "Seintec Systems, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "sede y datacenter en Carretera de Taradell, 12, 08554 Sant Miquel de Balenyà (Barcelona)"
+  - id: src-3
+    url: "https://www.seva.cat/descobreix-seva/nuclis/sant-miquel-de-balenya/180-situacio-geografica"
+    titulo: "Situació geogràfica"
+    editor: "Ajuntament de Seva"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Balenyà és una Entitat Municipal Descentralitzada (EMD) que es troba al municipi de Seva"
