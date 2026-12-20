@@ -1,0 +1,84 @@
+id: iaa-csic-granada
+nombre: "IAA-CSIC — Centro de Proceso de Datos (Granada)"
+alias:
+  - "Centro de Cálculo del IAA"
+  - "Clúster del Instituto de Astrofísica de Andalucía"
+tipo: edificio
+operador: "Instituto de Astrofísica de Andalucía (CSIC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Granada"
+  provincia: "Granada"
+  ccaa: "Andalucía"
+  direccion: "Sede del IAA-CSIC, Glorieta de la Astronomía s/n, 18008 Granada"
+  lat: 37.16164
+  lon: -3.59026
+  precision: aproximada
+  fuentes: [src-iaa-sede, src-iaa-ppt, src-mapa-iaa]
+
+estado: operativo
+estado_detalle: >-
+  El CSIC documenta un centro de proceso de datos del IAA ya en uso, con clúster propio.
+  Es una infraestructura de investigación, no comercial. En noviembre de 2025 se publicó
+  la formalización del contrato de ampliación de cómputo y almacenamiento con GPU.
+  El pliego pide cuatro servidores con un mínimo de dos GPU cada uno. Ese mínimo contractual
+  no constituye un inventario instalado ni un recuento de GPU operativas.
+estado_fuentes: [src-iaa-ppt, src-iaa-centro, src-iaa-formalizacion]
+
+potencia: []
+
+enlaces_proyecto:
+  - "https://archive.iaa.csic.es/centro-de-calculo"
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      No consta acta de recepción, modelo de GPU ni inventario confirmado de esta ampliación.
+      No se incorporan sus unidades a las cifras operativas. El acceso del personal investigador
+      a otros centros no se atribuye a este emplazamiento.
+    fuentes: [src-iaa-ppt, src-iaa-formalizacion]
+  - campo: ubicacion
+    descripcion: El punto corresponde al recinto institucional, no a una sala técnica identificada.
+    fuentes: [src-iaa-sede, src-mapa-iaa]
+
+confianza: media
+ultima_verificacion: "2026-12-20"
+
+fuentes:
+  - id: src-iaa-sede
+    url: "https://recursosdivulgacion.csic.es/centro/91"
+    titulo: "Instituto de Astrofísica de Andalucía, directorio del CSIC"
+    editor: "CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Glorieta de la Astronomía, s/n [...] 18008 Granada"
+  - id: src-iaa-centro
+    url: "https://archive.iaa.csic.es/centro-de-calculo"
+    titulo: "Centro de Cálculo del Instituto de Astrofísica de Andalucía"
+    editor: "IAA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "el IAA ha podido consolidar sus infraestructuras de cálculo científico y de comunicaciones"
+  - id: src-iaa-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=3Tt%2FkInxItrrA0JXBwhP9bjIAW9dVqIwxCycXc05e6281S%2B80EiNKKIdrCVtU3a7NvrXCzTJ2ZBTSB9vXUk4uv0MC3%2FwGBDoRmyP%2BLDJh9iHAj0WEJrB5sP7amrh2jBD&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Expediente 33876/25, prescripciones técnicas OTE 084/25"
+    editor: "CSIC — Plataforma de Contratación del Sector Público"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Cuatro (4) servidores de cómputo y almacenamiento con doble GPU [...] infraestructura ya existente y en uso del CPD del Instituto de Astrofísica de Andalucía"
+  - id: src-iaa-formalizacion
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-42578"
+    titulo: "Formalización del expediente 33876/25 de suministro con GPU al IAA"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2025-11-19"
+    fecha_consulta: "2026-12-20"
+    cita: "Suministro de sistemas de cómputo y almacenamiento con GPU [...] con destino al Instituto de Astrofísica de Andalucía"
+  - id: src-mapa-iaa
+    url: "https://mapcarta.com/W158848587"
+    titulo: "Cartografía del Instituto de Astrofísica de Andalucía (OpenStreetMap, vía Mapcarta)"
+    editor: "Mapcarta"
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "Instituto de Astrofísica de Andalucía [...] Latitude 37.16164° [...] Longitude -3.59026°"
