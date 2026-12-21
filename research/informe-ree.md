@@ -1,6 +1,6 @@
 # Revisión de capacidad de acceso de REE
 
-Comprobado el 2026-12-14.
+Comprobado el 2026-12-21.
 
 - Fecha en el repositorio: **2026-10-01**
 - [Página oficial](https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-la-capacidad-de-acceso)

@@ -1,12 +1,12 @@
 # Parte de validación del dataset
 
-Generado el 2026-12-15 por `npm run validate`.
+Generado el 2026-12-21 por `npm run validate`.
 
-- Emplazamientos cargados: **221**
+- Emplazamientos cargados: **241**
 - Nodos de red: **133**
 - Activos renovables/BESS: **22**
-- Normas registradas: **21**
-- Errores: **0** · Avisos: **346**
+- Normas registradas: **22**
+- Errores: **0** · Avisos: **387**
 
 ## Incidencias por fichero
 
@@ -77,6 +77,11 @@ Generado el 2026-12-15 por `npm run validate`.
 
 - aviso: sin ningún dato de potencia
 
+### `altia-vigo-lagoas-marcosende.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
 ### `alto-infrastructure-escuzar-sp01.yaml`
 
 - aviso: la fuente «src-7» no respalda ningún campo concreto
@@ -87,6 +92,11 @@ Generado el 2026-12-15 por `npm run validate`.
 - aviso: potencia[2] («Segunda fase de desarrollo») no distingue el tipo de MW
 - aviso: potencia[3] («Primera fase, según el anuncio de inicio de obras de Form8tion (2023)») no distingue el tipo de MW
 - aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
+### `areaproject-albacete-parque-cientifico.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
 
 ### `ark-barcelona-la-maquinista.yaml`
 
@@ -113,7 +123,7 @@ Generado el 2026-12-15 por `npm run validate`.
 
 ### `aws-la-puebla-de-hijar-la-llanada.yaml`
 
-- aviso: potencia[0] («Potencia eléctrica garantizada según la prensa para el emplazamiento de La Puebla de Híjar») no distingue el tipo de MW
+- aviso: sin ningún dato de potencia
 
 ### `aws-san-mateo-de-gallego-el-boyal.yaml`
 
@@ -177,7 +187,33 @@ Generado el 2026-12-15 por `npm run validate`.
 
 - aviso: sin ningún dato de potencia
 
+### `ciemat-trujillo-ceta.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
+### `cignus-daganzo-de-arriba.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
 ### `citic-a-coruna-elvina.yaml`
+
+- aviso: sin ningún dato de potencia
+
+### `ciudad-autonoma-melilla-cpd-centro-tecnologico.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+- aviso: declara confianza alta pero no tiene ninguna cifra de potencia
+- aviso: declara confianza alta pero no tiene coordenadas
+
+### `civicos-arrecife-dcarrecife.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
+### `civicos-san-cristobal-de-la-laguna-dclaguna.yaml`
 
 - aviso: sin ningún dato de potencia
 
@@ -202,6 +238,10 @@ Generado el 2026-12-15 por `npm run validate`.
 ### `copiapo-san-mateo-de-gallego-cdc.yaml`
 
 - aviso: potencia[1] («Potencia máxima prevista en diez años, en siete edificios y cuatro fases») no distingue el tipo de MW
+
+### `cpd-titan-murcia-espinardo.yaml`
+
+- aviso: sin ningún dato de potencia
 
 ### `cpd4-arakaldo-ugarriza.yaml`
 
@@ -481,6 +521,10 @@ Generado el 2026-12-15 por `npm run validate`.
 
 - aviso: sin ningún dato de potencia
 
+### `ignis-torrejon-de-velasco-data-delta-i.yaml`
+
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
 ### `inditex-a-laracha.yaml`
 
 - aviso: sin ningún dato de potencia
@@ -488,6 +532,11 @@ Generado el 2026-12-15 por `npm run validate`.
 
 ### `inditex-arteixo.yaml`
 
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
+### `infotelecom-palma-son-castello.yaml`
+
+- aviso: sin ningún dato de potencia
 - aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
 ### `ingenostrum-badajoz-nostrum-evergreen.yaml`
@@ -532,6 +581,28 @@ Generado el 2026-12-15 por `npm run validate`.
 ### `junta-andalucia-sevilla-cpd-el-palenque.yaml`
 
 - aviso: potencia[3]: la cifra 3.35 no aparece en la cita de ninguna de sus fuentes
+
+### `junta-andalucia-sevilla-cpd-tarfia.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: declara confianza alta pero no tiene ninguna cifra de potencia
+
+### `junta-andalucia-tomares-cpd-zoco.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+- aviso: declara confianza alta pero no tiene ninguna cifra de potencia
+- aviso: declara confianza alta pero no tiene coordenadas
+
+### `junta-extremadura-merida-agricultura.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
+### `junta-extremadura-merida-morerias.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
 ### `kumo-murcia-espinardo.yaml`
 
@@ -768,6 +839,11 @@ Generado el 2026-12-15 por `npm run validate`.
 - aviso: potencia[1] («Potencia máxima ampliable») no distingue el tipo de MW
 - aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
+### `soastel-zaragoza-malpica.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
 ### `solaria-datasection-puertollano.yaml`
 
 - aviso: potencia[0] («Suministro máximo previsto en el acuerdo con Datasection») no distingue el tipo de MW
@@ -798,6 +874,11 @@ Generado el 2026-12-15 por `npm run validate`.
 ### `tecnalia-derio-deep-learning.yaml`
 
 - aviso: sin ningún dato de potencia
+
+### `tedra-leon-le01.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
 
 ### `telxius-conil-estacion-cables-submarinos.yaml`
 
@@ -869,6 +950,11 @@ Generado el 2026-12-15 por `npm run validate`.
 - aviso: potencia[2] («Potencia previa a la adquisición por Templus») no distingue el tipo de MW
 - aviso: potencia[2]: la cifra 0.5 no aparece en la cita de ninguna de sus fuentes
 
+### `ticnext-cordoba.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
 ### `tillion-villamayor-de-gallego.yaml`
 
 - aviso: potencia[3] («Capacidad de cada uno de los cuatro edificios de centro de datos») no distingue el tipo de MW
@@ -879,11 +965,26 @@ Generado el 2026-12-15 por `npm run validate`.
 
 - aviso: sin ningún dato de potencia
 
+### `uex-badajoz-cpd.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
+### `uex-caceres-cpd.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
+
 ### `uib-palma-talaia.yaml`
 
 - aviso: sin ningún dato de potencia
 - aviso: computo[0] («TalaIA, recursos HPC publicados por la RES») da FLOPS sin precisión: no comparable con otras cifras
 - aviso: sin coordenadas propias; no se permite usar un centroide municipal
+
+### `ultreia-vigo-cidade-universitaria.yaml`
+
+- aviso: sin ningún dato de potencia
+- aviso: sin coordenadas propias; el mapa solo podrá usar una referencia municipal si está disponible
 
 ### `ungsc-quart-de-poblet-unictf.yaml`
 
