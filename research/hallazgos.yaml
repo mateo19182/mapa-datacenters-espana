@@ -601,3 +601,176 @@ hallazgos:
       - url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007962971&SEC=BUSQUEDA_AVANZADA
         titulo: BOA de 4 de diciembre de 2026, INAGA 500201/01/2026/07734, interconexión de centros de datos
         primaria: true
+  - id: inta-cetedex-jaen-cpd-20261216
+    titulo: Defensa licita el CPD del Centro de IA del CETEDEX en Jaén
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: media
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-27
+    motivo: >-
+      El Consejo de Ministros autorizó el 9 de diciembre un contrato de unos 50 M€ para dotar el centro
+      de procesamiento de datos del CETEDEX (INTA). La nota de Defensa de 16 de diciembre, leída por el
+      coordinador, declara la capacidad operativa inicial del campus y dice que el CPD «se ubicará en
+      el edificio dedicado a la inteligencia artificial». Según el explorador, el pliego técnico del
+      expediente 582026061200 (Plataforma de Contratación, 13 de diciembre; ofertas hasta el 26 de
+      enero de 2027) prevé 24 servidores HPC de 8 GPU, ampliables a 32, Tier IV, refrigeración líquida
+      directa y 500 kW térmicos por isla. No hay ficha. Es un suministro licitado, no instalado.
+    siguiente_paso: >-
+      Releer el pliego técnico en la Plataforma de Contratación y localizar el edificio de IA dentro del
+      campus antes de dar de alta la ficha. Registrar el cómputo como previsto o contratado tras la
+      adjudicación; no convertir los 500 kW térmicos en potencia IT ni dar 192 GPU como dato publicado.
+    enlaces:
+      - href: /cobertura
+        texto: Cobertura pendiente
+    fuentes:
+      - url: https://www.defensa.gob.es/gabinete/notasPrensa/2026/12/DGC-261216-CETEDEX-JAEN.html
+        titulo: Ministerio de Defensa, el CETEDEX de Jaén alcanza su capacidad operativa inicial, 16 de diciembre de 2026
+        primaria: true
+      - url: https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=%2BHxs5yieCug43RqbKkhmJrh4M9iRQne5C%2BbQkUREdtTFbxQ9bONyAFSF7Yv5JhaV%2BfNMbD04iOuWwLkSK%2Bv1cHQT3yae8VdO6Z43qNqgEVV7QB3HKyQaFUExmUVQCerk
+        titulo: Pliego de prescripciones técnicas del expediente 582026061200 (INTA), leído por el explorador
+        primaria: true
+  - id: ignis-villalbilla-data-beta-ii
+    titulo: Dar de alta el CPD Ignis Data Beta II de Villalbilla
+    tipo: proyecto
+    estado: detected
+    prioridad: media
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-20
+    motivo: >-
+      El BOE de 6 de febrero de 2026 (BOE-B-2026-3291), leído por el coordinador, somete a información
+      pública la SET Beta II 220/20 kV y una línea subterránea de 986 m en Villalbilla, promovidas por
+      Ignis Data Alfa, para conectar un CPD «Ignis Data Beta II de potencia 181,62 MW» a la red de
+      transporte en autoconsumo con siete fotovoltaicas. No hay ficha. Prensa de la semana (DC Spotter,
+      Colliers citado por Cadena de Suministro) vuelve a citarlo, con 125 MW sin tipo según Colliers, y
+      La Crónica del Henares menciona un plan especial SIA-26/037 entre Villalbilla y Anchuelo.
+    siguiente_paso: >-
+      Recuperar el documento de alcance o el plan especial SIA-26/037 para situar parcelas y edificios
+      antes de dar de alta la ficha. Los 181,62 MW no tienen tipo y no son MW IT; los 4 transformadores de
+      100 MVA no se convierten. No unir con los 125 MW de Colliers ni con Henares Digital Campus.
+    enlaces:
+      - href: /cobertura
+        texto: Cobertura pendiente
+    fuentes:
+      - url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3291
+        titulo: BOE-B-2026-3291, SET Beta II 220/20 kV y línea L/220 kV AP-110 – SET Beta II, Villalbilla
+        primaria: true
+  - id: camara-ceuta-ia-gpu-20261215
+    titulo: Ubicar el centro de computación de IA de la Cámara de Ceuta
+    tipo: proyecto
+    estado: awaiting_primary
+    prioridad: baja
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-20
+    motivo: >-
+      La Cámara de España presentó el 15 de diciembre en Ceuta el «Centro de Computación de
+      Inteligencia Artificial Generativa», desarrollado con la Universidad de Granada, sin ubicación ni
+      hardware en la nota. Ceuta Negocios (17 de diciembre) y El Español (15 de diciembre) lo sitúan en
+      el centro de datos de Templus con tres racks y 16 GPU. Ceuta Negocios atribuye al presidente de
+      la Cámara que la puesta en marcha de Templus CEU01 es el 15 de febrero, no el 15 de diciembre.
+    siguiente_paso: >-
+      Obtener una nota de la Cámara, de Templus o la licitación que nombre el alojamiento y el
+      hardware. No añadir 16 GPU a templus-ceuta-ceu01 ni cambiar su estado o fecha con la prensa.
+    enlaces:
+      - href: /proyecto/templus-ceuta-ceu01
+        texto: Templus CEU01, sin vínculo acreditado por fuente primaria
+    fuentes:
+      - url: https://www.camara.es/camara-de-comercio-de-ceuta-impulsa-junto-la-camara-de-espana-el-programa-nacional-camaras-ia-para
+        titulo: Cámara de España, programa Cámaras IA en Ceuta, 15 de diciembre de 2026
+        primaria: true
+      - url: https://www.ceutanegocios.com/digital/data-center-mantiene-15-febrero-como-fecha-puesta-marcha-pese-sentencia-cable-electrico/20261214123741002490.html
+        titulo: Ceuta Negocios, el data center mantiene el 15 de febrero como fecha de puesta en marcha, 14 de diciembre de 2026
+        primaria: false
+  - id: substrate-nextbit-gpu-20261218
+    titulo: Localizar el centro que alojará los servidores GPU de Substrate AI para Nextbit
+    tipo: proyecto
+    estado: detected
+    prioridad: baja
+    detectado: 2026-12-21
+    revisar_antes: 2027-03-31
+    motivo: >-
+      Subgen AI comunica el 18 de diciembre que Substrate AI pondrá 20 servidores GPU «hosted in a data
+      centre in Spain» a disposición de Nextbit 256: 10 RTX PRO 6000 con entrega prevista en el primer
+      trimestre de 2027 y 10 B300 condicionados a financiación. No nombra el centro ni el número de GPU
+      por servidor. Según prensa, el centro es de un tercero, así que no se asigna a Torrehierro.
+    siguiente_paso: >-
+      Identificar el centro anfitrión y la entrega de la primera tanda antes de añadir cómputo. No
+      inferir GPU por servidor.
+    enlaces:
+      - href: /proyecto/substrate-ai-talavera-torrehierro
+        texto: Substrate AI Talavera, sin vínculo con este contrato
+    fuentes:
+      - url: https://view.news.eu.nasdaq.com/view?id=b7204635c9125205450a41e601c93e19e&lang=en&src=listed
+        titulo: Subgen AI, Substrate AI signs GPU Infrastructure Service Agreement, 18 de diciembre de 2026
+        primaria: true
+  - id: cv-ley-6-2026-suelo-20261215
+    titulo: Ley 6/2026 del suelo de la Comunitat Valenciana y proyectos de interés autonómico
+    tipo: normativa
+    estado: detected
+    prioridad: baja
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-15
+    motivo: >-
+      El DOGV de 15 de diciembre publica la Ley 6/2026, que deroga el TRLOTUP y entra en vigor el 15 de
+      enero de 2027. Regula los proyectos de interés autonómico (arts. 34-35). La transitoria primera.2
+      permite que los PIA con solicitud registrada antes de la entrada en vigor concluyan con la
+      legislación anterior, y la decimoctava conserva como reglamento los arts. 63 a 66 quater del
+      TRLOTUP. Afecta como contexto a preval-monforte-del-cid-el-lobo, admitido a trámite como PIA. No
+      menciona expresamente los centros de datos en lo leído.
+    siguiente_paso: >-
+      Decidir si merece ficha normativa autonómica. Comprobar en la ficha de El Lobo la fecha de solicitud
+      del PIA para aplicar la transitoria primera.2; no afirmar cambio de régimen sin ella.
+    enlaces:
+      - href: /proyecto/preval-monforte-del-cid-el-lobo
+        texto: El Lobo, Monforte del Cid
+    fuentes:
+      - url: https://dogv.gva.es/es/eli/es-vc/l/2026/12/10/6/dof/spa/html
+        titulo: Ley 6/2026, de 10 de diciembre, del suelo de la Comunitat Valenciana, DOGV núm. 10514
+        primaria: true
+      - url: https://www.boe.es/buscar/doc.php?id=DOGV-r-2026-90306
+        titulo: Ficha DOGV-r-2026-90306, entrada en vigor 15/01/2027
+        primaria: true
+  - id: cnmc-caducidad-permisos-demanda-20261126
+    titulo: La CNMC responde a REE sobre la caducidad de permisos de acceso de demanda
+    tipo: red
+    estado: detected
+    prioridad: media
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-27
+    motivo: >-
+      La ficha del expediente CNS/DE/1175/26 recoge un acuerdo de 26 de noviembre que contesta a la
+      consulta de REE sobre la caducidad de los permisos de acceso y conexión de demanda y su relación
+      con los derechos de extensión. Difundido por prensa el 14 de diciembre. Solo se ha leído la ficha,
+      no el acuerdo. Puede afectar a la capacidad que REE recalcule con H2030.
+    siguiente_paso: >-
+      Leer el acuerdo antes de registrar plazos de caducidad o nudos citados por prensa. No atribuir
+      capacidad liberada a ningún centro de datos.
+    enlaces:
+      - href: /red-electrica
+        texto: Red eléctrica
+    fuentes:
+      - url: https://www.cnmc.es/expedientes/cnsde117526
+        titulo: CNMC, expediente CNS/DE/1175/26, consulta de REE sobre caducidad de permisos de demanda
+        primaria: true
+  - id: estandares-minimos-consulta-cerrada-20261214
+    titulo: Cerrada la consulta europea sobre estándares mínimos de centros de datos
+    tipo: normativa
+    estado: detected
+    prioridad: baja
+    detectado: 2026-12-21
+    revisar_antes: 2027-01-20
+    motivo: >-
+      Según el explorador de normativa, la API de «Have your say» de la iniciativa 19293 marca la
+      consulta pública cerrada el 14 de diciembre con 10.103 respuestas y la solicitud de datos con 344.
+      La ficha consulta-estandares-minimos-centros-datos-2026 conserva el hito como previsto y la página
+      de MITECO sigue en futuro. Sin propuesta legislativa.
+    siguiente_paso: >-
+      Releer la API y actualizar el estado_detalle y el hito de la ficha. Vigilar la propuesta de la
+      Comisión, prevista en 2027 según prensa.
+    enlaces:
+      - href: /normativa/consulta-estandares-minimos-centros-datos-2026
+        texto: Consulta europea de estándares mínimos
+    fuentes:
+      - url: https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/19293
+        titulo: Comisión Europea, Have your say, iniciativa 19293 (API)
+        primaria: true
