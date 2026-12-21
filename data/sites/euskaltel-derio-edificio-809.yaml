@@ -1,0 +1,72 @@
+id: euskaltel-derio-edificio-809
+nombre: "Euskaltel — CPD Derio (edificio 809)"
+alias:
+  - "Euskaltel Parque Tecnológico de Bizkaia 809"
+tipo: edificio
+operador: "Euskaltel, S.A.U. (MasOrange)"
+modelo: colocation
+ubicacion:
+  municipio: "Derio"
+  provincia: "Bizkaia"
+  ccaa: "País Vasco"
+  direccion: "Ereaga bidea, edificio 809, Parque Tecnológico de Bizkaia"
+  lat: 43.29178
+  lon: -2.87198
+  precision: aproximada
+  fuentes: [src-aenor, src-parke, src-mapa]
+estado: operativo
+estado_detalle: >-
+  La certificación ISO 27001 identifica explícitamente el CPD del edificio 809. La
+  certificación ENS de Ayesa lo identifica como uno de los emplazamientos que presta
+  el servicio Data center B2B. La conexión de Euskaltel con el hub Telxius de Derio
+  es un hecho distinto y no hace de Telxius otro nombre de este emplazamiento.
+estado_fuentes: [src-aenor, src-ayesa, src-telxius]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia TI publicada en las fuentes consultadas."
+    fuentes: [src-aenor, src-ayesa]
+  - campo: ubicacion
+    descripcion: >-
+      El punto corresponde al edificio 809, no a la sala. El CPD Derio sin número y
+      el centro de Zamudio que cita el certificado no se asignan a esta ficha.
+    fuentes: [src-aenor, src-parke, src-mapa]
+confianza: media
+ultima_verificacion: "2026-12-21"
+fuentes:
+  - id: src-aenor
+    url: "https://masorange.es/wp-content/uploads/2025/09/ISO-27001-EUSKALTEL-S.A.U.pdf#page=1"
+    titulo: "Certificado ISO 27001 SI-0058/2012-001/00 de Euskaltel"
+    editor: "AENOR (publicado por MasOrange)"
+    tipo: empresa
+    fecha_publicacion: "2025-08-11"
+    fecha_consulta: "2026-12-21"
+    cita: "CPD. PARQUE TECNOLÓGICO DE BIZKAIA EDIFICIO 809. 48160 - DERIO (BIZKAIA)"
+  - id: src-ayesa
+    url: "https://www.ayesa.com/wp-content/uploads/2026/01/AYESA_IBERMATICA_ENS_MEDIO_Servicios.pdf#page=2"
+    titulo: "Certificado ENS-0574/24 — ubicaciones del servicio Data center B2B"
+    editor: "Applus (publicado por Ayesa)"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: "Euskaltel. Parque Tecnológico de Bizkaia, edificio 809 48160, Derio"
+  - id: src-parke
+    url: "https://parke.eus/empresas/"
+    titulo: "Directorio de empresas — Euskaltel"
+    editor: "Parque Tecnológico de Euskadi"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Ereaga bidea, 809 Derio, Bizkaia"
+  - id: src-mapa
+    url: "https://mapcarta.com/es/W28391438"
+    titulo: "Cartografía del edificio Euskaltel"
+    editor: "Mapcarta / OpenStreetMap"
+    tipo: otro
+    fecha_consulta: "2026-12-21"
+    cita: "Latitud 43,29178° [...] Longitud -2,87198°"
+  - id: src-telxius
+    url: "https://telxius.com/el-grupo-euskaltel-conecta-su-red-de-fibra-al-hub-de-comunicaciones-de-derio-de-telxius/"
+    titulo: "El Grupo Euskaltel conecta su red de fibra al Hub de Comunicaciones de Derio de Telxius"
+    editor: "Telxius"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: "se conecta al Hub de Comunicaciones de Derio de Telxius"
