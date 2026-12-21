@@ -82,6 +82,17 @@ enlaces_proyecto:
   - "https://dipc.ehu.eus/en/supercomputing-center"
 
 incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Las fichas técnicas del DIPC anuncian 105 GPU para Hyperion y 54 para Atlas EDR, sin
+      fecha de corte. Al sumar las filas de Hyperion de las particiones general y de
+      prioridad, sin volver a contar los nodos repetidos en preemption-gpu, se obtienen 100;
+      además, la guía de uso y la ficha técnica discrepan en las A30 por nodo. En Atlas EDR,
+      los 54 coinciden con las filas generales (40 P40 y 14 RTX 3090), pero las filas de
+      prioridad documentan tres unidades adicionales (una RTX 8000 y dos A30).
+      No se ha conciliado el alcance de esos totales. Se conservan las cantidades ya
+      documentadas por modelo, sin sumar los totales de las fichas.
+    fuentes: [src-scc, src-scc-hyperion-ficha, src-scc-atlas-edr-ficha, src-scc-gpu-guia]
   - campo: potencia
     descripcion: >-
       Ni el DIPC ni el Gobierno Vasco publican potencia eléctrica, carga TI ni consumo de la sala.
@@ -146,3 +157,24 @@ fuentes:
       si consigue la financiación necesaria para completar su desarrollo, superará ampliamente los
       100.000 núcleos, incorporará cerca de 200 de las GPU más avanzadas de Nvidia y podrá consumir
       hasta 1 MW de electricidad
+  - id: src-scc-hyperion-ficha
+    url: "https://scc.dipc.org/docs/systems/hyperion/"
+    titulo: "Hyperion — HPC documentation"
+    editor: "DIPC Supercomputing Center"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "105 GPUs [...] NVIDIA A100, RTX 3090, RTX 4090, A6000, A30 and RTX PRO 6000 accelerators."
+  - id: src-scc-atlas-edr-ficha
+    url: "https://scc.dipc.org/docs/systems/atlas-edr/"
+    titulo: "Atlas EDR — HPC documentation"
+    editor: "DIPC Supercomputing Center"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "54 GPUs [...] NVIDIA Tesla P40, RTX 3090, RTX 8000, and A30 accelerators."
+  - id: src-scc-gpu-guia
+    url: "https://scc.dipc.org/docs/jobs/gpus/"
+    titulo: "Using GPU accelerators — HPC documentation"
+    editor: "DIPC Supercomputing Center"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "NVIDIA A30 | hyperion-[260-261] | 2 | 24 GB"
