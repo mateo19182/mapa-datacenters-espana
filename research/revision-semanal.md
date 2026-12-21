@@ -1,3 +1,166 @@
+# Revisión semanal — 21 de diciembre de 2026
+
+Periodo: **14–20 de diciembre de 2026**, ambos inclusive, Europe/Madrid. Se excluyen las publicaciones del día 21. Ámbito: España, incluidas islas, Ceuta y Melilla. El trabajo mensual de diciembre ya se hizo en la ejecución satisfactoria del 14, así que esta es solo semanal. Aun así se comprueban las fechas prometidas que vencían en la semana.
+
+**Resultado: 22 asuntos relevantes, 7 candidatas nuevas y 3 propuestas parciales de ficha.** Hay cinco hechos con fuente primaria publicada en el periodo, comprobados por el coordinador:
+
+- **CoreWeave en Arasur:** el BORME de 15 de diciembre domicilia CoreWeave AVQ01 SL en el campus MERLIN Edged de Ribera Baja.
+- **Atenea:** el Gobierno Vasco sitúa el futuro superordenador del DIPC en Ibaeta, junto al ordenador cuántico, con instalación desde 2027. El DOUE de 16 de diciembre publica además un contrato del DIPC por un servidor con 8 GPU B200.
+- **CETEDEX (Jaén):** Defensa declara el 16 de diciembre la capacidad operativa inicial del campus y ubica el futuro CPD en el edificio de IA. El pliego, licitado el 13, lo leyó el explorador.
+- **Pozo San Jorge (Aller):** Sekuens aplaza a 2027 la licitación de las obras del CPD.
+- **SWI Compute:** construye en Madrid un clúster GB300 NVL72 para abril de 2027, sin centro identificado.
+
+No hay aperturas confirmadas. Templus CEU01 (15 de diciembre) y CoreWeave en Arasur (20 de diciembre) tenían fecha prometida en la semana y ninguna fuente primaria acredita la puesta en servicio. No hay normas estatales nuevas sobre centros de datos ni datos nuevos de REE. La suspensión de licencias de Barcelona del 18 de diciembre, la transitoria de la Ley 10/2026 de Madrid y las altas de Data Delta I y Cignus ya están en `data/actualizaciones.yaml` (19 de diciembre) y no se repiten.
+
+## Método y límites
+
+- **Antecedentes:** se leyeron las instrucciones del repositorio, `data/revision.yaml`, `research/hallazgos.yaml`, el informe del día 7 que conserva este archivo, el contexto de la ejecución del 14 y `data/actualizaciones.yaml`.
+  - El informe y las candidatas de la ejecución del 14 (PR #51) no están en esta copia. Su memoria se usa solo como contexto: CETEDEX, la candidata del BSC y los fallos técnicos. Las decisiones del 15 de diciembre de `data/revision.yaml` sí están.
+- **Exploración:** nueve subagentes, uno por ámbito, con un máximo de cinco a la vez. Cada uno recibió el periodo, su ámbito, sus pendientes y lo ya incorporado.
+  - El coordinador releyó en la fuente primaria los hechos de la primera tabla.
+  - La segunda tabla recoge lo que solo leyeron los exploradores.
+  - Exa no devolvió 429 persistentes esta semana; solo uno aislado en Aragón, que se resolvió al repetir la búsqueda.
+- **Boletines leídos día a día por los exploradores:**
+  - BOE del 14 al 19, secciones I, III y V-B.
+  - DOE del 14 al 18 (números 238 a 242).
+  - DOCM del 14 al 17.
+  - BOA, por búsqueda de títulos.
+  - Los demás boletines autonómicos y los BOP solo se cubrieron por búsqueda; la ausencia de resultados en ellos no certifica que no haya anuncios.
+- **Validación:** el agente no tiene shell. Las propuestas solo añaden `incertidumbres` y `fuentes`, según `scripts/apply-proposals.mjs` y `scripts/schema.mjs`.
+
+## Pendientes vencidos de alto impacto
+
+| Seguimiento | Motivo concreto de la comprobación | Resultado y decisión pendiente |
+|---|---|---|
+| `arquimea-inventario-ubicacion`, `arsys-gpu-ubicacion`, `idoven-telefonica-ubicacion` | Vencidos el 29 de octubre. Las búsquedas de ARQUIMEA e Idoven fallaron por 429 los días 7 y 14, y eso justifica una sola búsqueda con cuota. | Sin publicación nueva de los operadores. Idoven solo aparece en LinkedIn («owned NVIDIA DGX H100», sin edificio). Arsys, solo por un nombramiento. Siguen abiertos; no repetir sin una publicación del operador. |
+| `upm-iqm-spark-ubicacion-20261023` | La fecha prometida («antes de que finalice 2026») está a punto de vencer. | Solo un LinkedIn del 11 de diciembre que repite la previsión. No hay nota de instalación ni de edificio. Comprobar en enero de 2027. |
+| `colliers-20261008-fases` | Revisión hasta el 14 de diciembre; la apertura de NxN Madrid prometida para septiembre ha vencido. | La web de NxN sigue en «Próxima inauguración en 2026» (consultada el 21). Corrección del explorador de Cataluña: DC03 de DATA4 está en Alcobendas (`data4-alcobendas-mad01`) y los 14 MW de BCN1 son de `digital-realty-sant-adria-bcn1`, no de hscale. Colliers, citado por Cadena de Suministro el 15 de diciembre, repite «BCN1 14 MW IT», «MD5 4 MW IT» y «NxN 5 MW IT» sin informe primario. No se cierra nada. |
+| `etiquetado-ue-control-publicacion` | Revisión hasta el 14 de diciembre. | JSON del acto 2983 sin cambios: `SCRUTINY_FINISHED` y `PUBLISHED` siguen con `phasePending: true`. OEIL 2026/2895(DEA) en «Awaiting committee decision». La objeción anunciada por Jutta Paulus en ENVI el 10 de diciembre no consta presentada. Sin DOUE. |
+| `mentrida-venero-con09` | Revisión hasta el 14 de diciembre. | DOCM del 14 al 17 sin actos. La Gaceta (16 de diciembre) repite lo ya registrado. NEVIA sigue sin consultarse: hace falta un POST. Sigue abierto. |
+| `navalmoral-licencia-202611` | Revisión hasta el 14 de diciembre; licencia prevista a finales de noviembre. | DOE del 14 al 18 sin DIA ni AAI del expediente AAI25/032. Cadena de Suministro (15 de diciembre) dice que «Merlin Edged ha iniciado la construcción», sin fuente; no se registra. Sigue abierto. |
+| `adif-cpd-interconexion-20261016`, `csa-recuento-a40`, `masorange-inventario-centros`, `cloud-gpu-instalaciones-espana` | Vencidos en noviembre. | Sin novedades. ADIF, apertura económica el 19 de enero de 2027. La página del CSA sigue dando 503 en descarga directa; la copia de Exa no trae recuentos. |
+| `templus-ceuta-apertura-202612` | Fecha prometida, 15 de diciembre, ya alcanzada. | La web de Templus (21 de diciembre) no anuncia la apertura: «Tier III Ready», 0,7 MW, 800 m². Ceuta Negocios (14 y 17 de diciembre) atribuye al presidente de la Cámara una puesta en marcha el 15 de febrero. No cambiar estado ni fecha sin el operador. |
+| `coreweave-alava-gpu-ubicacion` | Fecha prometida, 20 de diciembre, alcanzada. | Hallazgo 1: primer vínculo oficial entre CoreWeave y el campus. No acredita toma de posesión ni entrega de Arasur 02. |
+
+El vencimiento de `revisar_antes` es una prioridad de trabajo. No acredita cambios y no se ha renovado ninguna fecha.
+
+## Hallazgos con fuente primaria
+
+### Comprobados por el coordinador en la fuente primaria
+
+| Nº | Fecha del hecho / publicación | URL primaria | Identificador | Campo afectado | Dato anterior | Dato propuesto para revisión | Fragmento de evidencia | Decisión pendiente |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Inscripción 2026-12-04; BORME 2026-12-15 | [BORME-A-2026-238-01](https://www.boe.es/borme/dias/2026/12/15/pdfs/BORME-A-2026-238-01.pdf), acto 562198 | `merlin-edged-ribera-baja-arasur`; seguimiento `coreweave-alava-gpu-ubicacion` | `incertidumbres` (vínculo con el cliente) | La ficha no menciona a CoreWeave. | CoreWeave AVQ01 SL traslada su domicilio social al campus MERLIN Edged de Ribera Baja. | «COREWEAVE AVQ01 SOCIEDAD LIMITADA. […] Cambio de domicilio social. C/ MERLIN EDGED, AVENIDA RIBERA BAJA S/N 01213». | Propuesta parcial. Un domicilio no prueba edificio, equipo ni entrega. No rellenar `cliente_ancla` sin nota del operador. |
+| 2 | 2026-12-14 | [Irekia, nota 115025](https://www.irekia.euskadi.eus/eu/news/115025) | `dipc-donostia-centro-supercomputacion`; relacionado con `ibm-euskadi-donostia-computacion-cuantica` | Ubicación de Atenea | «Atenea no consta instalado», sin lugar ni fecha. | Atenea irá en Ibaeta, junto al ordenador cuántico; instalación desde 2027; diez veces la capacidad de Hyperion. | «ATENEA dago, Ibaetan, ordenagailu kuantikoaren ondoan, kokatuko den etorkizuneko superordenagailua. Haren instalazioa 2027an hasiko da». | Propuesta parcial. Decidir en qué ficha va Atenea; las coordenadas de Lardizabal 4 no le corresponden. |
+| 3 | Contrato 2026-12-11; DOUE 2026-12-16 | [TED 874819-2026](https://ted.europa.eu/en/notice/-/detail/874819-2026) | `dipc-donostia-centro-supercomputacion` | `computo` (contratado) | Sin entrada. | Servidor con 8 GPU NVIDIA B200, CC2026/08, Nemix, 447.413 € sin IVA, 4 meses. | «Suministro de un servidor con 8 GPUs NVIDIA B200 […] Date of the conclusion of the contract: 11/12/2026». | En la misma propuesta, como incertidumbre. Sin edificio ni vínculo con Atenea. |
+| 4 | 2026-12-16 | [Defensa](https://www.defensa.gob.es/gabinete/notasPrensa/2026/12/DGC-261216-CETEDEX-JAEN.html) | Candidata `inta-cetedex-jaen-cpd-20261216` | Cobertura | Sin ficha. | Capacidad operativa inicial del CETEDEX. El CPD irá en el edificio de IA. Dos contratos de más de 120 M€ en conjunto, autorizados el 9 de diciembre. | «un centro de procesamiento de datos, que se ubicará en el edificio dedicado a la inteligencia artificial». | El detalle del pliego, en el hallazgo 9. Alta tras adjudicación o localización del edificio. |
+| 5 | 2026-12-18 | [IDEPA](https://www.idepa.es/detalle-noticia/-/asset_publisher/ffsyxGQomDym/content/sekuens-impulsa-ocho-polos-tecnologicos-con-72-millones-de-euros-para-extender-la-innovacion-y-generar-nuevas-oportunidades) | `sekuens-aller-pozo-san-jorge` | `estado_detalle` | Intención de iniciar obras en 2026. | Proyecto integral en redacción y licitación de las obras prevista en 2027. Sigue en `en_tramitacion`. | «Actualmente se trabaja en el proyecto integral y está previsto licitar las obras en 2027.» | Propuesta parcial. Reescribir el `estado_detalle` en la revisión. |
+| 6 | 2026-12-15 | [SWI Compute, PR Newswire](https://en.prnasia.com/releases/apac/swi-compute-selects-gigabyte-as-primary-oem-for-its-nvidia-accelerated-ai-cloud-in-europe-560600.shtml) | Seguimiento existente `swi-templus-alcala-ubicacion`; sin duplicar | Hardware y calendario | Chips de NVIDIA sin modelo; abril de 2027 solo en prensa. | Clúster GB300 NVL72 en construcción en Madrid, con lanzamiento previsto en abril de 2027, y Vera Rubin NVL72. | «In Madrid, SWI Compute is building an NVIDIA GB300 NVL72 cluster, scheduled to launch in April 2027». | No nombra Templus, Alcalá ni potencia. No crear fila de cómputo ni asignar centro. |
+| 7 | 2026-12-18 | [Subgen AI / Nasdaq](https://view.news.eu.nasdaq.com/view?id=b7204635c9125205450a41e601c93e19e&lang=en&src=listed) | Candidata `substrate-nextbit-gpu-20261218` | Cómputo previsto sin centro | Sin registro. | 20 servidores GPU en un centro de España: 10 RTX PRO 6000 en el primer trimestre de 2027 y 10 B300 condicionados a financiación. | «20 dedicated GPU servers, hosted in a data centre in Spain». | No asignar a Torrehierro (la prensa dice que el centro es de un tercero). No inferir GPU por servidor. |
+| 8 | Anuncio 2026-01-26; BOE 2026-02-06 (fuera de periodo, citado otra vez en la semana) | [BOE-B-2026-3291](https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3291) | Candidata `ignis-villalbilla-data-beta-ii` | Cobertura y `conexion_electrica` | Sin ficha. | SET Beta II 220/20 kV (4 × 100 MVA) y línea a la Atanzón–Ardoz 220 kV, en Villalbilla, de Ignis Data Alfa, para un CPD de 181,62 MW sin tipo en autoconsumo con 7 fotovoltaicas. | «conectar las instalaciones de un Centro de Procesamiento de Datos (CPD) IGNIS DATA BETA II de potencia 181,62 MW con la red de transporte». | Hueco de cobertura, no novedad. Recuperar el plan especial SIA-26/037 antes del alta. No convertir MVA ni tipificar los 181,62 MW. |
+| 9 | Documento de abril de 2026 (fuera de periodo; primaria de Economía Digital del 19 de diciembre) | [Resumen ejecutivo del PEI Henares Digital Campus fase 2](https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/4_resumen_ejecutivo_6.pdf) | Candidata existente `madrid-cpd-expedientes-sin-ficha-20261207`; sin duplicar | Emplazamiento y conexión | Municipios sin parcelas; los 112 MW por edificio solo en prensa. | La fase 2 está en Loeches: DC1 (Data Tessera I) y DC2 (Data Tria I), de 112 MW «de potencia total» cada uno, recinto de 25,89 ha, SET Loeches I y II 220/30 kV. Promueve Ignis Data Tria. La fase 1 está en Torres de la Alameda. 484 MW de demanda ya otorgada en Loeches 400 y San Fernando 400, en autoconsumo con TotalEnergies. | «dos edificios de Centros de Procesamiento de Datos (CPDs), uno asociado al proyecto DATA TESSERA I de 112 MW de potencia total, denominado "DC1 Loeches"». | Completa el siguiente paso de la candidata. Los 112 MW no son IT. No consta si los 484 MW cubren una fase o las dos. Es un borrador de carácter estimativo. |
+| 10 | Ley de 2026-12-10; DOGV 2026-12-15; vigor 2027-01-15 | [DOGV, Ley 6/2026](https://dogv.gva.es/es/eli/es-vc/l/2026/12/10/6/dof/spa/html); [ficha BOE](https://www.boe.es/buscar/doc.php?id=DOGV-r-2026-90306) | Candidata `cv-ley-6-2026-suelo-20261215` | Marco de los PIA | Sin registro. | Deroga el TRLOTUP. Los PIA con solicitud registrada antes del 15 de enero pueden acabar con la ley anterior (transitoria primera.2). | «proyectos de interés autonómico cuya solicitud de inicio se hubiera registrado […] antes de la entrada en vigor de esta ley podrán concluir su tramitación conforme […] a la legislación anterior». | Corrige la inferencia del explorador, que solo vio la transitoria primera.3: El Lobo, admitido a trámite, encaja en la primera.2. No menciona los CPD en lo leído. |
+
+### Fuente primaria localizada por los exploradores, no releída por el coordinador
+
+| Nº | Fecha | URL primaria | Identificador | Dato | Fragmento según el explorador | Decisión pendiente |
+|---|---|---|---|---|---|---|
+| 11 | Licitación 2026-12-13; ofertas hasta 2027-01-26 | [PPT del expediente 582026061200](https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=%2BHxs5yieCug43RqbKkhmJrh4M9iRQne5C%2BbQkUREdtTFbxQ9bONyAFSF7Yv5JhaV%2BfNMbD04iOuWwLkSK%2Bv1cHQT3yae8VdO6Z43qNqgEVV7QB3HKyQaFUExmUVQCerk) | `inta-cetedex-jaen-cpd-20261216` | 24 servidores HPC de 8 GPU, ampliables a 32. CPD Tier IV con refrigeración líquida directa y 500 kW térmicos por isla. Valor estimado de 50 M€. | «veinticuatro (24) servidores HPC basados en GPU». «El CPD […] con Tier IV». | Releer el pliego. El valor estimado procede de un agregador. |
+| 12 | Resolución 2026-11-05 (fuera de periodo) | [CNMC CFT/DE/160/26](https://www.cnmc.es/sites/default/files/6952981.pdf) | Candidata existente `cnmc-conflictos-demanda-cpd-sin-registrar-20261207`; sin duplicar | Lurra Generación: CPD de 10 MW en Villena. La CNMC estima parcialmente: desestima el acceso a 20 kV en la ST Villena 132/20 kV y ordena a i-DE comunicar la alternativa a 66 kV. | «procede desestimar la pretensión principal de reconocimiento del acceso por 10 MW en el nivel de 20 kV». | El coordinador releyó el título y los antecedentes; el sentido del resuelve lo leyó el explorador. Cruzar con L14 REIS Casa del Padre, en el mismo nudo. Son MW de acceso solicitados. |
+| 13 | Acuerdo 2026-11-26 | [CNMC CNS/DE/1175/26](https://www.cnmc.es/expedientes/cnsde117526) | Candidata `cnmc-caducidad-permisos-demanda-20261126` | Contestación a la consulta de REE sobre la caducidad de los permisos de acceso de demanda. | Título del expediente. | Solo se leyó la ficha. El contenido (5 años, Retamar y Carrió) viene de elEconomista. |
+| 14 | 2026-12-14 | [Comisión Europea, API de la iniciativa 19293](https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/19293) | `consulta-estandares-minimos-centros-datos-2026`; candidata `estandares-minimos-consulta-cerrada-20261214` | Consulta cerrada con 10.103 respuestas; solicitud de datos con 344. | `"receivingFeedbackStatus":"CLOSED"`. | Actualizar el hito previsto. La página de MITECO sigue en futuro. |
+| 15 | 2026-12-17 | [Ecologistas en Acción](https://www.ecologistasenaccion.org/382088/ecologistas-en-accion-lleva-al-supremo-la-defensa-de-los-limites-a-la-expansion-de-los-centros-de-datos/) | `rd-1032-2026` | La asociación se persona como codemandada en defensa del RD 1032/2026. | «se ha personado como codemandada ante el Tribunal Supremo». | Nota de parte, sin diligencia del Supremo. Puede añadirse a `actores`. No se crea candidata. |
+| 16 | 2026-12-15 | [Cámara de España](https://www.camara.es/camara-de-comercio-de-ceuta-impulsa-junto-la-camara-de-espana-el-programa-nacional-camaras-ia-para) | Candidata `camara-ceuta-ia-gpu-20261215` | Centro de Computación de IA Generativa en Ceuta, con la Universidad de Granada. | «el Centro de Computación de Inteligencia Artificial Generativa, desarrollado junto a la Universidad de Granada». | La nota no da ubicación ni GPU. Templus y las 16 GPU salen solo de la prensa. |
+| 17 | DOUE 2026-12-18 | [TED 884690-2026](https://ted.europa.eu/es/notice/-/detail/884690-2026) | Sin candidata | Cogersa (Serín, Gijón) licita equipamiento para las salas de su CPD corporativo: 380.862 €, 5 años. | «Suministros de infraestructura y equipamiento para las salas del centro de procesamiento de datos de Cogersa». | CPD corporativo de escala menor, sin potencia. No se propone alta. |
+
+## Resultados sin fuente primaria suficiente
+
+| Nº | Fecha | Fuente | Identificador | Dato | Límite y decisión pendiente |
+|---|---|---|---|---|---|
+| 18 | 2026-12-16 y 17 | [ABC](https://www.abc.es/economia/merlin-negocia-gobierno-ibex-entrar-gigafactoria-ia-20261216011817-nt.html); [elEconomista](https://www.eleconomista.es/vivienda-inmobiliario/noticias/14037226/12/26/merlin-alojara-en-su-centro-de-tres-cantos-la-sede-madrilena-de-la-gigafactoria-de-ia.html); DCD | `gigafactoria-sede-madrid`, `gigafactoria-candidatura-sedes`, `merlin-edged-tres-cantos` | La sede madrileña de la gigafactoría pasaría de San Fernando a MERLIN Tres Cantos, con 20 MW reservados. ABC dice que MERLIN negocia entrar en el accionariado; elEconomista, que solo alquilaría. | Versiones contradictorias, sin nota de la SETT ni de MERLIN. El plazo de EuroHPC vence el 30 de diciembre. |
+| 19 | 2026-12-15 | [Economía Digital](https://www.economiadigital.es/empresas/telefonica-acs-santander-gobierno-compran-24-millones-terrenos-gigafactoria-europea-ia.html); EbreDigital | `gigafactoria-ia-mora-la-nova-tivissa` | Compra de dos fincas de El Molló por 23,77 M€ (23,47 según EbreDigital), con derechos de acceso de 54 MW (20 de Cetenis, 20 cedidos por FRV y 14 «identificados»). GETE-Ecologistes alega contra una consulta ambiental de las líneas de media tensión del «centre de dades El Molló». | Cifras discordantes; la ficha registra 34 + 20 MW. Falta acuerdo del Govern o del Incasòl y el expediente ambiental. |
+| 20 | 2026-12-19 y 20 | Hoy, vía resumen de beloud.com; ofertas de empleo | `ingenostrum-badajoz-nostrum-evergreen` | IREN prevé iniciar las obras de la primera fase en el primer trimestre de 2027. | La ficha recoge octubre de 2026 como previsión de la empresa. Falta la URL original o una nota de IREN. |
+| 21 | 2026-12-14 a 18 | Zamora3punto0; La Opinión de Zamora | `frv-edison-monfarracinos-zamora` | El consejero dice que el proyecto sigue en tramitación y pendiente de informes, entre ellos el de la CHD. | Declaración sin acto administrativo. |
+| 22 | 2026-12-15 | [Cadena de Suministro](https://www.cadenadesuministro.es/monograficos/mercado-centros-datos-trata-adaptarse-creciente-demanda_1520067_102.html), que resume a Colliers | `colliers-20261008-fases`, Kumo, Sarenet | Madrid con 212 MW IT operativos. Kumo, 2,4 MW IT; Nunsys, 1 MW IT; NxN, 5 MW IT; Sarenet Derio, 2 MW; «Iberia DC» en Cantabria, 2 MW. | Informe no localizado. Contradice la tipificación de Kumo registrada. No cambiar fichas con un resumen de prensa. |
+
+## Hallazgos descartados como novedades de ficha
+
+| Pista | Fuente / fecha | Motivo |
+|---|---|---|
+| Barcelona suspende licencias de CPD | Ajuntament y BOPB, 18 de diciembre | Ya incorporada el 19 de diciembre (`barcelona-suspension-licencias-cpd-2026`). |
+| Orden VFL/1777/2026, red de 15 kV de Microsoft en Puerto Venecia | BOA, 17 de diciembre | Ya está en la ficha de Microsoft Zaragoza. |
+| Fin de la información pública del PIGA de AWS | BOA de 3 de diciembre | No ha vencido: el cálculo del explorador da el 11 o 12 de enero de 2027, sin comprobar el calendario de festivos. |
+| ACS La Puebla (fibrocemento), Forestalia (petición de paralización), alegaciones al PIGA, agua autorizada a AWS (iAgua) | 16–18 de diciembre | Posiciones de parte o datos ya publicados en autorizaciones de mayo a julio. Lo de iAgua puede cotejarse con las fichas como corrección. |
+| Enagás: 29 solicitudes de CPD para conectarse a gas | 19 de diciembre | Agregado sin proyectos identificados. |
+| Mociones de Talavera y críticas de Castilla y León al RD 1032; recursos anunciados por Madrid y Andalucía | 14–16 de diciembre | Posiciones políticas o anuncios sin admisión. |
+| Global Switch Madrid 2, Data Delta I, Nabiax (DCD reindexado), AAI de Atazar Agua | 14–17 de diciembre | Ya registrados, reindexados o sin relación con CPD. |
+| CPD del CICA en Sevilla (prórroga de arrendamiento), licencias Oracle de la Junta, contratos menores de CPD públicos en Canarias, Unizar, MAZ, Navarra (Nasertic) y Baleares (ParcBIT) | 14–18 de diciembre | Renovaciones y equipamiento de CPD administrativos sin cambio de capacidad. El CPD del ParcBIT puede revisarse como cobertura. |
+| AK&M sobre Nostrum, Zegona y MasOrange; Templus–Grupo Aire; Quetta (apoderados); Flex, renombrada Axiom; Eiffage–Suris | 14–21 de diciembre | Noticias recicladas o cambios que no afectan a operadores ni emplazamientos. |
+| Occentus renombrada NxN Data Center Services Iberia | BORME 16 de diciembre, vía Empresia | Confirma la compra ya conocida; no ubica GPU (`occentus-nixval-gpu-instalacion` sigue abierto). |
+| Eiffage trabaja en NxN Valencia (Nx01) | Nota de Eiffage, 16 de diciembre | Solo confirma que la obra continúa; la apertura sigue en 2027 sin mes. |
+| Ley 6/2026 de Madrid (fianzas), Orden TED/1358/2026, Orden PJC/1371/2026, autorizaciones de REE en Beariz y Castejón | BOE, 15–19 de diciembre | Sin relación con centros de datos. |
+| Infrastructure Colo Spagna (Aegis Bidco), Bechtle b-HAIS en Tenerife, RHPC en Alicante, Altamira (Cantabria), RIC Energy en Torrelavega | 14–19 de diciembre | Sin emplazamiento o sin fuente primaria. Pistas de cobertura para otra pasada. |
+
+## Candidatas a Últimos cambios
+
+La fecha del hecho figura en cada fila; la de incorporación al mapa la fija la revisión.
+
+| Título breve | Fecha del hecho | Identificador afectado | Fuente primaria |
+|---|---|---|---|
+| Una sociedad de CoreWeave se domicilia en el campus de MERLIN en Arasur | 2026-12-15 (inscripción del 4) | `merlin-edged-ribera-baja-arasur` | [BORME-A-2026-238-01](https://www.boe.es/borme/dias/2026/12/15/pdfs/BORME-A-2026-238-01.pdf) |
+| El superordenador Atenea irá en Ibaeta y se instalará desde 2027 | 2026-12-14 | `dipc-donostia-centro-supercomputacion` | [Irekia](https://www.irekia.euskadi.eus/eu/news/115025) |
+| Asturias aplaza a 2027 la licitación de las obras del CPD del pozo San Jorge | 2026-12-18 | `sekuens-aller-pozo-san-jorge` | [IDEPA](https://www.idepa.es/detalle-noticia/-/asset_publisher/ffsyxGQomDym/content/sekuens-impulsa-ocho-polos-tecnologicos-con-72-millones-de-euros-para-extender-la-innovacion-y-generar-nuevas-oportunidades) |
+
+El CETEDEX, Villalbilla, Substrate y la consulta europea no se proponen como novedades hasta que tengan ficha o se actualice la existente.
+
+## Búsquedas sin resultado suficiente, fallos y condiciones para retomarlas
+
+Todas las comprobaciones son del **2026-12-21** y cubren publicaciones del 14 al 20 de diciembre, salvo que se indique.
+
+| Identificador / ámbito | Fecha | Consulta o URL | Resultado y límite | Condición para retomarla |
+|---|---|---|---|---|
+| `arquimea-idoven-arsys-20261221` | 2026-12-21 | Exa: «ARQUIMEA Research Center GPU cluster Tenerife La Laguna», «Idoven DGX H100 Telefónica data center», «Arsys GPU Blackwell centro de datos Logroño» | Sin publicación del operador. Se repitieron porque el 429 de las semanas anteriores impidió buscarlas. | Solo con una publicación nueva del operador o un caso de cliente. No repetir semanalmente. |
+| `upm-iqm-20261221` | 2026-12-21 | Exa: «IQM Spark Universidad Politécnica de Madrid ordenador cuántico instalado», desde el 20 de noviembre | Solo LinkedIn del 11 de diciembre con la previsión. | Enero de 2027 (fecha vencida) o una nota de recepción. |
+| `nevia-mentrida-20261221` | 2026-12-21 | NEVIA (neva.jccm.es) | No consultada: el formulario exige POST y las herramientas solo hacen GET. Fallo técnico repetido. | Cliente que haga POST o anuncio en el DOCM. No repetir por GET. |
+| `navalmoral-doe-20261221` | 2026-12-21 | Sumarios del DOE del 14 al 18 (números 238 a 242) | Sin DIA ni AAI del AAI25/032. | DOE de la semana siguiente. |
+| `adif-placsp-20261221` | 2026-12-21 | «4.26/27520.0047» y «ADIF interconexión CPD Delicias Atocha Villaverde DWDM adjudicación», desde el 1 de noviembre | Solo la corrección de fechas de noviembre. | Después del 19 de enero de 2027 (apertura económica). |
+| `colliers-informe-diciembre` | 2026-12-21 | Informe de Colliers de diciembre de 2026 en colliers.com | No localizado; solo resúmenes de prensa. | Si Colliers lo publica, contrastar las tipificaciones con el operador antes de usarlas. |
+| `bopb-4029939` | 2026-12-21 | PDF del anuncio 4029939 del BOPB | `CRAWL_TIMEOUT` en dos intentos. | Innecesario mientras la ficha de Barcelona no lo pida. |
+| `boa-titulos-20261221` | 2026-12-21 | BOA por títulos: «centro de datos», «Merlin», «Magall%F3n», «Krolmap», «Belchite», «Escatr%F3n», «Amazon», «Kaysa» | Nada posterior al 11 de diciembre salvo Microsoft. Los términos con tilde deben codificarse (`%F3`). | DIGA de MAGA, licencia de Escatrón o resolución del INAGA. |
+| `merlin-magallon-vecinos` | 2026-12-21 | Exa: «Merlin Magallón centro de datos vecinos presentación» (10–21 de diciembre) | Sin rastro de la presentación anunciada para mediados de diciembre. | Con un BOA o una nota municipal. |
+| `cesga-sionlla-20261221` | 2026-12-21 | Exa: «Cesga nueva sede A Sionlla inauguración Finisterrae IV» y noticias de cesga.es | Sin inauguración. La ficha CTS-2025-0021 sigue sin recepción en la copia de Exa. | Enero de 2027; la promesa «antes de Navidad» vence el 25. |
+| `coreweave-merlin-nota` | 2026-12-21 | Exa: notas de MERLIN, CoreWeave, Edged y la CNMV | Solo el BORME del hallazgo 1. | Nota de entrega de Arasur 02 o resultados anuales de MERLIN. |
+| `csa-a40-20261221` | 2026-12-21 | cidadedastic.gal, servicios del CSA | 503 en descarga directa; la copia de Exa no tiene recuentos. | Catálogo o inventario fechado. |
+| `bsc-anubis-20261221` | 2026-12-21 | bsc.es, página técnica de MareNostrum 5 | Bloqueo anti-bots (Anubis). | Con navegador o una nota de EuroHPC. |
+| `idoven-linkedin` | 2026-12-21 | Perfiles de LinkedIn de Idoven | «owned NVIDIA DGX H100», sin edificio. | No es fuente suficiente; esperar al operador o a Telefónica. |
+| `gigafactoria-primaria-20261221` | 2026-12-21 | govern.cat, gencat, digital.gob.es, eurohpc y SETT | Sin nota sobre la candidatura ni sobre la sede de Madrid. | Después del 30 de diciembre (cierre del lote 2). |
+| `rd1032-cautelares-20261221` | 2026-12-21 | «Tribunal Supremo medidas cautelares real decreto centros de datos 1032/2026» | Solo prensa y la nota de Ecologistas. | Un auto o una nota del CGPJ; decisión esperada antes del 22 de febrero de 2027. |
+| `calor-rd731-flexible-20261221` | 2026-12-21 | Decreto de calor residual, apertura del RD 731, avisos de REE, i-DE y UFD | Sin publicaciones. Consejo de Ministros del 15 de diciembre sin asuntos de red ni de CPD. | Un Consejo que lo apruebe, una orden en el BOE o un aviso del gestor. |
+| `autonomicos-busqueda-20261221` | 2026-12-21 | DOGC, BOJA, DOG, BOPV, BOCyL, BORM, BOIB, DOGV, BOC, BOPA y BOP, por búsqueda | Sin actos de CPD salvo los ya citados. No leídos día a día. | Nueva semana o expediente concreto. No inferir ausencia. |
+
+## Propuestas y validación
+
+Se crean tres propuestas parciales en `research/propuestas-revision/`. Todas solo añaden `incertidumbres` y `fuentes`:
+
+- [`merlin-edged-ribera-baja-arasur.yaml`](propuestas-revision/merlin-edged-ribera-baja-arasur.yaml): vínculo registral con CoreWeave AVQ01.
+- [`dipc-donostia-centro-supercomputacion.yaml`](propuestas-revision/dipc-donostia-centro-supercomputacion.yaml): ubicación de Atenea en Ibaeta y el contrato de 8 B200.
+- [`sekuens-aller-pozo-san-jorge.yaml`](propuestas-revision/sekuens-aller-pozo-san-jorge.yaml): licitación de las obras en 2027.
+
+No proponen `estado`, `estado_detalle`, `cliente_ancla` ni filas de `computo`. Cambiarlos sería un conflicto o queda fuera del integrador, así que se dejan para la revisión. No incluyen `ultima_verificacion`.
+
+Se añaden siete candidatas a `research/hallazgos.yaml`:
+
+- `awaiting_primary`: `inta-cetedex-jaen-cpd-20261216` y `camara-ceuta-ia-gpu-20261215`.
+- `detected`: `ignis-villalbilla-data-beta-ii`, `substrate-nextbit-gpu-20261218`, `cv-ley-6-2026-suelo-20261215`, `cnmc-caducidad-permisos-demanda-20261126` y `estandares-minimos-consulta-cerrada-20261214`.
+
+La evidencia nueva de Henares, Lurra, SWI, Templus y CoreWeave se enlaza a candidatas o seguimientos existentes, sin duplicarlos. Las entradas anteriores se conservan sin cambios. Algunas ya resueltas en `data/revision.yaml`, como `madrid-ley-10-2026-cpd-20261204`, siguen en el archivo por la regla de no borrar.
+
+No se ha ejecutado el validador. No se han modificado datos publicados, fechas factuales ni huellas. No se ha contactado con nadie ni se han hecho commits.
+
+---
+
+> Informe del 7 de diciembre de 2026, conservado como antecedente. El del 14 de diciembre está en el PR #51 y no figura en esta copia.
+
 # Revisión semanal y mensual — 7 de diciembre de 2026
 
 Periodo semanal: **30 de noviembre – 6 de diciembre de 2026**, ambos inclusive, Europe/Madrid. Se excluyen las publicaciones del día 7. Ámbito: España, incluidas islas, Ceuta y Melilla. Es la primera ejecución de diciembre, así que incluye también el trabajo mensual.
