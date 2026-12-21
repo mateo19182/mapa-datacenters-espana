@@ -26,13 +26,11 @@ estado_detalle: >-
   SCAYLE es una entidad pública creada por la Junta de Castilla y León y la Universidad de León que
   opera el supercomputador Caléndula, hoy alojado en el Campus de Vegazana. La construcción de una
   nueva sede propia en la calle Profesor Gaspar Morocho se licitó en diciembre de 2023 para albergar
-  el centro de procesamiento de datos, el supercomputador y las oficinas de gestión. La Junta situó
-  el final de las obras en el último trimestre de 2025; en marzo de 2026 los trabajos estaban en
-  fase final, centrados en los sistemas de refrigeración, y la migración de los servicios de
-  Caléndula había comenzado. Crónica de Castilla y León situó la operación completa entre
-  finales de 2026 y principios de 2027, con una migración de aproximadamente un año
-  presupuestada en 1,8 millones de euros. No se ha localizado confirmación de apertura completa.
-estado_fuentes: [ src-1, src-2, src-3, src-4 ]
+  el centro de procesamiento de datos, el supercomputador y las oficinas de gestión. El 11 de
+  diciembre de 2026 la Junta anunció el inicio de la migración de equipos y servicios para abril
+  de 2027, con final previsto antes de terminar ese año. Es un calendario, no una puesta en
+  servicio acreditada.
+estado_fuentes: [ src-1, src-jcyl-20261211 ]
 
 potencia: []
 
@@ -134,8 +132,8 @@ incertidumbres:
     descripcion: >-
       Las cifras publicadas del edificio no coinciden: la propia SCAYLE hablaba en diciembre de 2023
       de una inversión prevista superior a 3,6 millones de euros, leonoticias de 3,1 millones en
-      marzo de 2024 y la Junta de «cerca de 3 millones» en marzo de 2025. A ello se suman 1,8
-      millones para la migración. No se registra ninguna como cifra única.
+      marzo de 2024 y la Junta de «cerca de 3 millones» en marzo de 2025. Son cifras de fechas y
+      alcances diferentes, no importes acumulables.
     fuentes: [ src-1, src-2, src-4 ]
   - campo: ubicacion
     descripcion: >-
@@ -146,23 +144,22 @@ incertidumbres:
       de la nueva sede.
     fuentes: [ src-3, src-osm ]
   - campo: computo
-    descripcion: El inventario de Caléndula describe equipamiento del servicio SCAYLE. La migración a
-      Gaspar Morocho sigue en curso y no se ha confirmado la ubicación de cada partición en el nuevo
-      edificio. Se conserva el inventario institucional con modalidad sin_confirmar para este
+    descripcion: El inventario de Caléndula describe equipamiento del servicio SCAYLE. No se ha
+      confirmado el traslado ni la ubicación de cada partición en el nuevo edificio. Se conserva el inventario institucional con modalidad sin_confirmar para este
       emplazamiento.
     fuentes:
       - src-manual
       - src-scayle
       - src-3
       - src-4
+      - src-jcyl-20261211
   - campo: estado
     descripcion: >-
-      La Junta comunicó el 11 de diciembre de 2026, tras el patronato de la Fundación, que la
-      migración de equipos y servicios a la nueva sede comenzará en abril de 2027 y concluirá antes de
-      terminar 2027. Esto contradice el estado_detalle, que da la migración por iniciada en marzo de
-      2026 y la operación completa entre finales de 2026 y principios de 2027. La prensa local (ileon,
-      11 de diciembre) habla de finales de 2028. No hay apertura acreditada.
-    fuentes: [src-jcyl-20261211]
+      La cobertura de marzo de 2026 describía trabajos de migración y la de mayo preveía operar
+      plenamente entre finales de 2026 y principios de 2027. El calendario de la Junta de diciembre
+      es posterior y se refiere al traslado de equipos y servicios. No acredita que se haya
+      trasladado hardware ni fija por sí solo la fecha de apertura.
+    fuentes: [src-3, src-4, src-jcyl-20261211]
   - campo: inversion_anunciada_eur
     descripcion: >-
       La Junta aportará 1,8 millones de euros para completar la construcción y el acondicionamiento de
