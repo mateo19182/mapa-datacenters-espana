@@ -1,0 +1,54 @@
+id: bullhost-leioa-cosimet
+nombre: "Bullhost — CPD Leioa (Cosimet)"
+tipo: edificio
+operador: "Bullhost Cloud Services, S.L."
+modelo: colocation
+ubicacion:
+  municipio: "Leioa"
+  provincia: "Bizkaia"
+  ccaa: "País Vasco"
+  direccion: "Paseo Landabarri 2, edificio Cosimet"
+  lat: 43.33088
+  lon: -2.99537
+  precision: aproximada
+  fuentes: [src-ens, src-cosimet]
+estado: operativo
+estado_detalle: >-
+  Bullhost identifica Leioa como instalación operativa independiente dentro de su red.
+  El certificado ENS de su servicio identifica expresamente el CPD en el edificio Cosimet
+  y cubre, entre otros servicios, housing y hosting. El punto corresponde al edificio,
+  no a una sala técnica concreta.
+estado_fuentes: [src-operador, src-ens]
+potencia: []
+enlaces_proyecto:
+  - "https://bullhost.tech/asi-bullhost-ha-transformado-su-infraestructura-cloud-para-liderar-el-futuro-de-la-ciberseguridad/"
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican potencia TI ni capacidad de conexión de este emplazamiento."
+    fuentes: [src-ens, src-operador]
+confianza: media
+ultima_verificacion: "2026-12-21"
+fuentes:
+  - id: src-ens
+    url: "https://bullhost.tech/wp-content/uploads/ENS-FR05-231228-Certificado-ENS_signed.pdf#page=1"
+    titulo: "Certificado de conformidad con el ENS, n.º 624986"
+    editor: "ADOK Certificación"
+    tipo: empresa
+    fecha_publicacion: "2025-01-20"
+    fecha_consulta: "2026-12-21"
+    cita: "Ubicación del CPD: S.C.: Paseo Landabarri 2. Edif. Cosimet 48940 Leioa (BIZKAIA)"
+  - id: src-operador
+    url: "https://bullhost.tech/asi-bullhost-ha-transformado-su-infraestructura-cloud-para-liderar-el-futuro-de-la-ciberseguridad/"
+    titulo: "Así Bullhost ha transformado su infraestructura Cloud"
+    editor: "Bullhost"
+    tipo: empresa
+    fecha_publicacion: "2026-05-01"
+    fecha_consulta: "2026-12-21"
+    cita: "instalaciones ya operativas en Leioa (Bilbao) y Miñano (Vitoria)"
+  - id: src-cosimet
+    url: "https://cosimet.com/contacto.php"
+    titulo: "Grupo Cosimet — Contacto del edificio Cosimet"
+    editor: "Grupo Cosimet"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: 'Coordenadas GPS: 43º 19′ 51.1572 / -2º 59′ 43.3248'
