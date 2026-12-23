@@ -65,6 +65,29 @@ computo:
       ampliación de las capacidades de computación de altas prestaciones del centro, y sin
       recuento porque no lo publica.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CPD del CITIC — clúster HPC"
+    modelo: "NVIDIA A100"
+    unidades: 20
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-cigus-cpd]
+    nota: >-
+      Inventario del clúster HPC del CITIC, no un total de todas las GPU del CPD.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CPD del CITIC — clúster HPC"
+    modelo: "NVIDIA L40"
+    unidades: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-cigus-cpd]
+    nota: >-
+      La fuente identifica L40, no L40S. No se asigna un recuento a las H100 adquiridas.
+
 incertidumbres:
   - campo: potencia
     descripcion: >-
@@ -144,3 +167,12 @@ fuentes:
     cita: >-
       Centro de Investigación en Tecnoloxías da Información e das Comunicacións - CITIC - UDC,
       56, Campus de Elviña, A Coruña, Galicia, 15008, España — lat 43.3325834, lon -8.4079677
+  - id: src-cigus-cpd
+    url: "https://cigus.gal/infraestructuras/infraestructura-de-computacion-y-virtualizacion-cpd/"
+    titulo: "Infraestructura de Computación y Virtualización (CPD)"
+    editor: "Red CIGUS — Xunta de Galicia"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: >-
+      Clúster HPC gestionado con SLURM: 6 nodos de cálculo y 1 nodo de acceso
+      (1.408 CPUs; 9,3 TB de RAM; 20 GPU NVIDIA A100 y 2 GPU NVIDIA L40).

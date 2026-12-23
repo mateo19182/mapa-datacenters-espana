@@ -12,11 +12,12 @@ ubicacion:
   municipio: "Sagunt / Sagunto"
   provincia: "Valencia"
   ccaa: "Comunitat Valenciana"
+  direccion: "Avenida Puerto 14, bajo (Pol. Ingruinsa); dirección de la instalación de consumo según CNMC"
   lat: null
   lon: null
   no_derivar: true
   precision: municipio
-  fuentes: [src-1, src-2]
+  fuentes: [src-1, src-2, src-cnmc-04526]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -33,8 +34,10 @@ estado_detalle: >-
   la Autoridad Portuaria otorgó esa concesión el 05/10/2026 (BOE de 12/11/2026): unos 2.991
   metros lineales de trazado del cable, 377 en tierra y 2.614 en aguas exteriores, por treinta
   años. La concesión ampara el cable y su enlace terrestre, no el edificio del data center,
-  cuya parcela y licencias no constan.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119, src-boe-20261112]
+  cuya parcela y licencias no constan. La CNMC resolvió el 16/07/2026 el conflicto de acceso:
+  anuló la suspensión de la solicitud de 10 MW de consumo y ordenó a I-DE evaluarla de nuevo.
+  No es un permiso de acceso ni acredita inicio de obras.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119, src-boe-20261112, src-cnmc-04526]
 fecha_puesta_en_servicio: "2028"
 
 potencia:
@@ -59,6 +62,19 @@ fases:
     estado: anunciado
     fuentes: [src-1, src-2, src-6]
 
+conexion_electrica:
+  subestacion: "ST Puerto de Sagunto 20 kV"
+  tension_kv: 20
+  titular_red: "I-DE Redes Eléctricas Inteligentes"
+  mw_solicitados: 10
+  mw_concedidos: null
+  nota: >-
+    Solicitud de demanda 16/05/2025, expediente I-DE 9045192098. Resolución CNMC
+    CFT/DE/045/26 de 16/07/2026: se anula la suspensión de 04/07/2025 y se ordena evaluar
+    la capacidad. I-DE mencionó la ampliación prevista de ST Palancia 132/20 kV como alternativa,
+    condicionada a capacidad suficiente. No consta permiso concedido. No son MW TI.
+  fuentes: [src-cnmc-04526]
+
 inversion_anunciada_eur: 100000000
 refrigeracion: null
 enlaces_proyecto:
@@ -67,23 +83,23 @@ enlaces_proyecto:
 incertidumbres:
   - campo: ubicacion
     descripcion: >-
-      Las fuentes periodísticas sitúan la instalación en el término municipal de Sagunto sin
-      dirección ni parcela. El anuncio del BOE concreta la ocupación de dominio público
-      portuario junto al Muelle Norte I del puerto de Sagunto, pero se refiere al cable, no
-      al edificio del data center, cuya parcela sigue sin constar. Se retira el punto municipal
-      anterior porque no identifica el edificio.
-    fuentes: [src-1, src-2, src-4]
+      La CNMC identifica la dirección de la instalación de consumo en avenida Puerto 14,
+      bajo, polígono Ingruinsa. No se ha comprobado el edificio o parcela catastral exactos;
+      se mantiene sin coordenadas. El BOE sitúa la concesión del cable junto al Muelle Norte I,
+      que no identifica por sí sola el edificio del CPD.
+    fuentes: [src-1, src-2, src-4, src-cnmc-04526]
   - campo: potencia
     descripcion: >-
-      «10 MW pico» es una expresión ambigua; no se ha localizado ni el permiso de acceso y
-      conexión ni el desglose entre carga TI y potencia contratada. Además, la cifra cambió
+      «10 MW pico» sigue siendo una expresión ambigua. La CNMC documenta 10 MW de acceso
+      solicitados, no concedidos; no se ha publicado el desglose entre carga TI y potencia
+      contratada. Además, la cifra cambió
       de escala en tres meses: en febrero de 2025, cuando el aterraje se anunciaba en
       «Valencia», el diario Información describía el mismo data center como «dotado
       inicialmente con una potencia eléctrica de 1,5 MW y un ratio de eficiencia en el uso
       de la energía inferior a 1,25 (PUE)», la misma cifra que se había atribuido al
       proyecto abandonado del puerto de Alicante. No se registra ese 1,5 MW en `potencia[]`
       porque corresponde a un emplazamiento distinto del actual.
-    fuentes: [src-1, src-2, src-6]
+    fuentes: [src-1, src-2, src-6, src-cnmc-04526]
   - campo: superficie
     descripcion: >-
       Los 4.600 m² son de la estación de aterraje: «The submarine cable landing station will
@@ -166,3 +182,12 @@ fuentes:
     fecha_publicacion: "2025-05-29"
     fecha_consulta: "2026-08-31"
     cita: "The submarine cable landing station will occupy a 4,600-square-meter facility and will be capable of hosting up to four submarine cable systems. [...] The multipurpose data center will also be neutral and high-capacity. It will initially have a peak electrical power of 10 MW and will include: Four computing rooms accommodating more than 400 racks [...] 100% sustainable energy supply through a highly efficient 250 kWp rooftop solar photovoltaic system. [...] The project has an estimated total investment of €100 million and is scheduled to be completed in three years, with operations expected to begin in early 2028."
+
+  - id: src-cnmc-04526
+    url: "https://www.cnmc.es/sites/default/files/6728594.pdf"
+    titulo: "Resolución CFT/DE/045/26, pp. 2 y 9 — Solicitud de acceso de VDPC Sagunto"
+    editor: "CNMC"
+    tipo: oficial
+    fecha_publicacion: "2026-07-16"
+    fecha_consulta: "2026-12-22"
+    cita: "lleve a cabo la evaluación de capacidad de acceso y conexión solicitada [...] por una potencia de 10 MW en 20 kV"

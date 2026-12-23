@@ -1,0 +1,54 @@
+id: upna-pamplona-biblioteca-arrosadia
+nombre: "Universidad Pública de Navarra — CPD de la Biblioteca (Arrosadía)"
+alias: ["CPD UPNA Biblioteca","CPD Campus de Arrosadía"]
+tipo: edificio
+operador: "Universidad Pública de Navarra"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Pamplona / Iruña"
+  provincia: "Navarra"
+  ccaa: "Navarra"
+  direccion: "Biblioteca, Campus de Arrosadía, Pamplona"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-licitacion","src-presentacion"]
+
+estado: operativo
+estado_detalle: "La licitación O-ABR0007/2026 identifica un CPD existente en la Biblioteca de Arrosadía, con actuaciones para duplicar alimentación y sustituir SAI. La presentación técnica de la UPNA distingue el CPD de Biblioteca del segundo emplazamiento alojado en Nasertic, que no se vuelve a contar."
+estado_fuentes: ["src-licitacion","src-presentacion"]
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las actuaciones de alimentación no acreditan potencia TI ni la terminación de la obra."
+    fuentes: ["src-licitacion","src-adjudicacion"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-licitacion"
+    url: "https://hacienda.navarra.es/sicpportal/mtoAnunciosModalidad.aspx?Cod=260610143433361BFD89"
+    titulo: "O-ABR0007/2026 Desdoble de la línea de alimentación al CPD de la Biblioteca"
+    editor: "Portal de Contratación de Navarra"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "actual CPD ubicado en la Biblioteca del Campus de Arrosadia"
+    fecha_publicacion: "2026-06-10"
+  - id: "src-adjudicacion"
+    url: "https://hacienda.navarra.es/sicpportal/ctaDatosAdjudicacion.aspx?Ticket=260910083559F8B67523&cod=3188"
+    titulo: "Adjudicación O-ABR0007/2026"
+    editor: "Portal de Contratación de Navarra"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "Desdoble de la línea de alimentación al CPD de la Biblioteca"
+  - id: "src-presentacion"
+    url: "https://www.tlm.unavarra.es/pluginfile.php/35384/mod_forum/attachment/9977/CPD-UPNA-052021.pdf#page=6"
+    titulo: "El CPD de la Universidad Pública de Navarra"
+    editor: "Universidad Pública de Navarra"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "Biblioteca UPNA en Campus de Arrosadia"

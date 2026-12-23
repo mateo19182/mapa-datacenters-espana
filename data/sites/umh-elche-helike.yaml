@@ -1,0 +1,88 @@
+id: umh-elche-helike
+nombre: "UMH — Clúster de Computación Científica, Hélike (Elche)"
+alias:
+  - "CCC UMH"
+  - "Clúster de Computación Científica UMH"
+tipo: edificio
+operador: "Universidad Miguel Hernández de Elche"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Elche"
+  provincia: "Alicante"
+  ccaa: "Comunidad Valenciana"
+  direccion: "Edificio Hélike, avenida de la Universidad s/n, 03202 Elche"
+  lat: 38.27605
+  lon: -0.69454
+  precision: aproximada
+  fuentes: [src-umh-2018, src-mapa-helike]
+
+estado: operativo
+estado_detalle: >-
+  La UMH sitúa su Clúster de Computación Científica en el CPD de Hélike en su anuncio
+  de 2018 y en la memoria institucional 2022–2023. El portal del clúster mantiene información
+  de acceso y un inventario por nodos. Es una infraestructura académica, no comercial.
+estado_fuentes: [src-umh-2018, src-umh-memoria, src-umh-ccc]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Clúster de Computación Científica UMH"
+    modelo: "NVIDIA V100"
+    unidades: 8
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-umh-2018, src-umh-ccc]
+    nota: >-
+      Cuatro unidades en G-0 y cuatro en G-1, los dos nodos iniciales que la universidad sitúa
+      en Hélike. El inventario que aún los lista no indica fecha de corte. No es el total del clúster.
+
+enlaces_proyecto:
+  - "https://ccc.umh.es/"
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El portal también enumera una V100 y dos A100 en G-2 y una A30 en idibe-00. No especifica
+      el emplazamiento por separado para estos nodos; no se incluyen en el recuento físico de Hélike.
+    fuentes: [src-umh-ccc]
+  - campo: ubicacion
+    descripcion: El punto indica el edificio de Hélike, no la sala de servidores.
+    fuentes: [src-umh-2018, src-mapa-helike]
+
+confianza: media
+ultima_verificacion: "2026-12-20"
+
+fuentes:
+  - id: src-umh-2018
+    url: "https://satdi.umh.es/2018/07/20/la-universidad-miguel-hernandez-adquiere-un-cluster-de-computacion-cientifica/"
+    titulo: "La Universidad Miguel Hernández adquiere un Clúster de Computación Científica"
+    editor: "Universidad Miguel Hernández de Elche"
+    tipo: oficial
+    fecha_publicacion: "2018-07-20"
+    fecha_consulta: "2026-12-20"
+    cita: "ubicado en el Centro de Proceso de Datos de la UMH en el edificio Hélike del campus de Elche"
+  - id: src-umh-memoria
+    url: "https://consejosocial.umh.es/files/2025/07/Memoria-RSU-UMH-2022-2023.pdf#page=158"
+    titulo: "Memoria de responsabilidad social universitaria UMH 2022–2023, p. 158 del PDF"
+    editor: "Universidad Miguel Hernández de Elche"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Este supercomputador, ubicado en el Centro de Proceso de Datos de la UMH en el edificio Hélike del campus de Elche"
+  - id: src-umh-ccc
+    url: "https://ccc.umh.es/"
+    titulo: "Clúster Computación Científica UMH: características de los nodos de computación"
+    editor: "Universidad Miguel Hernández de Elche"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Nodo G-0 [...] GPU: 4 x NVidia V100 [...] Nodo G-1 [...] GPU: 4 x NVidia V100"
+  - id: src-mapa-helike
+    url: "https://mapcarta.com/es/W35027124"
+    titulo: "Cartografía de Hélike (OpenStreetMap, vía Mapcarta)"
+    editor: "Mapcarta"
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "Helike [...] Latitud 38,27605° [...] Longitud-0,69454°"

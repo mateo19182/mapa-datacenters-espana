@@ -1,0 +1,118 @@
+id: ciccartuja-sevilla-cpd
+nombre: "CPD cicCartuja — Centro de Investigaciones Científicas Isla de la Cartuja"
+alias: ["CPD cicCartuja", "CompuCartuja", "PCCA del cicCartuja", "Plataforma de Cálculos Científicos Avanzados"]
+tipo: edificio
+operador: "Centro de Investigaciones Científicas Isla de la Cartuja (CSIC / Universidad de Sevilla)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Sevilla
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Recinto cicCartuja, avenida Américo Vespucio 49, 41092 Sevilla"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-libro, src-contacto, src-pcca]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos propio del cicCartuja, en el Parque Científico y Tecnológico Cartuja, en servicio
+  desde 2015 según su libro de aniversario de 2021. La sala técnica alberga sus sistemas de
+  información y cálculo científico para los tres institutos mixtos CSIC-Universidad de Sevilla.
+  El catálogo actual del CSIC identifica en esa sala la Plataforma de Cálculos Científicos
+  Avanzados (PCCA). El proyecto CompuCartuja (2021-2023) propuso 40 GPU; el contrato 22/ANT/55924
+  se adjudicó en 2023, sin que estos documentos acrediten recepción, modelo o inventario instalado.
+  El proyecto Clúster-IA (EQC2025-009518-P) es otra ampliación financiada, no puesta en servicio acreditada.
+  No es el CPD El Palenque de la Junta ni CICA Tarfia.
+estado_fuentes: [src-libro, src-pcca, src-proyecto, src-adjudicacion, src-aei]
+fecha_puesta_en_servicio: "2015"
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Clúster de cálculo científico de cicCartuja"
+    estado: operativo
+    fecha_dato: "2021"
+    fuentes: [src-libro-gpu]
+    nota: "Inventario histórico: la publicación menciona varias GPU sin especificar cantidad ni modelo; no acredita el inventario actual."
+  - tipo: gpu
+    modalidad: previsto
+    ambito: sistema
+    sistema: CompuCartuja
+    unidades: 40
+    tipo_unidad: acelerador
+    estado: anunciado
+    fecha_dato: "2021"
+    fuentes: [src-proyecto, src-adjudicacion]
+    nota: "Configuración propuesta en la memoria del proyecto; adjudicación en 2023, sin acta de recepción ni recuento en servicio."
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia TI, instalada o de acceso del CPD."
+    fuentes: [src-libro, src-pcca]
+  - campo: ubicacion
+    descripcion: "Dirección del recinto científico, no coordenadas verificadas de la sala técnica."
+    fuentes: [src-contacto, src-pcca]
+  - campo: computo
+    descripcion: "Las GPU históricas, las 40 previstas de CompuCartuja y los nuevos nodos de Clúster-IA no son inventarios actuales ni aditivos. Falta recepción o ficha técnica publicada de hardware en servicio."
+    fuentes: [src-libro-gpu, src-proyecto, src-adjudicacion, src-aei]
+
+confianza: baja
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-libro
+    url: "https://www.ciccartuja.es/fileadmin/CARTUJA/cicCartuja/Libro_XXV_aniversario_digital.pdf#page=96"
+    titulo: "cicCartuja: 25 años en la vanguardia del conocimiento — Centro de Datos"
+    editor: cicCartuja
+    tipo: oficial
+    fecha_publicacion: "2021"
+    fecha_consulta: "2026-12-23"
+    cita: "la instalación que está funcionando ininterrumpidamente desde su puesta en servicio en 2015."
+  - id: src-libro-gpu
+    url: "https://www.ciccartuja.es/fileadmin/CARTUJA/cicCartuja/Libro_XXV_aniversario_digital.pdf#page=97"
+    titulo: "cicCartuja: 25 años en la vanguardia del conocimiento — clúster de cálculo científico"
+    editor: cicCartuja
+    tipo: oficial
+    fecha_publicacion: "2021"
+    fecha_consulta: "2026-12-23"
+    cita: "11 nodos con 304 cores, varias GPUs"
+  - id: src-contacto
+    url: "https://www.ciccartuja.es/contacto/"
+    titulo: "Contacto"
+    editor: cicCartuja
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "Avda. Americo Vespucio 49"
+  - id: src-pcca
+    url: "https://www.csic.es/es/investigacion/catalogo-de-servicios-cientifico-tecnico/unidades-de-servicio/plataforma-de-calculos-cientificos-avanzados"
+    titulo: "Plataforma de Cálculos Científicos Avanzados"
+    editor: CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "con sede en la sala técnica del centro. Proporciona servicios de computación"
+  - id: src-proyecto
+    url: "https://investigacion.us.es/sisius/sis_proyecto.php?cs=1&ct=1&idproy=40432"
+    titulo: "Plataforma de Biocomputación del cicCartuja-IIQ (CompuCartuja), EQC2021-007021-P"
+    editor: Universidad de Sevilla
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "La plataforma estaría configurada por 40 unidades de procesamiento gráfico (GPUs)"
+  - id: src-adjudicacion
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=984e4ce1-9f3b-4527-ab80-11204e10b05d&cmpntname=GetDocumentsById&source=library&srv=cmpnt"
+    titulo: "Resolución de adjudicación del expediente 22/ANT/55924 y valoración técnica"
+    editor: Universidad de Sevilla / PLACSP
+    tipo: oficial
+    fecha_publicacion: "2023-05-03"
+    fecha_consulta: "2026-12-23"
+    cita: "La adjudicación del contrato a la empresa: SISTEMAS INFORMÁTICOS EUROPEOS"
+  - id: src-aei
+    url: "https://www.aei.gob.es/gl/axudas-concedidas/buscador-axudas-concedidas?area=&ccaa=All&cif=&code=&convocatory=All&gender=All&granted%5Bmax%5D=&granted%5Bmin%5D=&keywords=&name=&order=year&page=291&province=All&sort=desc&subarea=&summary=&tit=&title=&year=All"
+    titulo: "Ayudas concedidas — EQC2025-009518-P, Clúster-IA"
+    editor: Agencia Estatal de Investigación
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "Clúster-IA: Clúster GPU para Inteligencia Artificial y Simulación Científica Avanzada"

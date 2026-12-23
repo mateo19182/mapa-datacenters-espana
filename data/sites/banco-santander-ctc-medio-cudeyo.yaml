@@ -1,0 +1,71 @@
+id: banco-santander-ctc-medio-cudeyo
+nombre: "Banco Santander — Centro Tecnológico Cantabria (Solares)"
+alias:
+  - "CTC Santander"
+  - "Banco Santander CPD Norte y Sur"
+tipo: campus
+operador: "Grupo Santander"
+modelo: corporativo
+ubicacion:
+  municipio: "Medio Cudeyo"
+  provincia: "Cantabria"
+  ccaa: "Cantabria"
+  lat: 43.39096
+  lon: -3.75397
+  precision: aproximada
+  fuentes: [src-municipio, src-typsa, src-mapa]
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos corporativo del Grupo Santander, inaugurado en 2011. Los
+  edificios técnicos norte y sur son parte de un mismo emplazamiento de Medio Cudeyo;
+  el centro de gestión, la torre y el archivo no son emplazamientos de cómputo aparte.
+estado_fuentes: [src-operador, src-obra, src-typsa]
+fecha_puesta_en_servicio: "2011"
+potencia: []
+enlaces_proyecto:
+  - "https://www.santanderdigitalservices.com/es/datacenters-and-monitoring"
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican una cifra de potencia TI del campus; no se deriva de la superficie."
+    fuentes: [src-operador, src-typsa]
+  - campo: ubicacion
+    descripcion: "El punto corresponde al recinto del Centro Tecnológico Cantabria, no a cada uno de sus dos edificios de procesamiento."
+    fuentes: [src-mapa, src-typsa]
+confianza: media
+ultima_verificacion: "2026-12-21"
+fuentes:
+  - id: src-operador
+    url: "https://www.santanderdigitalservices.com/es/datacenters-and-monitoring"
+    titulo: "DataCenters & Monitoring"
+    editor: "Santander Digital Services"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: "en 2011, se construyó el CPD de Cantabria (España)"
+  - id: src-obra
+    url: "https://www.sadisa.es/actualidad/101-inaugurado-el-centro-de-proceso-de-datos-del-banco-de-santander-una-obra-ejecutada-por-ascan-y-dragados"
+    titulo: "Inaugurado el Centro de Proceso de Datos del Banco Santander"
+    editor: "SADISA, grupo constructor"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: "ha inaugurado el Centro de Proceso de Datos de la entidad ubicado en Solares"
+  - id: src-typsa
+    url: "https://www.typsa.com/proyectos/centro-tecnologico-en-santander/"
+    titulo: "Centro tecnológico en Santander"
+    editor: "TYPSA, ingeniería del proyecto"
+    tipo: empresa
+    fecha_consulta: "2026-12-21"
+    cita: "Solares, Cantabria [...] Incluye 2 centros de proceso de datos"
+  - id: src-municipio
+    url: "https://www.cantabria.es/documentos/ObrasPublicas/PGASC/TOMO%202.%20DETERMINACIONES%20DEL%20PLAN%20CON%20CARACTER%20NORMATIVO.pdf#page=141"
+    titulo: "Plan General de Abastecimiento y Saneamiento de Cantabria — Tomo 2"
+    editor: "Gobierno de Cantabria"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Centro de Proceso de datos del Banco Santander (Medio Cudeyo)"
+  - id: src-mapa
+    url: "https://mapcarta.com/es/W199781238"
+    titulo: "Centro Tecnológico Cantabria del Banco Santander"
+    editor: "Mapcarta / OpenStreetMap"
+    tipo: otro
+    fecha_consulta: "2026-12-21"
+    cita: "Latitud 43,39096° [...] Longitud -3,75397°"

@@ -1,0 +1,45 @@
+id: infotelecom-mao
+nombre: "Infotelecom — Maó (Menorca)"
+alias: ["Infotelecom Mahón","CPD Infotelecom Maó"]
+tipo: edificio
+operador: "Infotelecom Networks, S.L."
+propietario: null
+modelo: colocation
+ubicacion:
+  municipio: "Maó"
+  provincia: "Illes Balears"
+  ccaa: "Baleares"
+  direccion: null
+  lat: null
+  lon: null
+  precision: municipio
+  fuentes: [src-1]
+estado: operativo
+estado_detalle: "El operador identifica un centro propio en Maó, enlazado con su red de centros de datos de Baleares. Su oferta para Menorca incluye alojamiento, housing y servicios cloud. No corresponde a la central de Palma."
+estado_fuentes: [src-1, src-2]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: "Las fuentes consultadas no publican MW de TI ni potencia de acceso para este emplazamiento."
+    fuentes: [src-1, src-2]
+  - campo: ubicacion
+    descripcion: "La fuente identifica el municipio, no el edificio; no se usa como dirección del CPD la publicada para la oficina comercial."
+    fuentes: [src-1]
+confianza: media
+ultima_verificacion: "2026-12-20"
+fuentes:
+  - id: src-1
+    url: "https://www.infotelecom.es/es/noticias/105/"
+    titulo: "Infotelecom consolida su infraestructura digital en Baleares con su nueva central de datos en Palma"
+    editor: "Infotelecom Networks, S.L."
+    tipo: empresa
+    fecha_publicacion: "2026-06-02"
+    fecha_consulta: "2026-12-20"
+    cita: "Forma parte de una red propia de Infotelecom en Baleares, conectada con nuestros centros de Ciutadella y Maó."
+  - id: src-2
+    url: "https://www.infotelecom.es/es/data-center/"
+    titulo: "Data Center en Mallorca y Menorca"
+    editor: "Infotelecom Networks, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-20"
+    cita: "Nuestros Data Centers en Mallorca y Menorca ofrecen servicios de hosting, housing, cloud computing, edge computing, almacenamiento y backup escalables y seguros"

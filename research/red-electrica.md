@@ -13,6 +13,25 @@ de acceso (ATR).
 | Disponible | Margen publicado para nuevas solicitudes bajo un criterio técnico |
 | MW IT | Capacidad de los equipos del centro; no se deduce de las anteriores |
 
+## Magnitud de los permisos: referencias nacionales
+
+El preámbulo del [RD 1032/2026, publicado el 21 de noviembre de 2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24439)
+distingue más de **6 GW de acceso concedido en transporte**, desde el RDL 8/2023 de diciembre de
+2023, y unos **8,8 GW en distribución**, desde 2020, según las principales distribuidoras.
+El propio preámbulo habla de más de 15 GW de permisos concedidos en conjunto; es una referencia
+nacional redondeada y no un inventario de permisos vigentes por instalación. No sustituye a la
+última serie de REE, limitada a transporte, ni se suma a las cifras por ficha.
+
+En su [informe IPN/CNMC/038/26 de 22 de septiembre de 2026, pp. 5–6](https://www.cnmc.es/sites/default/files/6855348.pdf#page=5),
+la CNMC estimaba más de 32 GW de peticiones denegadas y unos 27 GW en tramitación con información
+recabada mediante la Circular informativa 6/2025. En la figura 1, los permisos concedidos son
+los otorgados desde 2021 y las solicitudes en tramitación corresponden a 2026; el informe señala
+que los primeros se estaban actualizando por las renuncias. Su referencia previa de unos 6 GW
+en distribución no debe tratarse como la cifra del preámbulo definitivo.
+
+Ninguna de estas magnitudes acredita potencia IT, obras terminadas ni suministro efectivo. Los
+perímetros, fechas y estados son distintos; no se suman entre sí ni a los MW del registro.
+
 ## Qué cambió en 2026
 
 - **Reservar capacidad cuesta dinero.** Desde el [RDL 7/2026](/normativa/rdl-7-2026), quien

@@ -69,6 +69,33 @@ computo:
       Configuración idéntica a las particiones que recibieron Lusitania, Cibeles 4 y Tirant 4:
       es hardware de la generación de MareNostrum 4 repartido entre nodos de la RES.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Agustina — RasmIA"
+    modelo: "NVIDIA H100 de 80 GB"
+    unidades: 12
+    tipo_unidad: acelerador
+    nodos: 3
+    fecha_dato: "2026-03-24"
+    estado: operativo
+    fuentes: [src-cesar-hpc, src-unizar-rasmia]
+    nota: >-
+      Partición Hopper de Agustina, no un sistema o emplazamiento independiente.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Agustina — RasmIA"
+    modelo: "NVIDIA L40S de 48 GB"
+    unidades: 36
+    tipo_unidad: acelerador
+    nodos: 9
+    fecha_dato: "2026-03-24"
+    estado: operativo
+    fuentes: [src-cesar-hpc, src-unizar-rasmia]
+    nota: >-
+      Partición Ada de Agustina, no un sistema o emplazamiento independiente.
+
 incertidumbres:
   - campo: potencia
     descripcion: >-
@@ -122,3 +149,22 @@ fuentes:
     cita: >-
       Calle Mariano Esquillor Gómez, Parque Goya, Actur-Rey Fernando, Zaragoza, Aragón, 50018,
       España — lat 41.6841640, lon -0.8892559
+  - id: src-cesar-hpc
+    url: "https://cesar.unizar.es/hpc/"
+    titulo: "HPC e IA — Agustina y RasmIA"
+    editor: "Centro de Supercomputación de Aragón (Universidad de Zaragoza)"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: >-
+      Nodos Agustina GPU – RasmIA: 3 nodos x 4 GPUs/nodo = 12 GPUs NVIDIA H100 (80GB
+      VRAM/GPU); 9 nodos x 4 GPUs/nodo = 36 GPUs NVIDIA L40S (48 GB VRAM/GPU).
+  - id: src-unizar-rasmia
+    url: "https://www.unizar.es/actualidad/vernoticia_ng.php?id=95832&idh="
+    titulo: "El clúster Agustina abre sus puertas a investigadores y docentes"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2026-03-24"
+    fecha_consulta: "2026-12-21"
+    cita: >-
+      El Instituto BIFI de la Universidad de Zaragoza anuncia la disponibilidad del
+      clúster de supercomputación Agustina para proyectos de investigación y docencia.

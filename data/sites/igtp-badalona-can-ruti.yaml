@@ -1,0 +1,67 @@
+id: igtp-badalona-can-ruti
+nombre: "IGTP — Centro de Proceso de Datos de Can Ruti (Badalona)"
+alias:
+  - "HPC IGTP"
+  - "Institut de Recerca Germans Trias i Pujol — CPD Muntanya"
+tipo: edificio
+operador: "Institut de Recerca Germans Trias i Pujol"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Badalona"
+  provincia: "Barcelona"
+  ccaa: "Catalunya"
+  direccion: "Anexo del edificio Muntanya del IGTP, Campus Can Ruti"
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ubicacion, src-inventario]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos para el servicio de supercomputación del IGTP en Can Ruti.
+  El operador describe la sala técnica, su alimentación redundante y sus equipos; el
+  catálogo de Bioinformatics Barcelona sitúa el CPD en el anexo del edificio Muntanya.
+  Es una infraestructura de investigación, no de colocation.
+estado_fuentes: [src-inventario, src-ubicacion]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "IGTP — servidor GPU"
+    modelo: "NVIDIA A100-SXM4-40GB"
+    unidades: 4
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Cuatro aceleradoras en un solo servidor; no hay fecha de corte publicada."
+enlaces_proyecto:
+  - "https://www.igtp.cat/es/technology-services/high-performance-computing/equipment/"
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      No se ha verificado un punto para el anexo. No se asigna a la recepción del edificio Mar
+      ni se deduce un punto municipal.
+    fuentes: [src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-21"
+
+fuentes:
+  - id: src-inventario
+    url: "https://www.igtp.cat/es/technology-services/high-performance-computing/equipment/"
+    titulo: "IGTP — Supercomputación: equipamiento"
+    editor: "Institut de Recerca Germans Trias i Pujol"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Un servidor de GPUs compuesto por 4 aceleradoras gráficas [...] Cada aceleradora gráfica NVIDIA A100-SXM4-40GB"
+  - id: src-ubicacion
+    url: "https://bioinformaticsbarcelona.eu/streategic-research/high-performance-computing/"
+    titulo: "Bioinformatics Barcelona — High Performance Computing del IGTP"
+    editor: "Bioinformatics Barcelona"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "the annex of the IGTP Muntanya Building on the Can Ruti Campus"

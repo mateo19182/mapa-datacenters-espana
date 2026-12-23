@@ -1,0 +1,79 @@
+id: ific-paterna-artemisa
+nombre: "IFIC — Centro de Datos ARTEMISA (Paterna)"
+alias:
+  - "ARTEMISA"
+  - "Centro de datos del Instituto de Física Corpuscular"
+tipo: edificio
+operador: "Instituto de Física Corpuscular (CSIC–Universitat de València)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Paterna"
+  provincia: "Valencia"
+  ccaa: "Comunidad Valenciana"
+  direccion: "Parc Científic de la Universitat de València, Catedrático José Beltrán 2, Paterna"
+  lat: 39.5151
+  lon: -0.4250
+  precision: aproximada
+  fuentes: [src-ific-mapa, src-ific-manual]
+
+estado: operativo
+estado_detalle: >-
+  El IFIC presta un servicio de cálculo científico por lotes con ARTEMISA en su centro
+  de datos. La convocatoria del 8 de septiembre de 2026 describe 46 aceleradores de
+  cómputo por lotes: 23 V100, 19 A100 y 4 H100. No incluye los equipos de pruebas y
+  no constituye un inventario físico actual. Es un centro de investigación, no comercial.
+estado_fuentes: [src-ific-convocatoria, src-ific-manual]
+
+potencia: []
+
+enlaces_proyecto:
+  - "https://artemisa.ific.uv.es/"
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El manual sin fecha de corte da un desglose distinto de V100 en nodos de trabajo
+      (26), además de interfaces de prueba separadas. No se agregan ambas fuentes. La UV
+      comunicó en noviembre de 2026 que ARTEMISA le cedió un nodo de dos H100; no identifica
+      si era uno de los dos nodos de la convocatoria ni dónde se aloja físicamente tras la cesión.
+      No se resta ni se suma al cómputo instalado, ni se atribuye a Tirant.
+    fuentes: [src-ific-convocatoria, src-ific-manual, src-uv-cesion]
+  - campo: ubicacion
+    descripcion: El punto corresponde al recinto del IFIC en el Parc Científic, no a la sala técnica.
+    fuentes: [src-ific-mapa, src-ific-manual]
+
+confianza: media
+ultima_verificacion: "2026-12-20"
+
+fuentes:
+  - id: src-ific-mapa
+    url: "https://webific.ific.uv.es/web/en/maps"
+    titulo: "Google Map / GPS del Instituto de Física Corpuscular"
+    editor: "IFIC (CSIC–Universitat de València)"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "Coordenadas GPS: W -0.4250 N 39.5151"
+  - id: src-ific-convocatoria
+    url: "https://webific.ific.uv.es/web/content/tercera-convocatoria-2026-de-la-infraestructura-artemisa-para-c%C3%A1lculos-en-inteligencia"
+    titulo: "Tercera convocatoria 2026 de la infraestructura Artemisa"
+    editor: "Instituto de Física Corpuscular"
+    tipo: oficial
+    fecha_publicacion: "2026-09-08"
+    fecha_consulta: "2026-12-20"
+    cita: "un servidor con 8 GPUs NVIDIA Ampere A100 y 2 servidores con 2 GPUs NVIDIA H100"
+  - id: src-ific-manual
+    url: "https://artemisa.ific.uv.es/docs/infrastructure.html"
+    titulo: "Artemisa User Guide — Infrastructure"
+    editor: "Instituto de Física Corpuscular"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "All nodes have a 10 Gbps ethernet connection to the IFIC’s data center network."
+  - id: src-uv-cesion
+    url: "https://www.uv.es/uvweb/uv-noticias/es/uv-noticias/universitat-triplica-capacidad-ia-nodo-cedido-supercomputador-artemisa-1285973263932/Novetat.html?id=1286513859478&plantilla=UV_Noticies%2FPage%2FTPGDetaillNews"
+    titulo: "La Universitat triplica su capacidad de IA con un nodo cedido por ARTEMISA"
+    editor: "Universitat de València"
+    tipo: oficial
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-12-20"
+    cita: "El equipo, dotado de dos procesadores gráficos NVIDIA H100, ha sido cedido"

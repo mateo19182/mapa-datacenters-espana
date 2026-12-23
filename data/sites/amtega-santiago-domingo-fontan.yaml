@@ -1,0 +1,60 @@
+id: amtega-santiago-domingo-fontan
+nombre: "Amtega — CPD de Domingo Fontán (Santiago de Compostela)"
+alias:
+  - "CPD Domingo Fontán"
+tipo: edificio
+operador: "Amtega (Axencia para a Modernización Tecnolóxica de Galicia)"
+propietario: "Xunta de Galicia"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santiago de Compostela"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  direccion: "Rúa Domingo Fontán, Santiago de Compostela"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-amtega-20240415","src-cixtec-2005","src-xunta-convenio-2025"]
+
+estado: operativo
+estado_detalle: "Emplazamiento de proceso de datos identificado de forma separada por Amtega en abril de 2024, con plataformas distribuidas de respaldo de la administración autonómica. Las cuentas públicas de 2005 documentan equipos redundantes en las ubicaciones de Domingo Fontán y San Caetano. Un convenio de 2025 incluye a Amtega en la mejora de eficiencia energética del edificio de la rúa Domingo Fontán 9; esta documentación es coherente con la ubicación, sin constituir prueba de la sala concreta del CPD."
+estado_fuentes: ["src-amtega-20240415","src-cixtec-2005"]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Las fuentes identifican la calle, y el convenio de 2025 menciona el número 9 de un edificio con participación de Amtega. No explicita la sala del CPD ni se asigna pin exacto a partir del convenio."
+    fuentes: ["src-amtega-20240415","src-xunta-convenio-2025"]
+  - campo: potencia
+    descripcion: "Sin datos comparables de potencia o recuento de GPU en las fuentes consultadas."
+    fuentes: ["src-amtega-20240415"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-amtega-20240415
+    url: "https://amtega.xunta.gal/gl/nova/xunta-amplia-capacidade-dos-sistemas-de-respaldo-da-informacion-da-administracion"
+    titulo: "Ampliación de las plataformas de respaldo de la Xunta"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2024-04-15"
+    fecha_consulta: "2026-12-23"
+    cita: "A Xunta ten distribuídas estas plataformas no Centro de Proceso de Datos (CPD) principal, na Cidade da Cultura, no Centro de respaldo de San Caetano e no CPD de Domingo Fontán."
+  - id: src-cixtec-2005
+    url: "https://www.conselleriadefacenda.gal/documents/20696201/20699047/SOCIEDADES_05.PDF/9520de9b-3958-48f1-b58e-5cbb5884f0e8#page=6"
+    titulo: "Documentación de sociedades públicas de 2005, p. 176"
+    editor: "Consellería de Facenda — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "o centro de respaldo [...] consiste na instalación de equipos informáticos redundantes nas súas localizacións de Domingo Fontán e San Caetano"
+  - id: src-xunta-convenio-2025
+    url: "https://convenios.xunta.gal/consultaconvenios/busqueda-convenio/convenio/2025-1853"
+    titulo: "Convenio 2025-1853 para mejora energética del edificio de Domingo Fontán 9"
+    editor: "Registro de convenios — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "MELLORA DA EFICIENCIA ENERXÉTICA DO EDIFICIO SITUADO NA RÚA DOMINGO FONTÁN, NÚMERO 9, EN SANTIAGO DE COMPOSTELA"

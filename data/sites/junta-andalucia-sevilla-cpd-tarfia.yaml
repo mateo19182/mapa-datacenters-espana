@@ -41,6 +41,20 @@ computo:
       No especifica precisión ni prueba para esa última cifra; se conserva como descripción,
       sin tipificar el rendimiento ni convertirlo a potencia eléctrica.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: Hércules
+    modelo: "NVIDIA A100 de 40 GB"
+    unidades: 6
+    tipo_unidad: acelerador
+    nodos: 6
+    estado: operativo
+    fuentes: [src-cica-hpc, src-cica-manual-gpu]
+    nota: >-
+      Una A100 por servidor. Los seis nodos GPU forman parte de los 232 nodos
+      del sistema; no son seis nodos adicionales.
+
 incertidumbres:
   - campo: potencia
     descripcion: No se ha verificado la potencia eléctrica o de TI del emplazamiento.
@@ -81,3 +95,10 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "232 nodos de cómputo, con un total de 47,5 terabytes de RAM, 11.136 núcleos"
+  - id: src-cica-manual-gpu
+    url: "https://www.cica.es/wp-content/uploads/2025/11/Manual-de-usuario-para-Cl%C3%BAster-H%C3%A9rcules-CICA.pdf#page=4"
+    titulo: "Manual de usuario del clúster Hércules, p. 4"
+    editor: "Centro Informático Científico de Andalucía"
+    tipo: oficial
+    fecha_consulta: "2026-12-20"
+    cita: "GPU (6); tarjeta gráfica Nvidia A100 de 40 GB"

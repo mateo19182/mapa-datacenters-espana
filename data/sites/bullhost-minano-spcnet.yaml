@@ -1,0 +1,68 @@
+id: bullhost-minano-spcnet
+nombre: "Bullhost — CPD Miñano (SPCnet)"
+alias:
+  - "SPCnet powered by Bullhost"
+  - "SPCnet — IDC del Parque Tecnológico de Álava"
+tipo: edificio
+operador: "Bullhost Cloud Services, S.L."
+modelo: colocation
+ubicacion:
+  municipio: "Vitoria-Gasteiz"
+  provincia: "Álava"
+  ccaa: "País Vasco"
+  direccion: "Parque Tecnológico de Álava, Miñano"
+  precision: municipio
+  fuentes: [src-parke, src-operador, src-directorio]
+estado: operativo
+estado_detalle: >-
+  El gestor del parque documentó en 2022 la adquisición del negocio cloud de SPCnet,
+  incluido su CPD propio del Parque Tecnológico de Álava. Bullhost identificó Miñano
+  en mayo de 2026 como instalación operativa, separada de su CPD de Leioa.
+estado_fuentes: [src-parke, src-operador]
+potencia: []
+enlaces_proyecto:
+  - "https://bullhost.tech/asi-bullhost-ha-transformado-su-infraestructura-cloud-para-liderar-el-futuro-de-la-ciberseguridad/"
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El directorio del parque sitúa a SPCnet en el E6 y describe su servicio de CPD.
+      El certificado ENS de Bullhost distingue la sede de Vitoria de la ubicación del
+      CPD de Leioa. Se conserva el parque como ubicación, sin inferir un punto de sala.
+    fuentes: [src-parke, src-directorio, src-ens]
+  - campo: potencia
+    descripcion: "No se ha localizado potencia TI publicada para este CPD."
+    fuentes: [src-operador, src-parke]
+confianza: media
+ultima_verificacion: "2026-12-21"
+fuentes:
+  - id: src-parke
+    url: "https://parke.eus/alianza-contra-los-ciberataques/"
+    titulo: "Alianza contra los ciberataques"
+    editor: "Parque Tecnológico de Euskadi"
+    tipo: oficial
+    fecha_publicacion: "2022-09-09"
+    fecha_consulta: "2026-12-21"
+    cita: "un data center propio ubicado en sus instalaciones del Parque Tecnológico de Álava"
+  - id: src-operador
+    url: "https://bullhost.tech/asi-bullhost-ha-transformado-su-infraestructura-cloud-para-liderar-el-futuro-de-la-ciberseguridad/"
+    titulo: "Así Bullhost ha transformado su infraestructura Cloud"
+    editor: "Bullhost"
+    tipo: empresa
+    fecha_publicacion: "2026-05-01"
+    fecha_consulta: "2026-12-21"
+    cita: "instalaciones ya operativas en Leioa (Bilbao) y Miñano (Vitoria)"
+  - id: src-directorio
+    url: "https://parke.eus/empresas/"
+    titulo: "Directorio de empresas — SPCNet Soluciones de Negocio Electrónico"
+    editor: "Parque Tecnológico de Euskadi"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Albert Einstein Kalea, 44. Edificio E6-Albert Einstein Vitoria-Gasteiz, Araba"
+  - id: src-ens
+    url: "https://bullhost.tech/wp-content/uploads/ENS-FR05-231228-Certificado-ENS_signed.pdf#page=1"
+    titulo: "Certificado de conformidad con el ENS, n.º 624986"
+    editor: "ADOK Certificación"
+    tipo: empresa
+    fecha_publicacion: "2025-01-20"
+    fecha_consulta: "2026-12-21"
+    cita: "Sede: Albert Einstein 44, E6, Vitoria-Gasteiz"
