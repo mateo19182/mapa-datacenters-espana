@@ -1,0 +1,125 @@
+id: prbb-barcelona-doctor-aiguader
+nombre: "CPD del Parc de Recerca Biomèdica de Barcelona (PRBB)"
+alias: ["CPD PRBB", "Parque de Investigación Biomédica de Barcelona", "CPD CRG en PRBB"]
+tipo: edificio
+operador: "Consorci Parc de Recerca Biomèdica de Barcelona"
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Calle Doctor Aiguader 88, 08003 Barcelona (edificio PRBB)"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-prbb, src-contacto, src-crg-2023]
+estado: operativo
+estado_detalle: >-
+  Centro de datos científico conjunto del PRBB, descrito por el Consorcio en julio de 2024:
+  sala técnica de 120 m² en servicio que aloja los servidores de los centros de investigación
+  y equipamiento común. La reforma de 2024 modernizó la climatización y reforzó la carga del
+  suelo. En 2023 el CRG licitó una ampliación de su clúster de 8 H100 de 80 GB para este CPD;
+  el pliego CRG02/25 confirma un servidor de 8 H100 de 80 GB en uso en 2025, junto con otros
+  dos servidores (10 RTX 2080 y 8 RTX 4000 ADA). Para estos últimos no se ha localizado documento
+  que identifique su alojamiento por separado: no se agregan a la ficha.
+  El contrato de 2025 para otras 4 GPU no acredita recepción ni puesta en servicio.
+  No se atribuye aquí Correfoc de la UPF: sigue sin host verificado.
+estado_fuentes: [src-prbb, src-crg-2023, src-crg-2025, src-crg-adj]
+potencia: []
+
+computo:
+  - tipo: gpu
+    ambito: particion
+    modalidad: instalado
+    sistema: "Clúster HPC del CRG — servidor H100"
+    operador_computo: "Centre de Regulació Genòmica (CRG)"
+    modelo: "NVIDIA H100 de 80 GB"
+    unidades: 8
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2025-04"
+    fuentes: [src-crg-2023, src-crg-2025, src-crg-fecha]
+    nota: "Coinciden configuración y ampliación del clúster CRG: pliego de 2023 ubica 8 H100 en PRBB; el CRG las declara en uso en el inventario de partida de 2025. No es un recuento en tiempo real."
+  - tipo: gpu
+    ambito: particion
+    modalidad: previsto
+    sistema: "Clúster HPC del CRG — ampliación CRG02/25"
+    operador_computo: "Centre de Regulació Genòmica (CRG)"
+    modelo: "GPU compatibles con NVL PCIe, al menos 94 GB"
+    unidades: 4
+    tipo_unidad: acelerador
+    estado: anunciado
+    fecha_dato: "2025-04"
+    fuentes: [src-crg-2025-nuevo, src-crg-adj, src-crg-fecha]
+    nota: "Requisito de pliego; sin acreditar modelo entregado ni acta de recepción."
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica o de TI del CPD, ni del clúster."
+    fuentes: [src-prbb]
+  - campo: computo
+    descripcion: "La foto de partida de CRG02/25 identifica 26 GPU del CRG (8 H100, 8 RTX 4000 ADA, 10 RTX 2080). Se atribuyen únicamente las 8 H100 con respaldo documental específico de alojamiento, sin sumar las 4 pedidas en 2025 ni la flota de Correfoc/UPF."
+    fuentes: [src-crg-2025, src-crg-2023, src-crg-2025-nuevo]
+  - campo: ubicacion
+    descripcion: "La publicación identifica el edificio y su dirección, sin coordenadas verificadas de la sala."
+    fuentes: [src-prbb, src-contacto]
+confianza: baja
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-prbb
+    url: "https://ellipse.prbb.org/es/el-prbb-reforma-el-cpd-para-optimizar-su-rendimiento-presente-y-futuro/"
+    titulo: "El PRBB reforma el CPD para optimizar su rendimiento presente y futuro"
+    editor: "Área de Comunicación y Relaciones Corporativas del PRBB"
+    tipo: oficial
+    fecha_publicacion: "2024-07-17"
+    fecha_consulta: "2026-12-23"
+    cita: "Una zona de 120 m2 que alberga los servidores para el servicio de cálculo"
+  - id: src-contacto
+    url: "https://www.prbb.es/acerca-de.php"
+    titulo: "Sobre el PRBB"
+    editor: Consorci PRBB
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "Barcelona Biomedical Research Park (PRBB) C/ Doctor Aiguader, 88"
+  - id: src-crg-2023
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/1333945/E69B15A85A72017BAD7C8CA6C89561E8#page=5"
+    titulo: "Pliego técnico de 2023, lote 2 (clúster de análisis de datos de secuenciación), pp. 5 y 7"
+    editor: CRG / Plataforma de Contractació Pública de Catalunya
+    tipo: oficial
+    fecha_publicacion: "2023"
+    fecha_consulta: "2026-12-23"
+    cita: "El equipo estará ubicado en un centro de datos en el edificio del PRBB. […] Se debe suministrar el nodo con 8 GPU NVIDIA H100 SXM5 cada una con 80 GB de RAM"
+  - id: src-crg-2025
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301201654/A65C88271A7C0A67DB2983238FAE18CF#page=1"
+    titulo: "CRG02/25, plec de prescripcions tècniques — equipamiento existente"
+    editor: Centre de Regulació Genòmica
+    tipo: oficial
+    fecha_publicacion: "2025-04"
+    fecha_consulta: "2026-12-23"
+    cita: "Un té 10 GPU NVIDIA RTX 2080, un té 8 NVIDIA RTX 4000 ADA i un amb 8 NVIDIA H100 amb 80 GB de RAM."
+  - id: src-crg-2025-nuevo
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301201654/A65C88271A7C0A67DB2983238FAE18CF#page=3"
+    titulo: "CRG02/25, plec de prescripcions tècniques — requisito de ampliación"
+    editor: Centre de Regulació Genòmica
+    tipo: oficial
+    fecha_publicacion: "2025-04"
+    fecha_consulta: "2026-12-23"
+    cita: "El node hauria de tenir 4 GPU compatibles amb NVL PCIe i cada GPU hauria de tenir almenys 94 GB de RAM GPU."
+  - id: src-crg-adj
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301324161/B18EF917BE632E91F3DEBD19A9CA041D#page=1"
+    titulo: "Resolució d'adjudicació CRG02/25"
+    editor: Centre de Regulació Genòmica
+    tipo: oficial
+    fecha_publicacion: "2025-05"
+    fecha_consulta: "2026-12-23"
+    cita: "Lloc d’execució: CENTRE DE REGULACIÓ GENÒMICA. C/Doctor Aiguader 88"
+  - id: src-crg-fecha
+    url: "https://www.crg.eu/en/content/public-tenders/suppliers"
+    titulo: "Public tenders — CRG02/25"
+    editor: Centre de Regulació Genòmica
+    tipo: oficial
+    fecha_publicacion: "2025-04-03"
+    fecha_consulta: "2026-12-23"
+    cita: "CRG02/25 — 03-Apr-2025"
