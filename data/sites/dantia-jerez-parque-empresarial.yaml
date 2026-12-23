@@ -1,0 +1,60 @@
+id: dantia-jerez-parque-empresarial
+nombre: "DANTIA — Cloud DataCenter de Jerez"
+alias: ["DANTIA Tecnología","Arconet DataCenter"]
+tipo: edificio
+operador: "DANTIA Tecnología"
+modelo: colocation
+
+ubicacion:
+  municipio: "Jerez de la Frontera"
+  provincia: "Cádiz"
+  ccaa: "Andalucía"
+  direccion: "Parque Empresarial de Jerez, calle de la Agricultura, 4, 11407 Jerez de la Frontera"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-visita","src-contacto"]
+
+estado: operativo
+estado_detalle: "Centro de datos de DANTIA con housing y servidores cloud. El operador ubica sus recursos replicados en Jerez y Madrid; se incorpora únicamente el emplazamiento de Jerez, identificado con el parque empresarial, no el segundo alojamiento de Madrid."
+estado_fuentes: ["src-cloud","src-housing"]
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta capacidad eléctrica o TI; tampoco se verifica un edificio propio en Madrid."
+    fuentes: ["src-cloud"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-cloud"
+    url: "https://datacenter.dantia.es/productos/servidores-cloud/"
+    titulo: "Servidores Cloud"
+    editor: "DANTIA Tecnología"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Centros de Procesamiento de Datos (CPD) ubicados estratégicamente en Jerez y Madrid."
+  - id: "src-visita"
+    url: "https://www.dantia.es/dantia-sage-talento-tecnologia/"
+    titulo: "DANTIA y Sage, talento y tecnología"
+    editor: "DANTIA Tecnología"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Centro de Procesamiento de Datos (CPD) de DANTIA Tecnología"
+  - id: "src-contacto"
+    url: "https://datacenter.dantia.es/contacto/"
+    titulo: "Contacto"
+    editor: "DANTIA Tecnología"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Parque Empresarial de Jerez. C/ de la Agricultura, 4. 11407 Jerez de la Frontera (Cádiz)."
+  - id: "src-housing"
+    url: "https://datacenter.dantia.es/productos/colocation/"
+    titulo: "Colocation"
+    editor: "DANTIA Tecnología"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "alojamiento de los servidores y equipos de tu empresa en el DataCenter de DANTIA Tecnología"
