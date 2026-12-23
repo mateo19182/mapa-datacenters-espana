@@ -1,0 +1,61 @@
+id: sergas-santiago-conxo
+nombre: "Sergas — CPD de Conxo (Santiago de Compostela)"
+alias:
+  - "CPD Conxo"
+  - "Centro de Proceso de Datos de Sanidade en Conxo"
+tipo: edificio
+operador: "Servizo Galego de Saúde (Sergas)"
+propietario: "Xunta de Galicia"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santiago de Compostela"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  direccion: "Hospital Psiquiátrico de Conxo, Santiago de Compostela"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-sergas-redesaude","src-xunta-20240603"]
+
+estado: operativo
+estado_detalle: "Centro de proceso de datos del Sergas en Conxo, emplazamiento distinto del CPDI del Gaiás. El plan Rede de Saúde identifica el CPD central en dependencias del Hospital Psiquiátrico de Conxo. En 2013 se trasladó parte de la infraestructura sanitaria a Gaiás, complementando la de Conxo; la referencia del Consello da Xunta de 3 de junio de 2024 confirma que el Sergas mantiene centros en Conxo y Cidade da Cultura y prevé continuar su gestión. No se cuenta el equipamiento sanitario instalado en Gaiás como un nuevo emplazamiento."
+estado_fuentes: ["src-amtega-20130705","src-xunta-20240603"]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "El hospital es la ubicación documental; no se conoce edificio o sala exacta, ni se genera un pin con la dirección hospitalaria."
+    fuentes: ["src-sergas-redesaude","src-xunta-20240603"]
+  - campo: potencia
+    descripcion: "No consta potencia comparable ni número de GPUs. El equipamiento trasladado a Gaiás en 2013 no representa un inventario actual del centro de Conxo."
+    fuentes: ["src-amtega-20130705","src-xunta-20240603"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-sergas-redesaude
+    url: "https://www.sergas.gal/gal/EnPortada/Directrices/RedeSaude.pdf#page=53"
+    titulo: "Rede de Saúde: plan de tecnologías de la información, p. 52"
+    editor: "Consellería de Sanidade — Sergas"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "A Consellería de Sanidade dispón dun Centro de Proceso de Datos central situado nas dependencias do Hospital Psiquiátrico de Conxo"
+  - id: src-amtega-20130705
+    url: "https://amtega.xunta.gal/gl/nova/a-xunta-completa-o-traslado-dos-servizos-tecnoloxicos-do-sergas-ao-centro-de-proceso-de-datos"
+    titulo: "Traslado parcial del equipamiento sanitario a Gaiás"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2013-07-05"
+    fecha_consulta: "2026-12-23"
+    cita: "equipamento de copias de seguridade dos datos; que complementa á existente no CPD de Conxo."
+  - id: src-xunta-20240603
+    url: "https://www.xunta.gal/documents/35297/43027/030624%2BREFERENCIA.pdf?version=1.0#page=18"
+    titulo: "Referencia del Consello da Xunta de 3 de junio de 2024, p. 18"
+    editor: "Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2024-06-03"
+    fecha_consulta: "2026-12-23"
+    cita: "Ademais, o contrato prevé seguir xestionando os centros de proceso de datos que o Servizo Galego de Saúde ten en Conxo e na Cidade da Cultura."
