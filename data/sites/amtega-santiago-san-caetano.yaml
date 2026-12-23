@@ -1,0 +1,61 @@
+id: amtega-santiago-san-caetano
+nombre: "Amtega — CPD de respaldo de San Caetano (Santiago de Compostela)"
+alias:
+  - "CPD San Caetano"
+  - "CPDR de la Xunta de Galicia"
+tipo: edificio
+operador: "Amtega (Axencia para a Modernización Tecnolóxica de Galicia)"
+propietario: "Xunta de Galicia"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santiago de Compostela"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  direccion: "Complejo administrativo de San Caetano, Santiago de Compostela"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-amtega-202112","src-amtega-20240415"]
+
+estado: operativo
+estado_detalle: "Centro de respaldo del CPDI del Gaiás, en el complejo administrativo de San Caetano. La nota de Amtega de 2021 lo identifica como instalación que mantiene servicios críticos en caso de incidencia; el plan de acción 2023 prevé renovación de equipamiento de climatización y la nota de 15 de abril de 2024 lo confirma como una de las tres ubicaciones de plataformas de respaldo de la Xunta. No se acredita fecha de cierre ni traslado. Es una ubicación diferenciada del CPDI principal y del CPD de Domingo Fontán."
+estado_fuentes: ["src-amtega-202112","src-amtega-plan2023","src-amtega-20240415"]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Se identifica el complejo administrativo, no la sala ni el edificio exacto. No se fija coordenada de una dependencia administrativa como si fuese el CPD."
+    fuentes: ["src-amtega-202112","src-amtega-20240415"]
+  - campo: potencia
+    descripcion: "Sin datos comparables de potencia ni inventario GPU publicado en las fuentes."
+    fuentes: ["src-amtega-20240415"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-amtega-202112
+    url: "https://amtega.xunta.gal/gl/nova/o-novo-centro-de-datos-da-xunta-sera-o-unico-das-administracions-espanolas-en-cumprir-coas"
+    titulo: "Proyecto de nuevo CPD de la Xunta y referencia al respaldo existente de San Caetano"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "O CPDI do Gaiás conta cun CPD de respaldo en San Caetano para permitir o mantemento de servizos críticos en caso de incidencias."
+  - id: src-amtega-plan2023
+    url: "https://amtega.xunta.gal/sites/default/files/PlanAccion_2023.pdf#page=37"
+    titulo: "Plan de Acción 2023, p. 37"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "Levarase a cabo a renovación [...] das climatizadoras do CPD de respaldo de San Caetano."
+  - id: src-amtega-20240415
+    url: "https://amtega.xunta.gal/gl/nova/xunta-amplia-capacidade-dos-sistemas-de-respaldo-da-informacion-da-administracion"
+    titulo: "Ampliación de las plataformas de respaldo de la Xunta"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2024-04-15"
+    fecha_consulta: "2026-12-23"
+    cita: "A Xunta ten distribuídas estas plataformas no Centro de Proceso de Datos (CPD) principal, na Cidade da Cultura, no Centro de respaldo de San Caetano e no CPD de Domingo Fontán."
