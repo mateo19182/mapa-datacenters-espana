@@ -1,0 +1,74 @@
+id: amtega-santiago-cpdi-gaias
+nombre: "Amtega — Centro de Proceso de Datos Integral (Gaiás, Santiago de Compostela)"
+alias:
+  - "CPDI do Gaiás"
+  - "CPD principal de la Xunta de Galicia"
+  - "CPDI de la Cidade da Cultura"
+tipo: edificio
+operador: "Amtega (Axencia para a Modernización Tecnolóxica de Galicia)"
+propietario: "Xunta de Galicia"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santiago de Compostela"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  direccion: "Edificio de Servizos Centrais, Cidade da Cultura, Monte Gaiás, Santiago de Compostela"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-amtega-20120228","src-amtega-20130705","src-cud-202506"]
+
+estado: operativo
+estado_detalle: "Centro de Proceso de Datos Integral de la Xunta de Galicia, operativo desde septiembre de 2012. La visita institucional del 18 de junio de 2025 del máster DIRETIC confirma la instalación en servicio en el Gaiás y cita 2.500 servidores y 13 PB de almacenamiento. Aloja servicios de la administración gallega, incluido el equipamiento del Sergas trasladado en 2013; no constituye un segundo CPD sanitario independiente dentro de este emplazamiento."
+estado_fuentes: ["src-amtega-20130705","src-amtega-20240415","src-cud-202506"]
+fecha_puesta_en_servicio: "2012-09"
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "La fuente identifica el edificio de Servizos Centrais; no se asigna un pin preciso sin una referencia cartográfica propia."
+    fuentes: ["src-amtega-20120228"]
+  - campo: superficie_construida_m2
+    descripcion: "En febrero de 2012 se describieron 1.600 m² construidos, incluidas salas técnicas y de apoyo. La visita de junio de 2025 menciona 1.275 m² sin acotar el mismo perímetro. Se mantienen ambas cifras en texto, sin fijar una superficie comparable."
+    fuentes: ["src-amtega-20120228","src-cud-202506"]
+  - campo: potencia
+    descripcion: "No se publica una potencia comparable en las fuentes consultadas; el recuento de servidores no permite estimar MW ni GPU."
+    fuentes: ["src-cud-202506"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-amtega-20120228
+    url: "https://amtega.xunta.gal/gl/nova/mar-pereira-o-centro-de-proceso-de-datos-integral-e-a-infraestrutura-clave-para-impulsar-a"
+    titulo: "Centro de Proceso de Datos Integral: presentación de la infraestructura"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2012-02-28"
+    fecha_consulta: "2026-12-23"
+    cita: "A superficie construída do Centro, situado no soto do Edificio de Servizos Centrais, é de 1.600 metros cadrados construídos"
+  - id: src-amtega-20130705
+    url: "https://amtega.xunta.gal/es/noticia/la-xunta-completa-el-traslado-de-los-servicios-tecnologicos-del-sergas-al-centro-de-proceso"
+    titulo: "Traslado de equipamiento del Sergas al CPDI"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2013-07-05"
+    fecha_consulta: "2026-12-23"
+    cita: "Desde su entrada en funcionamiento, en septiembre de 2012, se están integrando de manera progresiva en esta plataforma tecnológica de altas prestaciones las funciones de los 80 CPD existentes"
+  - id: src-amtega-20240415
+    url: "https://amtega.xunta.gal/gl/nova/xunta-amplia-capacidade-dos-sistemas-de-respaldo-da-informacion-da-administracion"
+    titulo: "Ampliación de las plataformas de respaldo de la Xunta"
+    editor: "Amtega — Xunta de Galicia"
+    tipo: oficial
+    fecha_publicacion: "2024-04-15"
+    fecha_consulta: "2026-12-23"
+    cita: "A Xunta ten distribuídas estas plataformas no Centro de Proceso de Datos (CPD) principal, na Cidade da Cultura, no Centro de respaldo de San Caetano e no CPD de Domingo Fontán."
+  - id: src-cud-202506
+    url: "https://cud.uvigo.es/visita-profesional-de-los-alumnos-del-master-diretic-a-las-instalaciones-de-amtega-2/"
+    titulo: "Visita al CPDI de AMTEGA el 18 de junio de 2025"
+    editor: "Centro Universitario de la Defensa — Universidade de Vigo"
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: "2026-12-23"
+    cita: "El miércoles 18 de junio de 2025 [...] el Centro de Proceso de Datos (CPD) Integral situado en el Gaiás con una superficie de 1.275 metros cuadrados, que alberga 2.500 servidores"
