@@ -1,0 +1,59 @@
+id: inferencia-integral-el-puerto-santa-maria
+nombre: "Inferencia Integral — CPDIA, El Puerto de Santa María"
+alias: ["Inferencia Integral CPDIA"]
+tipo: edificio
+operador: "Inferencia Integral"
+modelo: corporativo
+
+ubicacion:
+  municipio: "El Puerto de Santa María"
+  provincia: "Cádiz"
+  ccaa: "Andalucía"
+  direccion: "Avenida Isaac Newton 288, nave 8, Parque Industrial Las Salinas, 11500 El Puerto de Santa María"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-operador","src-ubicacion"]
+
+estado: operativo
+estado_detalle: "El operador presenta un CPD propio para datos y cargas de IA, con servidores de IA que usan GPUs NVIDIA. No publica modelo ni recuento. El directorio sitúa Cyberneticos CPD en la misma nave y enlaza Inferencia como subficha: se cuenta un emplazamiento físico, sin deducir una transferencia de titularidad."
+estado_fuentes: ["src-operador"]
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "La generación fotovoltaica y la capacidad de los UPS no son potencia TI. No se registra MW."
+    fuentes: ["src-operador"]
+  - campo: computo
+    descripcion: "NVIDIA es la marca indicada, sin modelo o número de aceleradores; no se cifra el inventario."
+    fuentes: ["src-operador"]
+  - campo: operador
+    descripcion: "No se atribuye a Cyberneticos otro edificio ni se afirma cambio de propietario sin evidencia."
+    fuentes: ["src-directorio","src-operador"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-operador"
+    url: "https://inferencia.es/datacenter"
+    titulo: "Datacenter"
+    editor: "Inferencia Integral"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "servidores de inteligencia artificial con GPUs de NVIDIA"
+  - id: "src-ubicacion"
+    url: "https://inferencia.es/contacto"
+    titulo: "Contacto"
+    editor: "Inferencia Integral"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Isaac Newton 288"
+  - id: "src-directorio"
+    url: "https://www.datacentermap.com/spain/cadiz/inferencia-cpd/"
+    titulo: "Inferencia Integral CPDIA Data Center"
+    editor: "Data Center Map"
+    tipo: "otro"
+    fecha_consulta: "2026-12-23"
+    cita: "This profile is a sublisting to the facility listing Cyberneticos CPD."
