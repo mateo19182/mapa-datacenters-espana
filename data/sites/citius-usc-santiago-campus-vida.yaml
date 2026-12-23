@@ -33,51 +33,49 @@ computo:
     ambito: particion
     sistema: "CiTIUS — clúster HPC"
     modelo: "NVIDIA A100"
-    unidades: 4
+    nodos: 2
     tipo_unidad: acelerador
     estado: operativo
     fuentes: [src-inventario]
-    nota: "Dos nodos con dos GPU cada uno."
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
     sistema: "CiTIUS — clúster HPC"
     modelo: "NVIDIA V100"
-    unidades: 4
+    nodos: 2
     tipo_unidad: acelerador
     estado: operativo
     fuentes: [src-inventario]
-    nota: "Dos nodos con dos GPU cada uno."
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
     sistema: "CiTIUS — clúster HPC"
     modelo: "NVIDIA L4 24 GB"
-    unidades: 4
+    nodos: 2
     tipo_unidad: acelerador
     estado: operativo
     fuentes: [src-inventario]
-    nota: "Dos nodos con dos GPU cada uno."
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
     sistema: "CiTIUS — SIE LADÓN 4214"
     modelo: "NVIDIA Quadro P6000 24 GB"
-    unidades: 1
     tipo_unidad: acelerador
     estado: operativo
     fuentes: [src-inventario]
-    nota: "Configuración de un único servidor de cómputo GPU."
+    nota: "Modelo enumerado en un único servidor de cómputo GPU, sin cantidad numérica publicada."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
     sistema: "CiTIUS — SIE LADÓN 4214"
     modelo: "NVIDIA Quadro RTX 8000 48 GB"
-    unidades: 1
     tipo_unidad: acelerador
     estado: operativo
     fuentes: [src-inventario]
-    nota: "Configuración de un único servidor de cómputo GPU."
+    nota: "Modelo enumerado en un único servidor de cómputo GPU, sin cantidad numérica publicada."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
@@ -104,8 +102,9 @@ enlaces_proyecto:
 incertidumbres:
   - campo: computo
     descripcion: >-
-      Las 20 unidades estructuradas son un mínimo del inventario de la institución, sin
-      fecha de corte. El listado también presenta tres servidores LADÓN con H200 NVL
+      El inventario institucional no indica fecha de corte. Se conservan las configuraciones
+      por nodo del clúster HPC sin multiplicarlas. Solo se estructuran cantidades explícitas
+      para los servidores individuales (2 A100 y 4 H200). El listado también presenta tres servidores LADÓN con H200 NVL
       y dos de inferencia con L40S, pero no explicita si las cantidades de GPU de esas
       líneas son por servidor o por grupo. No se multiplican ni se suman al mínimo.
     fuentes: [src-inventario]
@@ -123,7 +122,7 @@ fuentes:
     editor: "CiTIUS / Universidade de Santiago de Compostela"
     tipo: oficial
     fecha_consulta: "2026-12-21"
-    cita: "Datacenter of 22 m² and 8 cabinets of 48U located in the basement of CiTIUS building"
+    cita: "Datacenter of 22 m² […] basement of CiTIUS building […] 2 NVIDIA A100 80GB […] 4 NVIDIA H200 141GB"
   - id: src-contacto
     url: "https://citius.gal/es/citius/contact/"
     titulo: "CiTIUS — Contacto"

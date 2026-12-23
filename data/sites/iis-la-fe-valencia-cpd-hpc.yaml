@@ -22,7 +22,7 @@ estado: operativo
 estado_detalle: >-
   El IIS La Fe inauguró el CPD-HPC en febrero de 2026 para investigación sanitaria y
   computación aplicada a imagen médica. Los pliegos de soporte y de ampliación documentan
-  al menos 24 GPU instaladas, como suma de tres equipos distintos, no como inventario completo
+  dos DGX A100 con ocho GPU por equipo y un DGX H100 instalado, no como inventario completo
   ni recuento en tiempo real. Es infraestructura de investigación, no comercial.
 estado_fuentes: [src-apertura, src-soporte, src-ampliacion]
 
@@ -32,16 +32,25 @@ computo:
   - tipo: gpu
     modalidad: instalado
     ambito: particion
-    sistema: "CPD-HPC IIS La Fe"
-    modelo: "NVIDIA A100"
-    unidades: 16
+    sistema: "CPD-HPC IIS La Fe — DGX A100 Drogo"
+    modelo: "NVIDIA A100 de 80 GB"
+    unidades: 8
     tipo_unidad: acelerador
     estado: operativo
     fecha_dato: "2026-11"
     fuentes: [src-soporte]
-    nota: >-
-      Dos sistemas DGX A100 de ocho GPU de 80 GB cada uno, identificados en el pliego de
-      mantenimiento como equipos instalados. El pliego no abarca el inventario completo del centro.
+    nota: "Ocho GPU por sistema identificadas en el pliego de soporte como equipo instalado."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CPD-HPC IIS La Fe — DGX A100 Gorrión Supremo"
+    modelo: "NVIDIA A100 de 80 GB"
+    unidades: 8
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2026-11"
+    fuentes: [src-soporte]
+    nota: "Ocho GPU por sistema identificado por separado; no es el inventario completo del CPD."
   - tipo: gpu
     modalidad: instalado
     ambito: particion
@@ -107,7 +116,7 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2026-11-27"
     fecha_consulta: "2026-12-20"
-    cita: "Dos (2) sistemas NVIDIA DGX A100 (8 GPU NVIDIA A100 Tensor Core de 80 GB por sistema)"
+    cita: "Dos (2) sistemas NVIDIA DGX A100 (8 GPU NVIDIA A100 Tensor Core de 80 GB por sistema), identificados internamente como «Drogo» y «Gorrión Supremo»"
   - id: src-ampliacion
     url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=QLxjY%2FesykDDah%2FUvJf3ALD9y6hMXScTHlWmO3c%2FVFzOBNnwpk7z3n6y%2FE6eC0581ayTdNyHamquoPqFAiQgV1Y3%2FKfW5pgX2uHnqKe4jcQC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
     titulo: "AMARCO/2026/HLAFE/0018/BAS — pliego técnico, pp. 1 y 3"
