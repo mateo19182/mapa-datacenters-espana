@@ -1,0 +1,87 @@
+id: cener-valle-de-egues-sarriguren-cpd
+nombre: "CPD CENER — Sarriguren, Valle de Egüés"
+alias: ["Centro de proceso de datos de CENER", "CPD Fundación CENER"]
+tipo: edificio
+operador: "Fundación CENER — Centro Nacional de Energías Renovables"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valle de Egüés"
+  provincia: Navarra
+  ccaa: "Comunidad Foral de Navarra"
+  direccion: "Avenida Ciudad de la Innovación 7, 31621 Sarriguren"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pliego, src-municipio]
+
+estado: operativo
+estado_detalle: >-
+  CPD existente de la Fundación CENER en Sarriguren, identificado expresamente como lugar de
+  entrega e instalación en el pliego de febrero de 2026 de un servidor HPC de alto rendimiento.
+  El contrato se adjudicó el 13 de marzo de 2026. El anexo técnico requiere una tarjeta NVIDIA
+  H200 NVL de 141 GB o superior y puntúa una segunda como mejora; el acta de valoración indica cero
+  puntos por mejoras. La instalación corresponde al equipo de sistemas de CENER.
+  No consta acta de recepción o puesta en marcha del nuevo servidor ni inventario GPU actual.
+  El estado se refiere al CPD existente, no al suministro nuevo.
+estado_fuentes: [src-pliego, src-adjudicacion, src-valoracion]
+potencia: []
+
+computo:
+  - tipo: gpu
+    ambito: sistema
+    modalidad: previsto
+    sistema: "Servidor HPC (expediente 3276_2026.3)"
+    modelo: "NVIDIA H200 NVL141 GB o superior"
+    tipo_unidad: acelerador
+    estado: anunciado
+    fecha_dato: "2026-02-19"
+    fuentes: [src-pliego, src-valoracion, src-adjudicacion]
+    nota: "Requisito de pliego, no modelo finalmente recibido. Una segunda tarjeta era mejora puntuable; el acta de 9 de marzo asigna cero puntos a mejoras."
+
+incertidumbres:
+  - campo: computo
+    descripcion: "La adjudicación no acredita entrega, instalación, modelo suministrado ni hardware operativo. No se asigna cantidad de GPU al inventario instalado."
+    fuentes: [src-pliego, src-valoracion, src-adjudicacion]
+  - campo: potencia
+    descripcion: "El pliego del servidor no publica potencia del conjunto del CPD."
+    fuentes: [src-pliego]
+  - campo: ubicacion
+    descripcion: "La dirección de entrega está confirmada; no consta coordenada de la sala técnica."
+    fuentes: [src-pliego]
+confianza: baja
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: src-pliego
+    url: "https://hacienda.navarra.es/sicpportal/mtoGeneraDocumento.aspx?DOA=260220074641A63B71F2&DOL=1"
+    titulo: "Pliego regulador servidor HPC, 19 de febrero de 2026, apartados 3.1 y Anexo 1 (pp. 28-30)"
+    editor: Fundación CENER / Portal de Contratación de Navarra
+    tipo: oficial
+    fecha_publicacion: "2026-02-20"
+    fecha_consulta: "2026-12-23"
+    cita: "Centro de proceso de datos de CENER sito en Sarriguren (Navarra), Avenida Ciudad de la Innovación nº 7. […] Tarjeta gráfica NVIDIA H200 NVL141 GB o superior"
+  - id: src-valoracion
+    url: "https://hacienda.navarra.es/sicpportal/mtoDescargaActa.aspx?Documento=28806"
+    titulo: "Acta de valoración de documentación técnica, sobre nº 2, 9 de marzo de 2026"
+    editor: Fundación CENER
+    tipo: oficial
+    fecha_publicacion: "2026-03-09"
+    fecha_consulta: "2026-12-23"
+    cita: "SEIN TIC S.L.U. Oferta técnica 30; Mejoras 0"
+  - id: src-adjudicacion
+    url: "https://hacienda.navarra.es/sicpportal/ctaDatosAdjudicacion.aspx?Ticket=2603251507126976B36A&cod=3276"
+    titulo: "Datos de la adjudicación — Servidor para la ejecución de cálculo avanzado (HPC) de alto rendimiento"
+    editor: Portal de Contratación de Navarra
+    tipo: oficial
+    fecha_publicacion: "2026-03-25"
+    fecha_consulta: "2026-12-23"
+    cita: "Empresa adjudicataria 1: SEIN TIC S.L.U. […] Fecha de adjudicación: 13/03/2026"
+  - id: src-municipio
+    url: "https://www.valledeegues.com/municipio/concejos-y-lugares/sarriguren/"
+    titulo: "Sarriguren — Concejos y lugares"
+    editor: Ayuntamiento Valle de Egüés
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "SARRIGUREN — Ayuntamiento Valle de Egüés"
