@@ -1,0 +1,132 @@
+id: citius-usc-santiago-campus-vida
+nombre: "CiTIUS–USC — CPD de Campus Vida (Santiago de Compostela)"
+alias:
+  - "CiTIUS"
+  - "Centro Singular de Investigación en Tecnoloxías Intelixentes"
+tipo: edificio
+operador: "Universidade de Santiago de Compostela (CiTIUS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santiago de Compostela"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  direccion: "Rúa de Jenaro de la Fuente Domínguez s/n, Campus Vida"
+  lat: 42.87348
+  lon: -8.55779
+  precision: aproximada
+  fuentes: [src-contacto, src-inventario]
+
+estado: operativo
+estado_detalle: >-
+  El CiTIUS aloja su infraestructura de investigación en un CPD de 22 m² y ocho armarios
+  de 48U en el sótano de su propio edificio. El inventario institucional documenta un
+  clúster HPC de 16 nodos y un conjunto separado de servidores para cómputo con GPU.
+  No es el CPD del CESGA ni el del CITIC de la Universidade da Coruña.
+estado_fuentes: [src-inventario, src-contacto]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — clúster HPC"
+    modelo: "NVIDIA A100"
+    nodos: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — clúster HPC"
+    modelo: "NVIDIA V100"
+    nodos: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — clúster HPC"
+    modelo: "NVIDIA L4 24 GB"
+    nodos: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Dos nodos con dos GPU cada uno; no se publica el total de la partición."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — SIE LADÓN 4214"
+    modelo: "NVIDIA Quadro P6000 24 GB"
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Modelo enumerado en un único servidor de cómputo GPU, sin cantidad numérica publicada."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — SIE LADÓN 4214"
+    modelo: "NVIDIA Quadro RTX 8000 48 GB"
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Modelo enumerado en un único servidor de cómputo GPU, sin cantidad numérica publicada."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — SIE LADÓN 4214"
+    modelo: "NVIDIA A100 80 GB"
+    unidades: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Configuración de un único servidor, separado del clúster HPC."
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CiTIUS — SIE HGX"
+    modelo: "NVIDIA H200 141 GB"
+    unidades: 4
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-inventario]
+    nota: "Cuatro GPU en el único servidor HGX publicado."
+enlaces_proyecto:
+  - "https://citius.gal/en/citius/our-spaces/it-infrastructures/"
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El inventario institucional no indica fecha de corte. Se conservan las configuraciones
+      por nodo del clúster HPC sin multiplicarlas. Solo se estructuran cantidades explícitas
+      para los servidores individuales (2 A100 y 4 H200). El listado también presenta tres servidores LADÓN con H200 NVL
+      y dos de inferencia con L40S, pero no explicita si las cantidades de GPU de esas
+      líneas son por servidor o por grupo. No se multiplican ni se suman al mínimo.
+    fuentes: [src-inventario]
+  - campo: ubicacion
+    descripcion: El punto indica el edificio del CiTIUS según su dirección oficial.
+    fuentes: [src-contacto]
+
+confianza: media
+ultima_verificacion: "2026-12-21"
+
+fuentes:
+  - id: src-inventario
+    url: "https://citius.gal/en/citius/our-spaces/it-infrastructures/"
+    titulo: "CiTIUS — IT Infrastructures"
+    editor: "CiTIUS / Universidade de Santiago de Compostela"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Datacenter of 22 m² […] basement of CiTIUS building […] 2 NVIDIA A100 80GB […] 4 NVIDIA H200 141GB"
+  - id: src-contacto
+    url: "https://citius.gal/es/citius/contact/"
+    titulo: "CiTIUS — Contacto"
+    editor: "CiTIUS / Universidade de Santiago de Compostela"
+    tipo: oficial
+    fecha_consulta: "2026-12-21"
+    cita: "Rúa de Jenaro de la Fuente Domínguez s/n, Campus Vida [...] Coordenadas: 42.87348, -8.55779"

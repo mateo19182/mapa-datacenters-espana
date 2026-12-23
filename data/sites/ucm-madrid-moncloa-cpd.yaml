@@ -1,0 +1,64 @@
+id: ucm-madrid-moncloa-cpd
+nombre: "CPD Universidad Complutense de Madrid — Campus Moncloa"
+alias: ["Centro de Proceso de Datos UCM", "Brigit", "Centro Universitario de Cálculo Electrónico"]
+tipo: edificio
+operador: "Universidad Complutense de Madrid (Servicios Informáticos)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Campus Moncloa, Ciudad Universitaria, avenida Complutense s/n, 28040 Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-edificio]
+
+estado: operativo
+estado_detalle: >-
+  CPD central de la UCM en el edificio del antiguo Centro Universitario de Cálculo Electrónico.
+  Los Servicios Informáticos documentan la puesta en producción de Brigit en el curso 2019-2020.
+  La Facultad de Ciencias Físicas mantiene en octubre de 2026 la oferta de alojamiento de
+  servidores en rack y acceso a Brigit gestionados por el CPD, con posibilidad de incorporar
+  GPUs. No es una instalación comercial; no se atribuyen centros independientes a grupos de
+  investigación ni un número de GPU a Brigit.
+estado_fuentes: [src-edificio, src-memoria, src-servicio]
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: "Los servicios permiten añadir GPU a Brigit; la fuente no publica un inventario instalado ni modelo. Los equipos citados por la Facultad no están geolocalizados individualmente."
+    fuentes: [src-servicio]
+  - campo: potencia
+    descripcion: "No se ha localizado potencia eléctrica o TI del emplazamiento."
+    fuentes: [src-edificio, src-servicio]
+  - campo: ubicacion
+    descripcion: "La UCM da la dirección del edificio, sin coordenadas verificadas ni detalle de la sala de servidores."
+    fuentes: [src-edificio]
+confianza: baja
+ultima_verificacion: "2026-12-23"
+fuentes:
+  - id: src-edificio
+    url: "https://www.ucm.es/cultura/centro-proceso-datos/"
+    titulo: "Centro Proceso Datos"
+    editor: Universidad Complutense de Madrid
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "Nombre actual del inmueble: Centro de Proceso de Datos"
+  - id: src-memoria
+    url: "https://ssii.ucm.es/file/ssii_memoria1920/?ver=#page=2"
+    titulo: "Memoria de los Servicios Informáticos 2019-2020"
+    editor: Universidad Complutense de Madrid
+    tipo: oficial
+    fecha_consulta: "2026-12-23"
+    cita: "puesta en producción este curso del nuevo servidor de cálculo científico (Brigit)"
+  - id: src-servicio
+    url: "https://fisicas.ucm.es/apoyo-y-recursos-de-computacion"
+    titulo: "Recursos de computación"
+    editor: Universidad Complutense de Madrid — Facultad de Ciencias Físicas
+    tipo: oficial
+    fecha_publicacion: "2026-10-27"
+    fecha_consulta: "2026-12-23"
+    cita: "Brigit · Cálculo científico […] Permite incorporar RAM, CPUs, almacenamiento y GPUs"

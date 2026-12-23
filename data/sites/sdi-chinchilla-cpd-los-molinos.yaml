@@ -1,0 +1,107 @@
+id: sdi-chinchilla-cpd-los-molinos
+nombre: "SDI Project 1 — CPD Los Molinos (Chinchilla de Montearagón)"
+alias:
+  - "CPD Los Molinos"
+  - "SDI Project 1 — Los Molinos"
+tipo: campus
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Chinchilla de Monte-Aragón"
+  provincia: "Albacete"
+  ccaa: "Castilla-La Mancha"
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-cnmc-309]
+
+estado: en_tramitacion
+estado_detalle: >-
+  El acuerdo CFT/DE/309/26 de la CNMC, de 11 de diciembre de 2026, identifica el
+  CPD Los Molinos en Chinchilla de Montearagón y al titular de los permisos
+  eléctricos, SDI Project 1, S.L. Los antecedentes recogen permisos de acceso y
+  conexión otorgados por i-DE el 29 de septiembre de 2025 y actualizados a nombre
+  de SDI el 3 de noviembre de 2026. La CNMC inadmite la controversia relativa a
+  las condiciones temporales de materialización por falta de competencia y
+  remite el expediente a la Junta de Castilla-La Mancha; tampoco admite la
+  cuestión económica por falta de un acto actual impugnable. No revoca
+  la capacidad de acceso concedida. No se acredita aprobación urbanística del
+  CPD, licencia de obra, construcción ni suministro efectivo. La sociedad
+  SDI Project 1 tiene como socio único a Skyhook Digital Infrastructure, S.A.
+  según el BORME de 21 de octubre de 2026.
+estado_fuentes: [src-cnmc-309, src-borme-sdi]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 100
+    ambito: campus
+    referencia: "Capacidad de acceso concedida al CPD Los Molinos en Romica 132 kV"
+    estado_asociado: permisos_concedidos
+    fecha_dato: "2025-09-29"
+    fuentes: [src-cnmc-309]
+    nota: >-
+      El acuerdo confirma la capacidad de acceso; su utilización íntegra requiere
+      instalaciones y refuerzos de distribución pendientes. No equivale a carga
+      IT ni a potencia disponible o energizada hoy.
+
+conexion_electrica:
+  subestacion: "Romica 132 kV"
+  tension_kv: 132
+  titular_red: "I-DE Redes Eléctricas Inteligentes, S.A.U."
+  mw_concedidos: 100
+  nota: >-
+    La materialización requiere, entre otras actuaciones, la SET Minglanilla
+    400/132 kV, su integración en la red de 132 kV y ampliación de Romica.
+    El promotor prevé sus propias instalaciones preparadas en el primer
+    trimestre de 2028 y refiere una comunicación verbal de i-DE que situaba
+    los refuerzos entre el cuarto trimestre de 2028 y el primero de 2029.
+    El acuerdo afirma que no hay plazo formalizado por escrito ni compromiso
+    contractual incumplido. No se registra una fecha cierta de conexión.
+  fuentes: [src-cnmc-309]
+
+enlaces_proyecto:
+  - "https://www.cnmc.es/expedientes/cftde30926"
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      La CNMC acredita el municipio, pero no identifica parcela, dirección
+      ni número de edificios. Se registra un único emplazamiento de proyecto
+      sin geolocalizarlo en la subestación, casco urbano o domicilio social.
+    fuentes: [src-cnmc-309]
+  - campo: potencia
+    descripcion: "No consta carga IT ni fecha de disponibilidad efectiva de los 100 MW concedidos."
+    fuentes: [src-cnmc-309]
+  - campo: operador
+    descripcion: >-
+      El titular del permiso y el socio único de la sociedad están documentados;
+      no el operador final del CPD, propietario del terreno ni cliente.
+    fuentes: [src-cnmc-309, src-borme-sdi]
+  - campo: estado
+    descripcion: >-
+      No se ha identificado licencia urbanística ni evidencia de obra;
+      el acceso de demanda por sí solo no implica permisos ejecutivos del CPD.
+    fuentes: [src-cnmc-309]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: src-cnmc-309
+    url: "https://www.cnmc.es/sites/default/files/7010743.pdf"
+    titulo: "Acuerdo CNMC CFT/DE/309/26 de 11 de diciembre de 2026, CPD Los Molinos (págs. 1–2 y 7)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-12-11"
+    fecha_consulta: "2026-12-23"
+    cita: "CPD Los Molinos, situado en Chinchilla de Montearagón (Albacete) [...] capacidad de acceso de 100.000 kW [...] Romica 132 kV [...] los 100 MW concedidos."
+  - id: src-borme-sdi
+    url: "https://www.boe.es/borme/dias/2026/10/21/pdfs/BORME-A-2026-203-46.pdf#page=31"
+    titulo: "BORME núm. 203, acto 469031 — SDI Project 1 Sociedad Limitada"
+    editor: "Boletín Oficial del Registro Mercantil"
+    tipo: oficial
+    fecha_publicacion: "2026-10-21"
+    fecha_consulta: "2026-12-23"
+    cita: "SDI PROJECT 1 SOCIEDAD LIMITADA. [...] Socio único: SKYHOOK DIGITAL INFRASTRUCTURE SA."

@@ -1,0 +1,54 @@
+id: centrored-valencia-ausias-march
+nombre: "CentroRed — Data Center Ausiàs March (València)"
+alias: ["CentroRed Data Center","Digital Value S.L. Valencia"]
+tipo: edificio
+operador: "CentroRed"
+modelo: colocation
+
+ubicacion:
+  municipio: "València"
+  provincia: "Valencia"
+  ccaa: "Comunidad Valenciana"
+  direccion: "Avenida Ausiàs March, 104, 46026 València"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-operador","src-direccion"]
+
+estado: operativo
+estado_detalle: "CentroRed identifica un centro de alojamiento de 500 m² repartidos en dos plantas y ofrece housing. El operador identifica a Digital Value S.L. como su matriz; no se crea una ficha aparte para las denominaciones del mismo inmueble."
+estado_fuentes: ["src-operador","src-borme"]
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "La superficie descrita incluye espacios técnicos y auxiliares; no se conoce potencia."
+    fuentes: ["src-operador"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-operador"
+    url: "https://centrored.com/datacenter/"
+    titulo: "Tu CPD/Centro de Datos en Valencia"
+    editor: "CentroRed"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "CentroRed gestiona un centro de alojamiento de Internet (Data Center o CPD) de 500 m2 ubicado en Valencia"
+  - id: "src-direccion"
+    url: "https://centrored.com/contacto/"
+    titulo: "Contacto"
+    editor: "CentroRed"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Av. Ausias March 104, bajo"
+  - id: "src-borme"
+    url: "https://www.boe.es/borme/dias/2018/01/19/pdfs/BORME-A-2018-14-29.pdf#page=2"
+    titulo: "Actos de Málaga del BORME núm. 14"
+    editor: "BOE"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "Socio único: DIGITAL VALUE SL."
+    fecha_publicacion: "2018-01-19"
