@@ -1,0 +1,47 @@
+id: grupo-aire-las-palmas-idecnet
+nombre: "Aire Cloud — centro de datos de Las Palmas de Gran Canaria"
+alias: ["Grupo Aire OASIX Las Palmas","IdecNet CPD"]
+tipo: edificio
+operador: "Grupo Aire"
+modelo: colocation
+
+ubicacion:
+  municipio: "Las Palmas de Gran Canaria"
+  provincia: "Las Palmas"
+  ccaa: "Canarias"
+  direccion: "Avenida Juan XXIII, 44, 35004 Las Palmas de Gran Canaria"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-operador"]
+
+estado: operativo
+estado_detalle: "El operador describe un centro neutro en servicio desde 2010, con 235 m² y más de 50 racks, dedicado a colocation, interconexión y cloud. La denominación IdecNet corresponde al centro integrado en Grupo Aire en 2024."
+estado_fuentes: ["src-operador","src-integracion"]
+potencia: []
+fecha_puesta_en_servicio: "2010"
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Los metros cuadrados y racks no acreditan potencia eléctrica ni TI."
+    fuentes: ["src-operador"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-operador"
+    url: "https://airetech.es/cloud/centros-de-datos/canarias/"
+    titulo: "Centro de datos en Las islas Canarias"
+    editor: "Aire"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "avenida Juan XXIII, 44, 35004, Las Palmas de Gran Canaria. Está en funcionamiento desde el año 2010 y cuenta con un total de 235 metros cuadrados y más de 50 racks."
+  - id: "src-integracion"
+    url: "https://club.camaramadrid.es/grupo-aire-consolida-canarias-integracion-idecnet/"
+    titulo: "Grupo Aire se consolida en Canarias integrando Idecnet"
+    editor: "Cámara de Madrid"
+    tipo: "asociacion"
+    fecha_consulta: "2026-12-23"
+    cita: "su centro de datos propio en Las Palmas de Gran Canaria"
