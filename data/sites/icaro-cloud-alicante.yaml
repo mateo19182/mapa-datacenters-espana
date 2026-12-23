@@ -1,0 +1,56 @@
+id: icaro-cloud-alicante
+nombre: "iCaro Cloud — centro de datos de Alicante"
+alias: ["Icaro Cloud CPD"]
+tipo: edificio
+operador: "iCaro Cloud"
+modelo: colocation
+
+ubicacion:
+  municipio: "Alacant / Alicante"
+  provincia: "Alicante"
+  ccaa: "Comunidad Valenciana"
+  direccion: null
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-operador","src-cloud"]
+
+estado: operativo
+estado_detalle: "Operador local que anuncia alojamiento de servidores, nube privada y servidores dedicados en CPD propio de Alicante. Hay mención a un segundo CPD de respaldo sin ubicación ni titular identificados; no genera ficha."
+estado_fuentes: ["src-operador","src-cloud"]
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "El operador publica dirección de contacto, pero no identifica inequívocamente la nave que aloja el CPD."
+    fuentes: ["src-contacto","src-cloud"]
+  - campo: potencia
+    descripcion: "No consta capacidad eléctrica, TI ni inventario de GPU."
+    fuentes: ["src-operador"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-operador"
+    url: "https://icarocloud.com/"
+    titulo: "Empresa de informática en Alicante con CPD propio"
+    editor: "iCaro Cloud"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Alojamos tus servidores en nuestro CPD (centro de datos) de Alicante"
+  - id: "src-cloud"
+    url: "https://icarocloud.com/servicios-cloud/"
+    titulo: "Servicios Cloud para Empresas en Alicante"
+    editor: "iCaro Cloud"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Cloud privado alojado en nuestro CPD propio de Alicante"
+  - id: "src-contacto"
+    url: "https://odoo.icarocloud.com/"
+    titulo: "ICARO CLOUD"
+    editor: "iCaro Cloud"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Calle Hogar Provincial, 5 Nave 4"
