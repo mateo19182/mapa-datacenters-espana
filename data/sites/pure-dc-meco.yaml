@@ -25,21 +25,31 @@ estado: en_construccion
 estado_detalle: Pure DC identifica MAD01 en Meco y confirma una primera fase de 30 MW con permisos y
   en construcción. Una segunda fase de 40 MW depende de obtener permisos. Los 70 MW son el potencial
   completo publicado por el operador, que no tipifica la magnitud ni da fecha de entrada en
-  servicio. El contrato de 25 MW de 2022 se conserva como antecedente separado.
+  servicio. La resolución CNMC CFT/DE/246/26, de 17/12/2026, documenta dos
+  permisos de acceso de 25 MW cada uno para una única instalación en ST Meco
+  132 kV: principal otorgado el 18/04/2022 y complementario el 11/04/2024.
+  Técnicamente no simultaneables. La CNMC desestima el conflicto sobre
+  facturación separada de la reserva de capacidad para cada permiso; eso
+  no acredita una demanda simultánea de 50 MW ni suministro en servicio.
 
 estado_fuentes:
   - src-pure-madrid
   - src-dcd-permisos-20251125
+  - src-cnmc-246
 
 potencia:
   - tipo: conexion_red
     valor_mw: 25
     ambito: campus
-    referencia: "Contrato de potencia eléctrica firmado en 2022 para la conexión desde una subestación cercana"
+    referencia: "Capacidad de acceso principal en ST Meco 132 kV; permiso complementario alternativo de igual capacidad"
     estado_asociado: permisos_concedidos
-    fecha_dato: "2024-07-29"
-    fuentes: [src-1, src-2]
-    nota: "\"un contrato de 25 MW de potencia eléctrica para la conexión de cables de alimentación desde una subestación eléctrica cercana\"; alimentación dual obtenida en 2023."
+    fecha_dato: "2022-04-18"
+    fuentes: [src-1, src-2, src-cnmc-246]
+    nota: >-
+      Dos permisos independientes, principal de 25 MW y complementario de 25 MW,
+      para la misma demanda, con uso no simultáneo. La resolución confirma
+      facturación por permiso, pero no se agregan los dos valores como demanda
+      simultánea del CPD. La fecha corresponde al permiso principal.
 
   - tipo: no_especificado
     valor_mw: 30
@@ -72,9 +82,17 @@ potencia:
     nota: Ficha del operador sin fecha. No identifica la cifra como carga TI ni como potencia de acceso;
       no se suman las fases al total de campus.
 conexion_electrica:
-  subestacion: "Subestación cercana no identificada; sistema dual feed obtenido en 2023"
+  subestacion: "ST Meco 132 kV"
+  tension_kv: 132
+  titular_red: "I-DE Redes Eléctricas Inteligentes, S.A.U."
   mw_concedidos: 25
-  fuentes: [src-1, src-2]
+  nota: >-
+    Dos permisos de 25 MW técnicamente alternativos: el principal del 18 de abril
+    de 2022, el complementario del 11 de abril de 2024. La capacidad simultánea de
+    la instalación es de hasta 25 MW. No se computan como 50 MW de demanda, aunque
+    la CNMC exige facturación individual por la reserva de cada permiso.
+    No acredita energización ni contratación ATR.
+  fuentes: [src-1, src-2, src-cnmc-246]
 
 superficie_parcela_m2: 17650
 inversion_anunciada_eur: null
@@ -100,7 +118,7 @@ incertidumbres:
       - src-3
       - src-pure-madrid
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-23"
 
 fuentes:
   - id: src-1
@@ -141,6 +159,15 @@ fuentes:
     tipo: prensa_especializada
     fecha_publicacion: 2025-11-25
     fecha_consulta: 2026-10-17
+
+  - id: src-cnmc-246
+    url: "https://www.cnmc.es/sites/default/files/7012136.pdf"
+    titulo: "Resolución CNMC CFT/DE/246/26 de 17 de diciembre de 2026 — Pure DC MAD01, reserva de capacidad (págs. 2, 7–10)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-12-17"
+    fecha_consulta: "2026-12-23"
+    cita: "subestación Meco 132kV [...] una única demanda de hasta 25 MW, dotada de dos vías alternativas de alimentación"
 
 fases:
   - nombre: Fase 1 — 30 MW
