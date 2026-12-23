@@ -1,0 +1,61 @@
+id: tracasa-global-sarriguren
+nombre: "Tracasa Global — CPD de Sarriguren"
+alias: ["CPD Tracasa Global"]
+tipo: edificio
+operador: "Tracasa Global"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Egüés"
+  provincia: "Navarra"
+  ccaa: "Navarra"
+  direccion: "Calle Cabárceno, 6, 31621 Sarriguren"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: ["src-licitacion","src-contacto","src-municipio"]
+
+estado: operativo
+estado_detalle: "La empresa pública navarra identifica un CPD en su edificio de Sarriguren en el alcance de la renovación ISO 27001 de 2026. La licitación de julio de 2026 documenta equipos de climatización de precisión para el CPD existente; no prueba su entrega."
+estado_fuentes: ["src-operador","src-licitacion"]
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No constan cifras de potencia eléctrica o TI ni inventario de aceleradores."
+    fuentes: ["src-operador","src-licitacion"]
+
+confianza: media
+ultima_verificacion: "2026-12-23"
+
+fuentes:
+  - id: "src-operador"
+    url: "https://tracasa.es/tracasa-global-renueva-la-certificacion-de-su-sistema-de-gestion-de-seguridad-de-la-informacion-bajo-el-estandar-iso-27001-2/"
+    titulo: "Tracasa Global renueva la certificación de su sistema de gestión de seguridad de la información bajo el estándar ISO 27001"
+    editor: "Tracasa Global"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "Centro de Proceso de Datos (CPD) que la empresa tiene en sus instalaciones de Sarriguren (Navarra)."
+  - id: "src-licitacion"
+    url: "https://hacienda.navarra.es/sicpportal/mtoAnunciosModalidad.aspx?Cod=26070312231404A10C41"
+    titulo: "Contrato de suministro instalación y puesta en servicio de nuevos equipos de climatización"
+    editor: "Portal de Contratación de Navarra"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "Centro de Proceso de Datos (CPD) de TRACASA GLOBAL ubicado en su edificio de Sarriguren (Navarra)."
+    fecha_publicacion: "2026-07-03"
+  - id: "src-contacto"
+    url: "https://tracasa.es/contacto/"
+    titulo: "Contacto y Portal de empleo"
+    editor: "Tracasa"
+    tipo: "empresa"
+    fecha_consulta: "2026-12-23"
+    cita: "C/ Cabárceno, 6."
+  - id: "src-municipio"
+    url: "https://www.valledeegues.com/municipio/concejos-y-lugares/sarriguren/"
+    titulo: "Sarriguren"
+    editor: "Ayuntamiento Valle de Egüés"
+    tipo: "oficial"
+    fecha_consulta: "2026-12-23"
+    cita: "SARRIGUREN"
