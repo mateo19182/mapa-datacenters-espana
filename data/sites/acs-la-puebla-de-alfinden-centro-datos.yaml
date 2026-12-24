@@ -29,9 +29,14 @@ estado_detalle: >-
   2026. La Orden VFL/1800/2026, de 18 de diciembre, publicada en el BOA de 22 de
   diciembre, introdujo nueva documentación en el PIGA y aprobó inicialmente los proyectos
   de urbanización exterior, edificación y urbanización interior y la documentación ambiental.
-  El mismo número publicó el anuncio de información y participación pública de la nueva
-  documentación. La comprobación se limita al sumario oficial (CSV BOA20261222019 y
-  BOA20261222021); no acredita aprobación definitiva, licencia de obra ni inicio físico.
+  La orden propone trasladar la primera fase del sureste al oeste de la misma parcela,
+  manteniendo la subestación en su emplazamiento original. El excedente neto de tierras
+  previsto pasa de unos 953.152 m³ a unos 60.000 m³ (reducción cercana al 94 %). Prevé
+  nuevas acometidas de agua y fibra, mejoras en la gestión de aguas pluviales y ajustes
+  de refrigeración. La tercera información pública abre un plazo de un mes desde el
+  día siguiente al anuncio publicado el 22 de diciembre; también se prevé audiencia
+  a las entidades locales. Son cambios de proyecto en aprobación inicial, no aprobación
+  definitiva, licencia de obra, inicio físico ni confirmación de nueva potencia.
   El punto de acceso y conexión a la red de transporte fue otorgado por Red Eléctrica
   de España en la SET "Peñaflor 400 kV" el 5 de septiembre de 2024. REE denegó el 10 de abril
   de 2026 la ampliación de 150 MW adicionales solicitada el 6 de diciembre de 2024; la CNMC
@@ -45,6 +50,7 @@ estado_fuentes:
   - src-piga-modificacion-20260902
   - src-cnmc-cft-de-130-26
   - src-boa-20261222-piga
+  - src-boa-20261222-info-publica
 
 potencia:
   - tipo: conexion_red
@@ -178,8 +184,16 @@ incertidumbres:
       Gállego, fuera de este emplazamiento.
     fuentes: [src-1, src-3]
 
+  - campo: fases
+    descripcion: >-
+      Los datos cuantitativos de la primera fase, inversión y agua proceden de la
+      memoria de 2025. La Orden VFL/1800/2026 describe la nueva implantación y los
+      ajustes técnicos, pero no verifica la actualización de esas cifras; no se ha
+      podido consultar el detalle de los nuevos anexos.
+    fuentes: [src-1, src-5, src-boa-20261222-piga]
+
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-24"
 
 fuentes:
   - id: src-1
@@ -252,13 +266,19 @@ fuentes:
     fecha_consulta: "2026-11-30"
     cita: "obtuvo el 5 de septiembre de 2024 permiso para 150 MW; que el 6 de diciembre de 2024 solicitó otros 150 MW [...] el 10 de abril de 2026 denegó la actualización por falta de capacidad, siendo el criterio limitante el dinámico zonal. [...] Esta conclusión no prejuzga la existencia de capacidad ni comporta el reconocimiento de los 150 MW adicionales solicitados [...] RESUELVE PRIMERO. Estimar parcialmente el conflicto de acceso planteado por ACS DC INFRA LA PUEBLA, S.L. frente a RED ELÉCTRICA DE ESPAÑA, S.A.U. y dejar sin efecto la comunicación de 10 de abril de 2026 por la que se denegó la solicitud de actualización del permiso de acceso y conexión para demanda correspondiente al expediente DEA-AC3-35775-24, relativa al nudo PEÑAFLOR 400 kV."
   - id: src-boa-20261222-piga
-    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1480366630202&type=pdf#page=4"
-    titulo: "BOA núm. 245, sumario, página 4 — Orden VFL/1800/2026 y anuncio de información pública (CSV BOA20261222019 y BOA20261222021)"
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1480404010707#page=3"
+    titulo: "Orden VFL/1800/2026, de 18 de diciembre, modificación de la aprobación inicial del PIGA ACS La Puebla (BOA20261222019, pp. 3–5)"
     editor: "Boletín Oficial de Aragón"
     tipo: oficial
     fecha_publicacion: "2026-12-22"
-    fecha_consulta: "2026-12-23"
+    fecha_consulta: "2026-12-24"
     cita: >-
-      incluir en dicho Plan de Interés General de Aragón nueva documentación y aprobar
-      inicialmente el Proyecto de urbanización exterior, Proyecto de edificación y
-      urbanización interior y documentación ambiental.
+      trasladar la ejecución de la primera fase desde la zona sureste a la zona oeste de la parcela
+  - id: src-boa-20261222-info-publica
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1480408050808#page=2"
+    titulo: "Anuncio de información y participación pública de nueva documentación del PIGA ACS La Puebla (BOA20261222021, pp. 2–3)"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-12-22"
+    fecha_consulta: "2026-12-24"
+    cita: "El plazo para la presentación de alegaciones es de un mes a contar desde el siguiente al de la publicación de este anuncio"

@@ -1,0 +1,62 @@
+id: ibis-sevilla-virgen-del-rocio
+nombre: "IBiS — CPD de bioinformática (Sevilla)"
+alias: ["Instituto de Biomedicina de Sevilla", "CPD IBiS"]
+tipo: edificio
+operador: "Instituto de Biomedicina de Sevilla (IBiS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Sevilla
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Campus Hospital Universitario Virgen del Rocío"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ibis-ubicacion]
+
+estado: operativo
+estado_detalle: >-
+  La Unidad de Bioinformática y Biología Computacional del IBiS documenta un
+  centro de procesamiento de datos propio que aloja su clúster HPC, instalado
+  en 2014 y ampliado en 2021. Se trata de infraestructura científica, no de
+  un centro comercial.
+estado_fuentes: [src-ibis-equipo]
+potencia: []
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Clúster HPC de la Unidad de Bioinformática y Biología Computacional"
+    modelo: "NVIDIA Tesla A100 de 40 GB"
+    unidades: 5
+    tipo_unidad: acelerador
+    nodos: 1
+    estado: operativo
+    fuentes: [src-ibis-equipo]
+    nota: "Inventario publicado sin fecha de recuento: un nodo con cinco tarjetas de 40 GB. No se presupone que todo el hardware provenga de 2021."
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "El instituto identifica su campus, pero no la sala ni coordenadas del CPD."
+    fuentes: [src-ibis-ubicacion, src-ibis-equipo]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica ni carga IT publicada."
+    fuentes: [src-ibis-equipo]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-ibis-equipo
+    url: "https://ibis-sevilla.es/es/servicios/bioinformatica-y-biologia-computacional/equipamiento/"
+    titulo: "Unidad de Bioinformática y Biología Computacional — Equipamiento"
+    editor: "Instituto de Biomedicina de Sevilla"
+    tipo: oficial
+    fecha_consulta: "2026-12-24"
+    cita: "5 tarjetas Nvidia Tesla A 100 cada una de ellas con 40GB de memoria dedicada"
+  - id: src-ibis-ubicacion
+    url: "https://ibis-sevilla.es/es/p/ibis/donde-estamos/"
+    titulo: "Dónde estamos"
+    editor: "Instituto de Biomedicina de Sevilla"
+    tipo: oficial
+    fecha_consulta: "2026-12-24"
+    cita: "Campus Hospital Universitario Virgen del Rocío"

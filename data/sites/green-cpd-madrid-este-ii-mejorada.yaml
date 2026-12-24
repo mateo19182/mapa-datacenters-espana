@@ -1,0 +1,73 @@
+id: green-cpd-madrid-este-ii-mejorada
+nombre: "Green CPD Madrid Este II — Mejorada del Campo"
+alias: ["GREEN CPD MADRID ESTE II"]
+tipo: edificio
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Mejorada del Campo"
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cnmc-145]
+
+estado: en_tramitacion
+estado_detalle: >-
+  Green CPD Madrid Este II, S.L. solicitó el 27 de agosto de 2024 acceso eléctrico
+  de 8 MW para un centro de procesamiento de datos. El acuerdo CFT/DE/145/26
+  de la CNMC recoge que se pactó una solución técnica y económica el 17 de junio
+  de 2026 y UFD emitió una propuesta previa de acceso y conexión el 25 de junio.
+  La sociedad desistió del conflicto el 1 de julio de 2026; la CNMC declaró
+  concluido ese conflicto el 20 de julio. No equivale al desistimiento del
+  proyecto ni acredita el otorgamiento definitivo de los permisos de acceso
+  o conexión, autorización urbanística, obras o puesta en servicio.
+estado_fuentes: [src-cnmc-145, src-cnmc-ficha]
+
+potencia: []
+
+conexion_electrica:
+  mw_solicitados: 8
+  mw_concedidos: null
+  fuentes: [src-cnmc-145]
+  nota: "Demanda solicitada en 2024; no consta otorgamiento definitivo ni potencia IT."
+
+enlaces_proyecto:
+  - "https://www.cnmc.es/en/node/421759"
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "La CNMC identifica el término municipal, pero no parcela ni dirección. No consta número de edificios."
+    fuentes: [src-cnmc-145]
+  - campo: operador
+    descripcion: "Green CPD Madrid Este II, S.L. es el solicitante del acceso. No consta operador final ni cliente."
+    fuentes: [src-cnmc-145]
+  - campo: potencia
+    descripcion: "8 MW es la demanda de acceso solicitada; no consta potencia IT ni concesión definitiva."
+    fuentes: [src-cnmc-145]
+  - campo: estado
+    descripcion: "El conflicto terminó por desistimiento, no por una resolución de fondo. No se ha verificado un hito posterior del proyecto."
+    fuentes: [src-cnmc-145, src-cnmc-ficha]
+
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-cnmc-145
+    url: "https://www.cnmc.es/sites/default/files/6728882.pdf"
+    titulo: "Acuerdo CNMC CFT/DE/145/26 — desistimiento del conflicto de acceso, Green CPD Madrid Este II"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-07-20"
+    fecha_consulta: "2026-12-24"
+    cita: "se solicitó a UFD acceso y conexión para un suministro eléctrico de 8 MW […] destinado a un CPD ubicado en Mejorada del Campo"
+  - id: src-cnmc-ficha
+    url: "https://www.cnmc.es/en/node/421759"
+    titulo: "CFT/DE/145/26 — ficha del expediente"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-07-20"
+    fecha_consulta: "2026-12-24"
+    cita: "Acuerdo del Consejo […] 20 Jul 2026"

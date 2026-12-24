@@ -83,10 +83,11 @@ potencia:
     referencia: "Potencia adicional adquirida por el Incasòl a Cetenis SL"
     estado_asociado: desconocido
     fecha_dato: "2026-07-21"
-    fuentes: [src-5]
+    fuentes: [src-5, src-govern-20260721]
     nota: Potencia del sector industrial El Molló o adquisición de Incasòl para el sector. No se ha
       acreditado un permiso de acceso concedido directamente al CPD. No se suma como capacidad
-      propia del emplazamiento.
+      propia del emplazamiento. El acuerdo acredita la ratificación de la operación, no su
+      ejecución definitiva ni disponibilidad efectiva.
 
   - tipo: conexion_red
     valor_mw: 54
@@ -105,12 +106,14 @@ conexion_electrica:
   nota: La nota del Govern del 18 de noviembre de 2026 da por asignados al sector 54 MW desde la
     subestación de Aubals para las primeras fases. Los estudios técnicos del Incasòl cifran en 54 MW la potencia que necesita la implantación
     inicial. El sector El Molló disponía de 34 MW y el Incasòl adquirió 20 MW más a la empresa
-    Cetenis SL, operación ratificada por el Govern el 21 de julio de 2026. No consta el titular de
+    Cetenis SL, operación ratificada por el Govern el 21 de julio de 2026. El anexo 1 del acuerdo
+    identifica la capacidad de acceso concedida a Cetenis en Tivissa (expediente 988040),
+    distinta de la solicitud para L'Aldea. No acredita la cesión definitiva al CPD. No consta el titular de
     la red ni la tensión del punto de conexión. Los 34 MW existentes y 20 MW adquiridos son
     magnitudes del sector industrial; no se registran como permiso de acceso concedido al CPD. Los
     54 MW son una necesidad de implantación, no una solicitud formal de acceso contrastada;
     mw_solicitados queda vacío.
-  fuentes: [src-1, src-5, src-govern-20261118]
+  fuentes: [src-1, src-5, src-govern-20261118, src-govern-20260721]
 
 superficie_parcela_m2: 132865
 inversion_anunciada_eur: 719000000
@@ -210,7 +213,7 @@ incertidumbres:
     fuentes: [ src-6, src-prtr, src-eurohpc-aigf ]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-24"
 
 fuentes:
   - id: src-1
@@ -377,3 +380,10 @@ fuentes:
     cita: >-
       L'Ajuntament del municipi ha demanat ampliar la concessió d'aigua al polígon industrial del
       Molló, on està previst instal·lar-hi la gigafactoria d'IA.
+  - id: src-govern-20260721
+    url: "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER0914.pdf#page=12"
+    titulo: "Acord del Govern de 21 de juliol de 2026, ratificació de l'operació d'Incasòl (SIG26TER0914, annex 1)"
+    editor: "Generalitat de Catalunya"
+    tipo: oficial
+    fecha_publicacion: "2026-07-21"
+    fecha_consulta: "2026-12-24"

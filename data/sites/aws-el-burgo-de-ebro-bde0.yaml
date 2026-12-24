@@ -2,6 +2,7 @@ id: aws-el-burgo-de-ebro-bde0
 nombre: "AWS Región Aragón — El Burgo de Ebro (centro existente)"
 alias:
   - "BDE0"
+  - "ZAZ062"
   - "Amazon Data Services Spain — El Espartal II"
 tipo: campus
 operador: "Amazon Web Services"
@@ -27,8 +28,10 @@ estado_detalle: >-
   documentación del Gobierno de Aragón de 2025 lo denomina "el centro de datos existente BDE0",
   frente al nuevo BDE del PIGA de ampliación. Por Resolución de 23 de octubre de 2026, publicada en
   el BOA el 9 de noviembre, INAGA decidió no someter a evaluación de impacto ambiental el
-  incremento del consumo de agua para refrigeración y del vertido de este centro.
-estado_fuentes: [ src-1, src-2, src-3, src-4, src-boa-20261109 ]
+  incremento del consumo de agua para refrigeración y del vertido de este centro (ZAZ062).
+  El informe indica que deberá tramitarse una modificación de la AAI; no es una modificación
+  de la AAI por sí mismo.
+estado_fuentes: [ src-1, src-2, src-3, src-4, src-boa-20261109, src-inaga-20261023 ]
 fecha_puesta_en_servicio: "2022-11"
 
 potencia:
@@ -80,16 +83,18 @@ agua:
     mantiene 36.461 m³/año y añade nanofiltración para recircular cinco ciclos frente a tres. Son
     previsiones declaradas en la autorización, no consumo medido. INAGA decidió el 23 de octubre
     de 2026 no someter a evaluación de impacto ambiental el incremento de consumo de agua para
-    refrigeración; el texto de la resolución no se ha podido consultar. Según la prensa, que
-    cita la documentación del expediente, el máximo pasa a 53.961 m³/año (un 48 % más) al elevar
-    de 555 a 900 las horas anuales de refrigeración con agua. La cifra del campo se mantiene
-    hasta que conste la modificación de la autorización ambiental integrada.
+    refrigeración. El informe de impacto ambiental confirma una propuesta de aumento de
+    35.000 a 52.500 m³/año para climatización, y de 36.461 a 53.961 m³/año en total.
+    El informe describe horas previstas de uso de refrigeración con agua, no horas medidas,
+    y exige modificar la autorización ambiental integrada (p. 19). Se conserva la cifra
+    autorizada anteriormente hasta que conste dicha modificación.
   fuentes:
     - src-6
     - src-8
     - src-agua-aai-2025
     - src-boa-20261109
     - src-periodico-20261029
+    - src-inaga-20261023
 
 energia:
   - consumo_gwh_ano: 739.9
@@ -128,7 +133,7 @@ incertidumbres:
     fuentes: [ src-5 ]
 
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-24"
 
 fuentes:
   - id: src-1
@@ -277,3 +282,10 @@ fuentes:
     fecha_publicacion: "2026-10-29"
     fecha_consulta: "2026-11-30"
     cita: "la multinacional tecnológica pasaría de contar con un consumo máximo de 36.461 metros cúbicos al año a 53.961 m 3 al año en estas instalaciones [...] este diseño estimó inicialmente que se requería el uso de agua durante 555 horas al año para usos relacionados con la refrigeración [...] donde se marca ahora un máximo de 900 horas al año para usos de refrigeración."
+  - id: src-inaga-20261023
+    url: "https://aplicaciones.aragon.es/inachkdoc/documento.do?idDocumentum=0906fca313d4c2a1"
+    titulo: "Resolución INAGA de 23 de octubre de 2026, informe de impacto ambiental del incremento de consumo de agua y vertido (ZAZ062, exp. 500301/01B/2025/121)"
+    editor: "Instituto Aragonés de Gestión Ambiental"
+    tipo: oficial
+    fecha_publicacion: "2026-10-23"
+    fecha_consulta: "2026-12-24"

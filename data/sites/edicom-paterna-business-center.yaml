@@ -1,0 +1,64 @@
+id: edicom-paterna-business-center
+nombre: "EDICOM — Business Center (Paterna)"
+alias: ["EDICOM Business Center", "EDICOM Data Center Paterna"]
+tipo: edificio
+operador: EDICOM
+modelo: corporativo
+
+ubicacion:
+  municipio: Paterna
+  provincia: Valencia
+  ccaa: "Comunidad Valenciana"
+  direccion: "Parque Tecnológico de Paterna"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-uptime, src-edicom-contacto]
+
+estado: operativo
+estado_detalle: >-
+  El listado oficial de Uptime Institute identifica EDICOM Business Center en
+  Paterna. EDICOM documenta infraestructura propia para sus servicios y
+  el centro empresarial de Paterna. El reconocimiento de Uptime se conserva
+  como certificación de diseño, no de instalaciones construidas ni nivel de
+  operación actual. No se asignan las cifras de la plataforma global a
+  este único edificio.
+estado_fuentes: [src-uptime, src-edicom-plataforma, src-valencia-plaza]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Las fuentes permiten identificar el complejo empresarial; no se localiza físicamente la sala técnica."
+    fuentes: [src-uptime, src-edicom-contacto]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica, carga IT ni inventario de GPU atribuible a este centro."
+    fuentes: [src-edicom-plataforma]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "EDICOM Business Center — Uptime Institute Awards"
+    editor: "Uptime Institute"
+    tipo: otro
+    fecha_consulta: "2026-12-24"
+    cita: "Edicom Business Center […] Tier II Certification of Design Documents"
+  - id: src-edicom-plataforma
+    url: "https://edicomgroup.com/es/edicom-global-platform"
+    titulo: "EDICOM Global Platform"
+    editor: EDICOM
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+  - id: src-edicom-contacto
+    url: "https://edicomgroup.com/es/contacto"
+    titulo: "Contacto EDICOM"
+    editor: EDICOM
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+  - id: src-valencia-plaza
+    url: "https://valenciaplaza.com/valenciaplaza/empresas1/los-grandes-centros-de-datos-tratan-de-abrirse-paso-en-la-comunitat-con-inversiones-de-3300-millones"
+    titulo: "Los grandes centros de datos tratan de abrirse paso en la Comunitat con inversiones de 3.300 millones"
+    editor: "Valencia Plaza"
+    tipo: prensa_general
+    fecha_consulta: "2026-12-24"
+    cita: "Paterna como principal foco al reunir cinco instalaciones operativas […] además del centro corporativo propio de Edicom"
