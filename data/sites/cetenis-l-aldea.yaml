@@ -1,0 +1,61 @@
+id: cetenis-l-aldea
+nombre: "Cetenis — CPD proyectado en L'Aldea"
+alias: ["Centro de datos Cetenis L'Aldea"]
+tipo: edificio
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "L'Aldea"
+  provincia: Tarragona
+  ccaa: "Cataluña"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cnmc-313]
+
+estado: en_tramitacion
+estado_detalle: >-
+  El acuerdo CNMC CFT/DE/313/25 documenta la tramitación de acceso y conexión
+  para el centro de datos proyectado por Cetenis en L'Aldea. La solicitud
+  inicial de 10 MW se sustituyó el 21 de julio de 2025 por una petición de
+  20 MW. Tras una propuesta revisada de 12 de febrero de 2026, Cetenis
+  desistió del conflicto el 1 de abril y la CNMC lo declaró concluso el
+  28 de abril de 2026. No se acredita un permiso definitivo para el proyecto,
+  ni obras ni puesta en servicio.
+estado_fuentes: [src-cnmc-313]
+potencia: []
+conexion_electrica:
+  mw_solicitados: 20
+  mw_concedidos: null
+  fuentes: [src-cnmc-313]
+  nota: "La petición sustituye a la de 10 MW; no se suman. No acredita concesión."
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "El expediente identifica el municipio, no una parcela o el número de edificios."
+    fuentes: [src-cnmc-313]
+  - campo: potencia
+    descripcion: "20 MW de acceso solicitado, no MW IT. No se confunde con los 20 MW de la operación de Incasòl en Tivissa."
+    fuentes: [src-cnmc-313, src-govern-20260721]
+  - campo: operador
+    descripcion: "Cetenis es solicitante de acceso; no consta operador técnico final."
+    fuentes: [src-cnmc-313]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-cnmc-313
+    url: "https://www.cnmc.es/sites/default/files/6570402.pdf"
+    titulo: "Acuerdo CNMC CFT/DE/313/25, de 28 de abril de 2026 (pp. 2–5, 7)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_publicacion: "2026-04-28"
+    fecha_consulta: "2026-12-24"
+    cita: "centro de datos en el municipio de Aldea (Tarragona) para una capacidad de demanda firme de 20 MW."
+  - id: src-govern-20260721
+    url: "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER0914.pdf#page=12"
+    titulo: "Acord del Govern de 21 de juliol de 2026, SIG26TER0914, annex 1"
+    editor: "Generalitat de Catalunya"
+    tipo: oficial
+    fecha_publicacion: "2026-07-21"
+    fecha_consulta: "2026-12-24"

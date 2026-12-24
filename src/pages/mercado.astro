@@ -20,6 +20,7 @@ const bloques = conciliacion.ambitos.map((a) => {
   return { ...a, lecturas }
 })
 const B = Object.fromEntries(bloques.map((b) => [b.id, b]))
+const eed = ['eed-espana-it-2025', 'eed-espana-energia-2025', 'eed-espana-agua-2025', 'eed-espana-reportantes-2025'].map((id) => I.get(id))
 const mw = (v) => `${numero(v, 1)} MW`
 const hiperescala = B.espana.hiperescala_sin_it
 const aragonColliers = I.get('capacidad-aragon-colliers')
@@ -83,6 +84,16 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
       </ul>
     </section>
 
+    <section id="eed">
+      <h2>Referencia oficial EED — ronda de reporte 2025</h2>
+      <dl class="cifras">
+        {eed.map((i) => (
+          <div class="cifra"><dt>{i.etiqueta}</dt><dd>{valorIndicador(i)}<Ref n={ref(i)} /><small>{i.perimetro}</small></dd></div>
+        ))}
+      </dl>
+      <p>El JRC publicó el informe el 21 de diciembre de 2026, con datos recopilados hasta mayo de 2025 (la norma exige reportar el año natural anterior). El conjunto final validado de declarantes de la tabla C1 no es el censo nacional, ni se limita al mercado comercial. Se declararon KPI de 45 centros españoles, pero los filtros de calidad pueden excluir registros de cada métrica. No se suma esta referencia a las estimaciones de mercado ni a las fichas del registro.</p>
+    </section>
+
     <section id="anunciado">
       <h2>Anunciado y construido</h2>
       <dl class="cifras">
@@ -128,8 +139,8 @@ const previstaIt = resumen.cartera.potencia_por_etapa.prevista.it
 
 <style>
   .ambitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1rem; }
-  #anunciado .cifras { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
-  #anunciado .cifra { border-bottom: 1px solid var(--borde); }
+  #eed .cifras, #anunciado .cifras { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  #eed .cifra, #anunciado .cifra { border-bottom: 1px solid var(--borde); }
   .ambito { border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem 1rem .4rem; min-width: 0; }
   .ambito h3 { margin: 0; font-size: 1rem; }
   .lecturas { font-size: .85rem; }

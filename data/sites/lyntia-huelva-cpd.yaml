@@ -1,0 +1,49 @@
+id: lyntia-huelva-cpd
+nombre: "Lyntia — CPD de Huelva"
+alias: ["Lyntia colocation Huelva"]
+tipo: edificio
+operador: Lyntia
+modelo: colocation
+
+ubicacion:
+  municipio: "Huelva"
+  provincia: "Huelva"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-lyntia-colo, src-cnmc-operacion]
+
+estado: operativo
+estado_detalle: >-
+  Uno de los cinco centros de datos propios de Lyntia que el operador identifica
+  y ofrece para colocation. El expediente CNMC C/1422/23 documenta estos cinco CPD
+  auxiliares en operación. No se equiparan los demás centros de red de Lyntia con
+  centros de datos propios.
+estado_fuentes: [src-lyntia-colo, src-cnmc-operacion]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Las fuentes indican la ciudad, no la parcela o dirección del CPD ni su límite municipal exacto."
+    fuentes: [src-lyntia-colo, src-cnmc-operacion]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica, carga IT ni inventario GPU publicado del emplazamiento."
+    fuentes: [src-lyntia-colo, src-cnmc-operacion]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-lyntia-colo
+    url: "https://www.lyntia.com/servicios/colocation/"
+    titulo: "Colocation"
+    editor: Lyntia
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+    cita: "5 centros de datos propios en Sevilla, Jaén, Huelva, Zaragoza y Alicante"
+  - id: src-cnmc-operacion
+    url: "https://www.cnmc.es/sites/default/files/5077571.pdf#page=11"
+    titulo: "Expediente de concentración C/1422/23 (p. 11)"
+    editor: "Comisión Nacional de los Mercados y la Competencia"
+    tipo: oficial
+    fecha_consulta: "2026-12-24"
+    cita: "LYNTIA presta servicios de coubicación en centros de datos operando 5 centros de datos auxiliares en Alicante, Huelva, Jaén, Sevilla y Zaragoza"

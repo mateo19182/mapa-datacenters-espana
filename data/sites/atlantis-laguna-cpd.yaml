@@ -1,0 +1,51 @@
+id: atlantis-laguna-cpd
+nombre: "Atlantis Technology (Grupo Binter) — centro de datos de San Cristóbal de La Laguna"
+alias: ["DataCenter Atlantis Technology", "CPD Grupo Binter"]
+tipo: edificio
+operador: "Atlantis Technology"
+modelo: colocation
+
+ubicacion:
+  municipio: "San Cristóbal de La Laguna"
+  provincia: "Santa Cruz de Tenerife"
+  ccaa: Canarias
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ens-2026]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos comercial de Atlantis Technology, del Grupo Binter. Un
+  comunicado corporativo de marzo de 2017 describe su infraestructura de
+  alojamiento de equipamiento y un certificado público de mayo de 2026
+  identifica el CPD y los servicios gestionados de datacenter.
+estado_fuentes: [src-binter-2017, src-ens-2026]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Se conserva la identificación municipal de la instalación sin asignar coordenadas."
+    fuentes: [src-ens-2026]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica, carga IT ni inventario GPU publicado."
+    fuentes: [src-binter-2017]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-binter-2017
+    url: "https://www.bintercanarias.com/es/corporativo/noticias/5101/atlantis-technology-gana-un-concurso-pblico-para-prestar-servicios-al-banco-de-cabo-verde"
+    titulo: "Atlantis Technology gana un concurso público"
+    editor: "Binter"
+    tipo: empresa
+    fecha_publicacion: "2017-03-03"
+    fecha_consulta: "2026-12-24"
+    cita: "El DataCenter de Atlantis Technology es una infraestructura destinada al alojamiento de equipamiento informático"
+  - id: src-ens-2026
+    url: "https://www.atlantistecnologia.com/wp-content/uploads/2026/05/CERTIFICADO_ENS_GRUPO_BINTER.pdf#page=1"
+    titulo: "Certificado ENS Grupo Binter"
+    editor: "Applus+"
+    tipo: otro
+    fecha_publicacion: "2026-05-05"
+    fecha_consulta: "2026-12-24"
+    cita: "servicios gestionados de datacenter"

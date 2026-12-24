@@ -1,0 +1,48 @@
+id: oreka-it-vitoria-gasteiz
+nombre: "Oreka IT — CPD de Vitoria-Gasteiz"
+alias: ["Oreka IT Data Center"]
+tipo: edificio
+operador: "Oreka IT"
+modelo: colocation
+
+ubicacion:
+  municipio: "Vitoria-Gasteiz"
+  provincia: "Álava"
+  ccaa: "País Vasco"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-oreka-dc]
+
+estado: operativo
+estado_detalle: >-
+  Oreka IT describe un centro propio en Vitoria-Gasteiz, renovado y operativo
+  para alojamiento privado o compartido de sistemas SAP y servicios de
+  mantenimiento. Ofrece alojamiento y nube privada para software empresarial.
+estado_fuentes: [src-oreka-dc, src-oreka-iso]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "El operador identifica el municipio, pero no la dirección física del CPD; no se atribuye al domicilio de la empresa."
+    fuentes: [src-oreka-dc]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica, carga IT ni inventario GPU publicado."
+    fuentes: [src-oreka-dc]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-oreka-dc
+    url: "https://orekait.com/es/area-administracion-sistemas/data-center/"
+    titulo: "Data center propio"
+    editor: "Oreka IT"
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+    cita: "disponemos de un CPD propio ubicado en Vitoria-Gasteiz"
+  - id: src-oreka-iso
+    url: "https://orekait.com/es/certificaciones-iso-9001-iso-27001-iso-20000-1/"
+    titulo: "Certificaciones ISO 9001, ISO 27001, ISO 20000-1"
+    editor: "Oreka IT"
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+    cita: "nuevo CPD que soporta los servicios de alojamiento y mantenimiento SaaS"

@@ -1,0 +1,57 @@
+id: bme-las-rozas-lrz
+nombre: "BME — centro de datos LRZ (Las Rozas de Madrid)"
+alias: ["BME Co-Location LRZ", "CPD propio de BME Las Rozas"]
+tipo: edificio
+operador: "Bolsas y Mercados Españoles (BME)"
+modelo: colocation
+
+ubicacion:
+  municipio: "Las Rozas de Madrid"
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-bme-colo, src-six-migracion]
+
+estado: operativo
+estado_detalle: >-
+  Centro propio de BME en Las Rozas que aloja las plataformas de negociación y
+  ofrece un servicio de alojamiento para participantes del mercado desde 2011.
+  La guía SIX de diciembre de 2026 (versión 1.2) prevé que el traslado de clientes
+  al ya registrado centro MD6 de Equinix empiece en el segundo trimestre de 2027,
+  y el traslado de producción y lanzamiento del servicio Co-Location en MD6
+  a principios del cuarto trimestre. Es un calendario previsto y no acredita
+  el cierre de todo LRZ. El servicio BME Proximity está alojado en un centro
+  de un tercero; no se registra como otro centro BME.
+estado_fuentes: [src-bme-colo, src-six-migracion]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Fuentes identifican el municipio y el centro propio LRZ, no coordenadas verificadas."
+    fuentes: [src-bme-colo, src-six-migracion]
+  - campo: potencia
+    descripcion: "No consta potencia eléctrica, carga IT o inventario GPU publicado."
+    fuentes: [src-bme-colo, src-six-migracion]
+  - campo: estado
+    descripcion: "El plan de migración de servicios no confirma el cese futuro de toda la instalación."
+    fuentes: [src-six-migracion]
+confianza: baja
+ultima_verificacion: "2026-12-24"
+fuentes:
+  - id: src-bme-colo
+    url: "https://www.bolsasymercados.es/es/otros-servicios/servicios-conectividad.html"
+    titulo: "Servicios de conectividad y alojamiento"
+    editor: "Bolsas y Mercados Españoles"
+    tipo: empresa
+    fecha_consulta: "2026-12-24"
+    cita: "El servicio BME Co-Location se ofrece en el CPD propio de BME en Las Rozas"
+  - id: src-six-migracion
+    url: "https://www.bolsasymercados.es/dam/descargas/servicios-de-datos/migracion-md6-armonizacion-conectividad-espana-es.pdf#page=5"
+    titulo: "Migración a MD6 y armonización del modelo de conectividad en los mercados suizo y español, v1.2 (apartados 1.2.1, 1.3.1 y 2.1)"
+    editor: "SIX Connectivity Services / BME"
+    tipo: empresa
+    fecha_publicacion: "2026-12"
+    fecha_consulta: "2026-12-24"
+    cita: "BME ha gestionado un servicio de Co-Location en sus instalaciones de Las Rozas desde 2011"

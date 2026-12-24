@@ -51,8 +51,10 @@ computo:
     estado: operativo
     fuentes: [src-cica-hpc, src-cica-manual-gpu]
     nota: >-
-      El manual describe seis nodos con tarjetas A100. No publica el total de tarjetas;
-      los seis nodos GPU forman parte de los 232 nodos del sistema.
+      La descripción oficial identifica seis servidores GPU, cada uno con una tarjeta A100 de
+      40 GB. Los seis nodos forman parte de los 232 nodos del sistema. El total de tarjetas
+      no se registra por separado: la fuente describe equipamiento por nodo, sin dar un
+      total explícito de aceleradores.
 
 incertidumbres:
   - campo: potencia
@@ -63,7 +65,7 @@ incertidumbres:
     fuentes: [src-cica-edificio]
 
 confianza: alta
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-24"
 
 fuentes:
   - id: src-cica-edificio
@@ -93,7 +95,7 @@ fuentes:
     editor: "Centro Informático Científico de Andalucía"
     tipo: oficial
     fecha_consulta: "2026-12-19"
-    cita: "232 nodos de cómputo, con un total de 47,5 terabytes de RAM, 11.136 núcleos"
+    cita: "232 nodos de cómputo […] 6 servidores con una tarjeta Nvidia A100 de 40GB cada uno."
   - id: src-cica-manual-gpu
     url: "https://www.cica.es/wp-content/uploads/2025/11/Manual-de-usuario-para-Cl%C3%BAster-H%C3%A9rcules-CICA.pdf#page=4"
     titulo: "Manual de usuario del clúster Hércules, p. 4"
