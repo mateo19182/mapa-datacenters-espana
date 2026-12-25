@@ -5,6 +5,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { coincideBusqueda } from '../lib/busqueda.js'
 import { nombreProyecto } from '../lib/nombres.js'
+import { NATURALEZA_ETIQUETA, GPU_EVIDENCIA_ETIQUETA, GPU_FILTRO_ETIQUETA, resumenGpu } from '../lib/naturaleza-instalacion.js'
 
 // Vite publica el worker de MapLibre 6 como recurso del mismo origen.
 setWorkerUrl(workerUrl)
@@ -101,6 +102,8 @@ const estado = {
   operador: '',
   modelo: '',
   confianza: '',
+  naturaleza: '',
+  gpu: '',
   minimo: 0,
   soloConMetrica: false,
   capas: { lineas: false, subestaciones: false, renovables: false, centrales: false },
@@ -185,6 +188,8 @@ function filtroMapLibre() {
   if (estado.operador) f.push(['==', ['get', 'operador'], estado.operador])
   if (estado.modelo) f.push(['==', ['get', 'modelo'], estado.modelo])
   if (estado.confianza) f.push(['==', ['get', 'confianza'], estado.confianza])
+  if (estado.naturaleza) f.push(['==', ['get', 'naturaleza_instalacion'], estado.naturaleza])
+  if (estado.gpu) f.push(['in', ['get', 'gpu_evidencia'], ['literal', estado.gpu.split(',')]])
   if (estado.soloConMetrica) f.push(['!=', ['get', campoCapacidad(estado.metrica, estado.etapa)], null])
   if (estado.minimo > 0) f.push(['>=', ['coalesce', ['get', campoCapacidad(estado.metrica, estado.etapa)], -1], estado.minimo])
   return f.length > 1 ? f : null
@@ -192,13 +197,17 @@ function filtroMapLibre() {
 
 // El texto se filtra en JS porque hay que mirar también los alias.
 function coincideTexto(p, indiceAlias) {
-  const campos = [p.nombre, nombreProyecto(p), p.operador, p.municipio, p.ccaa, indiceAlias.get(p.id)]
+  const campos = [p.nombre, nombreProyecto(p), p.operador, p.municipio, p.ccaa, indiceAlias.get(p.id), ...(p.gpu_detalles ?? []).flatMap((g) => [g.modelo, g.sistema])]
   return coincideBusqueda(estado.texto, campos.filter(Boolean).join(' '))
 }
 
 // --- interfaz ----------------------------------------------------------------
 
 const indiceAlias = new Map()
+const escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const categoriaInstalacion = (p) => NATURALEZA_ETIQUETA[p.naturaleza_instalacion] ?? NATURALEZA_ETIQUETA.no_acreditada
+const categoriaGpu = (p) => GPU_EVIDENCIA_ETIQUETA[p.gpu_evidencia] ?? GPU_EVIDENCIA_ETIQUETA.sin_dato
+
 
 function pintarLista() {
   const cont = $('#lista-resultados')
@@ -212,6 +221,8 @@ function pintarLista() {
       if (estado.operador && p.operador !== estado.operador) return false
       if (estado.modelo && p.modelo !== estado.modelo) return false
       if (estado.confianza && p.confianza !== estado.confianza) return false
+      if (estado.naturaleza && p.naturaleza_instalacion !== estado.naturaleza) return false
+      if (estado.gpu && !estado.gpu.split(',').includes(p.gpu_evidencia)) return false
       if (estado.soloConMetrica && p[campoCapacidad(estado.metrica, estado.etapa)] == null) return false
       if (estado.minimo > 0 && !(p[campoCapacidad(estado.metrica, estado.etapa)] >= estado.minimo)) return false
       return true
@@ -256,11 +267,13 @@ function pintarLista() {
     .map((p) => {
       const v = p[campoCapacidad(estado.metrica, estado.etapa)]
       return `<li>
-        <button class="fila-sitio" data-id="${p.id}" data-lon="${p.lon ?? ''}" data-lat="${p.lat ?? ''}">
+        <button class="fila-sitio" data-id="${p.id}" data-lon="${p.lon ?? ''}" data-lat="${p.lat ?? ''}" data-naturaleza="${p.naturaleza_instalacion ?? 'no_acreditada'}" data-gpu="${p.gpu_evidencia ?? 'sin_dato'}">
           <span class="fila-punto" style="background:${COLOR_ESTADO[p.estado] ?? COLOR_ESTADO.desconocido}"></span>
           <span class="fila-texto">
             <strong>${nombreProyecto(p)}</strong>
             <span class="silencio pequeno">${[p.operador, p.municipio, p.lat == null ? 'sin ubicar' : null].filter(Boolean).join(' · ')}</span>
+            <span class="fila-naturaleza">${escapeHtml(categoriaInstalacion(p))}</span>
+            <span class="fila-gpu" title="${escapeHtml(categoriaGpu(p))}">${escapeHtml(resumenGpu(p.gpu_detalles ?? []))}</span>
           </span>
           <span class="fila-mw">${v != null ? `${v.toLocaleString('es-ES')}<small> MW</small>` : '<span class="silencio">—</span>'}</span>
         </button>
@@ -307,8 +320,12 @@ function aplicar() {
   const filtro = filtroMapLibre()
   // `mapa?` y no `mapa`: si el lienzo no ha podido crearse, el panel y la lista
   // siguen funcionando como buscador. Los filtros no dependen del mapa.
-  for (const capa of ['sitios-circulo', 'sitios-borde', 'sitios-etiqueta']) {
-    if (capasListas && mapa?.getLayer(capa)) mapa.setFilter(capa, filtro)
+  for (const capa of ['sitios-circulo', 'sitios-borde', 'sitios-etiqueta', 'sitios-naturaleza', 'sitios-gpu']) {
+    if (!capasListas || !mapa?.getLayer(capa)) continue
+    const condicion = capa === 'sitios-naturaleza'
+      ? ['!=', ['get', 'naturaleza_instalacion'], 'cpd']
+      : capa === 'sitios-gpu' ? ['in', ['get', 'gpu_evidencia'], ['literal', ['recuento', 'instalada', 'otra']]] : null
+    mapa.setFilter(capa, condicion ? ['all', ...(filtro ? [filtro] : []), condicion] : filtro)
   }
   for (const capa of ['sitios-circulo', 'sitios-borde']) {
     if (capasListas && mapa?.getLayer(capa)) mapa.setPaintProperty(capa, 'circle-radius', radioPorMetrica(campoCapacidad(estado.metrica, estado.etapa)))
@@ -322,6 +339,7 @@ function abrirFicha(id) {
   const p = inventario.find((x) => x.id === id)
   if (!p) return
   const filas = [
+    ['Instalación', categoriaInstalacion(p)],
     ['Operador', p.operador],
     ['Ubicación', [p.municipio, p.ccaa].filter(Boolean).join(', ')],
     ...Object.entries(METRICAS).map(([metrica, etiqueta]) => { const valor = p[campoCapacidad(metrica, estado.etapa)]; return [`${etiqueta} · ${ETAPAS_CAPACIDAD[estado.etapa]}`, valor != null ? `${valor.toLocaleString('es-ES')} MW` : null] }),
@@ -333,6 +351,15 @@ function abrirFicha(id) {
     <dl class="detalle">
       ${filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}
     </dl>
+    ${p.naturaleza_nota ? `<p class="pequeno silencio">${escapeHtml(p.naturaleza_nota)}</p>` : ''}
+    <div class="detalle-gpu">
+      <strong>${escapeHtml(categoriaGpu(p))}</strong>
+      ${p.gpu_detalles?.length ? `<ul>${p.gpu_detalles.map((r) =>
+        `<li><strong>${r.unidades == null ? '' : `${r.unidades.toLocaleString('es-ES')} × `}${escapeHtml(r.modelo)}</strong>
+        <small>${escapeHtml([r.sistema, r.situacion, r.fecha ? `Dato: ${r.fecha}` : 'Sin fecha del dato', r.unidades == null ? 'Recuento GPU no publicado' : null, r.aviso].filter(Boolean).join(' · '))}</small></li>`
+      ).join('')}</ul><p class="pequeno silencio">Registros documentales; las partes y sus sistemas no se suman.</p>`
+      : '<p class="pequeno silencio">No hay información publicada en la ficha; no significa que el emplazamiento carezca de GPU.</p>'}
+    </div>
     ${
       p.coordenada_derivada
         ? '<p class="pequeno silencio">Ubicación municipal; parcela sin confirmar.</p>'
@@ -356,6 +383,8 @@ function guardarEnUrl() {
   if (estado.operador) q.set('o', estado.operador)
   if (estado.modelo) q.set('t', estado.modelo)
   if (estado.confianza) q.set('c', estado.confianza)
+  if (estado.naturaleza) q.set('instalacion', estado.naturaleza)
+  if (estado.gpu) q.set('gpu', estado.gpu)
   if (estado.minimo) q.set('min', String(estado.minimo))
   if (estado.soloConMetrica) q.set('con', '1')
   const capas = Object.entries(estado.capas).filter(([, v]) => v).map(([k]) => k)
@@ -375,6 +404,8 @@ function leerDeUrl() {
   estado.operador = q.get('o') ?? ''
   estado.modelo = q.get('t') ?? ''
   estado.confianza = q.get('c') ?? ''
+  estado.naturaleza = Object.hasOwn(NATURALEZA_ETIQUETA, q.get('instalacion')) ? q.get('instalacion') : ''
+  estado.gpu = Object.hasOwn(GPU_FILTRO_ETIQUETA, q.get('gpu')) ? q.get('gpu') : ''
   const minimoSolicitado = Number(q.get('min') ?? 0)
   estado.minimo = Number.isFinite(minimoSolicitado) ? Math.max(0, minimoSolicitado) : 0
   estado.soloConMetrica = q.get('con') === '1'
@@ -699,6 +730,54 @@ function alternarCapa(nombre, activa) {
 
 // --- arranque ----------------------------------------------------------------
 
+/** Símbolos de la naturaleza y de la evidencia GPU; no dependen de glifos
+ * del mapa base. El color y el radio del círculo siguen siendo estado y MW. */
+function iconoInstalacion(tipo) {
+  const size = 32
+  const lienzo = document.createElement('canvas')
+  lienzo.width = size
+  lienzo.height = size
+  const c = lienzo.getContext('2d')
+  c.scale(2, 2)
+  const frente = oscuro() ? '#f5f4ee' : '#262523'
+  const fondo = oscuro() ? '#24272a' : '#f8f6f0'
+  c.lineJoin = 'round'
+  c.lineCap = 'round'
+  c.beginPath()
+  if (tipo === 'computo') {
+    c.moveTo(8, 1.5); c.lineTo(14.5, 8); c.lineTo(8, 14.5); c.lineTo(1.5, 8); c.closePath()
+  } else c.rect(2.2, 2.2, 11.6, 11.6)
+  // Halo fino y contorno neutro sobre los círculos de cualquier estado.
+  c.strokeStyle = fondo; c.lineWidth = 2.8; c.stroke()
+  c.strokeStyle = frente; c.lineWidth = 1.25; c.stroke()
+  return c.getImageData(0, 0, size, size)
+}
+
+function iconoGpu(tipo) {
+  const size = 28
+  const lienzo = document.createElement('canvas')
+  lienzo.width = size; lienzo.height = size
+  const c = lienzo.getContext('2d')
+  c.scale(2, 2)
+  const frente = oscuro() ? '#f5f4ee' : '#262523'
+  const fondo = oscuro() ? '#24272a' : '#f8f6f0'
+  c.fillStyle = fondo; c.fillRect(0, 0, 14, 14)
+  c.fillStyle = tipo === 'recuento' ? frente : fondo; c.fillRect(1, 1, 12, 12)
+  c.strokeStyle = frente; c.lineWidth = 1.25; c.strokeRect(1.5, 1.5, 11, 11)
+  c.strokeStyle = tipo === 'recuento' ? fondo : frente
+  c.fillStyle = c.strokeStyle
+  c.lineCap = 'round'
+  if (tipo === 'recuento') {
+    c.lineWidth = 1.4; c.beginPath(); c.moveTo(7, 4); c.lineTo(7, 10); c.moveTo(4, 7); c.lineTo(10, 7); c.stroke()
+  } else if (tipo === 'instalada') {
+    c.beginPath(); c.arc(7, 7, 1.35, 0, Math.PI * 2); c.fill()
+  } else {
+    c.lineWidth = 1.2; c.beginPath(); c.moveTo(4.5, 5); c.quadraticCurveTo(4.5, 3.4, 7, 3.4); c.quadraticCurveTo(10, 3.4, 9.1, 5.7); c.lineTo(7, 8); c.stroke()
+    c.beginPath(); c.arc(7, 10.4, .75, 0, Math.PI * 2); c.fill()
+  }
+  return c.getImageData(0, 0, size, size)
+}
+
 /** Cuadrado hueco de un píxel de trazo: presente pero sin robar protagonismo. */
 function iconoSubestacion() {
   const tam = 10
@@ -874,7 +953,12 @@ async function montarVista(opciones = {}) {
     maxZoom: 17,
     attributionControl: false,
   })
-  if (!opciones.centro && !opciones.zoom) mapa.fitBounds([[-9.6, 35.8], [3.5, 43.9]], { padding: { top: 35, bottom: 45, left: 20, right: 20 }, duration: 0 })
+  if (!opciones.centro && !opciones.zoom) {
+    // La leyenda móvil ahora es visible: deja espacio para la costa y los
+    // puntos meridionales en lugar de esconderlos debajo de ella.
+    const extra = window.matchMedia('(max-width: 900px)').matches ? Math.min($('.leyenda')?.offsetHeight ?? 0, 120) + 15 : 0
+    mapa.fitBounds([[-9.6, 35.8], [3.5, 43.9]], { padding: { top: 35, bottom: 45 + extra, left: 20, right: 20 }, duration: 0 })
+  }
   mapa.addControl(new NavigationControl({ showCompass: false }), 'top-right')
   mapa.addControl(
     new AttributionControl({
@@ -952,7 +1036,9 @@ async function intentarMapaBase() {
 /** Fuentes y capas propias. Se vuelve a llamar tras cada cambio de estilo, que las borra. */
 function montarCapas() {
   if (!mapa.hasImage('cuadro-subestacion')) mapa.addImage('cuadro-subestacion', iconoSubestacion())
-  quitarSiEsta(['sitios-etiqueta', 'sitios-circulo', 'sitios-borde'], ['sitios'])
+  for (const tipo of ['computo', 'no_acreditada']) if (!mapa.hasImage(`instalacion-${tipo}`)) mapa.addImage(`instalacion-${tipo}`, iconoInstalacion(tipo), { pixelRatio: 2 })
+  for (const tipo of ['recuento', 'instalada', 'otra']) if (!mapa.hasImage(`gpu-${tipo}`)) mapa.addImage(`gpu-${tipo}`, iconoGpu(tipo), { pixelRatio: 2 })
+  quitarSiEsta(['sitios-etiqueta', 'sitios-gpu', 'sitios-naturaleza', 'sitios-circulo', 'sitios-borde'], ['sitios'])
   mapa.addSource('sitios', { type: 'geojson', data: sitios })
 
   mapa.addLayer({
@@ -987,6 +1073,25 @@ function montarCapas() {
       ],
     },
   })
+  mapa.addLayer({
+    id: 'sitios-naturaleza', type: 'symbol', source: 'sitios',
+    filter: ['!=', ['get', 'naturaleza_instalacion'], 'cpd'],
+    layout: {
+      'icon-image': ['match', ['get', 'naturaleza_instalacion'], 'computo', 'instalacion-computo', 'instalacion-no_acreditada'],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 4, .68, 9, 1],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true,
+    },
+  })
+  mapa.addLayer({
+    id: 'sitios-gpu', type: 'symbol', source: 'sitios',
+    filter: ['in', ['get', 'gpu_evidencia'], ['literal', ['recuento', 'instalada', 'otra']]],
+    layout: {
+      'icon-image': ['concat', 'gpu-', ['get', 'gpu_evidencia']],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 4, .72, 9, 1],
+      'icon-offset': [11, -9],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true,
+    },
+  })
   // Los rótulos necesitan los glifos del estilo base: sin él no se pintan.
   if (conRotulos) {
     mapa.addLayer({
@@ -1009,7 +1114,7 @@ function montarCapas() {
     })
   }
 
-  conManejadores('sitios-circulo', abrirFicha)
+  for (const capa of ['sitios-circulo', 'sitios-naturaleza', 'sitios-gpu']) conManejadores(capa, abrirFicha)
 }
 
 /** El estilo base rotula en inglés o en el idioma local; se prefiere el español. */
@@ -1176,6 +1281,8 @@ function conectarControles() {
       estado.operador = ''
       estado.modelo = ''
       estado.confianza = ''
+      estado.naturaleza = ''
+      estado.gpu = ''
       estado.minimo = 0
       estado.soloConMetrica = false
       if (buscador) buscador.value = ''
