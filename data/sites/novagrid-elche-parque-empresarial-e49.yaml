@@ -19,13 +19,23 @@ ubicacion:
     - src-1
     - src-2
     - src-3
+    - src-pimesa-adjudicacion
   no_derivar: true
 
 estado: anunciado
 estado_detalle: >-
   Novagrid Hub fue la única licitadora del lote de suelo público de Pimesa en la ampliación
-  de Elche Parque Empresarial (siete parcelas, 102.351 m² brutos). Preadjudicación el
-  09/01/2026 por 3,6 millones de euros. El desarrollo depende de que culmine la
+  de Elche Parque Empresarial (siete parcelas y 102.351 m² brutos según prensa).
+  La Junta de Gobierno Local aprobó el PAI del sector E-49 el 03/07/2025.
+  El 09/01/2026 se clasificó la oferta de Novagrid y, después del acta de la mesa
+  de 26/01/2026, la Gerencia de PIMESA adjudicó a la sociedad el lote 2 (Partida
+  de Saladas, Sector E-49) por 2.992.698,62 euros sin IVA, con la garantía de
+  ejecución aportada. El proyecto está condicionado a autorizaciones administrativas:
+  el plazo para formalizar escritura es de 180 días naturales desde el día siguiente
+  a la notificación de la resolución. No consta fecha de notificación, escritura
+  formalizada ni eventual prórroga en el documento de adjudicación. El PAI y la
+  adjudicación del suelo no prueban licencia de obras del CPD ni su construcción.
+  El desarrollo depende de que culmine la
   reparcelación del sector E-49, aprobada por el consejo de Pimesa el 16/07/2026 y pendiente
   de exposición pública; las obras de urbanización del sector se licitan por 37,5 millones
   con adjudicación esperada en el primer trimestre de 2027. Novagrid asume la urbanización
@@ -39,7 +49,7 @@ estado_detalle: >-
   inscribirla en mayo, y las obras podrían empezar a mediados de 2027. Según Alicante Plaza,
   Novagrid, a la que Pimesa enajenó todo su suelo en el sector, podría construir sus naves en
   paralelo a la urbanización.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-ayto-pai-20250703, src-pimesa-adjudicacion]
 
 conexion_electrica:
   subestacion: "Subestación eléctrica propia prevista por el promotor dentro del sector E-49"
@@ -64,18 +74,24 @@ incertidumbres:
       La oferta se publicó primero como 2,9 millones de euros (05/12/2025) y después como
       3,6 millones en la clasificación de ofertas (13/01/2026). Economía Digital resuelve la
       aparente contradicción: la oferta fue de 2,99 millones más IVA, «lo que elevará el
-      importe total por encima de los 3,6 millones de euros». No es una inversión del
-      proyecto sino el precio del suelo.
-    fuentes: [src-1, src-2, src-4]
+      importe total por encima de los 3,6 millones de euros». La resolución de
+      adjudicación confirma 2.992.698,62 euros sin IVA. No es una inversión del
+      proyecto sino el precio de adjudicación del suelo; no consta formalización
+      de escritura en la resolución.
+    fuentes: [src-1, src-2, src-4, src-pimesa-adjudicacion]
 
   - campo: ubicacion
     descripcion: Las noticias identifican siete parcelas del futuro E-49, pero no publican un plano o
-      pin que vincule el punto anterior al suelo del centro de datos.
+      pin que vincule el punto anterior al suelo del centro de datos. La resolución
+      identifica el lote 2 en la Partida de Saladas; no detalla superficie o número de
+      parcelas. Se mantiene la superficie de 102.351 m² de prensa hasta contrastar
+      pliego, tasación y escrituras.
     fuentes:
       - src-2
       - src-3
+      - src-pimesa-adjudicacion
 confianza: baja
-ultima_verificacion: 2026-11-30
+ultima_verificacion: 2026-12-25
 
 fuentes:
   - id: src-1
@@ -118,3 +134,24 @@ fuentes:
     fecha_publicacion: "2026-11-06"
     fecha_consulta: "2026-11-30"
     cita: "el Ayuntamiento prevé aprobar la reparcelación en enero definitivamente, y que la inscripción pueda tener lugar en mayo. [...] este sería el caso de Novagrid, la compañía que se encarga de construir naves para centros de datos, y a la que el ente municipal enajenó todo su suelo en el futuro sector."
+  - id: src-ayto-pai-20250703
+    url: "https://www.elche.es/wp-content/uploads/2025/07/Certificado-acuerdo-aprob.-PAI-JGL-03.07.2025.pdf#page=1"
+    titulo: "Certificado del acuerdo de JGL del 3 de julio de 2025, punto 54, expediente 2024/30022F"
+    editor: "Ayuntamiento de Elche"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Aprobación del Programa de Actuación Integrada para el desarrollo del
+      sector E-49 del Plan General por gestión directa.
+  - id: src-pimesa-adjudicacion
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=aeCf%2BO7Ph3JVc8u9bOZgEOT%2FEN1CEY1BxIRxtwKse%2F9OWTfR%2FX6O3%2FJD7dHxjhauJBXuyB%2Fpj8jH6sREuRqbIVMfbXTIhad05N5SZYqVA233GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Resolución de adjudicación de la enajenación de terrenos, expediente 2025/EXC/023 (1979/2025)"
+    editor: "PIMESA, Plataforma de Contratación del Sector Público"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Página 5, acuerdo tercero: adjudicación a NOVAGRID HUB, SL del lote 2 en
+      Partida de Saladas por 2.992.698,62 euros sin IVA; plazo máximo para formalizar
+      escritura de 180 días desde el día siguiente a notificación, condicionado a
+      autorizaciones administrativas. Acta de la mesa del 26/01/2026 en página 3.
+      CSV 6MC674NMM4WWP6SFJ73GR39Q4.

@@ -19,8 +19,12 @@ ubicacion:
   fuentes: [src-1, src-2]
 
 estado: operativo
-estado_detalle: "Primer centro de datos de NTT en Madrid, con doble acometida a 20 kV desde dos subestaciones."
-estado_fuentes: [src-1]
+estado_detalle: >-
+  Primer centro de datos de NTT en Madrid, con doble acometida a 20 kV desde dos subestaciones.
+  El folleto de 2024 identifica una parcela de 12.516 m² y más de 3.400 m² de espacio IT (no superficie total construida).
+  El folleto daba 6,3 MW IT máximos de diseño; la ficha técnica de 2024 y la web vigente publican 6,9 MW IT máximos.
+  La densidad media publicada es 1,5–2,0 kW/m².
+estado_fuentes: [src-1, src-ntt-brochure-2024, src-ntt-factsheet-2024]
 
 potencia:
   - tipo: it
@@ -56,7 +60,8 @@ conexion_electrica:
     datos del operador, aportan 10 MVA. La cifra está en potencia aparente y no se traduce a MW.
   fuentes: [src-1, src-3]
 
-superficie_construida_m2: 3400
+superficie_parcela_m2: 12516
+superficie_construida_m2: null
 refrigeracion: >-
   Sistema redundante de refrigeración por agua con respaldo de refrigeración natural (N+1),
   unidades CRAH en las suites y salas técnicas y contención de pasillo frío. UPS 2N y generadores
@@ -86,8 +91,16 @@ incertidumbres:
       operador y se deja constancia de la diferencia.
     fuentes: [src-1, src-2]
 
+  - campo: superficie_construida_m2
+    descripcion: "La cifra anterior 3.400 m² es espacio IT, no superficie total construida. El folleto identifica una parcela de 12.516 m² en Európolis."
+    fuentes: [src-ntt-brochure-2024, src-ntt-factsheet-2024]
+
+  - campo: potencia
+    descripcion: "El folleto de ©2024 daba 6,3 MW IT máximos de diseño; ficha técnica y web publican 6,9 MW IT. Ambos PDF llevan copyright 2024 y no se conoce su fecha de revisión exacta. Se mantiene la ficha técnica y web actual de 6,9 MW IT, sin sumar las lecturas."
+    fuentes: [src-ntt-brochure-2024, src-ntt-factsheet-2024, src-1]
+
 confianza: alta
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -112,3 +125,17 @@ fuentes:
     fecha_publicacion: "2024"
     fecha_consulta: "2026-10-17"
     cita: "Espacio del centro de datos • 3.400 m² de espacio para TI ... Potencia • Dos subestaciones externas redundantes que proporcionan 10 MVA de potencia • Potencia de TI: 6,9 MW • Densidad media de potencia de 1,5 - 2,0 kW/m² • Dos subestaciones para un suministro dual a 20 kV • Dos sistemas de alimentación ininterrumpida independientes (suministro A y B) con redundancia 2N • Sistema redundante de alimentación de emergencia con generadores diésel N+1 Refrigeración • Sistema redundante de refrigeración por agua con respaldo de refrigeración natural (N+1) • Unidades de tratamiento de aire para salas de ordenadores (CRAH) en las suites y salas técnicas ... • Contención mediante pasillos fríos"
+  - id: src-ntt-brochure-2024
+    url: "https://services.global.ntt/-/media/ntt/global/insights-and-resources/brochures/madrid-1-data%20center-brochure.pdf#page=2"
+    titulo: "Madrid 1 Data Center brochure ©2024, p. 2"
+    editor: "NTT DATA"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "12,516 m² site; 3,400+ m² IT space; maximum 6.3 MW IT load."
+  - id: src-ntt-factsheet-2024
+    url: "https://services.global.ntt/-/media/ntt/global/insights-and-resources/data-sheets/madrid-1-data-sheet.pdf#page=1"
+    titulo: "Madrid 1 Data Center fact sheet ©2024, p. 1"
+    editor: "NTT DATA"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "3,400+ m² IT space; maximum client IT load 6.9 MW; average density 1.5–2.0 kW/m²."

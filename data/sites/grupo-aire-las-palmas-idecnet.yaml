@@ -17,10 +17,19 @@ ubicacion:
   fuentes: ["src-operador"]
 
 estado: operativo
-estado_detalle: "El operador describe un centro neutro en servicio desde 2010, con 235 m² y más de 50 racks, dedicado a colocation, interconexión y cloud. La denominación IdecNet corresponde al centro integrado en Grupo Aire en 2024."
+estado_detalle: >-
+  El operador describe un centro neutro en servicio desde 2010, con unos 235 m² y más de 50 racks,
+  dedicado a colocation, interconexión y cloud. La denominación IdecNet corresponde al centro
+  integrado en Grupo Aire en 2024. Declara características Tier III (no certificación),
+  disponibilidad de hasta el 99,99 % (especificación comercial, no medición) y conexión a través
+  de su red con Aire Networks, DE-CIX, ESPANIX, D-ALIX, Azure y Direct Cloud de AWS.
 estado_fuentes: ["src-operador","src-integracion"]
 potencia: []
 fecha_puesta_en_servicio: "2010"
+refrigeracion: >-
+  La ficha del operador declara sistemas N+1 en energía, refrigeración y conectividad,
+  pasillos de frío-calor y servicio de hasta 72 horas ante caída de suministro, sin medición
+  publicada. No se publica PUE, WUE ni consumo eléctrico anual.
 
 incertidumbres:
   - campo: potencia
@@ -28,7 +37,7 @@ incertidumbres:
     fuentes: ["src-operador"]
 
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: "src-operador"
@@ -36,8 +45,8 @@ fuentes:
     titulo: "Centro de datos en Las islas Canarias"
     editor: "Aire"
     tipo: "empresa"
-    fecha_consulta: "2026-12-23"
-    cita: "avenida Juan XXIII, 44, 35004, Las Palmas de Gran Canaria. Está en funcionamiento desde el año 2010 y cuenta con un total de 235 metros cuadrados y más de 50 racks."
+    fecha_consulta: "2026-12-25"
+    cita: "desde el año 2010 [...] 235 metros cuadrados y más de 50 racks [...] Sistemas N+1 tolerantes al fallo (energía, refrigeración y conectividad)"
   - id: "src-integracion"
     url: "https://club.camaramadrid.es/grupo-aire-consolida-canarias-integracion-idecnet/"
     titulo: "Grupo Aire se consolida en Canarias integrando Idecnet"

@@ -1,0 +1,117 @@
+id: uniovi-mieres-c3
+nombre: "Universidad de Oviedo — Clúster de Computación Científica (C³), Mieres"
+alias: ["Centro de Computación Científica (C3)", "Clúster de Computación Científica (C3)"]
+tipo: edificio
+operador: "Universidad de Oviedo — Servicios Científico-Técnicos"
+propietario: "Universidad de Oviedo"
+modelo: corporativo
+
+ubicacion:
+  municipio: Mieres
+  provincia: Asturias
+  ccaa: "Principado de Asturias"
+  direccion: "Edificio Científico-Tecnológico del Campus de Mieres, Escuela Politécnica de Mieres"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-c3-politica, src-c3-jornada]
+
+estado: operativo
+estado_detalle: >-
+  CPD universitario para computación científica, distinto del CPD de los servicios de
+  informática del edificio Severo Ochoa en Oviedo. La política del C³ ubica la
+  instalación en la tercera planta del Edificio Científico-Tecnológico del Campus
+  de Mieres. El centro forma parte de los Servicios Científico-Técnicos desde finales
+  de 2025, según su presentación de 26 de junio de 2026. En esa fecha declara 14 racks
+  con 504 U totales, 338 U ocupadas (25 de infraestructura y 313 de servidores) y 166 U
+  libres; 10 racks destinados a servidores. Dispone de SAI, climatización, protección
+  contra incendios y red de 10 GbE. La presentación cifra aproximadamente en un millón
+  de euros el equipamiento de cálculo y almacenamiento instalado, no la inversión en el
+  edificio. La jornada incluye una visita a este CPD. Existen modalidades de hosting
+  de equipos de grupos de investigación y clúster de acceso compartido; no es una
+  instalación de colocación comercial.
+estado_fuentes: [src-c3-web, src-c3-politica, src-c3-jornada, src-c3-novedades]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Clúster central del C³ — GPU01"
+    modelo: "NVIDIA RTX PRO 6000"
+    unidades: 2
+    tipo_unidad: acelerador
+    nodos: 1
+    estado: desconocido
+    fecha_dato: "2026-06-26"
+    fuentes: [src-c3-novedades, src-c3-comun]
+    nota: >-
+      La presentación identifica dos RTX PRO 6000 adquiridas por los Servicios
+      Científico-Técnicos y la Escuela Politécnica de Mieres, en el nodo GPU01
+      del clúster central, y describe su despliegue y configuración. El acceso
+      público se preveía para otoño de 2026; el catálogo común posterior describe
+      un nodo con dos tarjetas gráficas. No consta la fecha exacta de entrada en
+      servicio de las tarjetas ni su memoria. No sumar esta fila al total estimado
+      del conjunto del centro.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      La presentación del 26 de junio de 2026 describe para el conjunto del centro
+      106 servidores, aproximadamente 4.100 núcleos, 22 GPU y unos 780 TB de
+      almacenamiento; la diapositiva de otras cifras advierte que son estimaciones
+      extrapoladas a partir de datos de 2024. Incluyen equipamiento alojado y no
+      desglosan modelos ni una flota disjunta del clúster central. No se computan
+      las 22 GPU como recuento inequívoco. Se menciona un POD NVIDIA aprobado con
+      despliegue previsto en 2027, no instalado ni operativo.
+    fuentes: [src-c3-novedades]
+  - campo: potencia
+    descripcion: No se ha verificado potencia eléctrica o TI ni superficie técnica.
+    fuentes: [src-c3-politica, src-c3-novedades]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio del CPD, pero no se fija un punto geográfico exacto.
+    fuentes: [src-c3-politica, src-c3-jornada]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-c3-web
+    url: "https://c3.uniovi.es/"
+    titulo: "Clúster de Computación Científica C³"
+    editor: "Universidad de Oviedo"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El C3 se encuentra ubicado en la Escuela Politécnica de Mieres"
+  - id: src-c3-politica
+    url: "https://www.c3.uniovi.es/assets/documents/POLITICA-CCC.pdf#page=1"
+    titulo: "Política de funcionamiento del Centro de Computación Científica de la Universidad de Oviedo, p. 1"
+    editor: "Universidad de Oviedo"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "ubicado en la tercera planta del Edificio Científico-Tecnológico del Campus de Mieres"
+  - id: src-c3-jornada
+    url: "https://indico.uniovi.es/event/26/timetable/?print=1&view=standard_inline_minutes"
+    titulo: "4ª Jornada del Clúster de Computación Científica (C³), programa"
+    editor: "Universidad de Oviedo"
+    tipo: oficial
+    fecha_publicacion: "2026-06-26"
+    fecha_consulta: "2026-12-25"
+    cita: "Visita guiada al CPD del C³"
+  - id: src-c3-novedades
+    url: "https://indico.uniovi.es/event/26/contributions/231/attachments/143/236/El%20C3.pdf#page=8"
+    titulo: "Novedades del Clúster de Computación Científica, 4ª Jornada C³, pp. 2, 5–9, 11–12"
+    editor: "Universidad de Oviedo"
+    tipo: oficial
+    fecha_publicacion: "2026-06-26"
+    fecha_consulta: "2026-12-25"
+    cita: "Servidor GPUs (adquirido por SCTs & EPM) - 2 x Nvidia RTX pro 6000"
+  - id: src-c3-comun
+    url: "https://www.c3.uniovi.es/cluster-comun/"
+    titulo: "Clúster Común del C³ — Infraestructura actual"
+    editor: "Universidad de Oviedo"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Un nodo de computación GPU, equipado con dos tarjetas gráficas"

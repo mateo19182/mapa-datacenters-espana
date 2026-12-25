@@ -23,7 +23,8 @@ estado_detalle: >-
   finalización prevista en 2029. Orientado a clientes hiperescalares. En marzo de 2026 DATA4 puso en
   operación el primero de los cuatro edificios, con refrigeración en circuito cerrado sin consumo de
   agua.
-estado_fuentes: [ src-2, src-3 ]
+  El informe RSE 2025 de Data4 (p. 38) distingue dos certificaciones BREEAM Excellent para MAD02: DC01 (74,46 %) y DC02 (77,28 %). La acreditación del segundo no establece su fecha de puesta en operación ni la potencia entregada.
+estado_fuentes: [src-2, src-3, src-d4-rse2025]
 fecha_puesta_en_servicio: "2026-03"
 
 potencia:
@@ -127,8 +128,12 @@ incertidumbres:
       - src-bocm-linea-20260331
       - src-3
 
+  - campo: fases
+    descripcion: "El informe RSE 2025 diferencia DC01 y DC02 en MAD02 con BREEAM Excellent, sin identificar fecha operativa ni capacidad entregada del segundo edificio."
+    fuentes: [src-d4-rse2025]
+
 confianza: media
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -172,3 +177,10 @@ fuentes:
     fecha_consulta: 2026-10-17
     cita: línea de alta tensión de 66kV, para dar suministro eléctrico a una parcela destinada a centro
       de datos en construcción
+  - id: src-d4-rse2025
+    url: "https://www.data4group.com/wp-content/uploads/2025/05/data4-rapport-rse-2025-fr.pdf#page=38"
+    titulo: "Data4 Rapport RSE 2025, p. 38, certificaciones"
+    editor: "Data4"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "MAD02 DC01 74,46 % EXCELLENT; MAD02 DC02 77,28 % EXCELLENT."

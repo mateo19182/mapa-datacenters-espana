@@ -25,7 +25,8 @@ estado_detalle: >-
   en agosto de 2026, con 24.000 m² y 56 MW, entrada en funcionamiento prevista en 2029 y plena
   capacidad en 2032, a cargo de la constructora EIGO Construcciones. Con los dos edificios el campus
   declara 70 MW.
-estado_fuentes: [ src-1, src-4, src-icex-20260909 ]
+  La ficha técnica de 2024 de Madrid 1 especifica 21.922 m² brutos, tres plantas de datos, 18 MVA de capacidad eléctrica (aparente), suministro de 15 kV N+N, UPS 2N y refrigeración N+1. El informe anual de 2023 anunciaba para el nuevo edificio adyacente 24.000 m² y 36 MW IT de diseño; es un plan histórico, anterior a los 56 MW sin tipificar que hoy publica el operador. Los informes de 2020/2021 documentan dos suites de 2 MW IT y entrega de 4 MW de alta densidad a un hiperescalar, no el total operativo del emplazamiento.
+estado_fuentes: [src-1, src-4, src-icex-20260909, src-gs-tech-2024, src-gs-ar-2023, src-gs-ar-2020, src-gs-ar-2021]
 
 potencia:
   - tipo: no_especificado
@@ -76,7 +77,7 @@ fases:
     superficie_m2: 24000
     fuentes: [ src-4 ]
 
-refrigeracion: "Global Switch destaca 'low water consumption rates' y ofrece refrigeración líquida en su cartera."
+refrigeracion: "Global Switch destaca un consumo de agua bajo. En Madrid 1 la ficha técnica de 2024 especifica refrigeración de agua de condensación N+1 y 24 MW de capacidad de refrigeración instalada (no MW IT). No se publica consumo de agua del centro."
 enlaces_proyecto:
   - "https://www.globalswitch.com/data-centres/madrid/"
 
@@ -103,11 +104,19 @@ incertidumbres:
     fuentes: [ src-1, src-3, src-4 ]
   - campo: conexion_electrica
     descripcion: Las cifras 14 MW y 56 MW publicadas por el operador no identifican un permiso de
-      acceso. No consta potencia de acceso otorgada, tensión ni volumen de agua del campus.
-    fuentes: [ src-listado-operador-20261014, src-icex-20260909 ]
+      acceso. La ficha técnica de 2024 para Madrid 1 sí publica 15 kV y 18 MVA; potencia aparente y suministro del edificio en esa fecha, no permiso concedido actual del campus. No hay volumen de agua publicado.
+    fuentes: [ src-listado-operador-20261014, src-icex-20260909, src-gs-tech-2024 ]
+
+  - campo: superficie_construida_m2
+    descripcion: "La ficha de 2024 declara 21.922 m² brutos para Madrid 1, frente a 12.000 m² de ámbito impreciso de la fuente posterior; no se usa como superficie construida del campus completo."
+    fuentes: [src-gs-tech-2024, src-4]
+
+  - campo: potencia
+    descripcion: "La documentación de 2024 indica 18 MVA para Madrid 1, no 18 MW IT ni la misma cifra de OCOLO. Los 36 MW IT del diseño Madrid 2 en el informe anual 2023 no se equiparan ni suman a los 56 MW sin tipo del proyecto actual."
+    fuentes: [src-gs-tech-2024, src-gs-ar-2023, src-3, src-1]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -164,3 +173,31 @@ fuentes:
     fecha_publicacion: 2026-09-09
     fecha_consulta: "2026-10-17"
     cita: Madrid 2 will become operational in 2029 and reach full capacity in 2032.
+  - id: src-gs-tech-2024
+    url: "https://www.globalswitch.com/media/me4fr3wj/globalswitch-technical-specification-madrid.pdf#page=3"
+    titulo: "Madrid Technical Specification ©2024, p. 3"
+    editor: "Global Switch"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "21,922 sq m gross space; 15 kV supply; 18 MVA utility power; 24 MW cooling provision."
+  - id: src-gs-ar-2020
+    url: "https://www.globalswitch.com/wp-content/uploads/2025/08/Global-Switch-Holdings-Limited-Annual-Report-and-Financial-Statements-for-the-year-ended-31-December-2020.pdf#page=7"
+    titulo: "Annual Report and Financial Statements 2020, Madrid"
+    editor: "Global Switch"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Redevelopment phase 1: two technical suites, each 2 MW IT."
+  - id: src-gs-ar-2021
+    url: "https://www.globalswitch.com/wp-content/uploads/2025/08/Global-Switch-Holdings-Limited-Annual-Report-and-Financial-Statements-for-the-year-ended-31-December-2021.pdf#page=5"
+    titulo: "Annual Report and Financial Statements 2021, Madrid"
+    editor: "Global Switch"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "4 MW high-power-density space for a hyperscale customer."
+  - id: src-gs-ar-2023
+    url: "https://www.globalswitch.com/wp-content/uploads/2025/08/Global-Switch-Holdings-Limited-Annual-Report-and-Financial-Statements-for-the-year-ended-31-December-2023.pdf#page=6"
+    titulo: "Annual Report and Financial Statements 2023, Madrid"
+    editor: "Global Switch"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Adjacent land acquired for a 24,000 sqm data centre, 36 MW IT capacity."

@@ -27,8 +27,13 @@ estado_detalle: >-
   Gobierno de Ceuta aprobó la solicitud de licencia de implantación de actividad del centro del
   Muelle de la Puntilla, que ejecuta Templus Ceuta, tramitada por el reglamento de actividades
   molestas, insalubres y peligrosas. El 16 de octubre de 2026 Templus anunció que lo pondrá en
-  marcha el 15 de diciembre de 2026. Es una fecha prevista, no una apertura acreditada.
-estado_fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016, src-me-20261021]
+  marcha el 15 de diciembre de 2026. El 17 de diciembre de 2026, tras reunirse con Templus,
+  el presidente de la Cámara de Comercio comunicó que la inauguración prevista será el
+  15 de febrero de 2027, y que la Cámara está instalando su propio centro de computación
+  en las instalaciones. No acredita servicio comercial ni hardware operativo. El anuncio
+  se produce tras la resolución del Tribunal Supremo sobre las autorizaciones de la
+  interconexión eléctrica Ceuta-Península; el calendario de apertura sigue sujeto a confirmación.
+estado_fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016, src-me-20261021, src-camara-202612, src-ceutatv-20261217, src-pueblo-20261217]
 
 potencia:
   - tipo: no_especificado
@@ -80,9 +85,12 @@ incertidumbres:
   - campo: estado
     descripcion: >-
       La apertura se ha retrasado desde el final del primer semestre de 2026 previsto al iniciar las
-      obras hasta el 15 de diciembre de 2026 anunciado en octubre. No se ha localizado licencia de
-      actividad concedida ni acta de puesta en servicio.
-    fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016]
+      obras hasta el 15 de diciembre de 2026 anunciado en octubre. La última fecha prevista,
+      comunicada por la Cámara de Comercio después de reunirse con Templus, es el 15 de febrero
+      de 2027; el presidente de la Cámara confirma que el centro todavía no está operativo.
+      No se ha localizado acta de puesta en servicio ni se confirma el efecto de la sentencia
+      sobre la alimentación eléctrica del CPD.
+    fuentes: [src-nota-20251105, src-pueblo-20260728, src-linkedin-20261016, src-camara-202612, src-ceutatv-20261217, src-pueblo-20261217]
   - campo: ubicacion
     descripcion: >-
       El punto se sitúa en el vial del Muelle de la Puntilla de OpenStreetMap, no en la parcela del
@@ -90,7 +98,7 @@ incertidumbres:
     fuentes: [src-pueblo-20260728, src-osm]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-nota-20251105
@@ -153,3 +161,26 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-11-30"
     cita: "Muelle de la Puntilla, La Puntilla, Manzanera - Otero, Ceuta, 51002, España — lat 35.8980883, lon -5.3183750"
+  - id: src-camara-202612
+    url: "https://es.linkedin.com/posts/c%C3%A1mara-de-comercio-de-ceuta_el-cable-el%C3%A9ctrico-una-infraestructura-activity-7539327533633146880-gsjI"
+    titulo: "Cámara de Comercio de Ceuta — interconexión eléctrica y calendario del CPD Templus"
+    editor: "Cámara de Comercio de Ceuta"
+    tipo: asociacion
+    fecha_consulta: "2026-12-25"
+    cita: "mantiene el próximo 15 de febrero como fecha prevista para la inauguración de su Data Center"
+  - id: src-ceutatv-20261217
+    url: "https://www.ceutatv.com/sociedad/cable-electrico-clave-ceuta-reclaman-soluciones-que-podamos-ser-ciudad-mas-espanaok/20261217122956264261.html"
+    titulo: "El cable eléctrico, clave para Ceuta"
+    editor: "CeutaTV"
+    tipo: prensa_general
+    fecha_publicacion: "2026-12-17"
+    fecha_consulta: "2026-12-25"
+    cita: "mantiene el 15 de febrero como fecha prevista para su puesta en marcha"
+  - id: src-pueblo-20261217
+    url: "https://www.elpueblodeceuta.es/sec/economia/bulaix-no-han-invertido-millones_1_1204128.html"
+    titulo: "Bulaix exige soluciones para el cable eléctrico de Ceuta"
+    editor: "El Pueblo de Ceuta"
+    tipo: prensa_general
+    fecha_publicacion: "2026-12-17"
+    fecha_consulta: "2026-12-25"
+    cita: "el propio centro de datos todavía no se encuentra operativo"
