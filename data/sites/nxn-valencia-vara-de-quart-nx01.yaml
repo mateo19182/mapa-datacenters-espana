@@ -17,12 +17,14 @@ ubicacion:
   lat: 39.4621
   lon: -0.4087
   precision: aproximada
-  fuentes: [src-1]
+  fuentes: [src-1, src-ajuntament-20250228]
 
 estado: en_construccion
 estado_detalle: >-
   Licencia municipal de obras y actividad concedida el 28/02/2025 por el Ayuntamiento de
-  València. InfraRed ya declaraba obras iniciadas el 16/12/2025; la primera piedra
+  València; la nota municipal original da 6.500 m² de superficie total, una
+  inversión de 60 millones de euros y un plazo previsto de ejecución de siete meses,
+  no una fecha de apertura. InfraRed ya declaraba obras iniciadas el 16/12/2025; la primera piedra
   se colocó el 02/02/2026 y Economía 3 volvió a informar de construcción en abril de 2026.
   El Ayuntamiento situó la apertura en el primer semestre de 2027. La prensa ha publicado
   previsiones de marzo y, más recientemente, de abril de 2027. La web de NxN confirma que las
@@ -30,7 +32,7 @@ estado_detalle: >-
   El 16/12/2025 el gestor de infraestructuras InfraRed Capital Partners adquirió la mayoría
   accionarial de NxN, plataforma constituida en 2023 como sociedad conjunta de Nethits
   Telecom Group y Adequita Capital.
-estado_fuentes: [src-1, src-2, src-3, src-7, src-web-20261130, src-ajuntament-20260202, src-levante-20261203]
+estado_fuentes: [src-1, src-2, src-3, src-7, src-web-20261130, src-ajuntament-20250228, src-ajuntament-20260202, src-levante-20261203]
 fecha_puesta_en_servicio: "2027"
 
 potencia:
@@ -83,14 +85,16 @@ fases:
     estado: en_construccion
     fecha_puesta_en_servicio: "2027"
     superficie_m2: 6500
-    fuentes: [src-1, src-ajuntament-20260202, src-web-20261130, src-levante-20261203]
+    fuentes: [src-1, src-ajuntament-20250228, src-ajuntament-20260202, src-web-20261130, src-levante-20261203]
 
 superficie_construida_m2: 6500
 inversion_anunciada_eur: 60000000
 refrigeracion: >-
-  Consumo de agua cero según los promotores; energía 100 % renovable. Diseño híbrido
-  preparado para refrigeración estándar, líquida e inmersión, y certificación BREEAM
-  Excellent declarada.
+  Consumo de agua cero según los promotores; energía 100 % renovable. El diseño declara
+  PUE inferior a 1,2, refrigeración por aire de 10/20 kW por rack con in-row y contención,
+  compatibilidad con refrigeración líquida directa al chip e inmersión y refrigeración
+  sin agua. Son características de diseño, no mediciones ni acreditación de servicio.
+  BREEAM Excellent es el nivel declarado por el promotor; no se ha localizado certificado.
 
 agua:
   circuito: sin_agua
@@ -100,8 +104,9 @@ agua:
   origen: null
   nota: >-
     «Consumo de agua cero» / «consumo de agua nulo» es una afirmación del promotor recogida
-    por dos medios especializados; no hay auditoría ni cifra de WUE que la respalde.
-  fuentes: [src-5, src-6]
+    por dos medios especializados y en la ficha comercial, no consumo medido de una
+    instalación en servicio; no hay auditoría ni WUE medido que la respalde.
+  fuentes: [src-5, src-6, src-web-20261130]
 
 empleo:
   - tipo: directo
@@ -132,11 +137,12 @@ incertidumbres:
       conservan las lecturas por separado: 5 MW sin tipo, 5 MW IT y 6 MW de acceso según
       prensa, sin expediente localizado que fije los MW concedidos. La cifra de red publicada
       por NxN es 6 MVA. No equivale a 6 MW, no confirma la lectura anterior y no se suma
-      a los MW de TI.
-    fuentes: [src-2, src-3, src-4, src-5, src-6, src-web-20261130]
+      a los MW de TI. La nota municipal de 28/02/2025 cita 6 MW sin tipificar,
+      no un permiso de acceso cuantificado ni la capacidad TI actual.
+    fuentes: [src-2, src-3, src-4, src-5, src-6, src-web-20261130, src-ajuntament-20250228]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -199,8 +205,13 @@ fuentes:
     titulo: "NxN Datacenters, Nx01 Valencia"
     editor: "NxN Data Centers"
     tipo: empresa
-    fecha_consulta: "2026-11-30"
-    cita: "El nuevo Datacenter Nx01 en Valencia dispondrá de 6.500 metros cuadrados y más de 6 MVA de potencia. [...] 6 MVA de la red nacional con 100% de energía verde [...] Las obras de nuestro nuevo datacenter en Valencia avanzan rápidamente para su inauguración en 2027"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      El nuevo Datacenter Nx01 en Valencia dispondrá de 6.500 metros cuadrados y más de
+      6 MVA de potencia. [...] 6 MVA de la red nacional con 100% de energía verde [...]
+      Las obras de nuestro nuevo datacenter en Valencia avanzan rápidamente para su
+      inauguración en 2027. La sección técnica de Valencia anuncia PUE inferior a 1,2,
+      refrigeración de 10/20 kW por rack por aire, DLC e inmersión y solución sin agua.
   - id: src-ajuntament-20260202
     url: "https://www.valencia.es/es/-/primer-centro-de-datos-val%C3%A8ncia"
     titulo: "El Ayuntamiento respalda la puesta en marcha del primer centro de datos de la ciudad"
@@ -215,3 +226,15 @@ fuentes:
     editor: "Levante-EMV"
     tipo: prensa_general
     fecha_publicacion: "2026-12-03"
+  - id: src-ajuntament-20250228
+    url: "https://www.valencia.es/es/-/centro-de-datos-vara-de-quart"
+    titulo: "Licencia municipal para un centro de datos en Vara de Quart, 28 de febrero de 2025"
+    editor: "Ajuntament de València"
+    tipo: oficial
+    fecha_publicacion: "2025-02-28"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Licencia de obras y actividad para el centro entre Tres Forques y Llanterners,
+      con 6.500 metros cuadrados y 60 millones de euros de inversión;
+      plazo previsto de ejecución de siete meses, 6 MW sin tipificar y preparación
+      para refrigeración líquida.

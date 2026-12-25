@@ -28,7 +28,13 @@ estado_detalle: >-
   la calle Valgrande como un único "campus de Alcobendas". La Comunidad de Madrid reconoció la
   inversión de 460 millones de euros en junio de 2025, tras una reunión de la presidencia regional
   con directivos de la compañía en Nueva York.
-estado_fuentes: [ src-1, src-2, src-3, src-4, src-12, src-13 ]
+  El 10-K de 2025 (p. 45 PDF) preveía 1.650 armarios comercializables y unos 115 MUSD de capex para MD5 fase
+  1, objetivo 2T2026; no acredita el total instalado u ocupado tras la inauguración. En ella Equinix precisó
+  redundancia eléctrica y refrigeración N+1, generadores 5+1, y objetivos LEED e ISO 14001/50001 para 2027,
+  no certificados ya concedidos. En julio de 2023 Equinix acreditó que servidores del cliente Nware (cloud
+  gaming) estaban operativos en MD2 desde finales de 2022; no se ha verificado su vigencia actual ni
+  inventario de GPU.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-12, src-13, src-eqx-10k-2025, src-eqx-nware-2023]
 
 potencia:
   - tipo: no_especificado
@@ -189,7 +195,7 @@ incertidumbres:
       - src-4
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -321,3 +327,19 @@ fuentes:
     tipo: consultora
     fecha_publicacion: 2026-10-08
     fecha_consulta: 2026-10-17
+  - id: src-eqx-10k-2025
+    url: "https://investor.equinix.com/sec-filings/annual-reports/content/0001101239-26-000032/0001101239-26-000032.pdf#page=45"
+    titulo: "Equinix Form 10-K 2025, p. 45 PDF, proyectos IBX en construcción"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_publicacion: "2026-02-11"
+    fecha_consulta: "2026-12-25"
+    cita: "MD5 phase 1: Q2 2026, 1,650 sellable cabinets, $115 million total capex."
+  - id: src-eqx-nware-2023
+    url: "https://newsroom.equinix.com/2023-07-27-Nware-elige-la-infraestructura-digital-de-Equinix-para-mejorar-la-experiencia-de-juego-en-su-servicio-de-cloud-gaming"
+    titulo: "Nware elige la infraestructura digital de Equinix para mejorar la experiencia de juego en su servicio de cloud gaming"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_publicacion: "2023-07-27"
+    fecha_consulta: "2026-12-25"
+    cita: "Desde finales de 2022 ya están operativos los servidores alojados en el data center IBX MD2 de Equinix en Madrid."

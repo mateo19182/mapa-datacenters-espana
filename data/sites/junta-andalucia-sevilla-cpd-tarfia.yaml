@@ -21,8 +21,13 @@ estado_detalle: >-
   Los pliegos de SANDETEL lo identifican como un centro en explotación distinto del CPD
   Zoco en Tomares. El CICA ofrece el sistema Hércules a la comunidad investigadora y
   académica. No es un centro de colocación comercial ni el CPD El Palenque, cuya
-  consolidación futura no acredita el cierre de Tarfia.
-estado_fuentes: [src-junta-operacion, src-cica-hpc]
+  consolidación futura no acredita el cierre de Tarfia. La ADA describe Hércules como
+  operativo desde diciembre de 2023; el acuerdo del Consejo de Gobierno de febrero de
+  2026 sitúa su puesta a disposición de la comunidad investigadora en julio de 2024.
+  Son hitos del supercomputador, no fechas de puesta en servicio del CPD. El piloto de
+  JuntaGPT se desarrolló inicialmente sobre Hércules según la memoria de julio de 2025,
+  con traslado posterior a infraestructura propia previsto pero no confirmado.
+estado_fuentes: [src-junta-operacion, src-cica-hpc, src-cica-acuerdo-20260211, src-cica-ada-20260529, src-cica-juntagpt-2025]
 
 potencia: []
 
@@ -35,11 +40,15 @@ computo:
     tipo_unidad: nodo
     nodos: 232
     estado: operativo
-    fuentes: [src-cica-hpc]
+    fuentes: [src-cica-hpc, src-cica-acuerdo-20260211]
     nota: >-
       El CICA publica 11.136 núcleos, 47,5 TB de memoria, 1 PB de almacenamiento y 855 TFLOPS.
       No especifica precisión ni prueba para esa última cifra; se conserva como descripción,
-      sin tipificar el rendimiento ni convertirlo a potencia eléctrica.
+      sin tipificar el rendimiento ni convertirlo a potencia eléctrica. El acuerdo de
+      febrero de 2026 detalla una inversión cercana a 3 millones de euros en el
+      supercomputador, red InfiniBand HDR de 200/100 Gbps, más de 200 equipos de
+      investigación, más de un millón de trabajos y 115,8 millones de horas de cálculo.
+      No se imputa esa inversión al CPD.
 
   - tipo: gpu
     modalidad: instalado
@@ -65,7 +74,7 @@ incertidumbres:
     fuentes: [src-cica-edificio]
 
 confianza: alta
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-cica-edificio
@@ -103,3 +112,24 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-20"
     cita: "GPU (6); tarjeta gráfica Nvidia A100 de 40 GB"
+
+  - id: src-cica-acuerdo-20260211
+    url: "https://ws040.juntadeandalucia.es/webconsejos/cgobierno/transparencia/260211/documentos/20Acuerdo.pdf#page=3"
+    titulo: "Acuerdo del Consejo de Gobierno 0098_26_IEM, p. 3"
+    editor: "Junta de Andalucía"
+    tipo: oficial
+    fecha_publicacion: "2026-02-11"
+    fecha_consulta: "2026-12-25"
+  - id: src-cica-ada-20260529
+    url: "https://www.juntadeandalucia.es/organismos/inteligenciaartificialdesarrollodigitalyadministracionpublica/servicios/actualidad/noticias/detalle/664915.html"
+    titulo: "Información institucional sobre el supercomputador Hércules"
+    editor: "Agencia Digital de Andalucía"
+    tipo: oficial
+    fecha_publicacion: "2026-05-29"
+    fecha_consulta: "2026-12-25"
+  - id: src-cica-juntagpt-2025
+    url: "https://ws040.juntadeandalucia.es/webconsejos/cgobierno/transparencia/250709/documentos/3Expediente.pdf#page=3"
+    titulo: "Memoria del expediente JuntaGPT, p. 3"
+    editor: "Junta de Andalucía"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

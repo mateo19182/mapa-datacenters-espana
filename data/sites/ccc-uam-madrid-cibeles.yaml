@@ -29,8 +29,12 @@ estado_detalle: >-
   sus propios sistemas, el centro presta servicios de alojamiento de equipos de cómputo de
   terceros y de almacenamiento como servicio, lo que lo acerca en función —aunque no en escala—
   a un centro de datos de colocación académico. Es el nodo Cibeles de la RES, con el 100 % de
-  Cibeles 3 y el 50 % de Cibeles 4 destinados a la red.
-estado_fuentes: [src-res, src-uam]
+  Cibeles 3 y el 50 % de Cibeles 4 destinados a la red. La documentación institucional
+  de septiembre de 2026 describe una sala de CPD de más de 100 m² y una segunda sala
+  similar de nueva construcción, con diseño de refrigeración mediante free-cooling
+  directo. El contrato de suministro de la UAM exige origen 100 % renovable de la
+  electricidad; no es una medición de consumo ni una garantía de suministro horario.
+estado_fuentes: [src-res, src-uam, src-ccc-contexto-2026, src-ccc-manual-2026]
 
 potencia: []
 
@@ -76,7 +80,8 @@ computo:
     fuentes: [src-ccc-h200, src-ccc-h200-uso]
     nota: >-
       El centro anuncia dos servidores equipados con H200 NVL; confirma su uso científico
-      en una publicación propia. No se publica cantidad de aceleradores ni relación con los
+      en una publicación propia, que también describe NVLink, red NVIDIA InfiniBand HDR y
+      financiación de la Agencia Estatal de Investigación. No se publica cantidad de aceleradores ni relación con los
       servidores GPU Hamilton del catálogo, por lo que no se registra un segundo inventario.
 
 incertidumbres:
@@ -89,10 +94,11 @@ incertidumbres:
     fuentes: [src-ccc-recursos, src-ccc-h200, src-ccc-h200-uso]
   - campo: potencia
     descripcion: >-
-      Ni la RES ni la UAM publican potencia eléctrica, carga TI, número de racks ni superficie
-      de la sala del CCC. El centro ofrece alojamiento de equipos de terceros sin publicar
-      ninguna magnitud de la instalación que lo permite. Campo de potencia vacío.
-    fuentes: [src-res, src-uam]
+      No se ha verificado potencia eléctrica, carga TI, número de racks o superficie técnica
+      total del CCC. Aunque los documentos institucionales describen dos salas, no precisan
+      superficie agregada, ubicación física individual ni inventario independiente por sala.
+      La infraestructura incluye equipos de terceros. Campo de potencia vacío.
+    fuentes: [src-res, src-uam, src-ccc-contexto-2026, src-ccc-manual-2026]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas corresponden al campus de Cantoblanco de la UAM, no al edificio concreto
@@ -164,3 +170,16 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "Las últimas GPU NVIDIA H200 NVL adquiridas por el CCCUAM [...] están dando sus primeros resultados científicos"
+
+  - id: src-ccc-contexto-2026
+    url: "https://www.ccc.uam.es/es/documentation/Contexto.pdf#page=4"
+    titulo: "DG_CCC_01 Contexto, v9.0, §4.2 p. 4 (11/09/2026)"
+    editor: "Centro de Computación Científica de la UAM"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ccc-manual-2026
+    url: "https://www.ccc.uam.es/es/documentation/Manual.pdf#page=7"
+    titulo: "MG_CCC_01 Manual, v5.0, §5.2 p. 7"
+    editor: "Centro de Computación Científica de la UAM"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

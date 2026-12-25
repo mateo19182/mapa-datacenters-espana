@@ -23,14 +23,15 @@ estado_detalle: >-
   Centro heredado por Equinix con la compra de Itconic en 2017; anteriormente
   identificado como "Itconic Barcelona 1". Sigue en servicio y forma ecosistema
   con BA2, con el que está unido por anillos redundantes de fibra. La ficha del
-  IBX declara 22.755 pies cuadrados, redundancia 2N en alimentación y N+1 en
-  refrigeración, energía 100 % renovable y más de 60 operadores de
+  IBX declara 2.114 m² de colocation (22.755 pies²), densidad mínima de armario de 3 kVA,
+  UPS 2N, generadores y refrigeración N+1, autonomía de al menos 30 horas a plena carga, energía 100 %
+  renovable y más de 60 operadores de
   telecomunicaciones concentrados en el ecosistema.
 estado_fuentes: [src-2, src-4, src-5]
 
 potencia: []
 
-superficie_construida_m2: 1500
+superficie_construida_m2: null
 
 incertidumbres:
   - campo: potencia
@@ -42,15 +43,11 @@ incertidumbres:
     fuentes: [src-2, src-4]
   - campo: superficie_construida_m2
     descripcion: >-
-      La cifra de ~1.500 m² procede de prensa especializada citando "more than
-      16,000 sq ft of colocation space"; es superficie de colocation, no
-      superficie construida total. La propia Equinix publica en la ficha del IBX
-      «22,755 Square feet (ft²)», magnitud mayor que no se convierte ni sustituye
-      a la registrada.
+      La cifra histórica de unos 1.500 m² se citaba como colocation (más de 16.000 pies²), no como construcción total. Equinix publica actualmente 2.114 m² (22.755 pies²) de colocation. No hay cifra comparable de superficie construida total.
     fuentes: [src-3, src-4]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -83,12 +80,8 @@ fuentes:
     titulo: "Barcelona BA1"
     editor: "Equinix"
     tipo: empresa
-    fecha_consulta: "2026-08-31"
-    cita: >-
-      Covered by 100% renewable energy, our BA1 data center is a strategic
-      connection point for data communications between Europe, Africa and the
-      Middle East. Tech specs ... 22,755 Square feet (ft²) 2N Power redundancy
-      N+1 Cooling redundancy 99.999%+ Global Guaranteed Uptime
+    fecha_consulta: "2026-12-25"
+    cita: "Colocation Space 2,114 m²; minimum cabinet density 3 kVA; UPS 2N; generator and cooling N+1; autonomy 30 hours or more."
   - id: src-5
     url: "https://www.techshowmadrid.es/noticias/como-funciona-un-centro-de-datos-por-dentro-visita-al-ba2-de-equinix-en-barcelona"
     titulo: "Cómo funciona un centro de datos por dentro: visita al BA2 de Equinix en Barcelona"

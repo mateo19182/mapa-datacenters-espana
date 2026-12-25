@@ -49,11 +49,13 @@ computo:
     rendimiento_precision: fp64
     estado: operativo
     fecha_dato: "2026-08-31"
-    fuentes: [src-cesvima-magerit]
+    fuentes: [src-cesvima-magerit, src-cesvima-manual]
     nota: >-
       Cifras del propio CeSViMa. La ficha del nodo en la RES da otras distintas para la misma
       máquina —120 nodos, 5.184 núcleos y 370,5 TFlop/s— y la discrepancia queda registrada en
-      `incertidumbres[]`. Almacenamiento compartido BeeGFS de 112 TiB en NVMe.
+      `incertidumbres[]`. Almacenamiento compartido BeeGFS de 112 TiB en NVMe. El centro
+      describe redes de baja latencia de 100 Gbps, incluida una topología fat-tree exclusiva
+      para el paso de mensajes del sistema de cálculo.
   - tipo: gpu
     modalidad: instalado
     sistema: "Magerit-3 — nodos acelerados ThinkSystem SR670"
@@ -62,8 +64,10 @@ computo:
     tipo_unidad: acelerador
     estado: operativo
     fecha_dato: "2026-08-31"
-    fuentes: [src-cesvima-magerit]
-    nota: "CeSViMa no publica el total de aceleradores, solo nodos y tarjetas por nodo."
+    fuentes: [src-cesvima-magerit, src-cesvima-jobs]
+    nota: >-
+      CeSViMa no publica el total de aceleradores, solo nodos y tarjetas por nodo. Su manual
+      de trabajos GPU confirma el acceso mediante Slurm y las configuraciones de nodos.
   - tipo: gpu
     modalidad: instalado
     sistema: "Magerit-3 — nodos acelerados ThinkSystem SR670"
@@ -96,11 +100,14 @@ incertidumbres:
       Las dos fuentes discrepan sobre la misma máquina. CeSViMa publica 5.024 núcleos y 575,80
       TFLOPS de Rpeak; la ficha del nodo en la RES, 120 nodos con 5.184 núcleos y 370,5 TFlop/s
       de pico. La diferencia de rendimiento no se explica por el porcentaje cedido a la red, que
-      la propia ficha da aparte. Se registra la cifra del centro y se conserva el choque.
-    fuentes: [src-res, src-cesvima-magerit]
+      la propia ficha da aparte. El manual técnico de CeSViMa también declara 370,49 TFLOPS
+      de doble precisión para el bloque general de 72 + 48 nodos. No se ha reconciliado
+      el alcance de los 575,80 TFLOPS de la ficha del centro; se conserva el dato publicado
+      y se documenta la discrepancia.
+    fuentes: [src-res, src-cesvima-magerit, src-cesvima-manual]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -146,3 +153,16 @@ fuentes:
     cita: >-
       CeDInt/CeSViMa, M-40, Retamares, Pozuelo de Alarcón, Comunidad de Madrid, España — lat
       40.4043633, lon -3.8345959
+
+  - id: src-cesvima-manual
+    url: "https://docs.cesvima.upm.es/magerit/magerit3/"
+    titulo: "Magerit 3 — documentación técnica, descripción general"
+    editor: "CeSViMa (UPM)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-cesvima-jobs
+    url: "https://docs.cesvima.upm.es/magerit/jobs/"
+    titulo: "Magerit — trabajos usando aceleradores"
+    editor: "CeSViMa (UPM)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

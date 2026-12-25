@@ -27,7 +27,10 @@ estado_detalle: >-
   de 2022. En 2025 la sociedad tramitó ante INAGA una modificación del centro de datos
   (evaluación de impacto ambiental simplificada). Documentos del Gobierno de Aragón de 2025
   lo citan como "el centro de datos existente VDG", diferenciándolo de los nuevos VDG1 y VDG2.
-estado_fuentes: [src-1, src-2, src-4]
+  La AAI original (§2.1, página BOA 18143) describe una parcela de 117.699 m², una huella prevista de 36.726
+  m² y una superficie construida proyectada de 46.088,5 m² incluidas las entreplantas, con dos edificios y
+  dos salas de datos por edificio. No son mediciones de obra ejecutada.
+estado_fuentes: [src-1, src-2, src-4, src-aai-superficie-2020]
 fecha_puesta_en_servicio: "2022-11"
 
 potencia:
@@ -51,7 +54,7 @@ fases:
     estado: operativo
     fuentes: [src-1]
 
-superficie_parcela_m2: null
+superficie_parcela_m2: 117699
 inversion_anunciada_eur: null
 refrigeracion: "La AAI de 2020 fija una demanda media diaria máxima de agua de 405 m³ en los meses de verano."
 agua:
@@ -119,8 +122,12 @@ incertidumbres:
       fecha de puesta en servicio publicada para este edificio concreto.
     fuentes: [src-2]
 
+  - campo: superficie_parcela_m2
+    descripcion: "Superficie del emplazamiento declarada en la AAI de 2020; no se acredita la superficie construida actual."
+    fuentes: [src-aai-superficie-2020]
+
 confianza: alta
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -203,3 +210,11 @@ fuentes:
     fecha_publicacion: "2020-08-10"
     fecha_consulta: "2026-08-31"
     cita: "Electricidad. El consumo anual de electricidad para el desarrollo de la actividad es de 739.900 MWh."
+  - id: src-aai-superficie-2020
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1125849664141&type=pdf#page=13"
+    titulo: "AAI de 27 de julio de 2020, §2.1, página 18143: descripción del emplazamiento y edificios proyectados"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2020-08-10"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 117.699 m²; superficie construida proyectada: 46.088,5 m²."

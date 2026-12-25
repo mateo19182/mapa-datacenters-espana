@@ -21,7 +21,10 @@ estado_detalle: >-
   Centro de procesamiento de datos del CIEMAT en Trujillo que aloja el nodo Turgalium de la
   Red Española de Supercomputación. El CIEMAT distingue este emplazamiento del CPD que
   alberga Xula en Moncloa. No corresponde al CPD CénitS de la ciudad de Cáceres.
-estado_fuentes: [src-1, src-2]
+  En marzo de 2021 CIEMAT documentó 40 servidores de la partición RES, con 1.440
+  núcleos CPU y 192 GB de RAM por nodo. El 45 % de capacidad se refería a esa
+  partición CPU, no a las GPU.
+estado_fuentes: [src-1, src-2, src-turgalium-res-2021]
 
 potencia: []
 
@@ -33,12 +36,14 @@ computo:
     modelo: "NVIDIA Tesla V100 de 32 GB"
     tipo_unidad: acelerador
     estado: operativo
-    fuentes: [src-turgalium-ciemat, src-turgalium-atos, src-turgalium-boe-2026]
+    fuentes: [src-turgalium-ciemat, src-turgalium-atos, src-turgalium-boe-2026, src-turgalium-ciemat-2020]
     nota: >-
-      Atos documentó en 2020 ocho servidores con dos V100 cada uno
-      (16 en la configuración original). El BOE de abril de 2026 sigue
-      describiendo Turgalium como clúster híbrido CPU/GPU. No se ha
-      verificado el número actualmente instalado, por lo que no se suma.
+      Atos anunció en mayo de 2020 ocho servidores con dos V100 cada uno (16 en la
+      configuración inicial anunciada). El informe anual del CIEMAT de 2020 confirma
+      instalación y puesta en servicio e incorporación de un total de 20 aceleradoras
+      V100 de 32 GB. No se ha reconciliado esa diferencia histórica de alcance. El BOE
+      de abril de 2026 sigue describiendo Turgalium como clúster híbrido CPU/GPU, pero
+      no confirma cuántas tarjetas permanecen instaladas. No se suma el recuento de 2020.
 
 incertidumbres:
   - campo: potencia
@@ -58,7 +63,7 @@ incertidumbres:
     fuentes: [src-2, src-3]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -106,3 +111,18 @@ fuentes:
     fecha_publicacion: "2026-04-25"
     fecha_consulta: "2026-12-20"
     cita: "sistema híbrido que combina nodos de cómputo general con nodos equipados con tarjetas GPGPU"
+
+  - id: src-turgalium-ciemat-2020
+    url: "https://www.ciemat.es/doc/publicaciones/2476.pdf#page=23"
+    titulo: "Informe anual CIEMAT 2020, §2.4.3.2, p. 23"
+    editor: "CIEMAT"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "incorporación de un total de 20 aceleradoras GPGPU modelo NVidia V-100 de 32 GB"
+  - id: src-turgalium-res-2021
+    url: "https://www.ciemat.es/en/w/incorporaci%C3%B3n-del-ciemat-a-la-red-espa%C3%B1ola-de-supercomputaci%C3%B3n"
+    titulo: "Incorporación del CIEMAT a la Red Española de Supercomputación"
+    editor: "CIEMAT"
+    tipo: oficial
+    fecha_publicacion: "2021-03-10"
+    fecha_consulta: "2026-12-25"
