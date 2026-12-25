@@ -1,0 +1,53 @@
+id: uniovi-oviedo-severo-ochoa-cpd
+nombre: "Universidad de Oviedo — CPD del Servicio de Informática (Severo Ochoa)"
+alias: ["CPD Severo Ochoa", "CPD Servicios de Informática Uniovi"]
+tipo: edificio
+operador: "Universidad de Oviedo"
+modelo: corporativo
+ubicacion:
+  municipio: Oviedo
+  provincia: Asturias
+  ccaa: "Asturias"
+  direccion: "Edificio Severo Ochoa, campus de El Cristo"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-uniovi-presupuesto, src-uniovi-campus]
+estado: operativo
+estado_detalle: >-
+  La documentación presupuestaria de la Universidad de Oviedo identifica el centro de
+  proceso de datos del Servicio de Informática en el edificio Severo Ochoa y la Cuenta
+  General 2024 registra gasto destinado a renovar la climatización de este CPD.
+  Es un centro institucional; no se presume la culminación de los antiguos planes de
+  consolidación procedentes de Mieres.
+estado_fuentes: [src-uniovi-presupuesto, src-uniovi-cuentas]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: Se identifica el edificio, sin asignar coordenadas ni sala exacta; no se añade otro centro a partir de los planes de consolidación.
+    fuentes: [src-uniovi-presupuesto, src-uniovi-campus]
+  - campo: potencia
+    descripcion: No constan potencia IT, de acceso ni recuento GPU atribuible.
+    fuentes: [src-uniovi-cuentas]
+confianza: media
+ultima_verificacion: "2026-12-25"
+fuentes:
+  - id: src-uniovi-cuentas
+    url: "https://transparencia.uniovi.es/documents/1055918/5587557/Cuenta%2BGeneral%2B2024%2BTOMO%2BI.pdf/3e6ef246-d67c-f11d-be86-94bc554c4e27?t=1762328218854#page=76"
+    titulo: Cuenta General 2024, tomo I, p. 76
+    editor: Universidad de Oviedo
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-uniovi-presupuesto
+    url: "https://transparencia.uniovi.es/documents/1055918/5304207/TOMO%2BIV%2BINFORMACI%C3%93N%2BCOMPLEMENTARIA.pdf/fc5052cb-a387-5b55-abd7-83c2482fb936?t=1759308789579#page=95"
+    titulo: Información complementaria presupuestaria 2020/2021, tomo IV, p. 95
+    editor: Universidad de Oviedo
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-uniovi-campus
+    url: "https://sede.uniovi.es/ast/web/servicios-cient%C3%ADfico-t%C3%A9cnicos/presentacion/organizacion"
+    titulo: Servicios científico-técnicos — organización
+    editor: Universidad de Oviedo
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

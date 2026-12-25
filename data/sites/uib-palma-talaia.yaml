@@ -54,15 +54,37 @@ computo:
       un inventario GPU ni se convierte el rendimiento a MW eléctricos.
   - tipo: gpu
     ambito: particion
-    sistema: TalaIA, recursos GPGPU
+    sistema: TalaIA gpu-a
+    modelo: NVIDIA B200 SXM de 180 GB
+    unidades: 16
     tipo_unidad: acelerador
+    nodos: 2
     estado: operativo
     modalidad: instalado
-    fuentes:
-      - src-bsai
-      - src-acceso
-    nota: El operador confirma cómputo GPGPU y proporciona ejemplos de uso; no se ha localizado un
-      modelo ni un total público de tarjetas.
+    fuentes: [src-bsai-tecnicas, src-acceso]
+    nota: El operador publica expresamente 16 tarjetas en este subconjunto; la página de inventario no está fechada.
+  - tipo: gpu
+    ambito: particion
+    sistema: TalaIA gpu-b
+    modelo: NVIDIA H200 PCIe de 141 GB
+    unidades: 10
+    tipo_unidad: acelerador
+    nodos: 5
+    estado: operativo
+    modalidad: instalado
+    fuentes: [src-bsai-tecnicas, src-acceso]
+    nota: El operador publica expresamente 10 tarjetas en este subconjunto; la página de inventario no está fechada.
+  - tipo: gpu
+    ambito: particion
+    sistema: TalaIA gpu-c
+    modelo: NVIDIA L40S PCIe de 48 GB
+    unidades: 16
+    tipo_unidad: acelerador
+    nodos: 2
+    estado: operativo
+    modalidad: instalado
+    fuentes: [src-bsai-tecnicas, src-acceso]
+    nota: El operador publica expresamente 16 tarjetas en este subconjunto; la página de inventario no está fechada.
 enlaces_proyecto:
   - https://bsai.uib.cat/
   - https://bsai.uib.eu/acces-al-cluster-i-us
@@ -83,12 +105,12 @@ incertidumbres:
       - src-acceso
       - src-goib-20261101
   - campo: computo
-    descripcion: Hay recursos GPGPU, pero faltan modelo, número de GPU y fecha de corte del inventario.
-      Los 52 nodos de la ficha RES corresponden al apartado HPC; no se atribuyen al conjunto de
-      tarjetas.
+    descripcion: Las especificaciones técnicas de BSAI publican los tres subconjuntos de aceleradores,
+      pero no indican la fecha de corte de ese inventario. Los 52 nodos de la ficha RES corresponden
+      a CPU, no a las tarjetas ni a los nueve nodos GPU.
     fuentes:
       - src-res
-      - src-bsai
+      - src-bsai-tecnicas
       - src-acceso
   - campo: potencia
     descripcion: No constan MW IT, permiso de acceso eléctrico ni consumo de agua. El rendimiento de
@@ -97,7 +119,7 @@ incertidumbres:
       - src-res
       - src-uib
 confianza: media
-ultima_verificacion: 2026-11-30
+ultima_verificacion: 2026-12-25
 fuentes:
   - id: src-uib
     url: https://www.uib.cat/w/supercomputador?redirect=%2F&title_redirect=UIB
@@ -148,3 +170,10 @@ fuentes:
     fecha_consulta: 2026-11-30
     cita: un organismo clave que se puso en marcha oficialmente el pasado mes de julio en el Complejo
       Balear de Investigación del ParcBIT
+  - id: src-bsai-tecnicas
+    url: https://bsai.uib.es/caracteristiques-tecniques
+    titulo: Especificaciones técnicas — TalaIA
+    editor: Universitat de les Illes Balears, BSAI
+    tipo: oficial
+    fecha_consulta: 2026-12-25
+    cita: "16 tarjetas B200 en total [...] 10 tarjetas H200 en total [...] 16 tarjetas L40S en total"

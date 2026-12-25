@@ -1,0 +1,54 @@
+id: usal-salamanca-cpd
+nombre: "Universidad de Salamanca — CPD de servicios centrales"
+alias: ["CPD USAL", "CPD Servicios Informáticos Universidad de Salamanca"]
+tipo: edificio
+operador: "Universidad de Salamanca (Servicios Informáticos)"
+modelo: corporativo
+ubicacion:
+  municipio: Salamanca
+  provincia: Salamanca
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-usal-contacto, src-usal-rector-2026]
+estado: operativo
+estado_detalle: >-
+  Los informes del Rector al Consejo Social documentan mejoras en la sala de servidores
+  en 2025 y la renovación de casi toda la infraestructura del CPD de servicios centrales en
+  2026. Se registra un centro institucional en Salamanca, sin inferir su ubicación física
+  de la dirección de contacto del servicio informático.
+estado_fuentes: [src-usal-rector-2025, src-usal-rector-2026]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: La sede de contacto del servicio no acredita la sala exacta del CPD. Se conserva únicamente la identificación municipal.
+    fuentes: [src-usal-contacto, src-usal-rector-2025]
+  - campo: computo
+    descripcion: No consta un inventario GPU atribuible físicamente a este CPD.
+    fuentes: [src-usal-rector-2026]
+  - campo: potencia
+    descripcion: No consta potencia IT ni de conexión publicada.
+    fuentes: [src-usal-rector-2026]
+confianza: media
+ultima_verificacion: "2026-12-25"
+fuentes:
+  - id: src-usal-rector-2026
+    url: "https://consejosocial.usal.es/wp-content/uploads/sites/379/2026/11/informe_sr._rector_al_pleno_cs_05-06-2026.pdf#page=7"
+    titulo: Informe del Rector al pleno del Consejo Social, 5 de junio de 2026, p. 7
+    editor: Universidad de Salamanca
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-usal-rector-2025
+    url: "https://usal.es/files/informe_sr._rector-pleno_cs_13-06-2025.pdf#page=27"
+    titulo: Informe del Rector al pleno del Consejo Social, 13 de junio de 2025, p. 27
+    editor: Universidad de Salamanca
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-usal-contacto
+    url: "https://usal.es/pt/servicios-informaticos-cpd"
+    titulo: Servicios Informáticos - CPD
+    editor: Universidad de Salamanca
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

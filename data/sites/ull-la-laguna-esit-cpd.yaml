@@ -1,0 +1,52 @@
+id: ull-la-laguna-esit-cpd
+nombre: "Universidad de La Laguna — CPD de la Escuela Superior de Ingeniería y Tecnología"
+alias: ["CPD ESIT ULL", "Centro de Cálculo de la ESIT"]
+tipo: edificio
+operador: "Universidad de La Laguna (ESIT)"
+modelo: corporativo
+ubicacion:
+  municipio: "San Cristóbal de La Laguna"
+  provincia: "Santa Cruz de Tenerife"
+  ccaa: Canarias
+  direccion: "Campus de Anchieta"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ull-centro-calculo, src-ull-esit]
+estado: operativo
+estado_detalle: >-
+  La Escuela Superior de Ingeniería y Tecnología de la Universidad de La Laguna describe
+  un CPD dedicado y el servicio de Centro de Cálculo en el campus de Anchieta. La fuente de
+  infraestructuras indica una superficie aproximada de 70 m² (sin fecha de inventario).
+  Se trata de infraestructura académica, no un centro comercial.
+estado_fuentes: [src-ull-infra, src-ull-centro-calculo]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: Se conserva la identificación de campus, sin fijar una sala o coordenadas.
+    fuentes: [src-ull-centro-calculo, src-ull-esit]
+  - campo: potencia
+    descripcion: No se ha localizado potencia IT, de acceso ni recuento GPU atribuible al CPD.
+    fuentes: [src-ull-infra]
+confianza: media
+ultima_verificacion: "2026-12-25"
+fuentes:
+  - id: src-ull-infra
+    url: "https://www.ull.es/centros/escuela-superior-de-ingenieria-y-tecnologia/informacion-general/infraestructuras-y-servicios/"
+    titulo: Infraestructuras y servicios — Escuela Superior de Ingeniería y Tecnología
+    editor: Universidad de La Laguna
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ull-centro-calculo
+    url: "https://www.ull.es/centros/escuela-superior-de-ingenieria-y-tecnologia/centro-de-calculo/"
+    titulo: Centro de Cálculo — Escuela Superior de Ingeniería y Tecnología
+    editor: Universidad de La Laguna
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ull-esit
+    url: "https://www.ull.es/centros/escuela-superior-de-ingenieria-y-tecnologia/"
+    titulo: Escuela Superior de Ingeniería y Tecnología
+    editor: Universidad de La Laguna
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

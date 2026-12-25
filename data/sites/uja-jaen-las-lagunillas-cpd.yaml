@@ -1,0 +1,77 @@
+id: uja-jaen-las-lagunillas-cpd
+nombre: "Universidad de Jaén — CPD de servicios centrales (Campus Las Lagunillas)"
+alias: ["CPD de la UJA", "CPD de los servicios centrales de informática"]
+tipo: campus
+operador: "Universidad de Jaén"
+modelo: corporativo
+ubicacion:
+  municipio: Jaén
+  provincia: Jaén
+  ccaa: Andalucía
+  direccion: "Campus Las Lagunillas"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-uja-d1, src-uja-a0]
+estado: operativo
+estado_detalle: >-
+  La Universidad de Jaén documenta el CPD de los servicios centrales de informática y sus
+  planes de renovación y traslado; la resolución de un recurso de contratación de enero de
+  2026 también identifica el CPD. La universidad prevé unificar los CPD de gestión e
+  investigación. No consta que el traslado o la integración se hayan completado. Se conserva
+  un solo emplazamiento institucional a escala de campus, sin deducir una sala concreta.
+estado_fuentes: [src-uja-estrategia, src-uja-recurso, src-uja-cict]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      La documentación histórica sitúa el CPD en D1; la presentación de A0 habla del traslado
+      futuro y la estrategia de 2026 aún contempla su estudio. No se asigna un edificio exacto
+      ni se cuentan A0, D1 o D4 como CPD independientes.
+    fuentes: [src-uja-d1, src-uja-a0, src-uja-estrategia, src-uja-cict]
+  - campo: computo
+    descripcion: No se ha comprobado qué clústeres o aceleradores están físicamente en este CPD.
+    fuentes: [src-uja-cict]
+  - campo: potencia
+    descripcion: No consta potencia IT ni de conexión de este emplazamiento.
+    fuentes: [src-uja-estrategia, src-uja-recurso]
+confianza: baja
+ultima_verificacion: "2026-12-25"
+fuentes:
+  - id: src-uja-estrategia
+    url: "https://www.ujaen.es/gobierno/vicplan/sites/gobierno_vicplan/files/uploads/PLAN-UJA/P08_Estrategia%20UJA%202026.pdf#page=20"
+    titulo: Estrategia UJA 2026, p. 20
+    editor: Universidad de Jaén
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Estudiar el proceso de renovación y traslado del CPD de los servicios centrales de informática."
+  - id: src-uja-recurso
+    url: "https://www.juntadeandalucia.es/sites/default/files/2026-02/Resoluci%C3%B3n_1_2026_Recurso_727_2025.pdf#page=1"
+    titulo: Resolución 1/2026 — recurso 727/2026, expediente 2025/27
+    editor: Junta de Andalucía
+    tipo: oficial
+    fecha_publicacion: "2026-01-09"
+    fecha_consulta: "2026-12-25"
+    cita: "cabina de almacenamiento de discos para el Centro de Proceso de Datos (CPD) de la Universidad de Jaén"
+  - id: src-uja-d1
+    url: "https://www.ujaen.es/servicios/utecnica/sites/servicio_utecnica/files/uploads/instrucciones/IT_025_Criterios_Actuacion_Mantenimiento_en_CPD.pdf#page=1"
+    titulo: IT 025 — Criterios de actuación de mantenimiento en CPD
+    editor: Universidad de Jaén
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-uja-a0
+    url: "https://diariodigital.ujaen.es/institucional/la-uja-celebra-una-jornada-de-puertas-abiertas-para-dar-a-conocer-las-instalaciones-del"
+    titulo: Jornada de puertas abiertas en el nuevo edificio A0
+    editor: Universidad de Jaén
+    tipo: oficial
+    fecha_publicacion: "2025-05-19"
+    fecha_consulta: "2026-12-25"
+    cita: "el edificio albergará [...] el Servicio de Informática y el Centro de Procesamiento de Datos de la UJA"
+  - id: src-uja-cict
+    url: "https://www.ujaen.es/servicios/scai/sites/servicio_scai/files/uploads/memoriaCICT_2025_rev1.pdf#page=15"
+    titulo: Memoria CICT 2025, p. 15
+    editor: Universidad de Jaén
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "integrar en un mismo espacio físico y lógico el CPD de Gestión y el de Investigación"
