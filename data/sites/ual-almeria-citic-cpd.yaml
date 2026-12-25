@@ -1,0 +1,114 @@
+id: ual-almeria-citic-cpd
+nombre: "Universidad de Almería — CPD CITIC"
+alias: ["CPD UAL", "Centro de Proceso de Datos del edificio CITIC", "BullxUAL"]
+tipo: edificio
+operador: "Universidad de Almería — Área de Tecnologías de la Información y la Comunicación (ATIC)"
+propietario: "Universidad de Almería"
+modelo: corporativo
+
+ubicacion:
+  municipio: Almería
+  provincia: Almería
+  ccaa: Andalucía
+  direccion: "Edificio CITIC, Campus de La Cañada, Ctra. Sacramento s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ual-housing, src-ual-enfriadoras, src-ual-doctorado]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la Universidad de Almería, ubicado en el Edificio CITIC.
+  Una memoria original de contratación de junio de 2022 señala que allí se alojan
+  los servidores y sistemas de información de la universidad, con varios centenares
+  de equipos para docencia, investigación y gestión. Documenta dos enfriadoras
+  aire-agua existentes y su sustitución prevista; no acredita recepción de las
+  nuevas. El servicio de housing del ATIC confirma acometidas eléctricas dobles,
+  alimentación ininterrumpida, climatización y protección contra incendios, y
+  permite a los grupos de investigación alojar servidores en formato rack.
+  El Servicio de Computación de Altas Prestaciones (SCAP) ofrece el clúster BullxUAL,
+  gestionado por el grupo Supercomputación-Algoritmos (TIC-146). No es un centro
+  de colocación comercial.
+estado_fuentes: [src-ual-housing, src-ual-enfriadoras, src-ual-doctorado, src-ual-scap]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: BullxUAL
+    operador_computo: "Universidad de Almería — grupo Supercomputación-Algoritmos (TIC-146)"
+    modelo: "GPU heterogéneas; NVIDIA Tesla V100, K80, M2070 y AMD FirePro S9100"
+    unidades: 15
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2023-04-25"
+    fuentes: [src-ual-doctorado, src-ual-hpc, src-ual-scap]
+    nota: >-
+      La memoria de doctorado de 25 de abril de 2023 confirma 15 GPU tras la mejora
+      completada en 2020; el catálogo de infraestructura y el servicio SCAP
+      siguen publicando el mismo recuento explícito, sin fecha de un censo más
+      reciente. El clúster dispone de 33 nodos, 74 CPU, 1.380 núcleos, 9.020 GB RAM,
+      25.304 GB de almacenamiento y red InfiniBand y Ethernet. El catálogo incluye
+      cuatro V100 de 32 GB, K80, FirePro S9100 y Tesla M2070 en su descripción de
+      configuraciones. No se crean filas por modelo ni se reconstruye el total;
+      no se suman otros equipos que el grupo describe por separado.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El recuento de BullxUAL es el publicado por el operador, no un censo físico en
+      tiempo real. No se ha comprobado si las GPU de otros servidores de grupos
+      de investigación, como el servidor Davinci, están alojadas en este mismo CPD
+      ni si solapan con otros recursos.
+    fuentes: [src-ual-hpc, src-ual-doctorado]
+  - campo: potencia
+    descripcion: No se ha verificado carga TI, capacidad eléctrica o superficie del CPD.
+    fuentes: [src-ual-housing, src-ual-enfriadoras]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio; no se asigna un pin exacto a la sala técnica.
+    fuentes: [src-ual-housing, src-ual-enfriadoras]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-ual-housing
+    url: "https://www.ual.es/housing"
+    titulo: "Housing — alojamiento de servidores de investigación"
+    editor: "Universidad de Almería — ATIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El Centro de Proceso de Datos de la UAL, ubicado en el edificio CITIC"
+  - id: src-ual-enfriadoras
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=4%2Fmz7d8w1mpHwD910Bgi93BqhjmEszALgRN1MsxNiEcvMLB2RiCSzMXTjaScza1xbN7kUI%2BSmeOmfEyUzRoKXg34ivP7UnKw%2F9oOk0BN5IU%3D&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "Memoria de contratación de suministro de dos enfriadoras para el CPD UAL, p. 2"
+    editor: "Universidad de Almería — PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2022-06-14"
+    fecha_consulta: "2026-12-25"
+    cita: "alberga todos sus servidores y sistemas de información en el Centro de Proceso de Datos del edificio CITIC"
+  - id: src-ual-doctorado
+    url: "https://www.ual.es/application/files/8116/8320/2025/Doctorado_en_Informatica-202304224.pdf#page=86"
+    titulo: "Memoria oficial del Doctorado en Informática, identificador 5600371, pp. 86–87"
+    editor: "Universidad de Almería — Ministerio de Universidades"
+    tipo: oficial
+    fecha_publicacion: "2023-04-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Cluster heterogéneo con 33 nodos que incluyen 74 CPUs y 15 GPUs"
+  - id: src-ual-hpc
+    url: "https://sites.google.com/ual.es/hpca/infrastructure/hpc-infrastructure"
+    titulo: "HPC Infrastructure — catálogo del grupo Supercomputación-Algoritmos"
+    editor: "Universidad de Almería — TIC-146"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Cluster de 33 nodos + 74 CPUs + 15 GPUs"
+  - id: src-ual-scap
+    url: "https://www.ual.es/universidad/serviciosgenerales/stecnicos/perifericos-convenio/computacion-de-altas-prestaciones?idioma=en_GB"
+    titulo: "Computación de Altas Prestaciones — dotación instrumental"
+    editor: "Universidad de Almería"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Cluster de 33 nodos + 74 CPUs + 15 GPUs"

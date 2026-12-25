@@ -19,8 +19,12 @@ ubicacion:
   fuentes: [src-1]
 
 estado: operativo
-estado_detalle: "Centro urbano de colocation de Adam en Barcelona ciudad, con SLA declarado del 99,98%."
-estado_fuentes: [src-2]
+estado_detalle: >-
+  Centro urbano de colocation de Adam en Barcelona ciudad, con SLA comercial declarado del
+  99,98 %. La documentación primaria de 2021 describe 600 m² de sala acondicionada, 1 MW
+  de potencia eléctrica y conformidad Tier II (no certificación). La ficha posterior de 2026
+  recogida en agosto daba 1,5 MW y Tier III, sin acreditar cambios ni certificación.
+estado_fuentes: [src-2, src-ficha-adam2021]
 
 potencia:
   - tipo: no_especificado
@@ -31,7 +35,7 @@ potencia:
     fuentes: [src-2]
     nota: "La compañía publica 'Power: 1.5 MW' sin especificar tipo."
 
-superficie_construida_m2: 600
+superficie_construida_m2: null
 
 incertidumbres:
   - campo: propietario
@@ -49,9 +53,20 @@ incertidumbres:
       en Madrid) unos 6.900 m² y 7 MW de capacidad; ese agregado no se reparte
       aquí por emplazamiento.
     fuentes: [src-4]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      Los 600 m² figuran en la ficha primaria de 2021 como sala acondicionada, no como
+      superficie construida total del edificio Adam.
+    fuentes: [src-ficha-adam2021, src-2]
+  - campo: potencia
+    descripcion: >-
+      La ficha de 2021 declaraba 1 MW de potencia eléctrica frente a los 1,5 MW de la
+      ficha comercial consultada en agosto de 2026. No acredita ampliación, tipo IT o
+      conexión, ni se suma a la capacidad actual.
+    fuentes: [src-ficha-adam2021, src-2]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -89,3 +104,10 @@ fuentes:
       Adam Ecotech cuenta con tres data centers operativos en Barcelona y Madrid,
       que suman una superficie total de aproximadamente 6.900 m2 y una capacidad
       de 7 MW
+  - id: src-ficha-adam2021
+    url: "https://adam.es/wp-content/uploads/2021/10/Adam_Datasheet_Datacenter.pdf#page=2"
+    titulo: "Adam — ficha técnica de los tres centros de datos (2021), p. 2, Adam BCN"
+    editor: "Adam"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "600 m2 de sala acondicionada con 1 MW de potencia eléctrica [...] TIER II compliance."

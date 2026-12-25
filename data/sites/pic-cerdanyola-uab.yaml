@@ -88,14 +88,24 @@ computo:
     modalidad: instalado
     ambito: sistema
     sistema: "PIC — procesado en lotes (HTCondor)"
-    unidades: 18
+    modelo: "GPU heterogéneas; NVIDIA Tesla V100, RTX 4000 Ada/SFF Ada y L40S"
+    unidades: 78
     tipo_unidad: acelerador
     estado: operativo
-    fecha_dato: "2023"
-    fuentes: [src-pic]
+    fecha_dato: "2025"
+    fuentes: [src-pic-ifae-2025, src-pic-htcondor, src-pic-areas]
     nota: >-
-      La fuente da el recuento pero no el modelo de los aceleradores, así que el campo `modelo`
-      queda vacío en vez de suponerlo.
+      El informe de actividades 2025 del IFAE declara 78 GPU en 11 servidores,
+      dato corroborado por el manual HTCondor del PIC. El inventario por servidor
+      describe ocho V100-SXM2 de 32 GB en un nodo, ocho RTX 4000 Ada en cada uno
+      de dos nodos, cuatro RTX 4000 SFF Ada en otro y L40S en siete nodos
+      (dos en uno y ocho en cada uno de los seis restantes).
+      La memoria afirma que 24 L40S de InCAEM se instalaron en 2025 en el PIC;
+      están comprendidas en este inventario, sin sumarlas de nuevo. Los 1512
+      slots indicados por el operador no son aceleradores físicos. Los recursos
+      se ofrecen en modo batch o Jupyter Notebook, con restricciones de prioridad
+      de grupo en algunos servidores. Las 18 GPU publicadas en 2023 son un
+      dato histórico, sustituido por el nuevo censo.
 
 incertidumbres:
   - campo: potencia
@@ -107,12 +117,21 @@ incertidumbres:
     fuentes: [src-pic, src-ifae]
   - campo: computo
     descripcion: >-
-      Las cifras de cómputo proceden de una presentación de 2023 en las Jornadas Técnicas de
-      RedIRIS y no se han vuelto a publicar actualizadas. El informe anual del IFAE de 2021 da
-      magnitudes de servicio, no de inventario: 86 millones de horas de CPU entregadas, 7,9 PB
-      de disco y 27,2 PB de cinta para el Tier-1, que no son comparables con el recuento de
-      núcleos y no se registran como cómputo instalado.
-    fuentes: [src-pic, src-ifae]
+      La fila de CPU conserva 12000 núcleos, publicada en las Jornadas Técnicas
+      de 2023; la memoria de 2025 declara 119 servidores y 18240 slots CPU, y la
+      página de infraestructura de febrero de 2026 habla de 119 y 18000 slots.
+      Estos slots no se interpretan como núcleos físicos ni se suman a los
+      de 2023. La página general de servicios aún declara 18. El mismo recuento
+      de 78 de la memoria 2025 y del manual HTCondor prevalece; no se combinan
+      las distintas versiones. La memoria confirma 52 PB de disco dCache
+      y 4,2 PB Ceph (3,8 PB CephFS y 450 TB RBD), 82 PB netos de cinta LTO8 y 29 PB
+      LTO10. La descripción de febrero de 2026 habla de unos 110 PB de capacidad de
+      las bibliotecas de cinta, no de datos efectivamente almacenados, con dos
+      IBM TS4500, y mayoría de servidores refrigerados por inmersión. Anuncia
+      ampliación de red a 400 Gbps simétricos en 2026, sin certificación de la
+      puesta en servicio en esta memoria; la página de infraestructura mantiene
+      200 Gbps. No se convierte almacenamiento o slots a potencia.
+    fuentes: [src-pic, src-ifae, src-pic-ifae-2025, src-pic-htcondor, src-pic-areas, src-pic-services]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas corresponden al carrer de l'Albareda del campus de la UAB, dirección
@@ -121,7 +140,7 @@ incertidumbres:
     fuentes: [src-pic, src-osm]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -173,3 +192,31 @@ fuentes:
     cita: >-
       Carrer de l'Albareda, Bellaterra, Cerdanyola del Vallès, Vallès Occidental, Barcelona,
       Catalunya, 08193, España — lat 41.5017019, lon 2.1097495
+  - id: src-pic-ifae-2025
+    url: "https://annualreport.ifae.es/2025/scientific-activities/pic/"
+    titulo: "IFAE Annual Report 2025 — PIC, Infrastructure and Material Sciences"
+    editor: "Institut de Física d'Altes Energies (IFAE)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "GPU: 11 servers offering 1512 slots and 78 GPUs"
+  - id: src-pic-htcondor
+    url: "https://pwiki.pic.es/index.php?title=HTCondor#GPUs"
+    titulo: "HTCondor — Public PIC Wiki, tabla Available GPUs at PIC"
+    editor: "Port d'Informació Científica (PIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "There are 78 GPUs available at PIC currently"
+  - id: src-pic-areas
+    url: "https://www.pic.es/areas/"
+    titulo: "Areas — Services and Infrastructures (situación febrero de 2026)"
+    editor: "Port d'Informació Científica (PIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "119 nodes with 18000 CPU slots and 11 nodes with 1512 GPU slots available"
+  - id: src-pic-services
+    url: "https://www.pic.es/services/"
+    titulo: "Services — Batch processing"
+    editor: "Port d'Informació Científica (PIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "8.500 CPU cores and 18 GPUs"

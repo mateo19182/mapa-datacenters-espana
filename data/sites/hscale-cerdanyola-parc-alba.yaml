@@ -32,8 +32,12 @@ estado_detalle: >-
   y cerramiento de fase 1 ya ejecutados en las parcelas PC1-M-07 y PC2-10, un edificio
   multiuso licenciado y aún sin empezar, y el edificio de CPD y oficinas de PC2-10
   en ejecución. No implica que todos los edificios del campus estuviesen en obra
-  ni confirma su entrega.
+  ni confirma su entrega. El comunicado original de AQ Compute de 27 de junio de 2024 identifica
+  43.000 m² de parcela total del campus, a GSE como contratista general, a CBRE Project Management
+  como gestor de proyecto y a PQI (PGI Data Centers y PQC) como socio de diseño. Preveía centro de formación,
+  innovación e I+D dentro del campus, sin confirmar su entrega.
 estado_fuentes:
+  - src-aq-pr-20240627
   - src-accio
   - src-cerdanyola
   - src-hscale-bcn1-20261017
@@ -46,17 +50,15 @@ potencia:
     ambito: campus
     referencia: "Objetivo histórico de capacidad total del campus"
     estado_asociado: anunciado
-    fuentes: [src-accio, src-cerdanyola]
+    fuentes: [src-accio, src-cerdanyola, src-aq-pr-20240627]
     nota: >-
-      ACCIÓ habla de «IT capacity of 60MW» para el campus terminado. Al proceder de una agencia
-      de promoción y no del operador, no se ha tipificado como carga TI. El Ayuntamiento de
-      Cerdanyola da la misma cifra sin calificarla: «una potència de 60 MW».
+      ACCIÓ publicó 60 MW IT de capacidad final. La nota original de AQ Compute y el ayuntamiento dicen 60 MW de campus, sin tipificar. Se conserva como antecedente y no se suma a la previsión vigente de 50 MW IT.
   - tipo: no_especificado
     valor_mw: 15
     ambito: fase
     referencia: "Previsión inicial del primer edificio"
     estado_asociado: anunciado
-    fuentes: [src-accio]
+    fuentes: [src-accio, src-aq-pr-20240627]
     nota: La previsión inicial era de 15 MW. La página actual del operador identifica 10 MW en
       construcción, sin confirmar entrega de los 15 MW ni explicar el cambio de alcance.
   - tipo: no_especificado
@@ -101,14 +103,16 @@ potencia:
 fases:
   - nombre: "Fase 1 (primer edificio)"
     estado: en_construccion
-    superficie_m2: 43000
     nota: "Primera piedra el 27 de junio de 2024. La ficha actual prevé Q4 de 2026; sustituye el
       objetivo inicial de 2025, sin recepción ni servicio acreditados."
     fuentes:
       - src-accio
       - src-cerdanyola
       - src-hscale-bcn1-20261017
+      - src-aq-pr-20240627
     fecha_puesta_en_servicio: "2026"
+
+superficie_parcela_m2: 43000
 
 refrigeracion: >-
   Agua refrigerada con freecooling e infraestructura preparada para refrigeración líquida;
@@ -151,11 +155,8 @@ incertidumbres:
       - src-hscale-inventario-20261017
   - campo: superficie
     descripcion: >-
-      Los 43.000 m² se atribuyen al «primer edificio», lo que encaja mal con una fase de 15 MW;
-      podría referirse a la parcela y no a la superficie construida. El Ayuntamiento de
-      Cerdanyola, en cambio, dice que el campus «ocuparà una superfície de 7.000 metres
-      quadrats». Las dos cifras se conservan sin elegir.
-    fuentes: [src-accio, src-cerdanyola]
+      El comunicado original de AQ Compute identifica explícitamente 43.000 m² como superficie total de parcela del campus, no superficie de un edificio. Se registra la parcela del diseño de 2024 y se conserva la cifra municipal de 7.000 m² de alcance impreciso, sin equipararlas.
+    fuentes: [src-accio, src-cerdanyola, src-aq-pr-20240627]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Los 600 millones de euros proceden del Ayuntamiento de Cerdanyola en junio de 2024 y
@@ -247,3 +248,11 @@ fuentes:
       Página PDF 12, sección 2.1.2.1: parcelas PC1-M-07 y PC2-10, tierras, desbroce y
       cerramiento de fase 1. Página PDF 17, sección 2.2.2.2: CPD y oficinas en PC2-10,
       edifici en execució.
+  - id: src-aq-pr-20240627
+    url: "https://aq-compute.com/wp-content/uploads/2024/06/2024-6-27_AQ-Compute_Communicado-de-prensa_AQ-BCN1_ESP.pdf#page=1"
+    titulo: "AQ Compute inicia construcción de su primer centro de datos en España, nota de prensa 27 de junio de 2024"
+    editor: "AQ Compute"
+    tipo: empresa
+    fecha_publicacion: "2024-06-27"
+    fecha_consulta: "2026-12-25"
+    cita: "43.000 m² de superficie total de parcela; campus 60 MW, primer edificio 15 MW."

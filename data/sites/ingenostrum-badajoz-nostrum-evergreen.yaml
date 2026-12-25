@@ -14,18 +14,24 @@ ubicacion:
   municipio: "Badajoz"
   provincia: "Badajoz"
   ccaa: "Extremadura"
-  direccion: "Cinco parcelas de la Plataforma Logística del Suroeste Europeo"
+  direccion: >-
+    Plataforma Logística del Suroeste Europeo, primera fase 2021; referencias catastrales
+    3582905PD7038D0001EZ, 3582904PD7038D0001JZ, 3485901PD7038E0001DU,
+    3582902PD7038D0001XZ y 3485903PD7038E0001IU.
   lat: 38.9101139
   lon: -7.0048802
   precision: aproximada
-  fuentes: [src-dcm, src-osm]
+  fuentes: [src-dcm, src-osm, src-doe-aai-20260611]
 
 estado: en_tramitacion
 estado_detalle: >-
   Declarado Proyecto Empresarial de Interés Autonómico (PREMIA) por acuerdo del Consejo de Gobierno
   de 11 de noviembre de 2025, publicado en el DOE el 17 de noviembre. El 25 de mayo de 2026 el DOE
   sometió a información pública la solicitud de autorización ambiental integrada y el estudio de
-  impacto ambiental (expediente AAI 25/024, anuncio de 19 de mayo de 2026). El 28 de agosto de 2026
+  impacto ambiental (expediente AAI 25/024, anuncio de 19 de mayo de 2026). El DOE de
+  11 de junio publica otro anuncio (de 2 de junio, expedientes AAI25/024-IA25/01698)
+  con la descripción de dos edificios, las cinco referencias catastrales y el diseño de módulos.
+  El 28 de agosto de 2026
   la consejera de Industria afirmó que la instalación ya cuenta con la autorización de la Junta para
   la línea eléctrica de 220 kV y que la autorización ambiental fue favorable, quedando pendiente el
   permiso estatal para la línea de 400 kV; la empresa espera empezar a construir en octubre de 2026.
@@ -34,7 +40,9 @@ estado_detalle: >-
   infraestructuras autonómicas de 220 kV. El BOE de 15 de septiembre abre información pública de la
   solicitud estatal para la SET de enlace 400/220 kV y la línea 400 kV, expediente CON-01. El 21 de
   octubre IREN comunicó que había obtenido una licencia de obra civil para el campus. No se ha
-  localizado el acto administrativo que permita verificar su autoridad emisora y alcance. El 6 de
+  localizado el acto administrativo que permita verificar su autoridad emisora y alcance. Los
+  resultados trimestrales de IREN publicados ante la SEC el 05/11/2026 reiteran la obtención de licencia
+  de obra civil para el desarrollo de 300 MW, sin precisar el alcance de la licencia. El 6 de
   noviembre de 2026 Data Riocaya firmó con Extremadura Avante la compraventa de cuatro parcelas de
   198.605 m² para el centro BAZ-01, según la Junta, y prevé empezar el movimiento de tierras. El BOE
   de 17 de noviembre abre información pública de la autorización previa y la declaración de utilidad
@@ -42,7 +50,9 @@ estado_detalle: >-
   27-26906-2025), con relación de bienes afectados. El 27 de noviembre la empresa mantenía el objetivo
   de obtener ese año la licencia de la primera fase. El anuncio de octubre no permite dar por
   concedida esa licencia de primera fase ni acredita un inicio material de las obras. No consta
-  energización ni apertura.
+  energización ni apertura. La ficha corporativa actual de IREN presenta el campus como desarrollo
+  planificado para 2028 en adelante, con 300 MW de capacidad sin tipificar. Es calendario y capacidad
+  de proyecto anunciados, no fecha de entrega ni carga IT acreditada.
 estado_fuentes:
   [
     src-dcm,
@@ -55,7 +65,10 @@ estado_fuentes:
     src-iren-europe-20261021,
     src-parcelas-20261114,
     src-boe-dup-20261117,
-    src-hoy-20261127
+    src-hoy-20261127,
+    src-doe-aai-20260611,
+    src-iren-q1fy27,
+    src-iren-badajoz
   ]
 
 potencia:
@@ -88,7 +101,7 @@ potencia:
     referencia: "Demanda energética total declarada en la autorización ambiental integrada"
     estado_asociado: en_tramitacion
     fecha_dato: "2026-05-25"
-    fuentes: [src-eldiario-aai]
+    fuentes: [src-eldiario-aai, src-doe-aai-20260611]
     nota: >-
       El expediente sometido a información pública cita 170 MW de demanda total y 110 MW de demanda
       crítica, con funcionamiento de 8.760 horas al año. No es la misma magnitud que la capacidad de
@@ -113,11 +126,15 @@ potencia:
     nota: "La consejera dice que «la idea es que arranque con 150 MW, pero alcance los 500 MW»."
 
 fases:
-  - nombre: Ejecución por fases, inicio previsto en 2026
+  - nombre: Ejecución por fases
     estado: anunciado
-    fuentes: [src-dcm]
-    nota: 2026 era una previsión de inicio de construcción, no una fecha de puesta en servicio. La
-      declaración PREMIA prevé final de construcción en 2031.
+    fuentes: [src-dcm, src-doe-aai-20260611, src-iren-badajoz]
+    nota: >-
+      2026 era una previsión de inicio de construcción, no una fecha de puesta en servicio.
+      La declaración PREMIA prevé final de construcción en 2031. La ficha actual de IREN
+      anuncia 2028 en adelante. El DOE describe módulos básicos de 15 MW de potencia
+      instalada y 10 MW IT; no publica número total de módulos del proyecto y no se
+      deduce capacidad IT del conjunto.
 
 conexion_electrica:
   subestacion: SET de enlace 400/220 kV y SET DC Badajoz 220/20 kV
@@ -136,8 +153,25 @@ conexion_electrica:
     - src-boe-con01-20260915
     - src-boe-dup-20261117
 
-superficie_parcela_m2: 222735
+superficie_parcela_m2: 222734
 inversion_anunciada_eur: 1913000000
+refrigeracion: >-
+  El anuncio de información pública del expediente ambiental describe enfriadoras
+  refrigeradas por aire, dry coolers con anticongelante, chillers con glicol,
+  refrigeración por aire (fanwalls) y refrigeración líquida directa a las salas de datos.
+  Es diseño presentado, no equipos instalados ni consumos medidos.
+
+agua:
+  circuito: desconocido
+  sistema: >-
+    Refrigeración prevista por aire y líquida directa; el DOE describe además glicol
+    para enfriadoras y anticongelante para dry coolers.
+  origen: null
+  nota: >-
+    El anuncio ambiental describe dos depósitos de almacenamiento de agua contra
+    incendios de 450 m³ cada uno. Son volúmenes de depósitos, no consumo anual, ni
+    acreditan consumo de refrigeración nulo. No publica balance hídrico o WUE.
+  fuentes: [src-doe-aai-20260611]
 
 empleo:
   - tipo: no_especificado
@@ -175,21 +209,29 @@ incertidumbres:
     fuentes: [ src-iren, src-iren-cierre-20260615, src-iren-fy2026, src-iren-europe-20261021 ]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La declaración PREMIA recogida por prensa cifra la ocupación en 222.735 m² en la Plataforma
-      Logística del Suroeste Europeo; la fuente sectorial habla de «algo más de 22 hectáreas» en
-      cinco parcelas. Las dos cifras son compatibles pero proceden de fuentes distintas y no se ha
-      consultado el expediente. La compraventa de noviembre de 2026 suma 198.605 m² en cuatro
-      parcelas; no se explica si el resto ya era de la promotora o queda fuera del proyecto.
-    fuentes: [src-dcm, src-hibridos, src-parcelas-20261114]
+      La declaración PREMIA recogida por prensa cifraba la ocupación en 222.735 m².
+      El anuncio original de información pública del DOE de 11/06/2026 establece la superficie
+      catastral de las cinco parcelas en 222.734 m²; se adopta esa cifra. La compraventa de
+      noviembre suma 198.605 m² en cuatro parcelas, un perímetro diferente. La ficha corporativa
+      actual habla de 75 acres sin aclarar el perímetro. No se concatenan esas superficies
+      ni se sustituye el ámbito del expediente ambiental por el comercial.
+    fuentes: [src-dcm, src-hibridos, src-parcelas-20261114, src-doe-aai-20260611, src-iren-badajoz]
+  - campo: ubicacion
+    descripcion: >-
+      El anuncio original del DOE identifica el centro geométrico de la parcela en UTM huso
+      29 S, X=673309,8090 e Y=4308242,6744, sin explicitar datum. Se conserva la coordenada
+      aproximada anterior hasta poder contrastar el sistema de referencia y el plano.
+    fuentes: [src-doe-aai-20260611, src-osm]
   - campo: agua
     descripcion: >-
       No se ha localizado ninguna cifra de consumo de agua del proyecto. La consejera de Industria
       afirmó en agosto de 2026 que «las confederaciones hidrográficas han dado su visto bueno a los
-      proyectos», sin publicar volúmenes. Campo agua omitido.
-    fuentes: [src-hoy]
+      proyectos», sin publicar volúmenes. El anuncio de junio describe el sistema y
+      depósitos PCI, pero no publica consumo anual ni el balance hídrico del centro.
+    fuentes: [src-hoy, src-doe-aai-20260611]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-boe-dup-20261117
@@ -376,3 +418,31 @@ fuentes:
     fecha_publicacion: "2026-10-21"
     fecha_consulta: "2026-11-30"
     cita: "IREN today announced that it has established IREN Europe and secured the civil works license for its planned AI data center in Badajoz, Extremadura, Spain. [...] “Badajoz is where IREN Europe begins,” said Purcaro. “IREN develops its own sites and operates them directly, and that’s how we’ll work in Europe.”"
+  - id: src-doe-aai-20260611
+    url: "https://doe.juntaex.es/pdfs/doe/2026/1110o/26080945.pdf"
+    titulo: "DOE nº 111, anuncio de 2 de junio de 2026: información pública AAI25/024-IA25/01698, Data Riocaya"
+    editor: "Diario Oficial de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2026-06-11"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Páginas 24905–24910: cinco referencias catastrales, superficie 222.734 m²,
+      110 MW demanda crítica y 170 MW demanda total; módulos de 15 MW de potencia
+      instalada y 10 MW IT. Refrigeración por aire y líquida directa, depósitos PCI.
+  - id: src-iren-q1fy27
+    url: "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+    titulo: "IREN Q1 FY27 Results, 5 de noviembre de 2026"
+    editor: "IREN / SEC"
+    tipo: empresa
+    fecha_publicacion: "2026-11-05"
+    fecha_consulta: "2026-12-25"
+    cita: "Civil works license secured for 300MW development in Badajoz, Spain"
+  - id: src-iren-badajoz
+    url: "https://www.iren.com/data-centers/badajoz"
+    titulo: "Badajoz Data Center"
+    editor: "IREN"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Planned 2028+; 75 acre site with 300MW of planned capacity; declaración comercial
+      de conexión a la red, no acta de energización.

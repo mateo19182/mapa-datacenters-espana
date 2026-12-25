@@ -96,7 +96,10 @@ conexion_electrica:
   subestacion: "SET Sidegasa (conexión principal) y SET anexa al propio centro de datos"
   tension_kv: 66
   fuentes: [src-1, src-3]
-  # Suministro secundario de 15 kV en la SET Sidegasa (ver estado_detalle y fuentes)
+  nota: >-
+    Suministro proyectado principal de 66 kV soterrado desde SET Sidegasa y secundario
+    de 15 kV con recorrido de 532,18 m. Subestación prevista en B8/B9, con 1.622,57 m²
+    de ocupación y 318,87 m² de acceso. No acredita permiso de acceso ni energización.
 
 superficie_parcela_m2: 29659.69
 inversion_anunciada_eur: 50800000
@@ -119,6 +122,7 @@ enlaces_proyecto:
   - "https://www.xunta.gal/dog/Publicados/2025/20250123/AnuncioG0763-200125-0002_es.html"
   - "https://www.xunta.gal/dog/Publicados/2026/20260216/AnuncioG0763-060226-0025_es.html"
   - "https://economia.xunta.gal/transparencia/informacion-publica/proxectos-industriais-estratexicos?content=expediente_0009.xml"
+  - "https://territorioeurbanismo.xunta.gal/sites/default/files/2025-11/XP-25-006_OT-24-055_INFORME_PIE_CENTRO_DATOS_CURTIS__PLENO%20XC_GALEGO-04112025.pdf#page=12"
 
 incertidumbres:
   - campo: potencia
@@ -146,6 +150,15 @@ incertidumbres:
       10.495,64 m². DataCenterDynamics habla de «una superficie superior a 40.000
       metros cuadrados» para las cuatro parcelas. No se suman aquí.
     fuentes: [src-3, src-5]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      El cuadro de justificación urbanística del proyecto (página 12 del informe) cifra
+      en 11.364 m² la superficie construida prevista, 11.556 m² de ocupación, 5.001 m²
+      de salas IT en el conjunto y 1.667 m² en fase I. El informe describe 5.463,85 m²
+      de ocupación en planta de la primera etapa. El informe municipal de 17/02/2025
+      confirma parcelas ya urbanizadas con servicios, no obras del CPD. Los tamaños
+      son de proyecto y no superficies efectivamente ejecutadas.
+    fuentes: [src-3]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Las cifras publicadas no son comparables entre sí. El informe oficial del PIE
@@ -178,7 +191,7 @@ incertidumbres:
     fuentes: [ src-2, src-3 ]
 
 confianza: alta
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -203,7 +216,7 @@ fuentes:
     editor: "Dirección Xeral de Urbanismo, Consellería de Vivenda e Planificación de Infraestruturas (Xunta de Galicia)"
     tipo: oficial
     fecha_publicacion: "2025-11-04"
-    fecha_consulta: "2026-10-17"
+    fecha_consulta: "2026-12-25"
     cita: >-
       Fase 1 Etapa 1: corresponde con la construcción de la urbanización, garita de
       acceso y primer edificio de 5MW, pero con la implantación únicamente de 2MW

@@ -1,0 +1,89 @@
+id: iiia-csic-cerdanyola-cpd
+nombre: "IIIA-CSIC — CPD del Instituto de Investigación en Inteligencia Artificial"
+alias: ["CPD IIIA", "CAP-IA", "Ars Magna"]
+tipo: edificio
+operador: "Instituto de Investigación en Inteligencia Artificial (IIIA-CSIC)"
+propietario: "Consejo Superior de Investigaciones Científicas (CSIC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cerdanyola del Vallès"
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Edificio IIIA-CSIC, Carrer de Can Planas, zona 2, campus UAB, Bellaterra"
+  precision: municipio
+  lat: null
+  lon: null
+  no_derivar: true
+  fuentes: [src-iiia-sede, src-iiia-director, src-iiia-contratos]
+
+estado: operativo
+estado_detalle: >-
+  Dependencias de proceso de datos del IIIA-CSIC en su edificio propio
+  en el campus de la UAB, distinto del PIC alojado en Serveis Informàtics.
+  El catálogo oficial de licitaciones del IIIA documenta en septiembre de
+  2022 un contrato de control de accesos para salas CPD y en diciembre de
+  2024 una oferta de mantenimiento de elementos de sala técnica y climatización
+  para 2025. El instituto opera el clúster de alto rendimiento Ars Magna
+  y presta servicios de computación de IA (CAP-IA) para investigación y
+  empresas. No se clasifica como colocación comercial. No se distinguen
+  salas físicas como emplazamientos separados ni se acredita el alojamiento
+  de cada nodo del clúster.
+estado_fuentes: [src-iiia-director, src-iiia-contratos, src-iiia-ars]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El catálogo institucional de Ars Magna describe 11 nodos CPU, dos
+      nodos login/master y un nodo con tres NVIDIA GeForce RTX 2080 Ti de
+      11 GB, así como 240 núcleos CPU y 72 TB efectivos en el servidor
+      de almacenamiento. Sin fecha de corte del inventario y sin vinculación
+      documental de los nodos a estas salas CPD, no se incorporan las tres
+      GPU al cómputo agregado del emplazamiento. Las ofertas del instituto
+      de un servidor para IA con L40S (15 de enero de 2025) y una ampliación
+      H200 NVL (23 de septiembre de 2026) son convocatorias, no pruebas
+      de suministro, instalación o uso. No se suman.
+    fuentes: [src-iiia-ars, src-iiia-contratos]
+  - campo: potencia
+    descripcion: No se publican cifras verificadas de potencia TI, acometida, superficie o PUE.
+    fuentes: [src-iiia-contratos]
+  - campo: ubicacion
+    descripcion: >-
+      Se conoce el edificio del instituto, no la posición exacta de las
+      salas de CPD. Las convocatorias se agrupan como un solo emplazamiento.
+    fuentes: [src-iiia-director, src-iiia-sede, src-iiia-contratos]
+
+confianza: media
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-iiia-sede
+    url: "https://www.iiia.csic.es/es/research/education/becas-jae-intro/"
+    titulo: "Becas JAE Intro AIHUB — dirección del centro"
+    editor: "IIIA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Campus de la UAB, Carrer de Can Planas, Zona 2"
+  - id: src-iiia-director
+    url: "https://iiia.csic.es/es/sobre/mensaje-del-director/"
+    titulo: "Mensaje del director — historia de la sede"
+    editor: "IIIA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "En 1994 nos trasladamos [...] al campus de la UAB"
+  - id: src-iiia-contratos
+    url: "https://www.iiia.csic.es/es/noticias-y-eventos/convocatorias-de-licitacion/"
+    titulo: "Convocatorias — CPD (2022), mantenimiento (2024), servidor IA (2025) y ampliación GPU (2026)"
+    editor: "IIIA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Control de accesos salas CPD - 2220461 B"
+  - id: src-iiia-ars
+    url: "https://www.iiia.csic.es/es/research/servicios-de-computacion/"
+    titulo: "Ars Magna Clúster y Servicios de computación"
+    editor: "IIIA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "1 nodo de cálculo GPU con 3 nVidia Geforce Turbo RTX 2080Ti 11Gb GPUS"

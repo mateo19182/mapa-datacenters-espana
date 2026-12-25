@@ -1,0 +1,141 @@
+id: cnic-madrid-cpd
+nombre: "Centro Nacional de Investigaciones Cardiovasculares Carlos III (CNIC) — CPD"
+alias: ["CPD CNIC", "HPC Unidad de Bioinformática CNIC"]
+tipo: edificio
+operador: "Centro Nacional de Investigaciones Cardiovasculares Carlos III (CNIC) — Unidad de Bioinformática"
+propietario: "Fundación del Sector Público Centro Nacional de Investigaciones Cardiovasculares Carlos III"
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  direccion: "Sede del CNIC, calle Melchor Fernández Almagro 3"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cnic-sede, src-cnic-memoria]
+
+estado: operativo
+estado_detalle: >-
+  CPD dedicado del CNIC, distinto del Centro Nacional de Investigaciones
+  Oncológicas (CNIO) y de otros centros del ISCIII. La memoria justificativa
+  de la plataforma computacional para imágenes biomédicas mediante IA
+  (EQC2024-008195-P) vincula los servidores GPU a la infraestructura HPC
+  de la Unidad de Bioinformática alojada en el centro de datos propio.
+  Documenta dos servidores GPU existentes y la integración de nuevas tarjetas
+  en un Bull Sequana X410-A6 existente y en un servidor nuevo. El expediente
+  2025/ES/0033 establece la actualización de la climatización manteniendo
+  la plena operatividad del CPD, sin acreditar la recepción de las nuevas
+  instalaciones. El inventario público de Bioinformática declara ocho
+  A100 y dieciséis H100. Se trata de cómputo institucional para investigación
+  biomédica, no de oferta comercial de colocación.
+estado_fuentes: [src-cnic-memoria, src-cnic-inventario, src-cnic-clima]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Infraestructura HPC de la Unidad de Bioinformática"
+    operador_computo: CNIC
+    modelo: "NVIDIA A100"
+    unidades: 8
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-cnic-inventario, src-cnic-memoria]
+    nota: >-
+      Recuento explícito del catálogo institucional, financiación
+      TED2021-131611B-I00, sin fecha de corte publicada ni capacidad de
+      memoria por tarjeta confirmada en este inventario.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Infraestructura HPC de la Unidad de Bioinformática"
+    operador_computo: CNIC
+    modelo: "NVIDIA H100"
+    unidades: 16
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-cnic-inventario, src-cnic-memoria]
+    nota: >-
+      El catálogo declara dieciséis tarjetas en servicio asociadas al proyecto
+      EQC2024-008195-P. La memoria de contratación pide dieciséis aceleradores
+      con prestaciones al menos equivalentes a H100 NVL y divide su instalación
+      prevista entre dos servidores. No se adiciona el mínimo contractual al
+      inventario, ni se afirma la variante NVL o memoria de 94 GB efectivamente
+      suministradas, ya que el catálogo indica H100 sin variante. Las particiones
+      MIG tampoco se cuentan como GPU físicas.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Infraestructura HPC de la Unidad de Bioinformática"
+    operador_computo: CNIC
+    unidades: 4912
+    tipo_unidad: nucleo
+    estado: operativo
+    fuentes: [src-cnic-inventario, src-cnic-inventario-en, src-cnic-memoria]
+    nota: >-
+      El operador publica 64 nodos, 4912 núcleos, 9824 hilos y 28690 GB de RAM.
+      Veinte nodos (3840 cores de acuerdo con el catálogo) se orquestan con
+      OpenStack, como subconjunto, no un cómputo adicional. Red front-end de
+      1G y redes HPC aisladas de 10/40/100G para cómputo y almacenamiento.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Inventario técnico sin fecha de corte; no se ha verificado acta de
+      recepción ni día concreto de instalación. El presupuesto base de
+      412000 EUR sin IVA se refiere al equipamiento de procesamiento de
+      imágenes contratado, no a la inversión total del CPD. La capacidad
+      Ceph publicada incluye 92 TB flash y 936,01 TB SAS, además del Isilon
+      de 127 TB descrito ambiguamente como RAW/neto; no se agregan.
+    fuentes: [src-cnic-inventario, src-cnic-memoria]
+  - campo: potencia
+    descripcion: No se ha comprobado potencia TI, acometida, superficie o PUE del emplazamiento.
+    fuentes: [src-cnic-memoria, src-cnic-clima]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio sede, pero no se asigna un pin exacto a la sala técnica.
+    fuentes: [src-cnic-sede, src-cnic-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-cnic-sede
+    url: "https://www.cnic.es/es/contacto-0"
+    titulo: "Contacto — sede del CNIC"
+    editor: "Centro Nacional de Investigaciones Cardiovasculares Carlos III"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Melchor Fernández Almagro, 3"
+  - id: src-cnic-inventario
+    url: "https://www.cnic.es/es/investigacion/2/7237/tecnologia"
+    titulo: "Unidad de Bioinformática — Tecnología"
+    editor: CNIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "8 tarjetas NVIDIA A100 [...] y 16 tarjetas NVIDIA H100"
+  - id: src-cnic-inventario-en
+    url: "https://www.cnic.es/en/investigacion/2/807/tecnologia"
+    titulo: "Bioinformatics — Technology"
+    editor: CNIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "64 computing nodes with 4,912 cores (9,824 threads)"
+  - id: src-cnic-memoria
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=2025-4cdfca8f-85ca-42a8-a9b0-26bac3ff9f91&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=5"
+    titulo: "Memoria justificativa — adquisición de sistema de procesamiento de imágenes médicas mediante IA, pp. 1–5"
+    editor: "CNIC — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "infraestructura HPC de la Unidad de Bioinformática del CNIC, ubicados en el Centro de Datos del CNIC dedicado"
+  - id: src-cnic-clima
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ALmxP3eynxUPVKxZ6u%2BbyBqtPTd2nrK9sfjJBQKmIaICp2E9s8G%2FJ3Ew0IVj8mU6R0cxt%2Bcs1HRDaran5Uq5cXxIhFzYsOl69G0ll08BzQzVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=103"
+    titulo: "PCAP expediente 2025/ES/0033 — actualización de climatización del CPD, p. 103"
+    editor: "CNIC — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "mantener la plena operatividad del CPD"

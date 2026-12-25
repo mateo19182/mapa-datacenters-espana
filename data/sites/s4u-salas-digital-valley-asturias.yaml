@@ -12,24 +12,39 @@ ubicacion:
   municipio: "Salas"
   provincia: "Asturias"
   ccaa: "Asturias"
-  direccion: "Polígono industrial de Nonaya Este, Salas"
+  direccion: "Polígono industrial Nonaya Este (sector SURI-SLS-01), Salas"
   lat: 43.4090
   lon: -6.2560
   precision: municipio
-  fuentes: [src-1, src-2]
+  fuentes: [src-1, src-2, src-bopa-20260406]
 
 estado: en_tramitacion
 
-estado_detalle: El Principado confirmó el 11 de septiembre de 2026 la solicitud formal de Sales For
-  You Consulting para tramitar Digital Valley Asturias como PIER. Sekuens evaluará viabilidad,
-  solvencia e impactos antes de decidir la declaración. Se prevé un campus en Nonaya con dos fases y
-  subestación propia; no consta declaración concedida ni inicio de obras.
+estado_detalle: >-
+  La Junta de Gobierno Local de Salas aprobó inicialmente el 17/03/2026 la modificación
+  nº 1 del Plan Parcial de Nonaya Este, sector SURI-SLS-01 (exp. 305/2026), publicada
+  el 06/04. El acuerdo suspende las licencias urbanísticas de parcelación, edificación
+  y demolición dentro del ámbito, salvo proyectos compatibles simultáneamente con el
+  planeamiento vigente y la modificación inicialmente aprobada. La suspensión tiene
+  plazo máximo de dos años y finaliza con la publicación de la aprobación definitiva.
+  El BOPA del 30/06/2026 abre consultas en la evaluación ambiental estratégica
+  simplificada de dicha modificación municipal (IA-PP-0063-2026//AUTO/2026/27321).
+  Son trámites urbanísticos del polígono, no una DIA o licencia de obras del CPD.
+  El Principado confirmó el 11 de septiembre de 2026 la solicitud formal de Sales For
+  You Consulting para tramitar Digital Valley Asturias como PIER. Sekuens evaluará
+  viabilidad, solvencia e impactos antes de decidir la declaración; el Consejo de
+  Gobierno de octubre todavía la situaba en trámite. Se prevé un campus en Nonaya con
+  dos fases y subestación propia. No consta declaración concedida, aprobación definitiva
+  de la modificación ni inicio de obras.
 
 estado_fuentes:
   - src-1
   - src-4
   - src-5
   - src-pier-20260911
+  - src-bopa-20260406
+  - src-bopa-20260630
+  - src-consejo-20261019
 
 potencia:
   - tipo: no_especificado
@@ -69,13 +84,15 @@ fases:
     estado: anunciado
     fuentes: [src-1]
 
-    nota: El calendario divulgado en agosto prolongaba la construcción hasta finales de 2030; no consta
-      una fecha propia de puesta en servicio.
+    nota: >-
+      Planificación de agosto de 2026: urbanización desde el segundo semestre de
+      2027 hasta el primero de 2028; construcción de infraestructuras desde Q3 de 2027
+      hasta Q4 de 2030; puesta en funcionamiento progresiva del campus hasta finales
+      de 2030. No constituye recepción ni fecha de puesta en servicio de esta fase.
 conexion_electrica:
   fuentes: [src-1]
 
 superficie_parcela_m2: 154584
-superficie_construida_m2: 46865
 inversion_anunciada_eur: 1226300000
 
 agua:
@@ -127,6 +144,14 @@ enlaces_proyecto:
   - "https://actualidad.asturias.es/documents/533407/0/2026_08_03+NP+Proyecto+Asturias+Digital+Valley.pdf/3c3232de-ad40-2655-b202-e15e3743758e"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La nota del Principado de agosto de 2026 describe un ámbito previsto de
+      154.584 m², de los que 46.865 m² corresponden a equipamientos, un 28 % se reserva
+      para zonas verdes y se prevén 375 plazas de aparcamiento. La superficie de
+      equipamientos no se identifica como superficie construida; se retira de dicho
+      campo y no consta superficie construida medida del CPD.
+    fuentes: [src-1, src-4, src-pier-20260911]
   - campo: potencia
     descripcion: >-
       No se especifica si los 120 MW son carga TI, potencia de conexión o potencia
@@ -164,7 +189,7 @@ incertidumbres:
     fuentes: [src-4, src-5]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-25
 
 fuentes:
   - id: src-1
@@ -259,3 +284,34 @@ fuentes:
       preferente y por las zonas de inundación correspondientes a las avenidas con periodos de
       retorno de 100 y 500 años [...] El documento también formula observaciones sobre el
       abastecimiento de agua previsto y el sistema de saneamiento proyectado para el polígono.
+  - id: src-bopa-20260406
+    url: "https://miprincipado.asturias.es/bopa/2026/04/06/2026-02414.pdf"
+    titulo: "BOPA nº 64, código 2026-02414: modificación del Plan Parcial Nonaya Este, expediente 305/2026"
+    editor: "Ayuntamiento de Salas / BOPA"
+    tipo: oficial
+    fecha_publicacion: "2026-04-06"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Acuerdo de la Junta de Gobierno Local 17/03/2026 de aprobación inicial,
+      información pública y suspensión temporal de licencias de parcelación,
+      edificación y demolición, con excepción de proyectos compatibles con ambos
+      planeamientos.
+  - id: src-bopa-20260630
+    url: "https://miprincipado.asturias.es/bopa/2026/06/30/2026-05309.pdf"
+    titulo: "BOPA nº 124, código 2026-05309: evaluación ambiental estratégica simplificada de la modificación del Plan Parcial Nonaya Este"
+    editor: "Gobierno del Principado de Asturias / BOPA"
+    tipo: oficial
+    fecha_publicacion: "2026-06-30"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Expediente IA-PP-0063-2026//AUTO/2026/27321, solicitud de inicio de evaluación
+      ambiental estratégica simplificada del plan por el Ayuntamiento de Salas.
+  - id: src-consejo-20261019
+    url: "https://actualidad.asturias.es/-/consejogobierno1019"
+    titulo: "Consejo de Gobierno: declaración PIER de Sunwafe y otros expedientes en tramitación"
+    editor: "Gobierno del Principado de Asturias"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      El Principado señala que siguen tramitándose otras iniciativas que solicitaron
+      la consideración de PIER, entre ellas Digital Valley en Salas.

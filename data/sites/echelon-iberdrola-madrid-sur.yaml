@@ -26,11 +26,11 @@ estado_detalle: >-
   noviembre de 2025. En febrero de 2026 la prensa financiera especializada situaba
   la decisión final de inversión antes de que acabara 2026 y el cierre de la
   financiación a principios de 2027. Echelon anunció en julio de 2025 una entrada
-  en servicio prevista para 2030. A 31 de agosto de 2026 no consta inicio de obras
+  en servicio prevista para 2030. La página actual de la alianza de Echelon sitúa la operación prevista en 2029, con 144 MW IT y conexión de 220 kV. Son objetivos del promotor, no una entrega acreditada. El complejo previsto se describe con una superficie de 160.000 m² sin precisar la superficie neta de parcela. A 31 de agosto de 2026 no consta inicio de obras
   ni expediente urbanístico o ambiental localizable. Ninguna de las dos compañías
   ha publicado el municipio: hablan de «Madrid Sur» y de «zonas estratégicas cerca
   de la capital».
-estado_fuentes: [src-1, src-2, src-4, src-6, src-7, src-8]
+estado_fuentes: [src-1, src-2, src-4, src-6, src-7, src-8, src-echelon-partnerships-2026]
 
 potencia:
   - tipo: conexion_red
@@ -47,31 +47,30 @@ potencia:
     referencia: "Capacidad de procesamiento del campus"
     estado_asociado: anunciado
     fecha_dato: "2025-11-26"
-    fuentes: [src-2, src-6]
+    fuentes: [src-2, src-6, src-echelon-partnerships-2026]
     nota: >-
       La fuente dice «144 MW para procesamiento de datos», expresión que se
       corresponde con carga TI y no con la potencia de acceso. Se registra como MW
-      IT, sin convertir ni comparar con los 230 MW de conexión.
+      IT, sin convertir ni comparar con los 230 MW de conexión. La página actual de Echelon lo etiqueta explícitamente como capacidad IT.
 
 fases: []
 
 conexion_electrica:
   subestacion: null
-  tension_kv: null
+  tension_kv: 220
   titular_red: null
   mw_solicitados: null
   mw_concedidos: 230
   nota: >-
     Iberdrola aporta a la sociedad conjunta terrenos con conexión a la red ya
-    asegurada; los 230 MW se describen como conexión «ya asegurada», es decir,
-    permiso de acceso concedido, aunque no se publica el nudo. La matriz de
+    asegurada; los 230 MW son conexión «ya asegurada» según el promotor, no resolución administrativa de permiso. Echelon especifica conexión de 220 kV, sin acreditar puesta en tensión ni identificar nudo. La matriz de
     Iberdrola declaraba en noviembre de 2025 más de 700 MW asegurados en
     conexiones eléctricas «en zonas estratégicas cerca de la capital» y una
     cartera potencial de 5.000 MW. No se ha localizado ninguna resolución de
     acceso ni expediente que identifique la subestación de este proyecto.
-  fuentes: [src-1, src-4, src-6, src-7]
+  fuentes: [src-1, src-4, src-6, src-7, src-echelon-partnerships-2026]
 
-superficie_parcela_m2: 160000
+superficie_parcela_m2: null
 inversion_anunciada_eur: 1200000000
 
 empleo:
@@ -83,6 +82,13 @@ empleo:
     nota: >-
       La compañía da la cifra agregando directos e indirectos, sin desglosarla y
       sin distinguir fase de obra de fase operativa.
+
+energia:
+  - consumo_gwh_ano: 1000
+    referencia: "Demanda eléctrica anual estimada anunciada por Iberdrola (1 TWh)"
+    fecha_dato: "2025-07-28"
+    fuentes: [src-iberdrola-20250728-energy]
+    nota: Previsión del proyecto futuro, no consumo observado o contrato anual ejecutado.
 
 incertidumbres:
   - campo: ubicacion
@@ -132,6 +138,23 @@ incertidumbres:
       sociedad conjunta en España, no a este emplazamiento, y la matriz habla
       además de nuevos proyectos que podrían sumar 6.000 millones.
     fuentes: [src-8, src-6, src-4]
+
+  - campo: potencia
+    descripcion: >-
+      El Factbook 2026 de Iberdrola (p. 23) publica 227 MW para South Madrid sin identificar el tipo.
+      No se equipara ni suma a los 144 MW IT y 230 MW de conexión anunciados. Los 723 MW de conexión
+      asegurada del mismo documento representan una cartera, no este único proyecto.
+    fuentes: [src-iberdrola-factbook-2026, src-1, src-echelon-partnerships-2026]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La superficie de 160.000 m² publicada describe un complejo o campus, no una parcela
+      neta identificada. Se mantiene la cifra como descripción del proyecto, no como campo de parcela.
+    fuentes: [src-1, src-2, src-6]
+  - campo: estado
+    descripcion: >-
+      El anuncio original preveía 2030; la página de alianza de Echelon consultada ahora anuncia
+      2029. Es una fecha prevista sin licencia ni obra confirmada.
+    fuentes: [src-1, src-echelon-partnerships-2026]
 
 confianza: baja
 ultima_verificacion: 2026-10-17
@@ -250,3 +273,25 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Aceca (Madrid, 144 MW iniciales) y Velilla (Palencia)"
+  - id: src-echelon-partnerships-2026
+    url: "https://echelon-dc.com/partnerships/"
+    titulo: "Echelon Data Centres, Partnerships, Madrid Sur – the blueprint"
+    editor: "Echelon Data Centres"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "144 MW IT capacity, 220 kV grid connection; operational in 2029 (forecast)."
+  - id: src-iberdrola-factbook-2026
+    url: "https://www.iberdrola.com/documents/20125/41740/Iberdrola_factbook_2026.pdf#page=23"
+    titulo: "Iberdrola Factbook 2026, Data Centers, p. 23"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Flagship Project: South Madrid, 227 MW."
+  - id: src-iberdrola-20250728-energy
+    url: "https://www.iberdrola.com/documents/20125/5367959/250728-NI-iberdrola-echelon-joint-venture-desarrollo-centros-datos-espana.pdf#page=1"
+    titulo: "Iberdrola y Echelon crean joint venture para desarrollar centros de datos en España, nota original 28 de julio de 2025"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_publicacion: "2025-07-28"
+    fecha_consulta: "2026-12-25"
+    cita: "Demanda prevista de 1 TWh."

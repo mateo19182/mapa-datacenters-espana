@@ -19,15 +19,42 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Instalación registrada como facility activa en PeeringDB por Grupo Sys4net, S.L. en el
-  Parque Empresarial Magalia del polígono industrial Oeste de Alcantarilla. Es una de las
+  Centro propio de Grupo Sys4net, S.L., inaugurado en 2014 según la cronología oficial
+  del operador, y registrado como facility activa en PeeringDB, en el Parque Empresarial
+  Magalia del polígono industrial Oeste de Alcantarilla. Es una de las
   pocas instalaciones de interconexión documentadas en la Región de Murcia además de la de
   Kumo Networks en Espinardo. El operador describe doble acometida eléctrica desde centros
   de transformación independientes, grupos electrógenos N+1 de arranque automático, doble
   rama A+B protegida por UPS modulares de 300 kW, climatización InRow en configuración N+2,
   extinción por gas FM-200, anillo de fibra con tres caminos independientes y un compromiso
-  de disponibilidad anual superior al 99,9 %.
-estado_fuentes: [src-1, src-3]
+  de disponibilidad anual superior al 99,9 % (compromiso, no medición). En 2018 renovó
+  los sistemas UPS modulares de 300 kW por rama y en 2019 la climatización de precisión InRow.
+  El certificado IVAC 2610-ENS/2025 de categoría Alta identifica el CPD de Alcantarilla,
+  con vigencia del 17 de noviembre de 2025 al 10 de julio de 2027, para los sistemas
+  que soportan housing, Cloud Enterprise, copia de seguridad Cloud, monitorización NOC y SOC.
+  En 2026 el operador incorporó una oferta de servidores GPU; el plan IA-4000 permite contratar
+  NVIDIA RTX PRO 4000 Blackwell de 24 GB en el centro y exhibe un benchmark del equipo,
+  sin publicar número de GPU disponibles o instaladas. El IA-5000 figura como próximamente.
+estado_fuentes: [src-1, src-3, src-historia, src-ens-20251117, src-ia]
+fecha_puesta_en_servicio: "2014"
+
+computo:
+  - tipo: gpu
+    ambito: sistema
+    sistema: "Servidor dedicado IA-4000"
+    modalidad: acceso
+    operador_computo: "Grupo Sys4net"
+    modelo: "NVIDIA RTX PRO 4000 Blackwell 24 GB"
+    unidades: null
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ia, src-historia]
+    nota: >-
+      Servicio comercial de acceso a servidores dedicados en el CPD propio de Alcantarilla,
+      con benchmark publicado para la IA-4000. Una GPU por oferta no acredita cantidad de
+      aceleradores físicos instalados en el emplazamiento. El plan IA-5000, RTX PRO 5000
+      Blackwell 48 GB, figura como próximamente y no se contabiliza como hardware instalado.
+
 
 incertidumbres:
   - campo: potencia
@@ -41,12 +68,13 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
   - campo: estado
     descripcion: >-
-      PeeringDB no distingue estado operativo; se asume operativo por figurar en el
-      directorio de instalaciones activas, sin confirmación independiente.
-    fuentes: [src-1]
+      PeeringDB por sí solo no distingue estado operativo. La cronología de Sys4net
+      confirma inauguración en 2014 y sus servicios actuales identifican la infraestructura
+      propia de Alcantarilla; el certificado ENS 2025–27 consigna la ubicación del CPD.
+    fuentes: [src-1, src-historia, src-ens-20251117, src-ia]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -70,3 +98,25 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-08-31"
     cita: "SUMINISTRO ELÉCTRICO. Doble acometida eléctrica, de centros de transformación independientes. Generación de emergencia con grupos electrógenos N+1 de arranque automático. Doble rama (A+B) protegida por equipos UPS Vertiv® modulares de 300 kW. [...] Equipos InRow de control preciso de humedad y temperatura, en configuración N+2. [...] GRUPO SYS4NET S.L. Calle Uruguay, Parcela 13/21 · Nave 10 · Polígono Industrial Oeste · Alcantarilla (Murcia) · 30820"
+  - id: src-historia
+    url: "https://sys4net.com/equipo/"
+    titulo: "Equipo e historia de sys4net — 2014, 2018, 2019 y 2026"
+    editor: "Grupo Sys4net"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "En 2014 inauguramos nuestro propio Centro de Datos [...] pareja de sistemas UPS modulares de 300kW + 300kW [...] solución de precisión InRow"
+  - id: src-ens-20251117
+    url: "https://sys4net.com/ens/ENS.2610%201C0%20Certificado%20ENS%2017-11-2025_firmado.pdf#page=1"
+    titulo: "Certificado ENS 2610-ENS/2025 — Grupo Sys4net"
+    editor: "IVAC - Instituto de Certificación (Kiwa)"
+    tipo: empresa
+    fecha_publicacion: "2025-11-17"
+    fecha_consulta: "2026-12-25"
+    cita: "Servicio de Housing [...] Servicio de Cloud Enterprise [...] Servicio de Copia de seguridad Cloud [...] Ubicación del CPD: Alcantarilla (España)"
+  - id: src-ia
+    url: "https://sys4net.com/servidor-dedicado-ia/"
+    titulo: "Servidores IA con GPU dedicada — planes y benchmark IA-4000"
+    editor: "Grupo Sys4net"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "NVIDIA RTX PRO 4000 Blackwell 24 GB [...] Benchmark real sobre la RTX PRO 4000 Blackwell [...] centro de datos propio de sys4net en Alcantarilla"

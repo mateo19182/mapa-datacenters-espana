@@ -21,8 +21,15 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Principal centro de Adam en el Vallès. Certificaciones declaradas ISO 27001,
-  ISO 9001, ISO 22301 y ENS nivel medio.
-estado_fuentes: [src-2]
+  ISO 9001, ISO 22301 y ENS nivel medio. El operador especifica conformidad Tier III
+  (no certificación independiente en esta fuente), SLA del 99,98 % y al menos tres
+  salas Meet-Me-Room. En septiembre de 2023 la sala 5 (300 m², capacidad de unos 110
+  racks y 500 kW sin tipificar) había superado las pruebas de carga; el 13 de enero de
+  2026 Adam indicó que estaba prácticamente ocupada. En esa misma publicación confirma
+  el commissioning de la sala 6, con 550 kW IT, densidad de hasta 10 kW por rack y energía
+  100 % renovable. No indica la fecha exacta de entrada en producción; es capacidad parcial,
+  no la potencia de todo PTV.
+estado_fuentes: [src-2, src-ficha-ptv, src-sala5, src-sala6, src-ampliacion-ptv2024]
 
 potencia:
   - tipo: no_especificado
@@ -31,9 +38,34 @@ potencia:
     referencia: "Potencia del centro PTV"
     estado_asociado: operativo
     fuentes: [src-2]
-    nota: "La compañía publica 'Power: 4 MW' sin especificar tipo."
+    nota: "La compañía publica potencia eléctrica de 4 MW sin precisar carga IT o conexión."
+  - tipo: it
+    valor_mw: 0.55
+    ambito: fase
+    referencia: "Capacidad IT de sala 6, commissioning comunicado en enero de 2026"
+    estado_asociado: desconocido
+    fecha_dato: "2026-01-13"
+    fuentes: [src-sala6]
+    nota: >-
+      El operador publica 550 kW IT de la sala concreta y acredita las pruebas de
+      commissioning. No confirma la fecha de entrada comercial en producción. Es una
+      cifra parcial sin equivalencia con los 4 MW eléctricos del edificio.
 
-superficie_construida_m2: 3000
+fases:
+  - nombre: "Sala 5"
+    estado: operativo
+    superficie_m2: 300
+    fuentes: [src-sala5, src-sala6]
+  - nombre: "Sala 6 — commissioning comunicado en 2026"
+    estado: desconocido
+    fuentes: [src-sala6]
+
+superficie_parcela_m2: 4000
+superficie_construida_m2: null
+refrigeracion: >-
+  La ficha técnica de mayo de 2023 describe sistemas redundados de climatización y free
+  cooling directo, con PUE inferior a 1,3 alcanzable (no medición anual documentada).
+  La ficha de enero de 2026 declara energía 100 % renovable para sala 6.
 
 incertidumbres:
   - campo: propietario
@@ -51,9 +83,30 @@ incertidumbres:
       en Madrid) unos 6.900 m² y 7 MW de capacidad; ese agregado no se reparte
       aquí por emplazamiento.
     fuentes: [src-4]
+  - campo: potencia
+    descripcion: >-
+      La ficha técnica de 2023 describe suministro eléctrico de primera fase de 2 MW
+      a 25 kV y dimensionamiento de los elementos de transformación hasta 4 MW. En septiembre
+      de 2024 Adam anunció una ampliación de 2 MW redundados. No se adicionan a los 4 MW
+      eléctricos de la ficha actual ni se confunden con MW IT. Las 500 kW de sala 5 no se
+      tipifican; los 550 kW IT de sala 6 son una capacidad parcial en commissioning.
+    fuentes: [src-ficha-ptv, src-ampliacion-ptv2024, src-2, src-sala5, src-sala6]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La web comercial indica 3.000 m² de superficie sin especificar perímetro. La ficha de
+      2023 declara parcela de 4.000 m² y dos plantas de 1.700 m² cada una. No se suman ni
+      se identifica ninguna cifra como superficie construida total.
+    fuentes: [src-2, src-ficha-ptv]
+  - campo: estado
+    descripcion: >-
+      En septiembre de 2024 el operador hablaba de seis salas existentes y una séptima que
+      podría empezar a construirse; en enero de 2026 comunica el commissioning de sala 6
+      y llama a sala 5 la última en servicio. No se deduce el estado de sala 7 ni una nueva
+      fecha de operación comercial de sala 6.
+    fuentes: [src-ampliacion-ptv2024, src-sala6]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -91,3 +144,34 @@ fuentes:
       Adam Ecotech cuenta con tres data centers operativos en Barcelona y Madrid,
       que suman una superficie total de aproximadamente 6.900 m2 y una capacidad
       de 7 MW
+  - id: src-ficha-ptv
+    url: "https://adam.es/wp-content/uploads/2023/06/Datasheet_DatacenterBCN_052023.pdf#page=3"
+    titulo: "Adam Barcelona PTV — ficha técnica mayo de 2023, p. 3"
+    editor: "Adam"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "parcela de 4.000 m2 [...] suministro de 2MW a 25Kv [...] hasta 4 MW de potencia eléctrica [...] P.U.E. inferior a 1.3."
+  - id: src-sala5
+    url: "https://adam.es/en/load-tests-of-our-new-room-5-in-the-data-center-of-the-valles-technology-park/"
+    titulo: "Load tests of our new Room 5 in the data center of the Vallès Technology Park"
+    editor: "Adam"
+    tipo: empresa
+    fecha_publicacion: "2023-09-21"
+    fecha_consulta: "2026-12-25"
+    cita: "300 square metres in size, has 500 kW of power [...] approximately 110 racks"
+  - id: src-ampliacion-ptv2024
+    url: "https://adam.es/aumentamos-potencia-data-center-barcelona-ptv/"
+    titulo: "Aumentamos la potencia energética de nuestro data center de Barcelona"
+    editor: "Adam"
+    tipo: empresa
+    fecha_publicacion: "2024-09-12"
+    fecha_consulta: "2026-12-25"
+    cita: "añadiendo 2 MW redundados de capacidad adicional"
+  - id: src-sala6
+    url: "https://adam.es/commissioning-nueva-sala-ptv/"
+    titulo: "Puesta en marcha de la nueva Sala 6 en el data center del Parc Tecnològic del Vallès"
+    editor: "Adam"
+    tipo: empresa
+    fecha_publicacion: "2026-01-13"
+    fecha_consulta: "2026-12-25"
+    cita: "la Sala 5 —la última puesta en servicio— se encuentra ya prácticamente ocupada. [...] Capacidad IT: 550 kW [...] hasta 10 kW por rack"

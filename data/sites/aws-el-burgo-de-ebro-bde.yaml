@@ -65,6 +65,8 @@ conexion_electrica:
     líneas subterráneas de alta tensión hasta el centro de seccionamiento "Cierzo" 220 kV, propiedad
     de ADSS, donde está la aparamenta de medida. No consta potencia de acceso concedida en MW.
 
+superficie_parcela_m2: 368805
+
 agua:
   circuito: desconocido
   sistema: >-
@@ -143,8 +145,13 @@ incertidumbres:
       publica cifra propia de consumo de agua.
     fuentes: [src-1, src-2, src-5]
 
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      Parcela lucrativa LI-T/1 de El Espartal III, distinta de los 436.775,21 m² del ámbito ordenado (p. 24). La Orden VFL/906/2026, p. 24, da 368.804,70 m² aproximadamente, que redondea igual; la edificabilidad computada de fase 1, 68.163,31 m², no es superficie construida actual. La cifra de 368.804,77 m² se registra redondeada al entero más próximo.
+    fuentes: [src-piga-parcela-2025, src-piga-bde-2026-parcela]
+
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -252,3 +259,19 @@ fuentes:
     fecha_consulta: 2026-10-14
     cita: interconexión mediante fibra óptica entre los centros de datos de El Burgo de Ebro y La
       Cartuja (ruta 8 y 9)
+  - id: src-piga-parcela-2025
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1408863980707#page=174"
+    titulo: "Orden FOM/1040/2025, 22 de agosto, aprobación definitiva parcial de PIGA ampliación AWS, p. 174, superficie de parcela industrial"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-08-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 368.804,77 m²."
+  - id: src-piga-bde-2026-parcela
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1454107610505#page=25"
+    titulo: "Orden VFL/906/2026, 12 de junio, proyecto edificación y urbanización interior El Burgo de Ebro Fase 1, p. 24"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-06-24"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie aproximada de 368.804,70 m²."

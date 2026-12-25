@@ -60,11 +60,17 @@ computo:
     estado: operativo
     modalidad: instalado
     fecha_dato: null
-    fuentes: [src-computo, src-docs, src-visita-ft3]
+    fuentes: [src-computo, src-docs, src-visita-ft3, src-ft3-2021, src-ft3-2023, src-ft3-analisis]
     nota: >-
-      Se conserva el recuento de la ficha institucional. La guía técnica publica 141 A100
-      y 157 GPU en total. Ambas lecturas carecen de fecha de corte y no se suman.
-      La última ubicación física documentada del sistema es Campus Sur en diciembre de 2025.
+      Se conserva el recuento de la ficha institucional. La guía técnica publica
+      141 A100 y 157 GPU en total, cifra que consta ya en la presentación CESGA
+      con fecha impresa de 2 de marzo de 2023 y en el análisis de requisitos
+      CTS-2022-0054, que cita la guía consultada el 20 de marzo de 2023.
+      En julio de 2021 el CESGA había anunciado 144 GPU totales en la
+      configuración inicial; la página institucional sin fecha de corte coincide
+      con ese total inicial. Las cifras no se suman ni se presupone que una
+      versión documente la retirada o ampliación posterior. La última ubicación
+      física documentada del sistema es Campus Sur en diciembre de 2025.
   - tipo: gpu
     ambito: particion
     sistema: FinisTerrae III, partición T4
@@ -103,16 +109,25 @@ enlaces_proyecto:
 incertidumbres:
   - campo: computo.unidades
     descripcion: >-
-      La ficha institucional de FinisTerrae III enumera 354 nodos y 128 A100; la guía técnica,
-      357 nodos y 141 A100. Ambas coinciden en 16 T4. Se conserva la primera lectura y la
-      discrepancia, sin inferir una ampliación o retirada ni sumar versiones del mismo equipo.
-    fuentes: [src-computo, src-docs]
+      La ficha institucional enumera 354 nodos y 128 A100, frente a los
+      357 nodos y 141 A100 de la guía técnica. Ambas coinciden en 16 T4.
+      La nota de julio de 2021 constituye un anuncio de configuración inicial
+      (354 nodos y 144 GPU totales); la presentación de marzo de 2023 y el análisis
+      de requisitos sustentan la segunda cifra, 157 GPU, con 22848 núcleos,
+      126 TB RAM e InfiniBand HDR100. El análisis publica 4,36 PetaFLOPS y 355 TB
+      SSD NVMe, mientras la diapositiva dice 359 TB SSD NVMe. Se mantiene la
+      fila conservadora anterior, sin sumar versiones ni asumir una retirada.
+      La inversión de siete millones de euros de 2021 corresponde al
+      FinisTerrae III y renovación/equipamiento asociado, no al CPD completo.
+    fuentes: [src-computo, src-docs, src-ft3-2021, src-ft3-2023, src-ft3-analisis]
   - campo: computo.fecha_dato
     descripcion: >-
-      Las páginas de inventario no indican fecha de corte. La fecha de consulta de agosto de
-      2026 del registro anterior no era una fecha del hardware y se sustituye por desconocida.
-      La visita de diciembre de 2025 no fecha el recuento de GPU.
-    fuentes: [src-computo, src-docs, src-cuantica, src-visita-ft3]
+      Las páginas de inventario no indican fecha de corte actual; las fuentes
+      originales permiten fechar la publicación de ambas configuraciones en
+      2021 (total inicial) y marzo de 2023 (157 aceleradores). No acreditan una
+      comprobación más reciente; la visita de diciembre de 2025 tampoco fecha
+      el censo de GPU. Se conserva sin fecha en la fila operativa.
+    fuentes: [src-computo, src-docs, src-cuantica, src-visita-ft3, src-ft3-2021, src-ft3-2023, src-ft3-analisis]
   - campo: computo.modalidad
     descripcion: >-
       Campus Sur es la última ubicación física documentada de estos sistemas. Las páginas
@@ -132,7 +147,7 @@ incertidumbres:
     fuentes: [src-computo, src-contacto-sede]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-25
 fuentes:
   - id: src-computo
     url: https://www.cesga.es/infraestructuras/computacion/
@@ -198,3 +213,25 @@ fuentes:
     fecha_publicacion: null
     fecha_consulta: 2026-10-17
     cita: computador cuántico instalado en el centro [...] Avenida de Vigo, s/n
+  - id: src-ft3-2021
+    url: https://www.cesga.es/cesga-actualiza-el-finisterrae-2/
+    titulo: CESGA actualiza el superordenador FinisTerrae, configuración de adquisición
+    editor: CESGA
+    tipo: oficial
+    fecha_publicacion: 2021-07-02
+    fecha_consulta: 2026-12-25
+    cita: "354 nodos [...] un total de 144 aceleradores matemáticos GPU"
+  - id: src-ft3-2023
+    url: "https://quantum.cesga.es/wp-content/uploads/2023/10/2023-02-14-A_Gomez_INLCESGAtalk.pdf#page=7"
+    titulo: "Presentación CESGA Quantum, infraestructura FinisTerrae III, p. 7"
+    editor: CESGA
+    tipo: oficial
+    fecha_consulta: 2026-12-25
+    cita: "157 GPUs: 141 Nvidia A100 and 16 Nvidia T4"
+  - id: src-ft3-analisis
+    url: "https://www.cesga.es/wp-content/uploads/2023/11/QUANTUM-Analisis-requisitos-v.01.01-BAHIA.pdf#page=10"
+    titulo: "Análisis de requisitos CTS-2022-0054, FinisTerrae III, p. 10"
+    editor: CESGA
+    tipo: oficial
+    fecha_consulta: 2026-12-25
+    cita: "157 aceleradoras GPUs (141 Nvidia A100 y 16 Nvidia T4)"

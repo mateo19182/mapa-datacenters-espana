@@ -15,11 +15,12 @@ ubicacion:
   municipio: "Talavera de la Reina"
   provincia: "Toledo"
   ccaa: "Castilla-La Mancha"
-  direccion: "Ámbito Torrehierro Fase 2, polígono industrial de Torrehierro"
-  lat: 39.9584244
-  lon: -4.933666
-  precision: aproximada
-  fuentes: [src-psi, src-osm]
+  direccion: "Ámbito Torrehierro Fase 2, parcelas de resultado IS 1a, IS 2b e IS 3b"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-psi, src-reparcel-memoria-202607]
 
 estado: permisos_concedidos
 estado_detalle: >-
@@ -27,13 +28,13 @@ estado_detalle: >-
   de octubre, con declaración de impacto ambiental de 20 de marzo de 2024 publicada en el DOCM el 22
   de marzo. El ámbito se extiende por los términos municipales de Talavera de la Reina y Calera y
   Chozas: la subestación de conexión está proyectada en la parcela 35 del polígono 506 de Calera y
-  Chozas. El 21 de agosto de 2026 el DOCM publicó la aprobación definitiva de la reparcelación
-  urbanística y el 26 de agosto de 2026 la Junta otorgó la autorización definitiva, de modo que Meta
+  Chozas. Mediante resolución de 7 de agosto de 2026, publicada en el DOCM el día 21,
+  se aprobó definitivamente la reparcelación urbanística y el 26 de agosto de 2026 la Junta otorgó la autorización definitiva, de modo que Meta
   ya puede presentar los proyectos constructivos y pedir licencia de obra al Ayuntamiento. Las obras
   no habían comenzado a 31 de agosto de 2026. El 11 de diciembre, la Junta anunció la expedición y
   remisión al Registro de la Propiedad de la certificación administrativa de reparcelación. El
   anuncio no acredita la inscripción de las fincas, una licencia de obra ni el inicio físico.
-estado_fuentes: [src-psi, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-reparcelacion, src-jccm-20261211-certificacion]
+estado_fuentes: [src-psi, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-reparcelacion, src-jccm-20261211-certificacion, src-docm-reparcel-20260821, src-reparcel-memoria-202607]
 
 potencia:
   - tipo: conexion_red
@@ -134,12 +135,12 @@ fases:
     estado: permisos_concedidos
     fecha_puesta_en_servicio: "2026-08"
     nota: >-
-      Aprobada definitivamente por el Gobierno regional el 11 de agosto de 2026 y
-      publicada en el DOCM el 21 de agosto; autorización definitiva de la Junta el
+      Aprobada definitivamente mediante resolución de 7 de agosto de 2026 (anunciada
+      por la Junta el día 11) y publicada en el DOCM el 21 de agosto; autorización definitiva de la Junta el
       26 de agosto de 2026. Zarza Networks debía constituir una garantía de
       1.089.554 euros en diez días. La Junta confirmó que Zarza Networks constituyó
       la garantía urbanística el 2 de septiembre de 2026.
-    fuentes: [src-jccm-reparcelacion, src-elespanol-repar, src-eldiario-2026, src-jccm-20260905-garantia]
+    fuentes: [src-jccm-reparcelacion, src-elespanol-repar, src-eldiario-2026, src-jccm-20260905-garantia, src-docm-reparcel-20260821, src-reparcel-memoria-202607]
   - nombre: "Anuncio de remisión de la certificación de reparcelación al Registro"
     estado: permisos_concedidos
     fecha_puesta_en_servicio: "2026-12-11"
@@ -252,6 +253,8 @@ empleo:
 
 enlaces_proyecto:
   - "https://urbanismo.castillalamancha.es/planeamiento/planeamiento-territorial/proyectos-de-singular-interes/meta-data-center-campus"
+  - "https://urbanismo.castillalamancha.es/sites/default/files/2026-08/Proy.Reparcel_META.pdf#page=52"
+  - "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026%2F08%2F21%2Fhtml%2F2026_6037.html&tipo=rutaDocm"
 
 incertidumbres:
   - campo: potencia
@@ -291,17 +294,23 @@ incertidumbres:
       Junta de octubre de 2024 lo sitúa "a unos doce kilómetros del núcleo urbano
       de Talavera de la Reina" y la de agosto de 2026 "a 400 metros del núcleo
       urbano" de Gamonal. Son referencias a núcleos distintos, pero ninguna fuente
-      lo aclara. Las coordenadas usadas son el centroide del polígono industrial
-      de Torrehierro en OpenStreetMap, no la parcela concreta.
-    fuentes: [src-talaveravalley, src-elespanol-ruido, src-jccm-psi, src-jccm-delegado, src-osm]
+      lo aclara. La memoria diligenciada de reparcelación (capítulo IV, apartado 5,
+      p. 21, plano PR05) identifica IS 1a, IS 2b, IS 3b como porciones de la finca singular
+      discontinua adjudicada a Zarza Networks. Se retira el centroide del polígono industrial
+      porque no identifica el emplazamiento concreto. Falta pin verificado del edificio.
+    fuentes: [src-talaveravalley, src-elespanol-ruido, src-jccm-psi, src-jccm-delegado, src-reparcel-memoria-202607]
   - campo: superficie_parcela_m2
     descripcion: >-
       Conviven varias superficies. El ámbito global del PSI son 191 hectáreas, de
       las cuales 175,74 son suelo urbano no consolidado industrial; 102 hectáreas
       (53,4 %) se destinan a zonas industriales y 50 hectáreas (26,2 %) a zonas
       verdes, con un parque fluvial público de entre 50 y 60 hectáreas. Se
-      registra el ámbito global.
-    fuentes: [src-dia, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-psi]
+      registra el ámbito global. La memoria de reparcelación de julio 2026 concreta
+      la finca industrial singular discontinua de 1.027.233,72 m², formada por IS 1a
+      (930.797,55 m²), IS 2b (33.063,49 m²) e IS 3b (63.372,68 m²), más parcelas SU 1–5
+      de servicios urbanos para centros de transformación por separado. Su edificabilidad
+      es 130.000 m², no superficie construida. La memoria no prueba la inscripción efectiva.
+    fuentes: [src-dia, src-docm-dia, src-eldiario-2026, src-elespanol-repar, src-jccm-psi, src-reparcel-memoria-202607]
   - campo: empleo
     descripcion: >-
       Los 250 empleos directos y 300 de construcción son cifras del Gobierno
@@ -317,7 +326,7 @@ incertidumbres:
     fuentes: [ src-jccm-reparcelacion, src-jccm-delegado ]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-psi
@@ -531,3 +540,20 @@ fuentes:
     cita: >-
       expedición y remisión al Registro de la Propiedad de la certificación administrativa
       necesaria para inscribir las fincas del proyecto de reparcelación
+
+  - id: src-docm-reparcel-20260821
+    url: "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026%2F08%2F21%2Fhtml%2F2026_6037.html&tipo=rutaDocm"
+    titulo: "DOCM 160, resolución de 07/08/2026 de aprobación definitiva de reparcelación (2026/6037)"
+    editor: Consejería de Fomento, Junta de Comunidades de Castilla-La Mancha
+    tipo: oficial
+    fecha_publicacion: 2026-08-21
+    fecha_consulta: 2026-12-25
+    cita: Resolución de 07/08/2026 por la que se aprueba definitivamente el proyecto de reparcelación.
+  - id: src-reparcel-memoria-202607
+    url: "https://urbanismo.castillalamancha.es/sites/default/files/2026-08/Proy.Reparcel_META.pdf#page=52"
+    titulo: "Proyecto de reparcelación diligenciado, julio 2026 (cap. IV §5 p. 21, plano PR05)"
+    editor: Zarza Networks / Arup, portal de urbanismo de Castilla-La Mancha
+    tipo: oficial
+    fecha_publicacion: 2026-07
+    fecha_consulta: 2026-12-25
+    cita: "Finca discontinua e indivisible […] superficie de 1.027.233,72 m2 y una edificabilidad de 130.000 mt"

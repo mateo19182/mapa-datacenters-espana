@@ -67,6 +67,8 @@ conexion_electrica:
     3 de octubre de 2025 la DIA del proyecto de redes de alta tensión y centro de medida asociado
     para dotar de suministro energético al centro CAR.
 
+superficie_parcela_m2: 1284930
+
 agua:
   circuito: desconocido
   sistema: null
@@ -127,8 +129,13 @@ incertidumbres:
       sobre el río Ebro, ninguna de las dos otorgada a la fecha de verificación.
     fuentes: [src-5]
 
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      Parcela lucrativa resultante del sector Acampo del Marqués conforme al convenio urbanístico de 2025, distinta del ámbito del sector de 1.432.262,61 m² y del sistema general externo de 6.393,42 m² (p. 25). El trámite de reparcelación posterior continúa; no acredita adquisición efectiva ni superficie ejecutada. La cifra de 1.284.930,49 m² se registra redondeada al entero más próximo.
+    fuentes: [src-piga-parcela-2025]
+
 confianza: media
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -235,3 +242,11 @@ fuentes:
     fecha_consulta: 2026-10-14
     cita: interconexión mediante fibra óptica entre los centros de datos de El Burgo de Ebro y La
       Cartuja (ruta 8 y 9)
+  - id: src-piga-parcela-2025
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1408863980707#page=192"
+    titulo: "Orden FOM/1040/2025, 22 de agosto, aprobación definitiva parcial de PIGA ampliación AWS, p. 192, superficie de parcela industrial"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-08-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 1.284.930,49 m²."

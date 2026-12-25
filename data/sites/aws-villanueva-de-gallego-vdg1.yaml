@@ -80,6 +80,7 @@ conexion_electrica:
     General de Energía y Minas. Presupuesto de ejecución material de la subestación:
     17.403.013,85 €. No consta potencia de acceso concedida en MW.
 
+superficie_parcela_m2: 130640
 superficie_construida_m2: 42185
 inversion_anunciada_eur: null
 refrigeracion: >-
@@ -140,8 +141,13 @@ incertidumbres:
       el mismo documento.
     fuentes: [src-1]
 
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La superficie corresponde a la manzana I.1 industrial PITI. La DAE anterior la redondeaba a 13,1 ha; la edificabilidad máxima de 91.448,36 m² es un parámetro urbanístico, no superficie ejecutada. La cifra de 130.640 m² se registra redondeada al entero más próximo.
+    fuentes: [src-piga-parcela-2025]
+
 confianza: alta
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -184,3 +190,11 @@ fuentes:
     fecha_publicacion: "2025-08-06"
     fecha_consulta: "2026-10-17"
     cita: "Los recursos de energía para la actividad a desarrollar en los centros de datos ascienden a: VDG1: 756,9 GWh/año, VDG2: 2.775 GWh/año, BDE: 1.766 GWh/año, WQA: 2.270,6 GWh/año y CAR: 3.279,7 GWh/año. Las necesidades de electricidad del conjunto de centros de datos ascenderían a 10.848,2 GWh/año."
+  - id: src-piga-parcela-2025
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1408863980707#page=22"
+    titulo: "Orden FOM/1040/2025, 22 de agosto, aprobación definitiva parcial de PIGA ampliación AWS, p. 22, superficie de parcela industrial"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-08-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 130.640 m²."
