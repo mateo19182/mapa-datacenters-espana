@@ -1,0 +1,87 @@
+id: enagas-zaragoza-cmi-green-cpd
+nombre: "Enagás — Green Data Center CMI Zaragoza"
+alias: ["Green Data Center Enagás", "CPD CMI Zaragoza"]
+tipo: edificio
+operador: Enagás
+modelo: corporativo
+
+ubicacion:
+  municipio: Zaragoza
+  provincia: Zaragoza
+  ccaa: Aragón
+  direccion: "Centro de Metrología e Innovación"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-enagas-cmi, src-enagas-2014]
+
+estado: operativo
+estado_detalle: >-
+  Segundo CPD corporativo de Enagás, integrado en su Centro de Metrología e
+  Innovación (CMI) de Zaragoza y en funcionamiento desde 2013 según el operador.
+  La nota conjunta del Gobierno de Aragón y Enagás de julio de 2014 y la ficha
+  institucional actual distinguen el centro zaragozano del CPD principal
+  de Madrid. La ingeniería Quark documenta la transformación de un edificio
+  existente en CPD y el alcance de diseño Tier IV y LEED Gold. El servicio
+  actual descrito por Enagás es interno y no acredita colocation comercial.
+estado_fuentes: [src-enagas-cmi, src-enagas-2014, src-quark]
+
+potencia: []
+
+refrigeracion: >-
+  Enagás describe en 2014 el aprovechamiento de calor residual de una planta
+  de trigeneración para refrigeración del CPD y calefacción del laboratorio.
+  Las reducciones relativas de energía (30 %) y CO2 (40 %) son declaraciones
+  históricas del promotor frente a centros comparables, no consumo anual medido
+  del CPD.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin carga TI, capacidad de acometida, superficie técnica, GPU, PUE o WUE actual verificable.
+    fuentes: [src-enagas-cmi, src-quark]
+  - campo: certificacion
+    descripcion: >-
+      El operador y la ingeniería atribuyen la certificación de diseño Tier IV
+      al centro de Zaragoza. El registro de Uptime Institute sitúa "Green Data
+      Center" de Enagás en Madrid y solo acredita documentos de diseño. Se
+      conserva la discrepancia de ubicación y no se asigna el premio a ambos
+      centros ni se interpreta como certificación de instalación construida.
+    fuentes: [src-enagas-cmi, src-quark, src-uptime]
+  - campo: ubicacion
+    descripcion: Instalaciones del CMI en Zaragoza verificadas; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-enagas-cmi, src-enagas-2014]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-enagas-cmi
+    url: "https://www.enagas.es/es/transicion-energetica/innovacion-digitalizacion/centro-metrologia-innovacion/"
+    titulo: "Enagás — Centro de Metrología e Innovación y Green Data Center"
+    editor: Enagás
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "En 2013 pusimos en marcha nuestro segundo Centro de Proceso de Datos (CPD) o Green Data Center"
+  - id: src-enagas-2014
+    url: "https://www.enagas.es/content/dam/enagas/es/ficheros/sala-de-comunicacion/actualidad/notas-de-prensa/2014/NP%20Arag%C3%B3n-Enag%C3%A1s%2025%2007%202014.pdf#page=1"
+    titulo: "Enagás y Gobierno de Aragón — visita al CPD de Zaragoza, julio de 2014, p. 1"
+    editor: "Enagás / Gobierno de Aragón"
+    tipo: empresa
+    fecha_publicacion: "2014-07-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Data Center de Zaragoza, que entró en funcionamiento en 2013"
+  - id: src-quark
+    url: "https://quarkts.com/enagas-ganador-de-la-categoria-innovation-in-the-micro-data-center-en-los-dcd-awards-emea-2013/"
+    titulo: "Quark — proyecto Green Data Center Enagás Zaragoza, DCD Awards EMEA 2013"
+    editor: Quark
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Un pequeño edificio existente ha sido transformado en un Data Center certificado Tier IV Design y LEED Gold"
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — Enagás Green Data Center (discrepancia de municipio)"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Enagás [...] Madrid, Spain [...] Green Data Center [...] Tier IV Certification of Design Documents"

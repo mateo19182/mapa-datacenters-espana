@@ -1,0 +1,121 @@
+id: i2sysbio-csic-uv-paterna-garnatxa
+nombre: "I2SysBio (UV-CSIC) — CPD Garnatxa"
+alias: ["Garnatxa HPC", "Instituto de Biología Integrativa de Sistemas — CPD", "I2SysBio Data Center"]
+tipo: edificio
+operador: "Instituto de Biología Integrativa de Sistemas (UV-CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Paterna
+  provincia: Valencia
+  ccaa: Comunidad Valenciana
+  direccion: "Edificio de investigación I2SysBio (E4), Parc Científic UV, Campus Burjassot-Paterna"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-doce, src-edificio]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico propio del Instituto de Biología Integrativa de Sistemas,
+  centro mixto UV-CSIC. La licitación universitaria de 2015 para
+  la infraestructura tecnológica del nuevo CPD identifica el
+  edificio de investigación I2SysBio en Paterna. El catálogo científico
+  técnico del CSIC y la documentación de uso de Garnatxa confirman el
+  centro como anfitrión de su clúster HPC. La universidad identifica
+  el edificio E4 como sede de I2SysBio, separado del CPD universitario
+  que alberga Tirant. El inventario institucional BCBHub especifica
+  dos GPU Tesla V100. No se identifica como un servicio externo alojado
+  en Tirant.
+estado_fuentes: [src-doce, src-catalogo, src-garnatxa, src-edificio, src-bcb]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Garnatxa — HPC I2SysBio"
+    operador_computo: I2SysBio
+    modelo: "NVIDIA Tesla V100"
+    unidades: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-bcb, src-catalogo]
+    nota: >-
+      Dos GPU Tesla V100 declaradas explícitamente por BCBHub.
+      El inventario no publica fecha de corte ni capacidad de
+      memoria de las tarjetas.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Garnatxa"
+    operador_computo: I2SysBio
+    modelo: "Intel Xeon Gold Scalable y AMD EPYC 9355"
+    unidades: 15
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-bcb, src-catalogo]
+    nota: >-
+      BCBHub indica 15 nodos, 672 CPU, 17 TB de RAM, 3870 TB de
+      almacenamiento NVMe y HDD y 640 TB de respaldo en cinta.
+      El catálogo científico técnico del CSIC describe más de
+      17 nodos, unos 1500 hilos de ejecución, 17 TB de RAM y 3,8 PB
+      de almacenamiento distribuido. Ambos perímetros y fechas de
+      corte podrían ser distintos; los nodos y recursos no se suman.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El recuento de GPU se circunscribe a Garnatxa según BCBHub,
+      sin fecha de corte publicada. No se ha auditado el inventario
+      físico contemporáneo. La discrepancia de nodos con el catálogo
+      del servicio se mantiene explícita.
+    fuentes: [src-bcb, src-catalogo]
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT, de conexión de red, ni eficiencia medida del CPD.
+  - campo: ubicacion
+    descripcion: Se conoce el edificio de I2SysBio en Paterna; no se fija un punto exacto de la sala.
+    fuentes: [src-doce, src-edificio]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-doce
+    url: "https://www.uv.es/contratacion/licita/lic_sum/2015/SU010-15/DOUElicita.pdf#page=2"
+    titulo: "UV — licitación SU010-15, infraestructura tecnológica del nuevo CPD I2SysBio"
+    editor: Universitat de València / DOUE
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "nuevo Centro de Proceso de Datos del edificio de investigación I2SysBio"
+  - id: src-catalogo
+    url: "https://www.csic.es/es/investigacion/catalogo-de-servicios-cientifico-tecnico/unidades-de-servicio/centro-de-proceso-de-datos-de-altas-prestaciones-en-genomica-comparada-y-bioinformatica"
+    titulo: "CSIC — Centro de Proceso de Datos de altas prestaciones en Genómica Comparada y Bioinformática"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "I2SysBio dispone de un Centro de Procesado de Datos"
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76533/"
+    titulo: "BCBHub — GARNATXA, inventario de infraestructura de cálculo"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Gpus Number | 2; Gpus Type | Tesla V100"
+  - id: src-garnatxa
+    url: "https://garnatxadoc.uv.es/"
+    titulo: "Garnatxa HPC Cluster @ I2SysBio — documentación"
+    editor: I2SysBio
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "The I2SysBio’s Data Center provides the cyber-infrastructure needed for cluster computing"
+  - id: src-edificio
+    url: "https://www.uv.es/uvweb/unidad-soporte-institutos-paterna/es/area-servicios/informacion-accesos/entrada-general-instalaciones-control-accesos-1285870743277.html"
+    titulo: "UV — entrada general a las instalaciones y control de accesos"
+    editor: Universitat de València
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "La recepción del Edificio E4, I2SYSBIO y ERI IPL"

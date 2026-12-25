@@ -1,0 +1,90 @@
+id: umh-sant-joan-dalacant-cpd
+nombre: "Universidad Miguel Hernández — CPD Sant Joan d'Alacant"
+alias: ["CPD UMH Sant Joan", "CPD Muhammad Al-Shafra"]
+tipo: edificio
+operador: "Universidad Miguel Hernández de Elche"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Sant Joan d'Alacant"
+  provincia: Alicante
+  ccaa: "Comunidad Valenciana"
+  direccion: "Campus de Sant Joan d’Alacant, edificio departamental Muhammad Al-Shafra"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-umh-plan, src-umh-sii]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la UMH en el campus de Sant Joan d'Alacant,
+  distinto del centro de Elche ubicado en el edificio Hélike. La memoria
+  del Servicio de Control Interno de 2011 documenta la recepción de las
+  obras del centro de respaldo de Sant Joan y el CPD de Elche el 10 de mayo
+  de 2011 (expediente 70/08). El Plan de Eficiencia Energética 2030 de la UMH
+  identifica el CPD del edificio Muhammad Al-Shafra en Sant Joan en 2022.
+  El catálogo actual del Servicio de Infraestructura Informática cita ambos
+  centros como infraestructura de los servicios universitarios. En 2025
+  se aprobó una transferencia de crédito para adecuar el CPD por traslado
+  de equipamiento del Instituto de Neurociencias, sin acta de recepción de
+  esa actuación ni ubicación específica de GPU.
+estado_fuentes: [src-umh-acta, src-umh-plan, src-umh-sii, src-umh-credito]
+
+potencia: []
+
+incertidumbres:
+  - campo: energia
+    descripcion: >-
+      El plan energético de 2022 describe un consumo constante aproximado
+      de 40 kW para el CPD del edificio Muhammad Al-Shafra. Es consumo
+      observado histórico, no potencia TI de diseño, acometida, capacidad
+      instalada ni consumo anual medido. No se convierte a energía anual.
+    fuentes: [src-umh-plan]
+  - campo: computo
+    descripcion: >-
+      La transferencia de crédito de 14.568,98 euros de 2025 tiene por
+      objeto adecuación de instalaciones por traslado de equipamiento
+      informático del Instituto de Neurociencias. No acredita ejecución,
+      inventario GPU, modelo o recuento en funcionamiento.
+    fuentes: [src-umh-credito]
+  - campo: potencia
+    descripcion: Sin potencia TI de capacidad, acometida, superficie técnica, PUE o WUE verificables.
+    fuentes: [src-umh-plan, src-umh-sii]
+  - campo: ubicacion
+    descripcion: Campus y edificio verificados, sin pin exacto a la sala técnica.
+    fuentes: [src-umh-plan]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-umh-acta
+    url: "https://controlinterno.umh.es/files/2007/07/MEMORIA-DEL-SERVICIO-DE-CONTROL-INTERNO-A%C3%91O-2011.pdf#page=9"
+    titulo: "UMH — Memoria del Servicio de Control Interno 2011, actas de recepción, p. 9"
+    editor: "Universidad Miguel Hernández"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Construcción y traslado del Centro de Proceso de Datos C. Elche y construcción centro de respaldo C. Sant Joan [...] 10/05/2011"
+  - id: src-umh-plan
+    url: "https://boumh.umh.es/files/2022/02/bil-RCOGO-028-22-Not-acu.-Plan-de-eficiencia-energetica-y-descarbonizacion-vr.-Infraestructuras-anexo-copia-autentica.pdf#page=25"
+    titulo: "Boletín Oficial UMH — Plan de Eficiencia Energética y Descarbonización 2030, p. 24 (PDF 25)"
+    editor: "Universidad Miguel Hernández"
+    tipo: oficial
+    fecha_publicacion: "2022-02-04"
+    fecha_consulta: "2026-12-25"
+    cita: "Edificio Muhhamad Al-Shafra del campus de Sant Joan hay un CPD con un consumo constante de unos 40 kW"
+  - id: src-umh-sii
+    url: "https://sii.umh.es/presentacion/"
+    titulo: "UMH — Servicio de Infraestructura Informática"
+    editor: "Universidad Miguel Hernández"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Centros de Procesamiento de Datos (CPD) de Elche y Sant Joan d’Alacant"
+  - id: src-umh-credito
+    url: "https://presupuestoypatrimonio.umh.es/files/2025/04/25-072T-ANEXO-I.pdf#page=6"
+    titulo: "UMH — expediente 072T/25, transferencia de crédito, asiento 14, p. 6"
+    editor: "Universidad Miguel Hernández"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Gastos de adecuación de instalaciones del CPD del Campus de Sant Joan por traslado de equipamiento informático desde el Instituto de Neurociencias"

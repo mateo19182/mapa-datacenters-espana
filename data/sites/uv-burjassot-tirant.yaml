@@ -28,10 +28,23 @@ estado_detalle: >-
   procesado de datos «con una gran capacidad eléctrica y frigorífica» sin publicar ninguna
   cifra. Tirant se inauguró en enero de 2008 y va por su cuarta generación; el SIUV construyó
   un nuevo CPD y trasladó la máquina a una nueva ubicación, lo que obligó a cambiar el
-  programa de visitas. El 50 % de Tirant 4 se destina a la RES.
-estado_fuentes: [src-res, src-mincyt, src-visitas]
+  programa de visitas. La universidad data la inauguración del nuevo CPD en 2018,
+  resultado de la unificación de los dos CPD previos de Burjassot; no constituyen
+  nuevas ubicaciones operativas independientes. La Unidad Técnica acredita la obra
+  de ampliación y mejora de climatización de CPD y Tirant iniciada el 12 de enero
+  y finalizada el 19 de junio de 2026, presupuesto de actuación 1.572.053,52 euros
+  (REV-UV, expediente de licencia 202/5017/957); no acredita nuevos MW, inversión
+  total del centro ni una recepción adicional de equipamiento de computación.
+  El 50 % de Tirant 4 se destina a la RES.
+estado_fuentes: [src-res, src-mincyt, src-visitas, src-uv-cpd2018, src-uv-inauguracion, src-uv-clima2026]
 
+fecha_puesta_en_servicio: "2018"
 potencia: []
+refrigeracion: >-
+  El nuevo CPD de 2018 incorpora zona de cálculo científico con suelo reforzado
+  y puertas traseras refrigeradas. La Unidad Técnica de la UV da por entregada
+  en junio de 2026 la ampliación de sistemas de climatización y refrigeración.
+  No publica nueva potencia eléctrica ni PUE/WUE medido.
 
 computo:
   - tipo: cpu_hpc
@@ -99,7 +112,7 @@ incertidumbres:
     fuentes: [src-visitas, src-osm]
 
 confianza: media
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -160,3 +173,22 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-24"
     cita: "Centro de Proceso de Datos (CPD) del Servicio de Informática de la UV (SIUV), situado en el campus de Burjassot."
+  - id: src-uv-cpd2018
+    url: "https://www.uv.es/uvweb/servicio-informatica/es/servicio-informatica-siuv/universitat-multiplica-10-potencia-calculo-dos-nuevos-supercomputadores-1285867233824/Novetat.html?id=1286046016929"
+    titulo: "La Universitat multiplica por 10 su potencia de cálculo con dos nuevos supercomputadores"
+    editor: Universitat de València
+    tipo: oficial
+    fecha_publicacion: "2018"
+    fecha_consulta: "2026-12-25"
+  - id: src-uv-inauguracion
+    url: "https://www.uv.es/uvweb/uv-noticies/es/noticias/visita-institucional-al-centro-procesamiento-datos-cpd-del-servicio-informatica-1285973304159/Novetat.html?id=1286064999897&plantilla=UV_Noticies%2FPage%2FTPGDetaillNews"
+    titulo: "Visita institucional al Centro de Procesamiento de Datos del Servicio de Informática"
+    editor: Universitat de València
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-uv-clima2026
+    url: "https://www.uv.es/uvweb/servicio-unidad-tecnica/es/infraestructurasuv/campus-burjassot-paterna/ampliacion-sistemas-climatizacion-refrigeracion-del-cpd-del-campus-burjassot-1286396778285/Infraestructura.html?id=1286449386912"
+    titulo: Ampliación de los sistemas de climatización y refrigeración del CPD del Campus de Burjassot
+    editor: Universitat de València — Unidad Técnica
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
