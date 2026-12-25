@@ -52,7 +52,7 @@ potencia:
       - src-4
       - src-listado-operador-20261014
     nota: >-
-      La ficha comercial de Global Switch lista Madrid 2 junto a Madrid 1 sin distinguir su estado;
+      La ficha comercial de Global Switch anuncia Madrid 2 como próximo ('Coming Soon');
       la crónica del inicio de obras, de agosto de 2026, aclara que el edificio está por construir y
       prevé su entrada en servicio en 2029 y la plena capacidad en 2032.
   - tipo: no_especificado
@@ -77,7 +77,16 @@ fases:
     superficie_m2: 24000
     fuentes: [ src-4 ]
 
-refrigeracion: "Global Switch destaca un consumo de agua bajo. En Madrid 1 la ficha técnica de 2024 especifica refrigeración de agua de condensación N+1 y 24 MW de capacidad de refrigeración instalada (no MW IT). No se publica consumo de agua del centro."
+refrigeracion: "Global Switch destaca un consumo de agua bajo. En Madrid 1 la ficha técnica de 2024 especifica refrigeración de agua de condensación N+1 y 24 MW de capacidad de refrigeración instalada (no MW IT). No se publica consumo neto de agua del centro."
+agua:
+  nota: >-
+    El informe ESG 2024 (p. 72) reporta captaciones de agua en zona de estrés
+    extremo de 73.806 m³ en 2022 y 81.845 m³ en 2023, atribuibles a Madrid,
+    único emplazamiento del grupo en esa categoría esos dos años. No son cifras
+    de consumo neto. Para 2024 el informe agrupa Madrid, Londres y Frankfurt
+    (134.949,80 m³ de captación en zonas de estrés alto o extremo) y no permite
+    desagregar Madrid. No se asigna consumo anual ni WUE al centro.
+  fuentes: [src-gs-esg-2024]
 enlaces_proyecto:
   - "https://www.globalswitch.com/data-centres/madrid/"
 
@@ -90,8 +99,7 @@ incertidumbres:
     fuentes: [ src-1, src-3 ]
   - campo: estado
     descripcion: >-
-      La web de Global Switch presenta Madrid 1 y Madrid 2 en el mismo listado, sin decir que el
-      segundo está por construir. La cronología quedó clara en agosto de 2026 con el inicio de las
+      La web de Global Switch identifica Madrid 2 como próximo. La cronología quedó clara en agosto de 2026 con el inicio de las
       obras: los 56 MW de Madrid 2 son capacidad de diseño y no capacidad energizada, y no llegarán
       completos hasta 2032.
     fuentes: [ src-1, src-4 ]
@@ -104,7 +112,7 @@ incertidumbres:
     fuentes: [ src-1, src-3, src-4 ]
   - campo: conexion_electrica
     descripcion: Las cifras 14 MW y 56 MW publicadas por el operador no identifican un permiso de
-      acceso. La ficha técnica de 2024 para Madrid 1 sí publica 15 kV y 18 MVA; potencia aparente y suministro del edificio en esa fecha, no permiso concedido actual del campus. No hay volumen de agua publicado.
+      acceso. La ficha técnica de 2024 para Madrid 1 sí publica 15 kV y 18 MVA; potencia aparente y suministro del edificio en esa fecha, no permiso concedido actual del campus. No hay volumen de consumo neto de agua publicado.
     fuentes: [ src-listado-operador-20261014, src-icex-20260909, src-gs-tech-2024 ]
 
   - campo: superficie_construida_m2
@@ -124,9 +132,8 @@ fuentes:
     titulo: "Madrid - Global Switch"
     editor: "Global Switch"
     tipo: empresa
-    fecha_consulta: "2026-10-17"
-    cita: "Madrid 1 14MW Calle Yécora 4 28022 Madrid Spain / Madrid 2 56MW Calle Yécora 4 28022 Madrid
-      Spain"
+    fecha_consulta: "2026-12-25"
+    cita: "Madrid 1 14MW / Madrid 2 56MW, Coming Soon."
   - id: src-2
     url: "https://www.peeringdb.com/fac/4882"
     titulo: "Global Switch Madrid"
@@ -201,3 +208,13 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "Adjacent land acquired for a 24,000 sqm data centre, 36 MW IT capacity."
+  - id: src-gs-esg-2024
+    url: "https://www.globalswitch.com/wp-content/uploads/2025/09/2024-ESG-Report.pdf#page=72"
+    titulo: "Global Switch 2024 ESG Report, p. 72: Water"
+    editor: "Global Switch"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Water withdrawal in extremely high water stress areas: 73,806 m³ (2022),
+      81,845 m³ (2023); Madrid was the only location in that category in those
+      years. For 2024 the reported scope combines Madrid, London and Frankfurt.
