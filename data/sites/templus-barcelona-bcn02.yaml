@@ -26,8 +26,11 @@ estado_detalle: >-
   nota primaria del 26 de mayo de 2026 lo integra con el antiguo Cellnex en un campus comercial y le
   atribuye 4 MW sin tipificar. La ficha individual actual mantiene 8 MW bajo Total power y el
   inventario de centros operativos publica 5,7 MW IT para Barcelona 02. Se conservan las tres
-  lecturas separadas.
-estado_fuentes: [ src-2, src-3, src-5, src-6, src-nota-campus, src-inventario-it ]
+  lecturas separadas. Templus describe 2.100 m² de superficie IT, densidades de
+  4 a 15 kW por rack, nivel Tier III Ready (no certificación) y suministro declarado
+  de origen 100 % renovable. En su etapa AtlasEdge, la ficha técnica indicaba más de
+  2.100 m² de superficie técnica, no construida total.
+estado_fuentes: [ src-2, src-3, src-5, src-6, src-nota-campus, src-inventario-it, src-4, src-7 ]
 fecha_puesta_en_servicio: "2001"
 
 potencia:
@@ -79,7 +82,10 @@ superficie_construida_m2: 2160
 
 refrigeracion: >-
   La ficha técnica de Colt (2019) describía densidades de 1.000 W/m² en la sala
-  Acero 1 y 1.500 W/m² en Acero 2, UPS N+N y generadores N+1 por sala.
+  Acero 1 y 1.500 W/m² en Acero 2, UPS N+N y generadores N+1 por sala. La ficha posterior
+  de AtlasEdge describía enfriadoras refrigeradas por agua, unidades CRAC RCU y uso de
+  energía verde. Son antecedentes técnicos, no configuración actual ni consumo de agua,
+  PUE o WUE medidos.
 
 incertidumbres:
   - campo: potencia
@@ -94,11 +100,12 @@ incertidumbres:
     fuentes: [src-2, src-4, src-5, src-6, src-7]
   - campo: superficie_construida_m2
     descripcion: >-
-      Baxtel y la ficha de Colt dan 2.160 m² de superficie construida; Templus
-      publica 2.100 m² de «Superficie IT»; la operación de Principal Real Estate
-      habla de un edificio de 10.500 m². No se ha determinado si describen
-      perímetros distintos del mismo inmueble.
-    fuentes: [src-2, src-5, src-6]
+      La ficha primaria Colt 2019 p. 3 da 2.160 m² de superficie construida, también
+      citada por Baxtel. AtlasEdge publica más de 2.100 m² de superficie técnica y
+      Templus 2.100 m² de «Superficie IT»; la compra de Principal Real Estate habla de
+      un edificio de 10.500 m². No se ha determinado si describen diferentes perímetros;
+      los 2.160 m² se mantienen como dato construido histórico acreditado por Colt.
+    fuentes: [src-2, src-4, src-5, src-6, src-7]
   - campo: propietario
     descripcion: >-
       La ficha registra a Templus como propietario. El inmueble fue comprado en
@@ -131,7 +138,7 @@ incertidumbres:
       - src-peering-mapa
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -167,9 +174,8 @@ fuentes:
     fecha_publicacion: "2019-01-08"
     fecha_consulta: "2026-08-29"
     cita: >-
-      Colt Barcelona Data Centre offers over 2,160sqm of secure and flexible
-      space. ... Powered by 6MVA ... Range of power densities: Acero 1 Hall -
-      1000 W/sqm, Acero 2 Hall - 1,500 W/sqm
+      2,160sqm of total built space [...] Total power provision of 6MVA [...] Acero 1 Hall - 1000 W/sqm,
+      Acero 2 Hall - 1,500 W/sqm
   - id: src-5
     url: "https://templus.com/data-centers/barcelona-bcn02/"
     titulo: "Data Center en Barcelona BCN02 | Infraestructura Tier III"
@@ -180,7 +186,7 @@ fuentes:
     cita: >-
       Cuenta con más de 2.100 m² IT y 8 MW de capacidad, proporcionando
       conectividad avanzada ... Densidad por rack 4 kW – 15 kW ... Superficie IT
-      2.100 m² ... Total power 8 MW ... Nivel Tier III Ready
+      2.100 m² ... Total power 8 MW ... Nivel Tier III Ready ... 100% renovable
   - id: src-6
     url: "https://www.datacenterdynamics.com/en/news/principal-real-estate-acquires-atlasedge-leased-data-center-in-barcelona-spain/"
     titulo: "Principal Real Estate acquires AtlasEdge-leased data center in Barcelona, Spain"
@@ -201,8 +207,7 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-08-31"
     cita: >-
-      Powered by 4.8 MVA AtlasEdge BCN001 Data Centre offers over 2.100m2 of
-      secure resilient space.
+      Over 2.100m2 technical space [...] 4.8 MVA of power available [...] Water cooled Chillers, CRAC RCU
   - id: src-peering-mapa
     url: https://www.peeringdb.com/fac/4084
     titulo: Templus BCN02 · registro nominal y pin de Google Maps

@@ -21,12 +21,16 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Centro operativo adquirido por Templus al Grupo Aire en enero de 2026 dentro de un lote
-  de tres activos (Madrid, Valencia y Lisboa). En mayo de 2026 Templus anunció una
+  de tres activos (Madrid, Valencia y Lisboa). El anterior operador Aire confirma que
+  funcionaba desde 2013 y en marzo de 2024 declaraba más de 500 m² de superficie sin
+  tipificar y más de 85 racks. Son datos históricos, no inventario u ocupación actuales.
+  En mayo de 2026 Templus anunció una
   ampliación progresiva, sin acreditar inicio de obras, de 1 MW y 400 m² de salas IT hasta 4 MW y más de 1.600 m², con
   objetivo de certificación Tier III. La ficha comercial del propio operador, consultada en
   octubre de 2026, aún describe VAL01 como «Tier III Ready», con 400 m² de superficie IT,
   0,6 MW de «total power», densidades de 2 a 12 kW por rack y disponibilidad «Q3 2026».
-estado_fuentes: [src-1, src-2, src-4, src-ampliacion-20260513]
+estado_fuentes: [src-1, src-2, src-4, src-ampliacion-20260513, src-aire-valencia-20240321]
+fecha_puesta_en_servicio: "2013"
 
 potencia:
   - tipo: no_especificado
@@ -58,14 +62,17 @@ potencia:
 fases:
   - nombre: "Instalación original (ex Grupo Aire)"
     estado: operativo
+    fecha_puesta_en_servicio: "2013"
     superficie_m2: 400
-    fuentes: [src-1]
-  - nombre: "Ampliación anunciada 2026"
+    fuentes: [src-1, src-aire-valencia-20240321]
+  - nombre: "Ampliación anunciada 2026 — objetivo total de más de 1.600 m² IT, no incremental"
     estado: anunciado
-    superficie_m2: 1600
-    fuentes: [src-1]
+    fuentes: [src-1, src-ampliacion-20260513]
 
-refrigeracion: "Circuito de agua cerrado; energía 100 % renovable y planta fotovoltaica propia para autoconsumo."
+refrigeracion: >-
+  Circuito de agua cerrado; energía 100 % renovable y planta fotovoltaica propia para autoconsumo.
+  En marzo de 2024 Aire declaró 800 m² de paneles solares instalados en el mismo emplazamiento,
+  sin que esa superficie represente superficie construida ni potencia o generación eléctrica.
 
 agua:
   circuito: cerrado
@@ -96,7 +103,7 @@ incertidumbres:
     fuentes: [src-3, src-4, src-ampliacion-20260513]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-ampliacion-20260513
@@ -152,3 +159,11 @@ fuentes:
     fecha_publicacion: "2026-04-27"
     fecha_consulta: "2026-10-17"
     cita: "Valencia · VAL01 [...] VAL01 está ubicado en Paterna, dentro de una de las áreas tecnológicas más consolidadas del arco mediterráneo. Diseñado para ofrecer flexibilidad, permite densidades de 2 a 12 kW por rack [...] Disponible Q3 2026 [...] Densidad por rack 2 kW – 12 kW. Superficie IT 400 m². Total power 0,6 MW. Arquitectura Carrier neutral. Nivel Tier III Ready."
+  - id: src-aire-valencia-20240321
+    url: "https://airetech.es/celebramos-el-dia-del-data-center-en-oasix/"
+    titulo: "¡Celebramos el día del data center en Aire Cloud! — Centro de datos Valencia"
+    editor: "Aire (anterior operador)"
+    tipo: empresa
+    fecha_publicacion: "2024-03-21"
+    fecha_consulta: "2026-12-25"
+    cita: "en funcionamiento desde 2013 [...] más de 500 metros cuadrados y más de 85 racks [...] 800 metros cuadrados de paneles solares"

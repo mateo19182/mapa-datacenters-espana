@@ -24,8 +24,9 @@ estado_detalle: >-
   la inauguración del campus comercial y 6 MW sin tipificar en este activo, frente a 4 MW en el
   comprado a AtlasEdge. El inventario actual publica 2,25 MW IT para Barcelona 01; su ficha
   individual mantiene 2,5 MW bajo Total power. No se fuerza equivalencia entre ambas magnitudes ni
-  con los 6 MW de la nota.
-estado_fuentes: [ src-2, src-4, src-5, src-nota-campus, src-inventario-it ]
+  con los 6 MW de la nota. La ficha comercial identifica 700 m² de superficie IT,
+  densidades de 4 a 15 kW por rack y nivel Tier III Ready (no certificación).
+estado_fuentes: [ src-2, src-4, src-5, src-nota-campus, src-inventario-it, src-dcd-visita-20250326 ]
 
 potencia:
   - tipo: no_especificado
@@ -69,12 +70,16 @@ potencia:
       un PUE. La página no publica fecha del dato ni fecha de ampliación.
 
 refrigeracion: >-
-  Templus declara estándar Tier III, energía 100% renovable y refrigeración
+  Templus declara nivel Tier III Ready, energía 100% renovable y refrigeración
   líquida para cargas de alta densidad en el campus. Para BCN01 describe además
   un sistema de «District Heating & Cooling» y una planta fotovoltaica propia.
+  En una entrevista publicada por DCD el 26 de marzo de 2025, el CEO describió
+  el centro recién adquirido de Cellnex (BCN01, antes de comprar BCN02 a AtlasEdge)
+  conectado al circuito urbano, recibiendo agua fría y devolviéndola templada;
+  declaró un PUE de 1,14, sin periodo de medición acreditado.
 
 agua:
-  circuito: sin_agua
+  circuito: desconocido
   sistema: >-
     Refrigeración líquida para alta densidad que, según el operador, permite
     soportar esas cargas sin consumo de agua; BCN01 emplea además un sistema de
@@ -82,10 +87,12 @@ agua:
   origen: null
   nota: >-
     La afirmación de «sin consumo de agua» la hace Templus para el conjunto del
-    campus, no específicamente para este edificio, y no va acompañada de ninguna
-    cifra ni de WUE. El District Heating & Cooling implica un intercambio con una
-    red urbana cuyo circuito no se detalla.
-  fuentes: [src-4, src-5]
+    campus y para las cargas de alta densidad, no específicamente para el edificio
+    en su conjunto; no va acompañada de ninguna cifra ni WUE. En marzo de 2025 el CEO
+    describió el intercambio con la red urbana (agua fría de entrada y templada de retorno),
+    sin detallar el circuito completo ni consumos propios. No corresponde clasificar el
+    edificio como sin consumo de agua ni inferir circuito abierto o cerrado.
+  fuentes: [src-4, src-5, src-dcd-visita-20250326]
 
 incertidumbres:
   - campo: potencia
@@ -126,7 +133,7 @@ incertidumbres:
       - src-peering-mapa
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -168,7 +175,7 @@ fuentes:
       «District Heating & Cooling» y destaca por su alta eficiencia operativa y
       uso de energía de origen renovable con planta fotovoltaica propia ...
       Densidad por rack 4 kW – 15 kW ... Superficie IT 700 m² ... Total power 2.5
-      MW ... Energía 100% renovable
+      MW ... Tier III Ready ... Energía 100% renovable
   - id: src-5
     url: "https://www.datacenterdynamics.com/es/noticias/templus-inaugura-un-campus-de-10-mw-en-barcelona/"
     titulo: "Templus inaugura un campus de 10 MW en Barcelona"
@@ -212,3 +219,11 @@ fuentes:
     tipo: consultora
     fecha_publicacion: 2026-10-08
     fecha_consulta: 2026-10-17
+  - id: src-dcd-visita-20250326
+    url: "https://www.datacenterdynamics.com/es/features/conociendo-el-interior-de-la-transformaci%C3%B3n-digital-en-el-d%C3%ADa-internacional-del-data-center-as%C3%AD-funciona-templus/"
+    titulo: "Conociendo el interior de la transformación digital en el Día Internacional del Data Center: así funciona Templus"
+    editor: "DatacenterDynamics"
+    tipo: prensa_especializada
+    fecha_publicacion: "2025-03-26"
+    fecha_consulta: "2026-12-25"
+    cita: "A nosotros nos llega ese agua fría y devolvemos agua templada. [...] este data center tenga un PUE de 1,14."
