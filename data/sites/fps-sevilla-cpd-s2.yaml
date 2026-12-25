@@ -1,0 +1,89 @@
+id: fps-sevilla-cpd-s2
+nombre: "Fundación Progreso y Salud — CPD corporativo S2 (Cartuja, Sevilla)"
+alias: ["CPD Fundación Progreso y Salud", "CPD FPS"]
+tipo: edificio
+operador: "Fundación Pública Andaluza Progreso y Salud M.P."
+propietario: "Fundación Pública Andaluza Progreso y Salud M.P."
+modelo: corporativo
+
+ubicacion:
+  municipio: Sevilla
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Avda. Américo Vespucio 15, edificio S2, Parque Científico y Tecnológico Cartuja"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-fps-sai, src-fps-hpc]
+
+estado: operativo
+estado_detalle: >-
+  CPD corporativo de una fundación pública andaluza de investigación y
+  transformación digital sanitaria. El pliego de adquisición de baterías de SAI
+  de 2024 identifica expresamente un CPD en la segunda planta del edificio S2 de
+  la sede central de la fundación. El contrato de mantenimiento HPC del área de
+  Bioinformática Clínica de 2025 abarca equipamiento situado tanto en esta sede
+  como en el edificio CDCA del Hospital Universitario Virgen del Rocío; una
+  resolución de 2026 confirma que el contrato estaba en ejecución. Son sedes
+  distintas y no se presume que todos los servidores de la Plataforma de Medicina
+  Computacional estén en S2. No es colocación comercial.
+estado_fuentes: [src-fps-sai, src-fps-hpc, src-fps-sucesion]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El inventario contractual HPC identifica, entre otros, un nodo con tres A100
+      de 80 GB, equipos con A100 y un servidor RTX A5000. Incluye también una
+      estación de trabajo y referencias V100/T4 con anotaciones de exclusión de GPU.
+      El pliego no separa cuál de los equipos está en S2 y cuál en CDCA. Por tanto
+      no se atribuyen cantidades ni modelos de GPU concretos a este CPD.
+    fuentes: [src-fps-hpc, src-fps-inventario]
+  - campo: potencia
+    descripcion: >-
+      El número de baterías de SAI no es una magnitud de capacidad eléctrica ni
+      de TI del emplazamiento; no se ha verificado potencia o superficie técnica.
+    fuentes: [src-fps-sai]
+  - campo: ubicacion
+    descripcion: >-
+      Se conoce el edificio S2 y la planta, pero no se asigna pin exacto.
+      La sede CDCA del Hospital Virgen del Rocío alberga parte del equipamiento
+      según el contrato, sin acreditarse aquí sala técnica dedicada e independiente.
+    fuentes: [src-fps-sai, src-fps-hpc]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-fps-sai
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/217477#page=5"
+    titulo: "Pliego de suministro e instalación de baterías SAI del CPD, §7 p. 5"
+    editor: "Junta de Andalucía — Fundación Progreso y Salud"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Américo Vespucio 15, edificio S2, 2ª planta [...] Centro de Procesamiento de Datos"
+  - id: src-fps-hpc
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/317448#page=7"
+    titulo: "Expediente 1027_2025, PCAP §7, p. 6"
+    editor: "Junta de Andalucía — Fundación Progreso y Salud"
+    tipo: oficial
+    fecha_publicacion: "2025-06-30"
+    fecha_consulta: "2026-12-25"
+    cita: "equipos situados en la Sede Área Bioinformática de la FPS, como los situados en la sede la FPS"
+  - id: src-fps-inventario
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/317448#page=39"
+    titulo: "Expediente 1027_2025, PPT inventario de equipos, p. 5"
+    editor: "Junta de Andalucía — Fundación Progreso y Salud"
+    tipo: oficial
+    fecha_publicacion: "2025-06-30"
+    fecha_consulta: "2026-12-25"
+    cita: "3 tarjetas nVidia Ampere A100 de 80 GB"
+  - id: src-fps-sucesion
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/380942#page=1"
+    titulo: "Resolución de sucesión del contratista del expediente 1027_2025, p. 1"
+    editor: "Junta de Andalucía — Fundación Progreso y Salud"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Encontrándose en ejecución el contrato"

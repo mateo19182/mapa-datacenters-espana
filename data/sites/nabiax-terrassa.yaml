@@ -47,9 +47,18 @@ potencia:
     estado_asociado: anunciado
     fuentes: [src-1]
 
-superficie_construida_m2: 1200
+refrigeracion: >-
+  Nabiax declara climatización con enfriadoras y CRAH de redundancia N+1, así
+  como suministro de energía de fuentes renovables. No publica PUE numérico.
+
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      Nabiax describe 1.200 m² de espacio en siete salas TI, no la superficie
+      construida bruta del edificio. Declara diseño según Tier III, sin presentar
+      en esta ficha una certificación independiente.
+    fuentes: [src-1]
   - campo: ubicacion
     descripcion: >-
       La dirección procede de un directorio comercial (datacenterHawk); Nabiax no
@@ -66,7 +75,7 @@ incertidumbres:
     fuentes: [src-1, src-4]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -74,10 +83,11 @@ fuentes:
     titulo: "Centro de Datos en Barcelona (Terrassa)"
     editor: "Nabiax"
     tipo: empresa
-    fecha_consulta: "2026-08-29"
+    fecha_consulta: "2026-12-25"
     cita: >-
       IT Power supply of 1.3 MW, scalable up to 1.8 MW ... 1.200 sqm ... 7 IT
-      rooms ... Start of operations 1990
+      rooms ... Start of operations 1990. La página describe siete salas TI,
+      refrigeración N+1 y diseño conforme a Tier III.
   - id: src-2
     url: "https://datacenterhawk.com/marketplace/providers/nabiax/carrer-de-bartomeu-amat-69/terrassa"
     titulo: "Nabiax Terrassa | Carrer de Bartomeu Amat, 69, Barcelona"

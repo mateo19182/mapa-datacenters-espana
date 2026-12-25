@@ -1,0 +1,150 @@
+id: ugr-granada-cpd-mecenas
+nombre: "Universidad de Granada — CPD Mecenas"
+alias: ["CPD-Mecenas", "Servicio de Supercomputación CSIRC", "Albaicín", "Alhambra", "UGRGrid"]
+tipo: edificio
+operador: "Universidad de Granada — Centro de Servicios Informáticos y Redes de Comunicación (CSIRC)"
+propietario: "Universidad de Granada"
+modelo: corporativo
+
+ubicacion:
+  municipio: Granada
+  provincia: Granada
+  ccaa: Andalucía
+  direccion: "Edificio Mecenas, Campus Fuentenueva, C/ Profesor Adolfo Rancaño s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ugr-cpd-mecenas, src-ugr-ens-2022]
+
+estado: operativo
+estado_detalle: >-
+  CPD de la sede principal de los servicios informáticos de la UGR en el Edificio Mecenas,
+  distinguido por la universidad del CPD-PTS y del antiguo CPD Santa Lucía. La presentación
+  de Albaicín en febrero de 2022 sitúa en Mecenas el equipamiento del Servicio de
+  Supercomputación (UGRGrid, Alhambra y Albaicín). El CSIRC sigue ofreciendo esas máquinas
+  en su catálogo. El Plan Director 2026 contempla la infraestructura de red de los tres
+  emplazamientos. La nota de inauguración de PTS en 2019 anunciaba su sustitución de Santa
+  Lucía; no se presume la culminación de la migración ni se crea una ficha para Santa Lucía.
+  No confundir con PROTEUS, del Instituto Carlos I, con instalaciones propias en la Facultad
+  de Ciencias. Infraestructura institucional, no colocación comercial.
+estado_fuentes: [src-ugr-cpd-mecenas, src-ugr-presentacion-albaicin, src-ugr-supercomputacion, src-ugr-plan-2026]
+
+potencia: []
+
+computo:
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: Albaicín
+    modelo: "Huawei FusionServer Pro; Intel Xeon Gold 6258R"
+    unidades: 9520
+    tipo_unidad: nucleo
+    nodos: 170
+    estado: operativo
+    fuentes: [src-ugr-albaicin, src-ugr-albaicin-noticia, src-ugr-supercomputacion]
+    nota: >-
+      El operador publica rendimiento pico de 822,5 TFLOPS sin explicitar la precisión
+      en la ficha; InfiniBand HDR 200 Gbps, 35 TB de RAM y almacenamiento AllFlash.
+      No convertir rendimiento computacional a potencia eléctrica.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: Alhambra
+    modelo: "Fujitsu PRIMERGY CX250/RX350/RX500"
+    unidades: 1808
+    tipo_unidad: nucleo
+    estado: operativo
+    fuentes: [src-ugr-alhambra, src-ugr-supercomputacion]
+    nota: >-
+      Adquirido en 2013; red InfiniBand QDR de hasta 40 Gbps, 4,28 TB RAM y 72 TB brutos
+      de almacenamiento compartido. El catálogo cita 36,75 TFLOPS sin especificación
+      inequívoca de precisión. El sistema figura en el catálogo en servicio.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "Alhambra — nodos GPU"
+    modelo: "NVIDIA Tesla C2075, dos por nodo"
+    tipo_unidad: acelerador
+    nodos: 5
+    estado: operativo
+    fuentes: [src-ugr-alhambra, src-ugr-supercomputacion]
+    nota: >-
+      La documentación técnica describe cinco servidores Fujitsu RX350, con dos tarjetas
+      por servidor; no declara un total explícito de tarjetas. No se calcula el total.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se ha verificado carga TI, capacidad eléctrica o superficie del CPD Mecenas.
+    fuentes: [src-ugr-cpd-mecenas, src-ugr-supercomputacion]
+  - campo: computo
+    descripcion: >-
+      El catálogo no da un recuento inequívoco de las GPU de Alhambra ni una medición
+      actual de flota. El dato de nodos de Albaicín procede de su presentación de 2022.
+    fuentes: [src-ugr-alhambra, src-ugr-albaicin-noticia]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio; no se asigna un pin exacto a la sala técnica.
+    fuentes: [src-ugr-cpd-mecenas, src-ugr-ens-2022]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-ugr-cpd-mecenas
+    url: "https://canal.ugr.es/noticia/nuevo-centro-de-proceso-de-datos-ugr/"
+    titulo: "Nuevo Centro de Proceso de Datos de la Universidad de Granada"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2019-10-11"
+    fecha_consulta: "2026-12-25"
+    cita: "Edificio Mecenas (CPD-Mecenas)"
+  - id: src-ugr-ens-2022
+    url: "https://secretariageneral.ugr.es/sites/webugr/secretariageneral/public/inline-files/Seguridad%20de%20la%20Informacion/ENS-0343_22.pdf#page=1"
+    titulo: "Certificado ENS-0343/22, p. 1"
+    editor: "Applus+ / Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Ed. Mecenas, Campus Fuentenueva C/ Profesor Adolfo Rancaño, S/N"
+  - id: src-ugr-presentacion-albaicin
+    url: "https://csirc.ugr.es/informacion/noticias/supercomputador-albaicin"
+    titulo: "Supercomputador Albaicín"
+    editor: "CSIRC — Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2022-02-02"
+    fecha_consulta: "2026-12-25"
+    cita: "Desde los equipos situados en las instalaciones del Edificio Mecenas"
+  - id: src-ugr-supercomputacion
+    url: "https://csirc.ugr.es/informacion/servicios/supercomputacion"
+    titulo: "Supercomputación — catálogo del CSIRC"
+    editor: "CSIRC — Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ugr-plan-2026
+    url: "https://secretariageneral.ugr.es/sites/webugr/secretariageneral/public/inline-files/BOUGR/311/Bolet%C3%ADn%20Oficial%20de%20la%20Universidad%20de%20Granada%20n%C2%BA%20311_3.pdf#page=186"
+    titulo: "Plan Director UGR 2026, BOUGR 311, p. 186"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "infraestructura de red de CPD (PTS-Mecenas-Sta."
+  - id: src-ugr-albaicin
+    url: "https://supercomputacion.ugr.es/arquitecturas/albaicin/"
+    titulo: "Albaicín — arquitectura técnica"
+    editor: "CSIRC — Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "9520 Núcleos"
+  - id: src-ugr-albaicin-noticia
+    url: "https://canal.ugr.es/noticia/nuevo-supercomputador-albaicin-ugr-es-capaz-de-reducir-a-solo-unas-horas-procedimientos-cientificos-complejos-que-podrian-durar-decadas/"
+    titulo: "Presentación del supercomputador Albaicín"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2022-02-02"
+    fecha_consulta: "2026-12-25"
+    cita: "170 nodos fabricados por Huawei que incluyen 9.520 núcleos"
+  - id: src-ugr-alhambra
+    url: "https://supercomputacion.ugr.es/arquitecturas/alhambra/"
+    titulo: "Alhambra — arquitectura técnica"
+    editor: "CSIRC — Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "1808 Núcleos [...] 5 nodos modelo Fujitsu Primergy RX350 [...] 2 GPU NVidia Tesla C2075"

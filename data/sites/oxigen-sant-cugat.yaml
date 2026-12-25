@@ -24,7 +24,7 @@ estado_detalle: >-
   funcionamiento en 2023 tras dos años de obras y celebró su inauguración
   oficial el 5 de abril de 2024. La parcela cuenta con dos subestaciones
   eléctricas propias, según el fundador de la compañía.
-estado_fuentes: [src-1, src-3, src-4, src-5]
+estado_fuentes: [src-1, src-3, src-4, src-5, src-vertiv]
 fecha_puesta_en_servicio: "2023"
 
 potencia:
@@ -33,10 +33,12 @@ potencia:
     ambito: edificio
     referencia: "Potencia total del centro según la propia compañía"
     estado_asociado: operativo
-    fuentes: [src-2]
+    fuentes: [src-2, src-vertiv]
     nota: >-
       La web publica "6MW de potencia total" y una densidad máxima de 20 kW por
-      rack sobre 700 racks. No precisa si es carga TI o potencia instalada.
+      rack sobre 700 racks. Vertiv publica hasta 800 racks con máximo 20 kW
+      por rack, sin documentar el inventario instalado. No precisa si es carga
+      TI o potencia instalada.
 
 conexion_electrica:
   nota: >-
@@ -58,9 +60,9 @@ incertidumbres:
       La web de Oxigen habla de "6000 m² de espacio" y de "hasta 3.000 m² de
       operación de salas blancas". VIA Empresa describe 2.500 m² de salas
       blancas más de 5.000 m² de oficinas y salas técnicas, y Data Center
-      Dynamics da 6.000 m² totales con 2.500 m² de sala blanca. Se registra el
-      total de 6.000 m² y se conservan las lecturas parciales.
-    fuentes: [src-2, src-3, src-5]
+      Dynamics da 6.000 m² totales con 2.500 m² de sala blanca. Vertiv también declara 6.000 m² totales incluyendo 3.000 m² de sala
+      blanca. Se conserva el total y los distintos ámbitos parciales.
+    fuentes: [src-2, src-3, src-5, src-vertiv]
   - campo: potencia
     descripcion: >-
       Los 6 MW son la cifra que la compañía publica para este centro. Data
@@ -85,7 +87,7 @@ incertidumbres:
     fuentes: [src-4, src-6, src-7]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -158,3 +160,13 @@ fuentes:
     tipo: consultora
     fecha_consulta: "2026-08-31"
     cita: "Avda. Generalitat 163-167, Sant Cugat del Vallés, Spain"
+  - id: src-vertiv
+    url: "https://www.vertiv.com/en-emea/about/news-and-events/news-releases/vertiv-and-oxigen-collaborate-to-develop-future-friendly-reliable-efficient-data-centre/"
+    titulo: "Vertiv and Oxigen collaborate to develop future-friendly, reliable, efficient data centre"
+    editor: "Vertiv"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      El proveedor describe 6.000 m² totales, incluidos 3.000 m² de sala blanca,
+      hasta 800 racks, capacidad máxima de 20 kW por rack y 6 MW de potencia
+      total, sin tipificar como TI.

@@ -1,0 +1,139 @@
+id: ugr-granada-proteus
+nombre: "Universidad de Granada — PROTEUS, Instituto Carlos I"
+alias: ["Sistema PROTEUS", "CPD PROTEUS", "Instituto Interuniversitario Andaluz Carlos I de Física Teórica y Computacional"]
+tipo: edificio
+operador: "Instituto Interuniversitario Andaluz Carlos I de Física Teórica y Computacional (iC1)"
+propietario: "Universidad de Granada"
+modelo: corporativo
+
+ubicacion:
+  municipio: Granada
+  provincia: Granada
+  ccaa: Andalucía
+  direccion: "Facultad de Ciencias, Campus Universitario Fuentenueva"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-proteus-bous, src-proteus-web]
+
+estado: operativo
+estado_detalle: >-
+  Instalación académica de cómputo de alto rendimiento de gestión propia del Instituto
+  Carlos I. El boletín universitario de 2018 documenta tres salas dedicadas a alojar los
+  nodos del supercomputador en la Facultad de Ciencias, distinguiéndolo del sistema
+  Alhambra del CSIRC. La auditoría universitaria de 2019 verifica equipos instalados,
+  reparaciones, monitorización y mantenimiento de refrigeración de la Sala PROTEUS.
+  Se mantiene un único emplazamiento institucional, separado del CPD Mecenas del CSIRC
+  y del CPD-PTS. El operador ofrece el servicio desde 1997, con sucesivas ampliaciones;
+  su web actual incluye la ampliación de 2025 y actualización de software de 2026.
+  La fecha de origen del servicio no equivale a la de la sala actual. Dispone de Slurm,
+  almacenamiento distribuido y computación paralela mediante InfiniBand FDR.
+estado_fuentes: [src-proteus-bous, src-proteus-audit, src-proteus-web, src-proteus-rendimiento]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "PROTEUS — GPU A100"
+    modelo: "NVIDIA A100 de 80 GB"
+    unidades: 1
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-proteus-web, src-proteus-rendimiento]
+    nota: >-
+      La cronología del operador sitúa la incorporación en 2023. La tabla de GPU
+      disponibles da recuento uno; declara 19,5 TFLOPS FP32 y 9,7 TFLOPS FP64 teóricos.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "PROTEUS — GPU RTX 4000 Ada"
+    modelo: "NVIDIA RTX 4000 Ada de 20 GB"
+    unidades: 1
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-proteus-web, src-proteus-rendimiento]
+    nota: >-
+      Incorporada en 2024 según la cronología institucional; 26,7 TFLOPS FP32 y
+      0,42 TFLOPS FP64 teóricos publicados en la tabla de rendimiento.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "PROTEUS — GPU RTX 6000 Blackwell"
+    modelo: "NVIDIA RTX 6000 Blackwell de 96 GB"
+    unidades: 2
+    tipo_unidad: acelerador
+    nodos: 1
+    estado: operativo
+    fecha_dato: "2025"
+    fuentes: [src-proteus-web, src-proteus-rendimiento]
+    nota: >-
+      Ampliación de 2025: nodo AMD EPYC 9124 con dos GPU, confirmado en el
+      inventario disponible del operador. Rendimiento teórico publicado por tarjeta:
+      110 TFLOPS FP32 y 1,72 TFLOPS FP64. El total publicado de esta pareja es
+      220 TFLOPS FP32 y 3,44 TFLOPS FP64.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      La comparativa del operador indica cuatro GPU disponibles de los tres modelos
+      registrados; no se añade una fila total que las duplicaría. Un manual actualizado
+      el 13/03/2024 describía además dos Tesla C2050; la comparativa más reciente no las
+      incluye, por lo que se conservan únicamente como inventario histórico. El operador
+      publica rendimiento pico global de CPU y GPU de 200,74 TFLOPS FP64, no de GPU
+      exclusivamente. El total de CPU de la comparativa (3.492 núcleos, 144 nodos)
+      no coincide con los límites aproximados de su portada (más de 3.500 núcleos y
+      más de 120 nodos); no se fija cifra estructurada de CPU.
+    fuentes: [src-proteus-rendimiento, src-proteus-gpgpu-2024, src-proteus-web]
+  - campo: potencia
+    descripcion: >-
+      No se ha verificado potencia eléctrica, carga TI ni superficie agregada.
+      Las cifras de consumo basadas en TDP de las pruebas no son mediciones del CPD.
+    fuentes: [src-proteus-rendimiento, src-proteus-audit]
+  - campo: ubicacion
+    descripcion: No se asigna un punto exacto a la instalación, ni se crean tres fichas por salas.
+    fuentes: [src-proteus-bous, src-proteus-web]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-proteus-bous
+    url: "https://www.us.es/sites/default/files/secretaria-general/bous/files/BOUS01.pdf#page=82"
+    titulo: "BOUS nº 1/2018, acuerdo 6.1/CG, recursos materiales, pp. 82–83"
+    editor: "Universidad de Sevilla"
+    tipo: oficial
+    fecha_publicacion: "2018-01-31"
+    fecha_consulta: "2026-12-25"
+    cita: "tres salas dedicadas a ubicar las infraestructuras de computación"
+  - id: src-proteus-audit
+    url: "https://calidad.ugr.es/sites/vic/calidad/public/inline-files/INF%20AUD%20INT%20UGR_COMPLETO%202019.pdf#page=44"
+    titulo: "Auditoría interna UGR 2019, Servicio de Computación PROTEUS, p. 44"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Se realiza en la Sala Proteus"
+  - id: src-proteus-web
+    url: "https://proteus.ugr.es/proteus/"
+    titulo: "PROTEUS — información e historia del sistema"
+    editor: "Instituto Carlos I / Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "nodo AMD EPYC 9124 zen4 + 2 x RTX 6000 Blackwell"
+  - id: src-proteus-rendimiento
+    url: "https://proteus.ugr.es/docs/manual-uso/3-especificaciones-hardware/comparativa-de-rendimiento/"
+    titulo: "PROTEUS — comparativa de rendimiento, tabla GPU disponibles"
+    editor: "Instituto Carlos I / Universidad de Granada"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "NVIDIA A100 (80GB) [...] 1 | NVIDIA RTX 4000 Ada (20GB) [...] 1 | NVIDIA RTX 6000 Blackwell (96GB) [...] 2 | TOTAL 4"
+  - id: src-proteus-gpgpu-2024
+    url: "https://proteus.ugr.es/docs/manual-uso/7-gpgpu/"
+    titulo: "PROTEUS — manual GPGPU, actualización 13/03/2024"
+    editor: "Instituto Carlos I / Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2024-03-13"
+    fecha_consulta: "2026-12-25"
+    cita: "2 x Nvidia Tesla C2050"
