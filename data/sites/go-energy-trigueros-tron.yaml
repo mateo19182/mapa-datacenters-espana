@@ -28,7 +28,13 @@ estado_detalle: >-
   de 1 GW de capacidad IT conjunta y una inversión superior a 10.000 millones de euros para el
   conjunto de desarrollos digitales y energéticos, y sitúa el inicio de la construcción de las
   primeras fases a partir de 2028. A 30 de agosto de 2026 seguía en tramitación administrativa.
-estado_fuentes: [src-2, src-4, src-6, src-7, src-9]
+  La ficha corporativa actual describe tres fases del ecosistema (Tron 1 Millares, Tron 2 Freseros
+  y Tron 3 Acosta), conectadas a infraestructura de red común, más un BESS independiente.
+  El objetivo conjunto supera 1,2 GW IT. La empresa describe las plantas de amoníaco y energía
+  como ready-to-build y el campus IA en fase final de desarrollo; no acredita licencia de obras,
+  inicio de construcción ni carga IT entregada. El informe anual de TSK de 2025, depositado en CNMV,
+  identifica el campus original en la finca Millares y su selección para diseño y ejecución futuros.
+estado_fuentes: [src-2, src-4, src-6, src-7, src-9, src-go-energy-tron, src-tsk-cnmv-2025]
 
 potencia:
   - tipo: no_especificado
@@ -66,7 +72,8 @@ conexion_electrica:
   fuentes: []
 
 inversion_anunciada_eur: 1500000000
-enlaces_proyecto: []
+enlaces_proyecto:
+  - "https://goenergy-group.com/project/tron-huelva/"
 
 incertidumbres:
   - campo: potencia
@@ -79,10 +86,13 @@ incertidumbres:
   - campo: potencia
     descripcion: >-
       La actualización de julio de 2026 habla de tres emplazamientos en un radio inferior a cinco
-      kilómetros que alcanzarían «conjuntamente más de 1GW de capacidad IT». Esa cifra no es de este
-      emplazamiento sino del conjunto del ecosistema, y no se registra como potencia de la ficha para
-      no atribuir a Trigueros la capacidad de los tres sitios. No consta el reparto entre ellos.
-    fuentes: [src-8]
+      kilómetros que alcanzarían «conjuntamente más de 1GW de capacidad IT». El promotor publica ahora
+      más de 1,2 GW IT para el conjunto del ecosistema TRON, no solo el emplazamiento de Trigueros.
+      No consta el reparto de carga IT entre Millares, Freseros y Acosta. Se mantiene la previsión
+      original de 200 MW IT de esta ficha, sin sumar las cifras conjuntas ni asignarlas a un único
+      recinto. Más de 1 GW solar, más de 300 MW de hidrógeno y 300 kt/año de amoníaco son otras
+      magnitudes del ecosistema, no potencia informática.
+    fuentes: [src-8, src-go-energy-tron]
   - campo: inversion_anunciada_eur
     descripcion: >-
       El anuncio de diciembre de 2025 cifraba la inversión del campus en más de 1.500 millones de
@@ -98,21 +108,27 @@ incertidumbres:
       del centro de datos y no se suman a su potencia. Se registra Trigueros como municipio del
       campus por ser el que citan las fuentes que hablan de la finca y de la tramitación urbanística,
       aunque Data Center Dynamics atribuyó la compatibilidad urbanística de febrero de 2026 al
-      municipio de Gibraleón y pv magazine, a Trigueros.
-    fuentes: [src-1, src-2, src-3, src-4, src-6]
+      municipio de Gibraleón y pv magazine, a Trigueros. El promotor identifica las tres fases por
+      nombre, pero sin parcela, municipio y capacidad desglosados para cada una; no se crean fichas
+      físicas adicionales ni pines a partir de los topónimos.
+    fuentes: [src-1, src-2, src-3, src-4, src-6, src-go-energy-tron, src-tsk-cnmv-2025]
   - campo: estado
     descripcion: >-
       Huelva24 sitúa el inicio de la construcción de la primera fase en 2028; TSK, pv magazine y
       El Periódico de la Energía sitúan en 2028 el inicio de operaciones. La nota de julio de 2026
-      habla de iniciar la construcción de las primeras fases «a partir de 2028». Contradicción sin
-      resolver.
-    fuentes: [src-1, src-2, src-3, src-4, src-8]
+      habla de iniciar la construcción de las primeras fases «a partir de 2028». La ficha actual
+      llama al campus IA «final stage», distinto de las plantas de energía y amoníaco RTB, sin
+      aclarar permiso o fase constructiva. No se resuelve la contradicción ni se confirma el inicio
+      de obra o puesta en servicio.
+    fuentes: [src-1, src-2, src-3, src-4, src-8, src-go-energy-tron]
   - campo: conexion_electrica
     descripcion: >-
       No se ha localizado punto de conexión, subestación ni expediente de acceso a red. Las fuentes
       solo indican que el campus «funcionará exclusivamente con energía renovable» ligada al hub de
-      hidrógeno y amoníaco de Go Energy, con generación fotovoltaica propia y baterías.
-    fuentes: [src-2, src-3, src-8]
+      hidrógeno y amoníaco de Go Energy, con generación fotovoltaica propia y baterías. La ficha de
+      Go Energy describe infraestructura eléctrica compartida entre fases, sin permiso individual,
+      potencia de acceso ni acta de energización.
+    fuentes: [src-2, src-3, src-8, src-go-energy-tron]
   - campo: empleo
     descripcion: >-
       Huelva24 titula «Mil empleos» y su texto habla de «más de un millar de empleos entre puestos
@@ -128,7 +144,7 @@ incertidumbres:
     fuentes: [src-6]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -227,3 +243,23 @@ fuentes:
       prevista de 200 MW y una entrada en operación programada para 2028 [...] Con una inversión
       superior a 1.500 millones de euros, el campus prevé generar miles de puestos de trabajo
       directos e indirectos
+  - id: src-go-energy-tron
+    url: "https://goenergy-group.com/project/tron-huelva/"
+    titulo: "TRON Spain 1.2 GW IT AI Campus & NH3 — ficha del proyecto"
+    editor: "Go Energy Group"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Ecosistema en Huelva: Tron 1 (Millares), Tron 2 (Freseros), Tron 3 (Acosta)
+      conectados a infraestructura común y BESS independiente. Objetivo del conjunto
+      superior a 1,2 GW IT, «AI Campus final stage»; plantas de amoníaco y energía RTB.
+  - id: src-tsk-cnmv-2025
+    url: "https://www.cnmv.es/AUDITA/2025/21254.pdf#page=115"
+    titulo: "Grupo TSK, información financiera consolidada anual 2025: selección para Campus TRON"
+    editor: "TSK / CNMV"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Página PDF 115: Go Energy selecciona TSK para TRON, en San Juan del Puerto,
+      Trigueros y Gibraleón. Campus original en finca Millares, ligado a proyectos
+      separados de hidrógeno y amoníaco; etapas de diseño, ingeniería y futura ejecución.

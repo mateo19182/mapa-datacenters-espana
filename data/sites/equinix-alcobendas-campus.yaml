@@ -1,8 +1,9 @@
 id: equinix-alcobendas-campus
-nombre: "Equinix — Campus de Alcobendas (MD2, MD3x, MD5, MD6)"
+nombre: "Equinix — Campus de Alcobendas (MD2, MD3x, MD4x, MD5, MD6)"
 alias:
   - "Equinix Madrid MD2"
   - "Equinix Madrid MD3x"
+  - "Equinix Madrid MD4x"
   - "Equinix Madrid MD5"
   - "Equinix Madrid MD6"
   - "Equinix campus de Alcobendas"
@@ -34,7 +35,8 @@ estado_detalle: >-
   no certificados ya concedidos. En julio de 2023 Equinix acreditó que servidores del cliente Nware (cloud
   gaming) estaban operativos en MD2 desde finales de 2022; no se ha verificado su vigencia actual ni
   inventario de GPU.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-12, src-13, src-eqx-10k-2025, src-eqx-nware-2023]
+  Equinix también cataloga MD4x como xScale con dirección Calle de la Pedriza 12; el servicio Smart View figura disponible para MD4x. No equivale por sí solo a fecha de apertura, capacidad entregada ni instalación física independiente del campus. El comunicado de septiembre de 2022 preveía 600 armarios adicionales para MD6, 1.466 m² de superficie sin precisar tipo y 4,8 MW sin tipificar.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-12, src-13, src-eqx-10k-2025, src-eqx-nware-2023, src-eqx-md4x, src-eqx-smartview, src-eqx-md6-pr]
 
 potencia:
   - tipo: no_especificado
@@ -44,10 +46,9 @@ potencia:
     referencia: "MD6"
     estado_asociado: operativo
     fecha_dato: "2022-09-19"
-    fuentes: [ src-6, src-9 ]
+    fuentes: [ src-6, src-9, src-eqx-md6-pr ]
     nota: >-
-      La cifra aparece en la crónica de la inauguración de MD6 («una potencia de 4,8 MW») y en un
-      directorio comercial. Ninguna de las dos dice si es carga TI o potencia total, y la ficha
+      El comunicado de Equinix de septiembre de 2022 y la crónica de MD6 citan 4,8 MW sin tipificar, igual que el directorio comercial; y la ficha
       oficial de Equinix no publica potencia, así que se registra como no_especificado.
   - tipo: instalada_total
     valor_mw: 9.6
@@ -94,6 +95,10 @@ fases:
     estado: operativo
     fecha_puesta_en_servicio: "2022"
     fuentes: [ src-3, src-8 ]
+  - nombre: "MD4x — Calle de la Pedriza 12 (xScale)"
+    estado: desconocido
+    fuentes: [src-eqx-md4x, src-eqx-smartview]
+    nota: Catalogado por Equinix; sin fecha pública de apertura ni capacidad entregada.
   - nombre: "MD5 — campus de Alcobendas"
     estado: operativo
     fecha_puesta_en_servicio: "2026-05-22"
@@ -166,9 +171,8 @@ incertidumbres:
     fuentes: [ src-4, src-11, src-13 ]
   - campo: fases
     descripcion: >-
-      No se ha localizado documentación pública sobre la existencia o el destino de un MD3 o un MD4
-      en Madrid. La página de centros de datos de Equinix Madrid solo lista MD1, MD2, MD6 y MD3x.
-    fuentes: [ src-7 ]
+      Equinix ya enumera MD4x en Calle de la Pedriza 12 y en Smart View. No se conoce inicio de operación ni identidad de la segunda instalación inaugurada con MD5 según la nota regional; no se presume que fuera MD4x. El nombre MD4x no acredita un MD4 distinto.
+    fuentes: [src-7, src-eqx-md4x, src-eqx-smartview]
   - campo: potencia.estado_asociado
     descripcion: La fase inicial de MD5 dispone de 4 MW sin tipo publicado; 9,6 MW corresponden a la
       configuración definitiva. No se ha encontrado confirmación de que el total definitivo esté
@@ -343,3 +347,25 @@ fuentes:
     fecha_publicacion: "2023-07-27"
     fecha_consulta: "2026-12-25"
     cita: "Desde finales de 2022 ya están operativos los servidores alojados en el data center IBX MD2 de Equinix en Madrid."
+  - id: src-eqx-md4x
+    url: "https://www.equinix.com/data-centers/europe-colocation/spain-colocation/madrid-data-centers/md4x"
+    titulo: "Equinix Madrid MD4x specifications"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Address: Calle de La Pedriza 12, Alcobendas; capacity not displayed."
+  - id: src-eqx-smartview
+    url: "https://docs.equinix.com/es/smart-view/smartview-availability/"
+    titulo: "Disponibilidad de Smart View, EMEA"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Madrid MD4x: Disponible."
+  - id: src-eqx-md6-pr
+    url: "https://newsroom.equinix.com/2022-09-19-Equinix-expande-la-capacidad-de-interconexion-en-Espana-con-la-apertura-de-un-nuevo-data-center-en-Madrid"
+    titulo: "Equinix expande la capacidad de interconexión en España con la apertura de MD6"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_publicacion: "2022-09-19"
+    fecha_consulta: "2026-12-25"
+    cita: "600 nuevos cabinets, 1.466 m² y 4,8 MW."

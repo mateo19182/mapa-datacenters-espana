@@ -62,11 +62,13 @@ fases:
   - nombre: "Módulos 1, 2 y 3"
     estado: operativo
     fecha_puesta_en_servicio: null
-    superficie_m2: 10000
-    fuentes: [src-1]
-    nota: "Los tres módulos entraron en servicio de forma escalonada entre 1995 y 2011; no se publica la fecha de cada uno."
+    fuentes: [src-1, src-nabiax-jc-es]
+    nota: >-
+      Los tres módulos entraron en servicio de forma escalonada entre 1995 y 2011;
+      no se publica la fecha de cada uno. Nabiax anuncia 29 salas TI y 10.000 m²
+      de espacio, sin identificar esta superficie como área construida bruta.
+      Diseño según estándar Tier III; no se acredita un certificado en esa página.
 
-superficie_construida_m2: 10000
 refrigeracion: >-
   Chiller N+1 y CRAH N+1; energía 100 % renovable según el operador. La modernización reubicó las
   enfriadoras y los cuadros de climatización e incorporó almacenamiento térmico; la ingeniería
@@ -75,6 +77,11 @@ enlaces_proyecto:
   - "https://nabiax.com/en/our-data-centers/spain/julian-camarillo/"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      Los 10.000 m² son espacio declarado por el operador, sin precisar que se
+      trate de superficie construida bruta; se conserva como descripción.
+    fuentes: [src-1, src-nabiax-jc-es]
   - campo: estado
     descripcion: >-
       El contrato de 2,5 MW de 2024 no acredita una ampliación en obras a octubre de 2026.
@@ -89,7 +96,7 @@ incertidumbres:
     fuentes: [src-1, src-ens-ayuntamiento]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-ens-ayuntamiento
@@ -123,3 +130,12 @@ fuentes:
     fecha_publicacion: "2026-05"
     fecha_consulta: "2026-10-17"
     cita: "El punto de partida era una infraestructura diseñada originalmente para entornos IT de baja densidad, con una capacidad aproximada de 2 kW por rack. El centro contaba con una sala IT de 2,5 MW totalmente operativa, sin posibilidad de ampliación física ni construcción de nuevas áreas ... Todo el proceso debía completarse en un plazo exigente de 12 meses ... La solución contempló el desplazamiento y reorganización de sistemas críticos, como los chillers y los cuadros de climatización, así como la reconfiguración de las alimentaciones eléctricas para soportar mayores densidades de carga. Se incorporaron nuevos sistemas de almacenamiento térmico y se sustituyeron equipos obsoletos, como transformadores ... La nueva configuración ofrece una elevada eficiencia energética y un uso optimizado del agua, apoyándose además en un suministro eléctrico proveniente al 100 % de fuentes renovables."
+  - id: src-nabiax-jc-es
+    url: "https://nabiax.com/nuestros-data-centers/espana/julian-camarillo/"
+    titulo: "Centro de Datos Julián Camarillo"
+    editor: "Nabiax"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Ficha comercial del campus: tres módulos, 29 salas TI, 10.000 m² de espacio;
+      diseño conforme al estándar Tier III.

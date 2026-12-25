@@ -14,11 +14,11 @@ ubicacion:
   municipio: "Málaga"
   provincia: "Málaga"
   ccaa: "Andalucía"
-  direccion: "Parcela C del sector SUS CA-23 «Extensión del PTA», Campanillas, Málaga"
+  direccion: "Manzana C, fase 3 del sector SUS-CA-23 «Extensión del PTA», Campanillas, Málaga"
   lat: 36.7386
   lon: -4.5589
   precision: aproximada
-  fuentes: [src-1, src-2, src-5]
+  fuentes: [src-1, src-2, src-5, src-uap-20261110]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -54,16 +54,20 @@ potencia:
     nota: >-
       El BOJA lo denomina «consumo eléctrico» y lo contrapone a los 100 MW de potencia IT: es la
       potencia eléctrica total de la instalación, no la potencia de acceso concedida en el punto
-      de conexión, que el boletín no publica. La vinculación con el nudo SET Cártama procede de
-      prensa y se registra aparte, en la conexión eléctrica.
+      de conexión, que el boletín no publica. La vinculación con el nudo SET Cártama consta en
+      declaraciones de la Junta y del PTA; se registra aparte en la conexión eléctrica.
 
 conexion_electrica:
   subestacion: "SET Cártama"
   titular_red: "Red Eléctrica de España"
-  fuentes: [src-3, src-4, src-6]
+  nota: >-
+    La Junta de Andalucía identifica el nudo SET Cártama como punto de suministro previsto.
+    La declaración de interés estratégico condiciona el proyecto a disponer del permiso de
+    acceso y conexión en el plazo máximo de cinco años; no acredita que ya se haya concedido
+    ni que exista conexión energizada.
+  fuentes: [src-3, src-4, src-6, src-junta-pta, src-1]
 
 superficie_parcela_m2: 71415.79
-superficie_construida_m2: 47629.4
 inversion_anunciada_eur: 1257183288
 
 empleo:
@@ -92,8 +96,10 @@ incertidumbres:
     fuentes: [src-1]
   - campo: superficie_parcela_m2
     descripcion: >-
-      El BOJA da 71.415,79 m² de superficie ocupada y 47.629,40 m² edificables; las notas del
-      PTA redondean a «más de 70.000 m²» y «más de 47.000 m²». Se toma el dato del BOJA.
+      El BOJA da 71.415,79 m² de suelo y 47.629,40 m² de techo edificable; las notas del
+      PTA redondean a «más de 70.000 m²» y «más de 47.000 m²». Se toma el dato de parcela
+      del BOJA. La edificabilidad máxima no es superficie construida; no se registra
+      como tal.
     fuentes: [src-1, src-3]
   - campo: estado
     descripcion: >-
@@ -103,10 +109,11 @@ incertidumbres:
     fuentes: [src-1, src-5]
   - campo: conexion_electrica
     descripcion: >-
-      El suministro desde el nudo SET Cártama procede de prensa regional y de la nota del PTA;
-      no se ha localizado el expediente de acceso y conexión ni una resolución de Red Eléctrica.
-      DCNN Magazine señala la restricción de red como «critical dependency» del proyecto.
-    fuentes: [src-3, src-4, src-5]
+      El suministro previsto desde el nudo SET Cártama consta en una nota de la Junta y
+      del PTA; no se ha localizado el expediente de acceso y conexión ni una resolución de
+      Red Eléctrica. DCNN Magazine señala la restricción de red como «critical dependency»
+      del proyecto.
+    fuentes: [src-3, src-4, src-5, src-junta-pta]
   - campo: estado_detalle
     descripcion: >-
       El oficio municipal de 10 de noviembre de 2026 fecha la resolución de interés estratégico el
@@ -132,7 +139,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: alta
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-uap-20261110
@@ -242,3 +249,13 @@ fuentes:
       consta que sus obras hayan comenzado. El centro previsto en la ampliación de Málaga TechPark
       ocupará 71.415 metros cuadrados, tendrá 100 MW de potencia para los equipos informáticos y
       consumirá hasta 150 MW de electricidad.
+  - id: src-junta-pta
+    url: "https://www.juntadeandalucia.es/presidencia/portavoz/economiayempleo/216722/JuntadeAndalucia/ConsejeriadeEconomiaHaciendaFondosEuropeosyDialogoSocial/MalagaTechPark/CarolinaEspana/IMEC/tecnopolis/proyectos/DATAcenter"
+    titulo: "La Junta destaca los acuerdos estratégicos de Málaga TechPark para atraer proyectos como el DATA center o IMEC"
+    editor: "Junta de Andalucía"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Acuerdo estratégico del parque con Benbros Energy a través de Saltburn
+      Holding/Meridian Data Centers. Suministro eléctrico previsto por SET Cártama
+      de Red Eléctrica de España; más de 47.000 m² de edificabilidad.

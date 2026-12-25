@@ -21,12 +21,16 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Primer centro de proceso de datos de Grupo Aire en Málaga, inaugurado en 2022 en el
-  Málaga TechPark con una inversión de 2,5 millones de euros. Se suma a los CPD del grupo en
-  Talavera de la Reina y Elche. Ocupa 400 m² con más de 74 racks y opera con energía de origen
-  renovable.
-estado_fuentes: [src-1, src-2, src-3, src-4]
-fecha_puesta_en_servicio: "2022-05"
+  Primer centro de proceso de datos de Grupo Aire en Málaga, inaugurado en el
+  Málaga TechPark en abril de 2022 con una inversión de 2,5 millones de euros. Se suma a los CPD
+  del grupo en Talavera de la Reina y Elche. En marzo de 2024 el operador declaró 400 m² y más de
+  74 racks, energía de origen renovable, red propia N*400 Gbps y conexiones con Aire, Lyntia,
+  Orange, Avatel, Adamo, Cogent, Vodafone y Telefónica. Son declaraciones históricas, no ocupación
+  de racks, ancho de banda medido ni una confirmación de conexiones actuales. Las cuentas anuales
+  de PTA 2022 describen un centro de 2.800 m² con inversión de 2,5 millones de euros en el Conjunto
+  Vera Industrial; no se ha reconciliado su superficie con la del operador.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-aire-inauguracion, src-pta-ccaa2022]
+fecha_puesta_en_servicio: "2022-04"
 
 potencia:
   - tipo: no_especificado
@@ -43,11 +47,10 @@ potencia:
 fases:
   - nombre: "Instalación inicial"
     estado: operativo
-    fecha_puesta_en_servicio: "2022"
-    superficie_m2: 400
-    fuentes: [src-3]
+    fecha_puesta_en_servicio: "2022-04"
+    fuentes: [src-4, src-aire-inauguracion, src-pta-ccaa2022]
 
-superficie_construida_m2: 400
+superficie_construida_m2: null
 inversion_anunciada_eur: 2500000
 enlaces_proyecto: []
 
@@ -61,18 +64,27 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3, src-5]
   - campo: fecha_puesta_en_servicio
     descripcion: >-
-      La nota del parque tecnológico está fechada el 29 de abril de 2022 y el propio operador escribe
-      que «Aire inauguró en abril de 2022 su Centro de datos Málaga»; la prensa económica lo dató el
-      2 de mayo de 2022 y de ahí procede el valor registrado. Discrepancia de un mes sin resolver.
-    fuentes: [src-1, src-2, src-4]
+      La nota del parque tecnológico está fechada el 29 de abril de 2022. El propio operador
+      confirma explícitamente abril de 2022 como fecha de inauguración y las cuentas anuales de PTA
+      del ejercicio 2022 lo corroboran; el 2 de mayo de 2022 es fecha de publicación de la noticia
+      de Vida Económica, no evidencia contraria de la apertura.
+    fuentes: [src-1, src-2, src-aire-inauguracion, src-pta-ccaa2022]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      El operador publicó 400 m² sin tipificar en 2024, frente a los 2.800 m² del centro de
+      datos documentados por el parque en 2022. No se conoce el perímetro comparable ni se
+      consideran superficie construida total o superficie IT por deducción.
+    fuentes: [src-3, src-4, src-pta-ccaa2022]
   - campo: ubicacion
     descripcion: >-
       El propio operador sitúa el CPD en la calle Rosalind Franklin del Málaga TechPark; no publica
-      número ni parcela. Las coordenadas corresponden al recinto del parque.
-    fuentes: [src-1, src-4]
+      número ni parcela. El parque ubica la empresa en una nave del Conjunto Vera Industrial,
+      calle Iván Pavlov 1. No se ha comprobado si las referencias corresponden a otra entrada o a
+      perímetros distintos de la misma instalación. Las coordenadas son del recinto del parque.
+    fuentes: [src-1, src-4, src-pta-ccaa2022]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -116,3 +128,18 @@ fuentes:
     cita: >-
       Málaga Grupo Aire 002 is a colocation data centre operated by Grupo Aire in Málaga, Spain, in
       the Malaga market. The site is operational, with 1.2 MW of live capacity.
+  - id: src-aire-inauguracion
+    url: "https://airetech.es/centro-datos-malaga-ciudad-tecnologica/"
+    titulo: "Málaga: ciudad tecnológica y aliada en la transformación digital"
+    editor: "Aire"
+    tipo: empresa
+    fecha_publicacion: "2023-11-14"
+    fecha_consulta: "2026-12-25"
+    cita: "Aire inauguró en abril de 2022 su Centro de datos Málaga"
+  - id: src-pta-ccaa2022
+    url: "https://www.pta.es/wp-content/uploads/2023/10/CCAA-PTA-S.A.-2022.pdf#page=52"
+    titulo: "Cuentas anuales PTA S.A. ejercicio 2022 — pp. 50 y 64 impresas, PDF pp. 52 y 66"
+    editor: "Parque Tecnológico de Andalucía S.A."
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "ha inaugurado en abril un Centro de Datos de Proximidad, de 2.800 m², con una inversión de 2.500.000 €."

@@ -21,13 +21,19 @@ ubicacion:
 
 estado: parcialmente_operativo
 estado_detalle: >-
-  MAD-1 está operativo con 3 MW IT. Las especificaciones actuales del operador sitúan MAD-2, de 10
+  MAD-1 está operativo con 3 MW IT, tras completarse durante 2025 una ampliación
+  de 2 MW incluida en ese total según la FAQ del operador. Las especificaciones actuales del operador sitúan MAD-2, de 10
   MW IT, en el tercer trimestre de 2027 y MAD-3, de otros 10 MW IT, en el cuarto. Sustituyen las
   previsiones de entrega de 2026 y comienzos de 2027 recogidas en prensa. MAD-2 y MAD-3 comparten un
   edificio de 20 MW; no se suma este total a sus dos partes. El campus completo sigue siendo un
   desarrollo por fases de 79 MW IT, con entregas posteriores previstas en 2029 y 2030. No consta una
   nueva puesta en servicio de MAD-2 o MAD-3.
+  La ficha vigente aclara que MAD-4 y MAD-5 prevén 10 MW cada uno para 2029, y MAD-6/7/8 12 MW
+  cada uno para 2029–2030; estas fases explican los 56 MW restantes del plan de 79 MW IT.
 estado_fuentes:
+  - src-im-roadmap-20261225
+  - src-im-mad1-20261225
+  - src-im-brochure-2026
   - src-1
   - src-mad2-20261017
   - src-mad3-20261017
@@ -50,10 +56,12 @@ potencia:
     referencia: "MAD-1, capacidad actual"
     estado_asociado: operativo
     fecha_dato: "2026-04-22"
-    fuentes: [src-1, src-6]
+    fuentes: [src-1, src-6, src-im-mad1-20261225]
     nota: >-
       "phased expansion capabilities from 3 MW to 79 MW of IT load"; en abril de 2026 la prensa
       especializada lo repite como «MAD-1, ya opera con 3 MW de capacidad IT».
+      La FAQ vigente especifica que se completó una ampliación de 2 MW en 2025;
+      está incluida en los 3 MW actuales.
   - tipo: no_especificado
     valor_mw: 2
     ambito: fase
@@ -114,14 +122,18 @@ fases:
   - nombre: "MAD-1"
     estado: operativo
     superficie_m2: 4000
-    fuentes: [src-1, src-2]
-    nota: La noticia de marzo de 2025 preveía julio. El servicio actual está acreditado, pero no su fecha efectiva de inicio.
+    fuentes: [src-1, src-2, src-im-mad1-20261225]
+    nota: >-
+      La noticia de marzo de 2025 preveía julio. La FAQ del operador confirma
+      una ampliación de 2 MW completada en 2025, no el día de inicio efectivo
+      del servicio. No se suma esa ampliación a los 3 MW actuales.
   - nombre: "MAD-2"
     estado: en_construccion
     fecha_puesta_en_servicio: "2027"
     fuentes:
       - src-mad2-20261017
-    nota: "Previsión actual: tercer trimestre de 2027. La misma página también usa la expresión menos
+      - src-im-campus-info
+    nota: "6.900 m² de instalación según folleto comercial, dentro del edificio compartido. Previsión actual: tercer trimestre de 2027. La misma página también usa la expresión menos
       precisa late 2027; no es una entrega confirmada."
     # "MAD-2 mantiene el objetivo de aportar 10 MW adicionales en el cuarto trimestre de 2026"
   - nombre: "MAD-3"
@@ -129,17 +141,23 @@ fases:
     fecha_puesta_en_servicio: "2027"
     fuentes:
       - src-mad3-20261017
-    nota: "Previsión actual: cuarto trimestre de 2027; no es una entrega confirmada."
+      - src-im-campus-info
+    nota: "5.544 m² de instalación según folleto comercial, dentro del edificio compartido. La ficha específica actual redondea esta superficie a 5.500 m² y anuncia diseño de hasta 50 kW por rack. No es densidad instalada. Previsión: cuarto trimestre de 2027; no es entrega confirmada."
     # "MAD-3 sumará otros 10 MW en el primer trimestre de 2027"
   - nombre: "MAD-4"
     estado: anunciado
-    fuentes: [src-1]
+    fecha_puesta_en_servicio: "2029"
+    fuentes: [src-1, src-im-roadmap-20261225]
+    nota: Objetivo de 10 MW para 2029, no entrega confirmada.
   - nombre: "MAD-5"
     estado: anunciado
-    fuentes: [src-1]
+    fecha_puesta_en_servicio: "2029"
+    fuentes: [src-1, src-im-roadmap-20261225]
+    nota: Objetivo de 10 MW para 2029, no entrega confirmada.
   - nombre: "MAD-6, MAD-7 y MAD-8"
     estado: anunciado
-    fuentes: [src-1]
+    fuentes: [src-1, src-im-roadmap-20261225, src-im-brochure-2026]
+    nota: Objetivo 2029–2030, 12 MW cada uno (36 MW en conjunto), refrigeración por aire preparada para líquido.
 
 conexion_electrica:
   subestacion: "Dos subestaciones propias previstas dentro del campus; enlace con ST Ardoz 132 kV en tramitación"
@@ -165,11 +183,8 @@ incertidumbres:
     fuentes: [src-2, src-6, src-campana-20261017]
   - campo: potencia
     descripcion: >-
-      Una lectura anterior de la ficha corporativa atribuía 36 MW each a MAD-6/7/8, incompatible con
-      un campus de 79 MW si se sumara literalmente. Se conserva el antecedente sin corregirlo por
-      cálculo; el calendario actual remite MAD-4 a MAD-8 a 2029 y 2030, sin sumar capacidad de esas
-      etapas a los 20 MW de MAD-2/MAD-3.
-    fuentes: [src-1]
+      Una lectura anterior de la ficha atribuía 36 MW a cada MAD-6/7/8. La ficha y folleto actuales aclaran 12 MW por instalación (36 en total), no 36 cada una. Se conserva el antecedente; ninguna previsión implica entrega.
+    fuentes: [src-1, src-im-roadmap-20261225, src-im-brochure-2026]
   - campo: potencia
     descripcion: >-
       La noticia de marzo de 2025 preveía una primera fase de 2 MW y entrada en julio. El operador
@@ -217,7 +232,7 @@ incertidumbres:
       - src-6
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -286,9 +301,8 @@ fuentes:
     titulo: Madrid MAD-3 — especificaciones y calendario
     editor: Iron Mountain
     tipo: empresa
-    fecha_consulta: 2026-10-17
-    cita: "Total IT Capacity: 10MW purpose-built hyperscale infrastructure, part of a 20MW building
-      [...] Ready for Service: Q4 2027"
+    fecha_consulta: 2026-12-25
+    cita: "Total IT Capacity: 10MW purpose-built hyperscale infrastructure, part of a 20MW building; 5,500 sqm; hasta 50 kW/rack de diseño; Ready for Service Q4 2027."
   - id: src-campana-20261017
     url: https://datacenter.ironmountain.com/es-es/madrid-data-centers-information-contact
     titulo: Centros de datos de Iron Mountain en España
@@ -319,3 +333,33 @@ fuentes:
     cita: este data center de Tres Cantos es el favorito para convertirse en la sede de Madrid, frente
       al de la estadounidense Iron Mountain en San Fernando de Henares, que es el otro candidato,
       aunque la decisión final no está tomada.
+  - id: src-im-roadmap-20261225
+    url: "https://www.ironmountain.com/data-centers/locations/emea/madrid"
+    titulo: "Madrid Data Centers, roadmap FAQ vigente"
+    editor: "Iron Mountain"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "MAD-4 and MAD-5: 10 MW each, 2029; MAD-6, MAD-7 and MAD-8: 12 MW each, 2029–2030."
+  - id: src-im-brochure-2026
+    url: "https://resources.ironmountain.com/solution-guides/d/data-centers-madrid-campus-brochure"
+    titulo: "Madrid data center campus brochure"
+    editor: "Iron Mountain"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "MAD 6–8: 12 MW IT (N+2), air-cooled, LC-ready; MAD–2 & 3: 20 MW, 4 x 5 MW data halls."
+  - id: src-im-campus-info
+    url: "https://datacenter.ironmountain.com/es-es/madrid-data-centers-information-contact"
+    titulo: "El mayor campus de centros de datos de Madrid"
+    editor: "Iron Mountain"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "MAD-2: 6.900 m²; MAD-3: 5.544 m², en el mismo edificio."
+  - id: src-im-mad1-20261225
+    url: "https://www.ironmountain.com/data-centers/locations/emea/madrid/mad-1"
+    titulo: "Madrid MAD-1 — FAQ del centro"
+    editor: "Iron Mountain"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      El operador declara 3 MW totales de capacidad IT y una ampliación de 2 MW
+      completada en 2025.

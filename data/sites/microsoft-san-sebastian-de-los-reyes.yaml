@@ -97,6 +97,15 @@ agua:
     fuente describe un sistema evaporativo con purga sin clasificarlo como abierto ni cerrado.
   fuentes: [src-2]
 
+energia:
+  - consumo_gwh_ano: 68.33
+    referencia: "Consumo eléctrico máximo anual estimado del diseño (informe de impacto ambiental de 2023)"
+    fecha_dato: "2023-02-28"
+    fuentes: [src-eia-energia-2023]
+    nota: >-
+      El documento publica 68.330 MWh/año de consumo máximo estimado, convertido a GWh.
+      No es consumo observado, previsión central ni capacidad del proyecto ejecutado.
+
 enlaces_proyecto:
   - "https://www.bocm.es/boletin/CM_Orden_BOCM/2023/03/16/BOCM-20230316-50.PDF"
 
@@ -128,8 +137,14 @@ incertidumbres:
       eso la precisión es aproximada.
     fuentes: [src-2, src-3]
 
+  - campo: superficie_construida_m2
+    descripcion: >-
+      El informe de 2023 (p. 3) cita un área construida y pavimentada de 7.085 m², incluyendo
+      zona de gravas; no identifica la superficie construida total del edificio por separado.
+    fuentes: [src-2]
+
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -177,3 +192,11 @@ fuentes:
     fecha_publicacion: 2026-03-05
     fecha_consulta: "2026-10-17"
     cita: la compañía cuenta con centros de datos
+  - id: src-eia-energia-2023
+    url: "https://transparencia.ssreyes.org/documents/1678104/2103617/819305892_1462023192729.pdf/6b22353e-8d39-6f69-e668-415d0316374e?t=1697736054194#page=5"
+    titulo: "Informe de Impacto Ambiental, consumo de recursos y producción de aguas residuales, p. 5"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2023-02-28"
+    fecha_consulta: "2026-12-25"
+    cita: "Consumo eléctrico máximo estimado anual: 68.330 MWh."

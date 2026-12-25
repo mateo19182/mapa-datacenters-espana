@@ -20,11 +20,18 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Operador de colocation neutral con sede y centro de proceso de datos en el polígono
-  Fuente del Jarro (Paterna). Certificación de conformidad con el ENS en categoría Alta.
+  Fuente del Jarro (Paterna). El certificado IVAC 1881-ENS/2026, emitido a nombre de FALBOX S.L.,
+  acredita categoría Alta del ENS para los sistemas de información utilizados para la colocación
+  y conectividad en NIXVAL (Paterna), con vigencia del 23 de octubre de 2026 al 23 de octubre de 2028.
   En julio de 2024 puso en servicio una ampliación con dos nuevas salas IT de 600 m² en
   total, la primera ya operativa y la segunda prevista para los meses siguientes, junto a
-  una acometida eléctrica redundante y separada para todo el centro.
-estado_fuentes: [src-1, src-2, src-3]
+  una acometida eléctrica redundante y separada para todo el centro. El director de NIXVAL
+  ha comunicado, en una publicación consultada el 25 de diciembre de 2026, la realización de
+  las pruebas de commissioning de las nuevas salas de la segunda fase de aquella ampliación;
+  no consta la fecha exacta de entrega o entrada en servicio comercial. La oferta vigente de
+  colocation declara más de 40 ISP y jaulas con hasta 5 kW IT por huella y climatización
+  dedicada N+1, sin que estos valores representen ocupación o capacidad TI de todo el centro.
+estado_fuentes: [src-1, src-2, src-3, src-ens-oficial, src-colocation, src-jaulas, src-commissioning]
 
 potencia:
   - tipo: no_especificado
@@ -90,9 +97,14 @@ incertidumbres:
       La dirección de la sede publicada por el operador coincide con la ficha de la
       instalación «NIXVAL Datacenter» en PeeringDB, de donde proceden las coordenadas.
     fuentes: [src-1, src-pdb]
+  - campo: estado
+    descripcion: >-
+      La comunicación del director confirma pruebas de commissioning para la segunda fase de
+      ampliación de 2024, no una fecha de operación comercial ni nuevos MW entregados.
+    fuentes: [src-3, src-commissioning]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -124,3 +136,32 @@ fuentes:
     fecha_publicacion: "2024-07-02"
     fecha_consulta: "2026-08-31"
     cita: "Activo desde hace más de 20 años, el Data Center ahora tiene 1 MW de capacidad con sus dos nuevas salas IT, que totalizan 600 metros cuadrados y se incorporan a los más de mil metros cuadrados de las instalaciones anteriores. [...] El Data Center ahora cuenta con respaldo de dos generadores de 1 MW y un depósito de 12 mil litros cada uno [...] las nuevas zonas cuentan con climatización por refrigeración por agua, lo que mejora la eficiencia, especialmente para altas cargas. Se trata de un circuito cerrado que no tiene ningún consumo de agua."
+  - id: src-ens-oficial
+    url: "https://gobernanza.ccn-cert.cni.es/amparo/API/public/certificaciones/c4d43361-fcd1-4950-8880-11f3793deb20/download"
+    titulo: "Certificado ENS 1881-ENS/2026 — FALBOX S.L. (NIXVAL Paterna)"
+    editor: "IVAC - Instituto de Certificación (Kiwa), registro CCN"
+    tipo: oficial
+    fecha_publicacion: "2026-10-29"
+    fecha_consulta: "2026-12-25"
+    cita: "Colocación en el centro de datos de NIXVAL. [...] Conectividad en el centro de datos de NIXVAL. [...] Ubicación del CPD: Paterna"
+  - id: src-colocation
+    url: "https://www.nixval.com/colocation/"
+    titulo: "Colocation — Interconexión"
+    editor: "NIXVAL"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Con más de 40 ISPs"
+  - id: src-jaulas
+    url: "https://www.nixval.com/colocation/jaulas/"
+    titulo: "Colocation — Jaulas dedicadas"
+    editor: "NIXVAL"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Potencia IT máxima: 5kW por huella [...] Instalación de climatización dedicada N+1."
+  - id: src-commissioning
+    url: "https://es.linkedin.com/posts/jose-luis-gomez-pardo_si-en-el-v%C3%ADdeo-me-veis-despeinado-tiene-activity-7538498137770905604-p_70"
+    titulo: "Publicación de José Luis Gómez-Pardo sobre commissioning de la ampliación de NIXVAL"
+    editor: "José Luis Gómez-Pardo (NIXVAL)"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "commissioning de las nuevas salas de NIXVAL, con el que culmina la segunda fase de la ampliación que arrancamos en 2024."

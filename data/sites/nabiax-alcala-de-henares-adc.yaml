@@ -22,14 +22,18 @@ ubicacion:
 
 estado: ampliacion_en_construccion
 estado_detalle: >-
-  Dos edificios en servicio (ADC1 desde 2013, con certificación Tier IV de Uptime Institute; ADC2
-  desde 2021, diseñado y construido bajo estándar Tier III). En mayo de 2024 Nabiax anunció 7,5 MW
+  Dos edificios en servicio (ADC1 desde 2013, con certificación Tier IV de Uptime Institute; ADC2,
+  diseñado y construido bajo estándar Tier III). En mayo de 2024 Nabiax anunció 7,5 MW
   IT adicionales contratados por hiperescalares en este campus y un tercer edificio (ADC3) para
   llevar el conjunto a más de 100 MW IT. La Comunidad de Madrid documenta la primera piedra de ADC3
   el 18 de septiembre de 2026 en Avenida Punto Com 23. Su nota atribuye 80 MW al nuevo proyecto, sin
   tipificar, frente al objetivo de 100 MW IT del conjunto del campus publicado por Nabiax. No se
   suman ni se consideran operativos.
+  En julio de 2025 Nabiax especificó 7,9 MW IT en ADC1 y 14,4 MW IT en ADC2, sumando los 22,3 MW IT
+  del campus actual, así como la renovación de Tier IV Gold TCOS en ADC1.
 estado_fuentes:
+  - src-nbx-tier-20250702
+  - src-nbx-adc2-20220216
   - src-1
   - src-2
   - src-primera-piedra-20260918
@@ -68,17 +72,24 @@ potencia:
     fecha_dato: "2024-05-07"
     fuentes: [ src-2 ]
   - tipo: it
-    valor_mw: 14.4
-    ambito: fase
-    referencia: "ADC2, potencia declarada al describir sus seis salas técnicas"
+    valor_mw: 7.9
+    ambito: edificio
+    edificio: ADC1
+    referencia: ADC1, potencia IT publicada por Nabiax
     estado_asociado: operativo
-    fecha_dato: "2026-08-16"
-    fuentes: [ src-6 ]
-    nota: >-
-      «El edificio ADC2 incorporó seis salas tecnológicas de 1.000 metros cuadrados y una potencia
-      de 14,4 megavatios». No cuadra por sí sola con los 22,3 MW IT que la compañía atribuye al
-      conjunto de ADC1 y ADC2, y la fuente no dice si es carga TI o total; se registra como carga TI
-      por coherencia con el resto de cifras del campus y se advierte de la duda en incertidumbres.
+    fecha_dato: "2025-07-02"
+    fuentes: [src-nbx-tier-20250702]
+    nota: Incluida en los 22,3 MW IT operativos del conjunto; no se suma de nuevo.
+  - tipo: it
+    valor_mw: 14.4
+    ambito: edificio
+    edificio: ADC2
+    referencia: ADC2, potencia IT publicada por Nabiax para sus seis salas IT
+    estado_asociado: operativo
+    fecha_dato: "2025-07-02"
+    fuentes: [src-nbx-tier-20250702, src-nbx-adc2-20220216]
+    nota: Incluida en los 22,3 MW IT del conjunto, dedicada a hiperescalares; seis salas de 2,4 MW IT.
+
   - tipo: conexion_red
     valor_mw: 110
     ambito: campus
@@ -124,9 +135,10 @@ fases:
     fuentes: [ src-1 ]
   - nombre: "ADC2"
     estado: operativo
-    fecha_puesta_en_servicio: "2021"
+    fecha_puesta_en_servicio: null
     superficie_m2: 6000
-    fuentes: [ src-1 ]
+    fuentes: [ src-1, src-nbx-adc2-20220216 ]
+    nota: "La ficha comercial dice 2021, pero la nota de febrero de 2022 sitúa la visita antes del comienzo de operaciones; fecha efectiva incierta. 6.000 m² de salas IT."
   - nombre: "ADC3"
     estado: en_construccion
     fuentes:
@@ -138,7 +150,7 @@ fases:
     nota: Primera piedra colocada el 18 de septiembre de 2026 en Avenida Punto Com 23. El acto y la nota
       regional documentan el arranque de la ampliación; no su puesta en servicio.
 
-superficie_construida_m2: 10800
+superficie_construida_m2: null
 inversion_anunciada_eur: 800000000
 refrigeracion: >-
   ADC1: chillers 2N y UTA N+2. ADC2: chiller N y UTA N+1. Campus alimentado al 100% con energías
@@ -185,7 +197,7 @@ enlaces_proyecto:
 incertidumbres:
   - campo: superficie_construida_m2
     descripcion: >-
-      La ficha de Nabiax da 4.800 m² (ADC1) + 6.000 m² (ADC2) y "over 10,000 m² of IT space",
+      La ficha de Nabiax da 4.800 m² (ADC1) + 6.000 m² (ADC2) y "over 10,000 m² of IT space"; son superficies técnicas, no superficie total construida del campus;
       mientras que la nota de 2024 afirma que al completar la segunda fase el campus tendrá 22.000
       m² dedicados a salas IT. Las dos cifras no son conciliables sin más información.
     fuentes: [ src-1, src-2 ]
@@ -207,11 +219,8 @@ incertidumbres:
 
   - campo: potencia
     descripcion: >-
-      Los 14,4 MW que la prensa local atribuye a ADC2 no encajan con los 22,3 MW IT que Nabiax
-      declara para ADC1 y ADC2 juntos si se toma ADC1 con la capacidad que tenía al inaugurarse;
-      ninguna fuente desglosa la capacidad por edificio, y la de ADC2 no dice si es carga TI o
-      potencia total.
-    fuentes: [ src-1, src-6 ]
+      La publicación primaria de julio de 2025 resuelve la duda sobre los 14,4 MW: son IT de ADC2, junto con 7,9 MW IT de ADC1. Ambas partes suman los 22,3 MW IT operativos de la ficha comercial, sin capacidad adicional.
+    fuentes: [src-1, src-6, src-nbx-tier-20250702, src-nbx-adc2-20220216]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Los 800 millones de euros aparecen con dos alcances distintos en dos crónicas de la misma
@@ -238,7 +247,7 @@ incertidumbres:
       - src-nota-cm-20260918
 
 confianza: alta
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -352,3 +361,19 @@ fuentes:
     fecha_publicacion: 2026-09-18
     fecha_consulta: 2026-10-14
     cita: Tendrá una capacidad de 80 megavatios (MW)
+  - id: src-nbx-tier-20250702
+    url: "https://nabiax.com/en/nabiax-renews-the-tier-iv-gold-certification-for-operational-sustainability-from-uptime-institute-in-the-alcala-de-henares-data-center-2/"
+    titulo: "Nabiax renews the Tier IV Gold Certification for Operational Sustainability, ADC1"
+    editor: "Nabiax"
+    tipo: empresa
+    fecha_publicacion: "2025-07-02"
+    fecha_consulta: "2026-12-25"
+    cita: "ADC1 7.9 MW IT; ADC2 14.4 MW IT dedicated to hyperscalers."
+  - id: src-nbx-adc2-20220216
+    url: "https://nabiax.com/en/the-nabiax-team-visits-adc2-the-first-expansion-of-alcala-de-henares-campus/"
+    titulo: "The Nabiax team visits ADC2, first expansion of Alcalá de Henares"
+    editor: "Nabiax"
+    tipo: empresa
+    fecha_publicacion: "2022-02-16"
+    fecha_consulta: "2026-12-25"
+    cita: "6 IT Rooms, 1,000 square meters each; 14.4 MW IT (2.4 MW each room)."

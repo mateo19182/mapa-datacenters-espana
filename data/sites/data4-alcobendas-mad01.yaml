@@ -25,7 +25,8 @@ estado: operativo
 estado_detalle: >-
   Campus lanzado en 2020, en crecimiento; en 2023 DATA4 declaraba estar construyendo un nuevo
   edificio y orientaba MAD01 al colocation empresarial frente al perfil hiperescalar de MAD02.
-estado_fuentes: [ src-1, src-3 ]
+  En 2024 Data4 identificó DC01 (13 MW IT) y DC02 (6,6 MW IT) como edificios existentes. Cap Ingelec documenta la entrega de DC02 en 2022, con 9.000 m² de edificio y PUE 1,28 a plena carga IT como especificación, no medida anual. La capacidad parcial publicada en 2024 suma 19,6 MW IT; no acredita el total actualmente operativo. DC03 estaba en construcción, con 15.000 m² y 12 MW IT previstos, entregas escalonadas no confirmadas.
+estado_fuentes: [src-1, src-3, src-d4-mad1-video-2024, src-d4-dc02-delivery, src-capingelec-dc03]
 
 potencia:
   - tipo: no_especificado
@@ -69,6 +70,25 @@ potencia:
       previstas de 6 MW en julio de 2024 y marzo de 2025. La página no publica fecha editorial ni
       confirma recepción. No se suman a los 50 MW del campus ni se identifican con el incremento
       operativo de Colliers.
+
+  - tipo: it
+    valor_mw: 13
+    ambito: edificio
+    edificio: DC01
+    referencia: DC01, capacidad IT de edificio existente publicada por Data4
+    estado_asociado: operativo
+    fecha_dato: "2024"
+    fuentes: [src-d4-mad1-video-2024]
+    nota: Dato histórico de uno de los dos edificios existentes; no equivale al total del campus.
+  - tipo: it
+    valor_mw: 6.6
+    ambito: edificio
+    edificio: DC02
+    referencia: DC02, capacidad IT del edificio entregado en 2022
+    estado_asociado: operativo
+    fecha_dato: "2024"
+    fuentes: [src-d4-mad1-video-2024, src-d4-dc02-delivery]
+    nota: Cap Ingelec confirma la entrega en 2022; el operador confirma que existía en 2024. No se suma a la capacidad de proyecto del campus de 50 MW.
 
 conexion_electrica:
   subestacion: Sanchinarro
@@ -127,6 +147,33 @@ computo:
       los 128 GB anunciados son memoria unificada, no memoria exclusiva de GPU. Los paquetes de
       uno, dos o tres nodos no publican la flota instalada. Sin fecha del dato ni edificio o sala.
 
+fases:
+  - nombre: DC01
+    estado: operativo
+    fuentes: [src-d4-mad1-video-2024]
+    nota: Edificio existente en 2024; 13 MW IT publicados por Data4.
+  - nombre: DC02
+    estado: operativo
+    fecha_puesta_en_servicio: "2022"
+    superficie_m2: 9000
+    fuentes: [src-d4-mad1-video-2024, src-d4-dc02-delivery]
+    nota: Entrega 2022 según constructor, 6,6 MW IT; superficie de edificio.
+  - nombre: DC03
+    estado: desconocido
+    fuentes: [src-d4-mad1-video-2024, src-capingelec-dc03]
+    nota: 15.000 m² de diseño y 12 MW IT, 4 salas según Data4 y 6 según el constructor; sin recepción publicada.
+
+agua:
+  circuito: cerrado
+  sistema: Circuito de agua recirculada para refrigeración, según visita técnica del COIIM.
+  nota: >-
+    El Colegio Oficial de Ingenieros Industriales de Madrid publicó el 25 de noviembre de 2026 la
+    visita del día 20. Según el director general de Data4 en España no fue necesario reponer agua
+    del circuito de refrigeración desde 2020. Para el consumo total del recinto en 2024 (también
+    aseos y cocinas) citó una equivalencia de unas 270 personas, con referencia de 47 m³/persona/año;
+    no una cifra directa medida en m³. WUE y PUE publicados se refieren al grupo, no al campus.
+  fuentes: [src-coiim-visita-20261125]
+
 superficie_parcela_m2: 40000
 enlaces_proyecto:
   - "https://www.data4group.com/es/centros-de-datos-en-espana-2/"
@@ -157,10 +204,12 @@ incertidumbres:
   - campo: potencia.estado_asociado
     descripcion: La web actual de DATA4 publica 50 MW de campus sin desglose de capacidad entregada. La
       referencia de ingeniería a 50 MW IT no acredita el estado operativo de toda esa potencia.
-      La capacidad IT operativa permanece desconocida.
+      La capacidad IT operativa total actual permanece desconocida; 19,6 MW de capacidad
+      parcial en 2024 corresponden a DC01 y DC02, sin sumarlos a los 50 MW de proyecto.
     fuentes:
       - src-1
       - src-4
+      - src-d4-mad1-video-2024
   - campo: computo
     descripcion: >-
       EasyDataHost vincula sus servicios al campus DATA4 Alcobendas, sin edificio o sala ni
@@ -190,8 +239,16 @@ incertidumbres:
       - src-capingelec-dc03
       - src-colliers-20261008
 
+  - campo: potencia.estado_asociado
+    descripcion: "La publicación del propio operador de 2024 confirma 13 MW IT en DC01 y 6,6 MW IT en DC02 (19,6 MW IT parciales y documentados en esa fecha). Es un desglose por edificios existentes en 2024; no confirma cuánto del proyecto DC03 o del objetivo de 50 MW está entregado en 2026."
+    fuentes: [src-d4-mad1-video-2024, src-d4-dc02-delivery, src-capingelec-dc03]
+
+  - campo: fases
+    descripcion: "Data4 describe DC03 con cuatro salas informáticas, y Cap Ingelec con seis, ambos 12 MW IT previstos y 15.000 m². No se determina la configuración final ni se acredita recepción."
+    fuentes: [src-d4-mad1-video-2024, src-capingelec-dc03]
+
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -288,3 +345,25 @@ fuentes:
     tipo: empresa
     fecha_consulta: 2026-10-17
     cita: 12 MW IT [...] STEP 1 (6MW IT) [...] July 2024 [...] STEP 2 (6MW IT) [...] March 2025.
+  - id: src-d4-mad1-video-2024
+    url: "https://es.linkedin.com/posts/data4-group_mad1-drone-video-madrid-alcobendas-campus-activity-7177954236201062400-Nk_b"
+    titulo: "Data4 Group: MAD1 Drone Video | Madrid Alcobendas Campus (2024)"
+    editor: "Data4"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "DC01 (13 MW IT) y DC02 (6,6 MW IT) existentes; DC03 en construcción, 12 MW IT."
+  - id: src-d4-dc02-delivery
+    url: "https://www.capingelec.com/en/delivery-of-the-dc02-datacenter-in-alcobendas-for-data4/"
+    titulo: "Delivery of the DC02 Datacenter in Alcobendas (Madrid)"
+    editor: "Cap Ingelec"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Delivered in 2022; 9,000 sqm, 6.6 MW IT, PUE 1.28 at 100% IT load."
+  - id: src-coiim-visita-20261125
+    url: "https://www.coiim.es/actualidad/noticias/la-comision-de-industria-del-coiim-visita-el-centro-de-datos-de-data4-en-alcobendas/"
+    titulo: "La Comisión de Industria del COIIM visita el centro de datos Data4 en Alcobendas"
+    editor: "COIIM"
+    tipo: asociacion
+    fecha_publicacion: "2026-11-25"
+    fecha_consulta: "2026-12-25"
+    cita: "No ha necesitado reponer agua en los circuitos de refrigeración desde 2020."

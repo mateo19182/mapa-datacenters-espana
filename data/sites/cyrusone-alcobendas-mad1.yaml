@@ -62,7 +62,6 @@ conexion_electrica:
     capacidad en potencia aparente, no en MW.
   fuentes: [src-4]
 
-superficie_construida_m2: 6000
 refrigeracion: >-
   Anillo de agua enfriada con enfriadoras de aire y free cooling en N+1, unidades CRAH en N+4 y
   bombas de circulación N+1; 9 MW de capacidad de refrigeración por planta. Suelo técnico de
@@ -87,6 +86,11 @@ enlaces_proyecto:
   - "https://www.cyrusone.com/data-centers/emea/madrid-spain"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      Los 6.000 m² publicados por CyrusOne corresponden al espacio técnico
+      dentro de un edificio de dos plantas, no a la superficie construida bruta.
+    fuentes: [src-1, src-4]
   - campo: ubicacion
     descripcion: >-
       CyrusOne indica "Plot 5A, Valdelacasa, Alcobendas"; el directorio OCOLO da "P.º de
@@ -95,7 +99,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: alta
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -103,7 +107,7 @@ fuentes:
     titulo: "Madrid, Spain: MAD1"
     editor: "CyrusOne"
     tipo: empresa
-    fecha_consulta: "2026-08-29"
+    fecha_consulta: "2026-12-25"
     cita: "Plot 5A, Valdelacasa, Alcobendas, Madrid, Spain ... delivers 18 MW of IT capacity to 6,000 sq. m. of advanced technical space within a two-story building ... Dedicated electrical plant to each 9 MW data hall ... Active/Active dual redundant power supplies of 34 MVA"
   - id: src-2
     url: "https://www.peeringdb.com/fac/13204"

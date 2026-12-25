@@ -51,9 +51,7 @@ potencia:
     fecha_dato: "2025-04-30"
     fuentes: [src-5]
     nota: >-
-      «Por tanto, el consumo total de energía del Centro de Datos es de 86.25 MW». La cifra la
-      obtiene el propio promotor aplicando un PUE de diseño de 1,5 a los 57,6 MW de carga TI: no
-      es una medida independiente, y aquí no se usa para deducir nada en sentido contrario.
+      «Por tanto, el consumo total de energía del Centro de Datos es de 86.25 MW». El promotor presenta esta cifra junto a un PUE de diseño de 1,5 y 57,6 MW IT (apartado 5.8.5.4, p. 43, PDF p. 51). El producto de los valores publicados es 86,4 MW, distinto en 0,15 MW de los 86,25 MW del documento. Se conserva la cifra publicada, no se considera medida independiente ni se deducen otras capacidades.
 
 conexion_electrica:
   subestacion: "Nuevo Meco 220 kV"
@@ -91,7 +89,7 @@ agua:
   nota: >-
     Del agua de red, 1.310 m³/año son para lavabos y picas y 54 m³/año para humidificación. A la
     protección contra incendios se le suma el llenado inicial del depósito y un posible llenado
-    de 680 m³ en caso de mantenimiento, que el promotor no incluye en el consumo anual. La cifra
+    de 680 m³ en caso de mantenimiento, que el promotor no incluye en el consumo anual. El análisis ambiental (p. 42, PDF p. 50) prevé un llenado inicial de climatización de 840 m³ y de protección contra incendios de 680 m³ en el primer año, distintos del consumo anual ordinario. La cifra
     corresponde al diseño en desarrollo y el propio documento advierte de que «deberá precisarse
     conforme se avance con el diseño».
   fuentes: [src-5, src-6]
@@ -129,8 +127,15 @@ incertidumbres:
       SIA 25/139 seguía en consulta a las administraciones afectadas.
     fuentes: [src-1, src-3, src-4]
 
+  - campo: potencia
+    descripcion: >-
+      El documento da 57,6 MW IT, PUE 1,5 y 86,25 MW totales. 57,6 × 1,5 es 86,4 MW,
+      una diferencia interna de 0,15 MW. Se conservan las dos magnitudes publicadas sin
+      corregirlas por inferencia ni afirmar que el PUE sea medido.
+    fuentes: [src-ms-alcala-energia-20250430]
+
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -181,3 +186,11 @@ fuentes:
     fecha_publicacion: "2025"
     fecha_consulta: "2026-10-17"
     cita: "Campus de Centros de Datos sobre un área de unos 98.693,19m2 ... el proyecto planteado propone reemplazar el sistema de enfriamiento adiabático por una solución combinada de free-cooling y enfriamiento por compresión, eliminando por completo el uso de agua de proceso ... El sistema incorporará la recuperación de aguas pluviales mediante la canalización de las cubiertas de las oficinas hacia un tanque de almacenamiento de 50 m³ ... El consumo anual de agua se prevé de hasta 1.937 m3 anuales desglosados en: • 573 m³/año para inodoros y limpieza y procedentes de la recuperación de agua de lluvia • 1.364 m³/año de agua de red para agua de boca (54 m3/año para humidificación y 1.310 m3/año lavabos y picas). Si calculamos estas estimaciones sobre las 125 personas que se prevé trabajen en el data center, el consumo medio diario estará por debajo de los 30 litros/día/persona. Adicionalmente, para la protección contra incendios del edificio, será necesario prever el llenado inicial del depósito, así como un posible llenado de 680 m³ en caso de mantenimiento o reparación del sistema ... nuevas líneas de alta tensión que lo conectarán con la subestación Nuevo Meco 220 kV, perteneciente a Red Eléctrica de España y ubicada en el municipio de Meco ... Edificabilidad 1,125 m2/m2"
+  - id: src-ms-alcala-energia-20250430
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/03_documento_ambiental.pdf#page=51"
+    titulo: "Análisis ambiental Plan Especial Alcalá, §5.8.5.4, p. 43 (PDF p. 51); p. anterior, llenados iniciales de agua"
+    editor: "Microsoft / Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2025-04-30"
+    fecha_consulta: "2026-12-25"
+    cita: "57.6 MW IT, PUE 1.5, 86.25 MW total."

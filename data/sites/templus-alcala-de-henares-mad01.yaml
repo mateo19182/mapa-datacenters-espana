@@ -31,8 +31,13 @@ estado_detalle: >-
   En octubre de 2025 el operador documentó un rack Lenovo con NVIDIA B200 instalado para
   GPU Solutions; no publica número de aceleradores. El 26 de octubre de 2026 SWI Group anunció un
   acuerdo con Templus para desplegar 13 MW de infraestructura de IA en España; la prensa económica
-  lo sitúa en este centro, con operación prevista en abril de 2027.
-estado_fuentes: [src-2, src-ampliacion-20250917, src-gpu-solutions-20251009, src-swi-20261026, src-swi-expansion-20261020]
+  lo sitúa en este centro, con operación prevista en abril de 2027. Uptime Institute acredita
+  Tier III tanto de diseño como de instalación construida. La consultora del proyecto documenta
+  LEED Gold Operations and Maintenance (O+M), con puntuaciones de energía de 17/20 y calidad
+  del aire interior 18/20. El certificado Applus ENS-0765/25 de enero de 2025 cubre sistemas
+  de información de gestión de accesos a activos físicos e inventario y gestión de centro de
+  datos de Templus Centros de Datos S.L.; no acredita todas las instalaciones de la red.
+estado_fuentes: [src-2, src-ampliacion-20250917, src-gpu-solutions-20251009, src-swi-20261026, src-swi-expansion-20261020, src-uptime-mad01, src-leed-om, src-ens-applus, src-dcd-visita-20250326]
 fecha_puesta_en_servicio: "2024"
 
 potencia:
@@ -69,7 +74,15 @@ fases:
     fuentes: [src-2]
 
 superficie_construida_m2: 32000
-refrigeracion: "PUE declarado de 1,3; estación solar fotovoltaica propia; objetivo de cero emisiones netas."
+refrigeracion: >-
+  PUE declarado de 1,3 en la visita publicada por DCD el 26 de marzo de 2025 (sin periodo
+  de medición acreditado); allí el CEO explicó que el centro disponía de 1,6 MW de potencia
+  solar instalada, sistema adiabático y refrigeración líquida. Son datos declarados en 2025,
+  no un PUE anual medido. La nota primaria de septiembre de 2025 declara suministro de origen
+  100 % renovable y más de 11.000 m² de placas solares. La consultora del proyecto describe
+  placas en fachada, aparcamiento y áreas exteriores. No son superficie construida ni generación
+  anual medida. La potencia solar no equivale a carga IT ni se suma a la potencia del centro.
+  Objetivo de cero emisiones netas.
 enlaces_proyecto:
   - "https://templus.com/data-centers/madrid-mad01/"
 
@@ -108,12 +121,15 @@ incertidumbres:
     descripcion: La prensa especializada da 16.000 m² de superficie y 32.000 m² construidos entre zonas
       técnicas y oficinas para el mismo centro. La nota primaria de Templus confirma 32.000 m²
       construidos; se adopta esa magnitud sin equipararla con los 2.600 m² de superficie IT de la
-      ficha comercial ni sumarla a los 16.000 m² de la otra noticia.
+      ficha comercial ni sumarla a los 16.000 m² de la otra noticia. La consultora de certificación
+      LEED O+M publica además 25.500 m² de superficie de su proyecto sin aclarar si su perímetro
+      corresponde a todo el edificio.
     fuentes:
       - src-1
       - src-2
       - src-5
       - src-ampliacion-20250917
+      - src-leed-om
   - campo: potencia
     descripcion: La ficha de Templus etiqueta los 20 MW como "Total power" pero la nota de prensa habla
       de "20 MW de potencia" como objetivo a medio plazo partiendo de 10 MW. No se aclara si son MW
@@ -136,7 +152,7 @@ incertidumbres:
     fuentes: [src-swi-20261026, src-swi-expansion-20261020, src-swi-20261215]
 
 confianza: media
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-gpu-solutions-20251009
@@ -153,8 +169,8 @@ fuentes:
     editor: "Templus"
     tipo: empresa
     fecha_publicacion: "2025-09-17"
-    fecha_consulta: "2026-10-17"
-    cita: "El proceso de aumento de potencia ya está en marcha con la construcción de una nueva sala IT"
+    fecha_consulta: "2026-12-25"
+    cita: "100% de energía de origen renovable [...] más de 11.000 m2 de placas solares [...] construcción de una nueva sala IT"
   - id: src-pin-mad01
     url: "https://www.waze.com/live-map/directions/es/md/alcala-de-henares/templus-mad01?to=place.ChIJv8wITZJJQg0R3P4CfFjH8DM"
     titulo: "Pin identificado Templus MAD01, Tales de Mileto 1, Alcalá de Henares"
@@ -241,3 +257,33 @@ fuentes:
     tipo: empresa
     fecha_publicacion: "2026-12-15"
     fecha_consulta: "2026-12-24"
+  - id: src-uptime-mad01
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute Awards Spain — Templus MAD01"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Templus MAD01 [...] Tier III Certification of Design Documents [...] Tier III Certification of Constructed Facility"
+  - id: src-leed-om
+    url: "https://zeroconsulting.com/case-study-templus"
+    titulo: "Certificación LEED O+M Gold para centro de datos Templus"
+    editor: "Zero Consulting (consultora del proyecto)"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Certificación LEED Gold O+M obtenida [...] puntuaciones destacadas en energía (17/20) y calidad del aire interior (18/20)."
+  - id: src-ens-applus
+    url: "https://templus.com/certificado/templus-certificado-ens-alto.pdf#page=1"
+    titulo: "Certificado ENS-0765/25 — Templus Centros de Datos S.L."
+    editor: "Applus+"
+    tipo: empresa
+    fecha_publicacion: "2025-01-10"
+    fecha_consulta: "2026-12-25"
+    cita: "los servicios de gestión de accesos a activos físicos y servicios de inventario y gestión de centro de datos."
+  - id: src-dcd-visita-20250326
+    url: "https://www.datacenterdynamics.com/es/features/conociendo-el-interior-de-la-transformaci%C3%B3n-digital-en-el-d%C3%ADa-internacional-del-data-center-as%C3%AD-funciona-templus/"
+    titulo: "Conociendo el interior de la transformación digital en el Día Internacional del Data Center: así funciona Templus"
+    editor: "DatacenterDynamics"
+    tipo: prensa_especializada
+    fecha_publicacion: "2025-03-26"
+    fecha_consulta: "2026-12-25"
+    cita: "1,6 MW de potencia solar instalada [...] este data center tiene un PUE de 1,3."
