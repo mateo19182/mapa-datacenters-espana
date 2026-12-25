@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { cargarSitios } from './load.mjs'
-import { resumirPorEtapa } from './potencia.mjs'
+import { resumirPorEtapa, resumirPotencia } from './potencia.mjs'
 
 const { sitios } = cargarSitios()
 const ficha = (id) => sitios.find((s) => s.id === id)
@@ -18,9 +18,17 @@ test('los edificios de Digital Realty se suman sin sumar las lecturas rivales de
 })
 
 test('los objetivos de DATA4 y MD5 definitivo no se convierten en capacidad operativa', () => {
-  const mad01 = resumirPorEtapa(ficha('data4-alcobendas-mad01').potencia)
-  assert.equal(mad01.operativa.it, null)
+  const potenciaMad01 = ficha('data4-alcobendas-mad01').potencia
+  const mad01 = resumirPorEtapa(potenciaMad01)
+  // Los dos edificios existentes documentados por el operador en 2024 aportan
+  // capacidad parcial, no el objetivo de campus ni DC03 sin entrega confirmada.
+  assert.deepEqual(potenciaMad01.filter((p) => p.tipo === 'it' && p.estado_asociado === 'operativo').map((p) => [p.edificio, p.valor_mw, p.fecha_dato]), [['DC01', 13, '2024'], ['DC02', 6.6, '2024']])
+  assert.equal(mad01.operativa.it.valor_mw, 19.6)
+  assert.equal(mad01.operativa.it.base, 'suma_de_edificios')
+  assert.equal(mad01.operativa.it.registros, 2)
+  assert.equal(potenciaMad01.find((p) => p.edificio === 'DC03').estado_asociado, 'desconocido')
   assert.equal(mad01.sin_desglose.it.valor_mw, 50)
+  assert.equal(resumirPotencia(potenciaMad01).it.valor_mw, 50)
   const mad02 = resumirPorEtapa(ficha('data4-san-agustin-del-guadalix-mad02').potencia)
   assert.equal(mad02.operativa.it, null)
   assert.equal(mad02.prevista.it.valor_mw, 48)

@@ -18,7 +18,9 @@ test('Getafe 2 contributes future IT and supply independently, with no operation
 
 test('DATA4 backup lines do not become rival capacity readings or inflate the main supply', () => {
   const resumen = capacidad('data4-alcobendas-mad01')
-  assert.equal(resumen.operativa.it, null)
+  assert.equal(resumen.operativa.it.valor_mw, 19.6)
+  assert.equal(resumen.operativa.it.base, 'suma_de_edificios')
+  assert.equal(resumen.sin_desglose.it.valor_mw, 50)
   assert.equal(resumen.operativa.conexion_red.valor_mw, 20)
   assert.equal(resumen.operativa.conexion_red.minimo_observado, 20)
   assert.equal(resumen.operativa.conexion_red.maximo_observado, 20)
