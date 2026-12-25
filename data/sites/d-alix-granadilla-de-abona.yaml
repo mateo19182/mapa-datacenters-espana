@@ -86,7 +86,8 @@ incertidumbres:
     descripcion: >-
       La documentación 2026.02 vincula TeideHPC a D-ALiX y enumera los dos modelos. Sus tablas
       no concuerdan con la página de infraestructura (15 frente a 16 nodos A100 de cuatro GPU,
-      más un nodo de ocho) ni entre sí respecto a las T4 (cuatro frente a ocho). La documentación
+      más un nodo de ocho) ni entre sí respecto a las T4 (cuatro nodos con una T4 cada uno en la guía específica,
+      frente a cuatro nodos con ocho T4 cada uno en la tabla general). La documentación
       de 2023 mostraba 72 A100 y 4 T4. No se asigna un recuento actual.
     fuentes: [src-teide-202602, src-teide-gpu-202602, src-teide-infra, src-teide-202308]
   - campo: refrigeracion
@@ -196,7 +197,7 @@ fuentes:
     editor: "ITER"
     tipo: oficial
     fecha_consulta: "2026-12-25"
-    cita: "Modelos GPU disponibles"
+    cita: "Modelos GPU disponibles: 16 nodos de 4 NVIDIA A100 40GB, 1 nodo de 8 NVIDIA A100 40GB; 4 nodos de 1 NVIDIA Tesla T4 16GB"
   - id: src-teide-infra
     url: "https://teidehpc.iter.es/infraestructura/"
     titulo: "TeideHPC — Infraestructura"
@@ -210,11 +211,11 @@ fuentes:
     editor: "ITER"
     tipo: oficial
     fecha_consulta: "2026-12-25"
-    cita: "72 A100; 4 T4"
+    cita: "72 Nvidia A100 / 4 Nvidia Tesla T4"
   - id: src-iter-paif2018
     url: "https://www.iter.es/wp-content/uploads/2019/05/PAIF-ITER-2018.pdf#page=2"
     titulo: "PAIF ITER 2018, p. 2 — geotermia de D-ALiX"
     editor: "ITER"
     tipo: oficial
     fecha_consulta: "2026-12-25"
-    cita: "PUE"
+    cita: "PUE del D-ALiX pasando de 2,11 a 1,7"
