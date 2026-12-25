@@ -66,7 +66,27 @@ computo:
       Configuración idéntica a Mequinenza (BIFI), Lusitania (COMPUTAEX) y Tirant 4 (UV): es
       hardware de la generación de MareNostrum 4 repartido entre nodos de la RES.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CCC-UAM — servidores GPU H200 NVL"
+    modelo: "NVIDIA H200 NVL"
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ccc-h200, src-ccc-h200-uso]
+    nota: >-
+      El centro anuncia dos servidores equipados con H200 NVL; confirma su uso científico
+      en una publicación propia. No se publica cantidad de aceleradores ni relación con los
+      servidores GPU Hamilton del catálogo, por lo que no se registra un segundo inventario.
+
 incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El CCC-UAM identifica dos servidores GPU Hamilton accesibles y ha adquirido dos servidores
+      equipados con NVIDIA H200 NVL, cuyo uso científico confirma. No se ha documentado si se trata
+      de los mismos servidores ni cuántas tarjetas contienen. Se conserva solo la referencia H200
+      NVL, sin número de tarjetas o fecha deducida.
+    fuentes: [src-ccc-recursos, src-ccc-h200, src-ccc-h200-uso]
   - campo: potencia
     descripcion: >-
       Ni la RES ni la UAM publican potencia eléctrica, carga TI, número de racks ni superficie
@@ -80,7 +100,7 @@ incertidumbres:
     fuentes: [src-mincyt, src-osm]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -125,3 +145,22 @@ fuentes:
     cita: >-
       Universidad Autónoma de Madrid (U.A.M.) Campus de Cantoblanco, Fuencarral-El Pardo,
       Madrid, España — lat 40.5453765, lon -3.6949578
+  - id: src-ccc-recursos
+    url: "https://www.ccc.uam.es/es/about/recursos.html"
+    titulo: Recursos del CCC-UAM
+    editor: Centro de Computación Científica de la UAM
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ccc-h200
+    url: "https://www.ccc.uam.es/home_en.html"
+    titulo: Centro de Computación Científica — noticias
+    editor: Centro de Computación Científica de la UAM
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-ccc-h200-uso
+    url: "https://es.linkedin.com/company/ccc-uam"
+    titulo: Publicación del CCC-UAM sobre uso científico de las nuevas GPU
+    editor: Centro de Computación Científica de la UAM
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Las últimas GPU NVIDIA H200 NVL adquiridas por el CCCUAM [...] están dando sus primeros resultados científicos"

@@ -1,0 +1,48 @@
+id: uhu-huelva-hedy-lamarr
+nombre: "Universidad de Huelva — CPD Hedy Lamarr"
+alias: ["CPD Hedy Lamarr", "CPD UHU"]
+tipo: edificio
+operador: "Universidad de Huelva"
+modelo: corporativo
+ubicacion:
+  municipio: Huelva
+  provincia: Huelva
+  ccaa: Andalucía
+  direccion: "Edificio Hedy Lamarr, Campus Universitario El Carmen"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-uhu-inauguracion, src-uhu-memoria]
+estado: operativo
+estado_detalle: >-
+  La Universidad de Huelva inauguró en febrero de 2024 el edificio Hedy Lamarr,
+  sede del Servicio de Informática y Comunicaciones y del CPD. Una memoria
+  institucional de 2025 sitúa los servicios digitales universitarios en esta misma
+  infraestructura. Es un centro universitario, distinto de los centros comerciales.
+estado_fuentes: [src-uhu-inauguracion, src-uhu-memoria]
+fecha_puesta_en_servicio: "2024-02-23"
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: No se asignan coordenadas ni se utiliza la superficie total del edificio como área del CPD.
+    fuentes: [src-uhu-inauguracion]
+  - campo: potencia
+    descripcion: No se ha localizado potencia IT, de acceso ni inventario de GPU atribuible al CPD.
+    fuentes: [src-uhu-memoria]
+confianza: media
+ultima_verificacion: "2026-12-25"
+fuentes:
+  - id: src-uhu-inauguracion
+    url: "https://www.uhu.es/noticias/la-uhu-inaugura-el-edificio-hedy-lamarr-sede-del-servicio-de-informatica-y-comunicaciones"
+    titulo: La UHU inaugura el edificio Hedy Lamarr, sede del Servicio de Informática y Comunicaciones
+    editor: Universidad de Huelva
+    tipo: oficial
+    fecha_publicacion: "2024-02-23"
+    fecha_consulta: "2026-12-25"
+  - id: src-uhu-memoria
+    url: "https://uhu.es/sites/fexp/files/2025-06/Memoria_grado_fisica-APROBADA-ACCUA.pdf#page=136"
+    titulo: Memoria del grado de Física, p. 136
+    editor: Universidad de Huelva
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

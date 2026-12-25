@@ -1,5 +1,5 @@
 id: bifi-zaragoza-cesar-agustina
-nombre: "BIFI — Laboratorio de Supercomputación del Centro de Supercomputación de Aragón (Agustina)"
+nombre: "Universidad de Zaragoza — Edificio I+D (BIFI/CESAR, Agustina e I3A/HERMES)"
 alias:
   - "CESAR — Centro de Supercomputación de Aragón"
   - "Supercomputador Agustina"
@@ -27,11 +27,14 @@ estado_detalle: >-
   de datos comercial. El BIFI aloja el Centro de Supercomputación de Aragón (CESAR), que tiene
   dos sedes: el Laboratorio de Supercomputación (LSC), que es el centro de proceso de datos del
   Edificio I+D del Campus Río Ebro, y el Laboratorio de Innovación Abierta del edificio Etopía,
-  de actividad ciudadana. El cómputo registrado aquí está en el LSC. El BIFI opera además las
+  de actividad ciudadana. Agustina y Mequinenza corresponden al LSC. El convenio de NANBIOSIS
+  ubica también en el Edificio I+D la Unidad 27 (clúster HERMES), gestionada por el I3A.
+  Se mantiene una ficha por edificio y se distingue el operador de ese hardware; no consta si
+  comparte sala con el LSC. El BIFI opera además las
   máquinas dedicadas JANUS I y JANUS II, de cálculo en ciencia de materiales, y más de 10.000
   núcleos de computación voluntaria del proyecto Ibercivis. Es el nodo aragonés de la RES, con
   un 36 % de Agustina y un 50 % de Mequinenza destinados a la red.
-estado_fuentes: [src-res, src-bifi]
+estado_fuentes: [src-res, src-bifi, src-boe-u27, src-nanbiosis-u27, src-i3a-hermes]
 
 potencia: []
 
@@ -96,7 +99,30 @@ computo:
     nota: >-
       Partición Ada de Agustina, no un sistema o emplazamiento independiente.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "HERMES — nodo A100 SXM4"
+    operador_computo: "Instituto de Investigación en Ingeniería de Aragón (I3A), Universidad de Zaragoza"
+    modelo: "NVIDIA A100 SXM4"
+    unidades: 4
+    tipo_unidad: acelerador
+    nodos: 1
+    fecha_dato: "2025-01-30"
+    estado: operativo
+    fuentes: [src-i3a-a100, src-boe-u27, src-i3a-hermes]
+    nota: >-
+      El 30 de enero de 2025 I3A informó de cuatro A100 SXM4 en un nodo y cinco A100 disponibles
+      en toda la cola. Se registra únicamente el nodo con modelo explícito: no se suma la cifra de
+      la cola, ni se incluye equipamiento anterior o futuras adquisiciones. La oferta actual de
+      HERMES confirma el servicio, sin publicar otro recuento fechado. Hardware de I3A, no de BIFI.
+
 incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      La Unidad 27 de NANBIOSIS (HERMES) y el LSC están documentados en el mismo Edificio I+D.
+      No se ha comprobado si las salas son independientes o compartidas; no se desdobla el emplazamiento.
+    fuentes: [src-bifi, src-boe-u27, src-nanbiosis-u27]
   - campo: potencia
     descripcion: >-
       Ni la RES ni el BIFI publican potencia eléctrica, carga TI ni superficie del Laboratorio
@@ -111,7 +137,7 @@ incertidumbres:
     fuentes: [src-res, src-bifi]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -168,3 +194,33 @@ fuentes:
     cita: >-
       El Instituto BIFI de la Universidad de Zaragoza anuncia la disponibilidad del
       clúster de supercomputación Agustina para proyectos de investigación y docencia.
+  - id: src-boe-u27
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24588"
+    titulo: "Convenio CIBER y Universidad de Zaragoza — Unidad 27 de NANBIOSIS, cláusula segunda y anexo 1"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-11-23"
+    fecha_consulta: "2026-12-25"
+    cita: "Unidad 27 de la ICTS NANBIOSIS, ubicada en el edificio I+D- Institutos de Investigación de la UZ"
+  - id: src-nanbiosis-u27
+    url: "https://www.nanbiosis.es/portfolio/u27-high-performance-computing/"
+    titulo: "U27. High Performance Computing"
+    editor: "NANBIOSIS"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Located at the Aragon Institute of Engineering Research (I3A) [...] counts with a conditioned room to host a cluster of computers"
+  - id: src-i3a-hermes
+    url: "https://i3a.unizar.es/es/sai/cluster-de-supercomputacion"
+    titulo: "Clúster de supercomputación"
+    editor: "I3A, Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El clúster de supercomputación HERMES es la infraestructura científica más utilizada por los investigadores del I3A"
+  - id: src-i3a-a100
+    url: "https://i3a.unizar.es/en/node/3368"
+    titulo: "Cluster HERMES - Disponibilidad nodos A100"
+    editor: "I3A, Universidad de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2025-01-30"
+    fecha_consulta: "2026-12-25"
+    cita: "está disponible en la cola del clúster el nodo equipado con 4 GPUs A100 SXM4"
