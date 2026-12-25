@@ -11,18 +11,22 @@ ubicacion:
   municipio: Cerdanyola del Vallès
   provincia: Barcelona
   ccaa: Cataluña
-  direccion: Parc de l'Alba, Cerdanyola del Vallès
+  direccion: "Carrer de Creu Casas i Sicart 25-27, parcelas PC1-M-02.03/.04/.05, Parc de l'Alba"
   lat: null
   lon: null
   precision: municipio
   fuentes:
     - src-1
     - src-2
+    - src-jgl-20251222
   no_derivar: true
 
-estado: anunciado
-estado_detalle: Primera entrada de Global Technical Realty en España. Parcela de 15.000 m² en el
-  Parc de l'Alba, en fase de planificación y sin calendario de obra confirmado por el operador.
+estado: permisos_concedidos
+estado_detalle: >-
+  Primera entrada de Global Technical Realty en España. Parcela de 15.000 m² en el
+  Parc de l'Alba, con licencia urbanística concedida por la Junta de Gobierno Local el 22 de
+  diciembre de 2025 (exp. 138/2024/045) a GTR Barcelona 1, SLU; licencia ambiental de 12 de
+  diciembre de 2025 (exp. 320/2024/0002). No consta fecha de inicio efectiva ni apertura.
   Baxtel indica año previsto 2027. La compañía, respaldada por el tercer fondo global de
   infraestructuras de KKR, anunció la adquisición del suelo el 31 de julio de 2023; la venta la
   asesoró JLL en nombre de DCITE, plataforma promovida por Nilo Partners y ADEQUA Real Estate.
@@ -32,6 +36,7 @@ estado_fuentes:
   - src-3
   - src-4
   - src-grupovia-20250507
+  - src-jgl-20251222
 
 potencia:
   - tipo: it
@@ -67,20 +72,24 @@ incertidumbres:
       de 2025 sigue citando 16 MW para este proyecto.
     fuentes: [src-1, src-3, src-5]
   - campo: estado
-    descripcion: No se ha localizado licencia ni confirmación de apertura. La previsión de operación en
-      2026 procede del resumen del acto de mayo de 2025; la compra corporativa de 2023 no fijaba
-      calendario.
+    descripcion: >-
+      La licencia fija un plazo máximo de un año para iniciar las obras y de tres para acabarlas
+      desde la notificación, cuya fecha no consta. No se acredita vigencia actual, comienzo
+      material, apertura, energización ni concesión de potencia. La previsión de 2026 procede
+      del resumen del acto de mayo de 2025; la compra corporativa de 2023 no fijaba calendario.
     fuentes:
       - src-1
       - src-3
       - src-grupovia-20250507
+      - src-jgl-20251222
   - campo: ubicacion
-    descripcion: El punto anterior correspondía al Parc de l’Alba; las fuentes del proyecto no
-      identifican parcela ni pin de este edificio dentro del parque.
+    descripcion: >-
+      La licencia identifica las parcelas PC1-M-02.03/.04/.05 y la dirección; no se ha
+      verificado un pin exacto del edificio.
     fuentes:
-      - src-3
+      - src-jgl-20251222
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -141,3 +150,10 @@ fuentes:
     fecha_publicacion: 2025-05-07
     cita: GTR con el proyecto de Cerdanyola que está previsto que entre en operativa en 2026 con 12 MW
     fecha_consulta: 2026-10-17
+  - id: src-jgl-20251222
+    url: "https://www.cerdanyola.cat/sites/default/files/fitxers/0045_46.actasessiordinriajgl22122025.pdf#page=91"
+    titulo: "Acta de la Junta de Govern Local 22/12/2025, punto 18, pp. 91–93, exp. 138/2024/045"
+    editor: "Ajuntament de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "CONCEDIR llicència d’obres ... a favor de GTR Barcelona 1, SLU"

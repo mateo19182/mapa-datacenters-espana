@@ -31,7 +31,14 @@ estado_detalle: >-
   incremento del consumo de agua para refrigeración y del vertido de este centro (ZAZ062).
   El informe indica que deberá tramitarse una modificación de la AAI; no es una modificación
   de la AAI por sí mismo.
-estado_fuentes: [ src-1, src-2, src-3, src-4, src-boa-20261109, src-inaga-20261023 ]
+  La AAI original (§2.1, página BOA 18223) describe una parcela de 153.282 m², una huella prevista de 36.726
+  m² y una superficie construida proyectada de 46.088,5 m² incluidas las entreplantas, con dos edificios y
+  dos salas de datos por edificio. No son mediciones de obra ejecutada.
+  La modificación no sustancial de 2024 (fase 4) incorpora una nueva línea de 220 kV desde SE El Espartal de
+  REE hasta el centro de seccionamiento y medida Cierzo y la subestación privada Cierzo 220/20 kV. La
+  autorización previa y de construcción de la línea se publica el 27 de febrero de 2025 y la del centro de
+  seccionamiento el 7 de mayo de 2026. Esto no acredita energización ni potencia de acceso concedida.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-boa-20261109, src-inaga-20261023, src-aai-superficie-2020, src-cierzo-piga-2024, src-cierzo-linea-2025, src-cierzo-cs-2026]
 fecha_puesta_en_servicio: "2022-11"
 
 potencia:
@@ -64,6 +71,8 @@ fases:
   - nombre: "Edificio B"
     estado: operativo
     fuentes: [ src-1, src-2 ]
+
+superficie_parcela_m2: 153282
 
 agua:
   circuito: hibrido
@@ -132,8 +141,16 @@ incertidumbres:
       km de este, y es un emplazamiento distinto con AAI propia.
     fuentes: [ src-5 ]
 
+  - campo: superficie_parcela_m2
+    descripcion: "Superficie del emplazamiento declarada en la AAI de 2020; no se acredita la superficie construida actual."
+    fuentes: [src-aai-superficie-2020]
+
+  - campo: conexion_electrica
+    descripcion: "La fase adicional Cierzo se proyecta en BDE0 (El Espartal II), no en el nuevo BDE de El Espartal III. Se han localizado autorizaciones de la línea y del centro de seccionamiento, pero no de la SET Cierzo (AT2023/149) ni de puesta en servicio ni potencia de acceso concedida."
+    fuentes: [src-cierzo-piga-2024, src-cierzo-linea-2025, src-cierzo-cs-2026]
+
 confianza: alta
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -289,3 +306,35 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2026-10-23"
     fecha_consulta: "2026-12-24"
+  - id: src-aai-superficie-2020
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1126018963636&type=pdf#page=11"
+    titulo: "AAI de 27 de julio de 2020, §2.1, página 18223: descripción del emplazamiento y edificios proyectados"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2020-08-11"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 153.282 m²; superficie construida proyectada: 46.088,5 m²."
+  - id: src-cierzo-piga-2024
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1339140020808#page=2"
+    titulo: "Orden FOM/652/2024, 11 de junio, modificación no sustancial del PIGA original de AWS, pp. 2–4"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2024-06-21"
+    fecha_consulta: "2026-12-25"
+    cita: "Nueva infraestructura de suministro eléctrico del centro de El Burgo de Ebro (fase 4)."
+  - id: src-cierzo-linea-2025
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007947186"
+    titulo: "Resolución DGEM de 11 de julio de 2024, AT2023/150 IP-PC-0289/2023, línea Cierzo"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-02-27"
+    fecha_consulta: "2026-12-25"
+    cita: "Autorización administrativa previa y de construcción de la línea."
+  - id: src-cierzo-cs-2026
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1446468050404&type=pdf#page=2"
+    titulo: "Resolución DGEM de 15 de abril de 2026, AT2023/288 IP-PC-0047/2026, centro de seccionamiento Cierzo"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-05-07"
+    fecha_consulta: "2026-12-25"
+    cita: "Autorización administrativa previa y de construcción del centro de seccionamiento."

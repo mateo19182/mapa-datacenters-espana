@@ -31,8 +31,11 @@ estado_detalle: >-
   GPFS e interconexión OmniPath e Infiniband; el 62% de la máquina está destinado a
   la RES. La primera versión del nodo se instaló en 2007 con hardware procedente de
   MareNostrum I y el sistema se renovó en 2012 y 2017. Es una Infraestructura
-  Científico Técnica Singular (ICTS).
-estado_fuentes: [src-1, src-2, src-3, src-4]
+  Científico Técnica Singular (ICTS). El IFCA documentó en junio de 2021 la incorporación
+  de 80 NVIDIA T4 a las 40 V100 entonces existentes, alojadas en su CPD. Es un inventario
+  histórico de infraestructura de aprendizaje profundo, no un recuento vigente ni
+  necesariamente disjunto de la partición wngpu actual.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-ifca-dl-20210604]
 
 computo:
   - tipo: cpu_hpc
@@ -95,6 +98,13 @@ incertidumbres:
       La ficha del nodo detalla cores, memoria, almacenamiento y rendimiento, pero
       ninguna magnitud eléctrica. Campo potencia omitido.
     fuentes: [src-1, src-3, src-4]
+  - campo: computo
+    descripcion: >-
+      No se ha verificado continuidad, sustitución o solapamiento entre las GPU publicadas
+      por IFCA en junio de 2021 y el inventario de la partición wngpu de 2026. No se suman.
+      Las configuraciones de GPU ofrecidas en máquinas virtuales del catálogo cloud no
+      son un recuento de tarjetas físicas.
+    fuentes: [src-ifca-dl-20210604, src-hpc, src-ifca-cloud-flavors]
   - campo: nombre
     descripcion: >-
       No confundir con el «Campus Tecnológico de Datos Altamira» de Piélagos y
@@ -103,7 +113,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -159,3 +169,17 @@ fuentes:
       Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz / AMD EPYC 9355 32-Core Processor / Intel(R)
       Xeon(R) Gold 6338 CPU @ 2.00GHz | 5 / 1 / 1 | GPU 2x Nvidia V100 / 4xNVIDIA H200 NVL /
       8xNvidia A30
+
+  - id: src-ifca-dl-20210604
+    url: "https://ifca.unican.es/en-us/news/Paginas/IFCA-equipped-new-Deep-Learning-infrastructure.aspx"
+    titulo: "IFCA equipped new Deep Learning infrastructure"
+    editor: "IFCA (CSIC-UC)"
+    tipo: oficial
+    fecha_publicacion: "2021-06-04"
+    fecha_consulta: "2026-12-25"
+  - id: src-ifca-cloud-flavors
+    url: "https://confluence.ifca.es/spaces/IC/pages/1507347/Cloud%2BCompute%2BFlavors"
+    titulo: "Cloud Compute Flavors"
+    editor: "IFCA (CSIC-UC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

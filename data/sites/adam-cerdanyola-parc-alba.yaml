@@ -12,11 +12,12 @@ ubicacion:
   municipio: "Cerdanyola del Vallès"
   provincia: "Barcelona"
   ccaa: "Cataluña"
-  direccion: "Parc de l'Alba (entorno del Sincrotró ALBA), Cerdanyola del Vallès"
-  lat: 41.485618
-  lon: 2.1076426
-  precision: aproximada
-  fuentes: [src-1, src-alba]
+  direccion: "Parc de l'Alba, Carrer de Creu Casas i Sicart, parcela PC1-M-02.01, Cerdanyola del Vallès"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-1, src-jgl-20251222]
 
 estado: en_construccion
 estado_detalle: >-
@@ -28,7 +29,13 @@ estado_detalle: >-
   contratados para la fase 1; difiere del anuncio inicial de cuatro salas y 4 MW. No consta nueva
   apertura. La cronología corporativa consultada en octubre de 2026 anuncia la inauguración para
   2026, frente a la previsión municipal de 2027. Ninguna confirma una apertura ya realizada.
-estado_fuentes: [ src-1, src-2, src-3, src-5, src-adam-historia-20261017 ]
+  El acta municipal del 8 de septiembre de 2025 recoge la licencia de fase 0 (tierras y
+  cimentación). El 16 de octubre de 2025 se concedió la licencia ambiental (decreto 4593,
+  expediente 320/2024/0004); la Junta de Gobierno Local del 22 de diciembre otorgó la licencia
+  de obras de fase 1 (138/2023/036), condicionada al proyecto ejecutivo y demás requisitos.
+  Los plazos de inicio y finalización (uno y tres años desde el día siguiente a la
+  notificación) no son fechas de comienzo o recepción: no consta cuándo se notificó.
+estado_fuentes: [src-1, src-2, src-3, src-5, src-adam-historia-20261017, src-jgl-20250908, src-jgl-20251222]
 
 potencia:
   - tipo: no_especificado
@@ -73,6 +80,17 @@ fases:
     fecha_puesta_en_servicio: "2027"
     fuentes: [src-2]
 
+conexion_electrica:
+  tension_kv: 25
+  titular_red: "E-distribución (EDRD)"
+  mw_concedidos: null
+  nota: >-
+    El acta de licencia del 22 de diciembre de 2025, página PDF 84, recoge la condición
+    de suministro previsto en media tensión a 25 kV y los eventuales refuerzos de red a
+    cargo del promotor. No acredita conexión en servicio ni potencia de acceso concedida.
+    Los 5 MW eléctricos contratados corresponden a la declaración comercial de fase 1.
+  fuentes: [src-jgl-20251222, src-1]
+
 superficie_construida_m2: 7500
 refrigeracion: >-
   Paneles fotovoltaicos en cubierta, sistemas de refrigeración de alta eficiencia
@@ -93,9 +111,9 @@ agua:
 incertidumbres:
   - campo: ubicacion
     descripcion: >-
-      Las coordenadas son el centroide del Parc de l'Alba según Nominatim, no la
-      parcela concreta del proyecto. Precisión aproximada.
-    fuentes: [src-alba]
+      Se retira el centroide del Parc de l'Alba según Nominatim. La licencia identifica la
+      parcela PC1-M-02.01, pero no se dispone de coordenadas verificadas de dicha parcela.
+    fuentes: [src-alba, src-jgl-20251222]
   - campo: potencia
     descripcion: >-
       La ficha actual de Adam da 5 MW eléctricos contratados para la fase 1 y ocho salas, frente a
@@ -110,9 +128,9 @@ incertidumbres:
     descripcion: >-
       Baxtel sitúa este proyecto en Carrer dels Artesans (Parc Tecnològic del
       Vallès), junto al centro PTV existente, mientras que la compañía y la
-      prensa lo sitúan en el Parc de l'Alba. No se ha localizado dirección
-      postal exacta ni coordenadas de fuente.
-    fuentes: [src-1, src-2]
+      prensa lo sitúan en el Parc de l'Alba. La licencia de obras confirma carrer de Creu
+      Casas i Sicart, parcela PC1-M-02.01; no se fijan coordenadas sin plano contrastado.
+    fuentes: [src-1, src-2, src-jgl-20251222]
   - campo: estado
     descripcion: >-
       La ficha databa la primera piedra en octubre de 2025 siguiendo a la prensa
@@ -132,7 +150,7 @@ incertidumbres:
     fuentes: [ src-3, src-adam-historia-20261017 ]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -206,3 +224,21 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-10-17"
     cita: 2026 (Próximamente) Inauguración cuarto data center en Parc de l’Alba Sincrotón (Barcelona)
+  - id: src-jgl-20250908
+    url: "https://www.cerdanyola.cat/sites/default/files/fitxers/0032_31.actasessiordinriajgl892025.pdf#page=67"
+    titulo: "Acta Junta de Govern Local, 8 de septiembre de 2025: licencia fase 0 Adam"
+    editor: "Ajuntament de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Página PDF 67: licencia de obras para fase 0 (movimiento de tierras y cimentación).
+  - id: src-jgl-20251222
+    url: "https://www.cerdanyola.cat/sites/default/files/fitxers/0045_46.actasessiordinriajgl22122025.pdf#page=81"
+    titulo: "Acta Junta de Govern Local, 22 de diciembre de 2025, punto 17: Adam (138/2023/036)"
+    editor: "Ajuntament de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Concesión de licencia urbanística de fase 1, parcela PC1-M-02.01, carrer de
+      Creu Casas i Sicart; licencia ambiental 320/2024/0004 (16/10/2025). Condiciones de
+      suministro a 25 kV en página PDF 84.

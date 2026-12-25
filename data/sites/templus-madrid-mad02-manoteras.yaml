@@ -23,7 +23,12 @@ estado: operativo
 estado_detalle: >-
   Centro de proximidad carrier-neutral. Templus tomó el control operativo en mayo de 2026 de los
   nueve centros comprados a AtlasEdge en diciembre de 2025, entre ellos el de Madrid.
-estado_fuentes: [src-1, src-3]
+  La ficha de AtlasEdge MAD001 identifica explícitamente la dirección Avenida de
+  Manoteras 42B, confirmando que el centro adquirido es MAD02. La ficha de Templus
+  declara 1.800 m² de superficie IT, densidades de 4 a 15 kW por rack, nivel
+  Tier III Ready (no certificación) y energía 100 % renovable. AtlasEdge publicaba
+  históricamente más de 2.400 m² de superficie técnica, no de superficie construida.
+estado_fuentes: [src-1, src-3, src-atlasedge-ficha]
 
 potencia:
   - tipo: no_especificado
@@ -41,20 +46,30 @@ potencia:
     fecha_dato: "2026-08-29"
     fuentes: [src-4]
 
-superficie_construida_m2: 1800
+superficie_construida_m2: null
+refrigeracion: >-
+  En su etapa AtlasEdge, la ficha MAD001 describía torres de refrigeración húmedas,
+  CRAH y CRAC, monitorización de energía y uso de energía verde, con certificaciones
+  ISO 14001 y 27001. No consta si esa configuración sigue vigente tras la adquisición;
+  no se ha localizado PUE, WUE ni consumo anual medido.
 enlaces_proyecto:
   - "https://templus.com/data-centers/madrid-mad02/"
 
 incertidumbres:
-  - campo: operador
+  - campo: superficie_construida_m2
     descripcion: >-
-      La nota sobre la compra a AtlasEdge menciona un único centro "Madrid" entre los nueve
-      adquiridos, pero Templus opera dos instalaciones en la ciudad de Madrid (MAD02 en Manoteras
-      y MAD03 en Albasanz). No se ha podido determinar cuál de las dos procede de AtlasEdge.
-    fuentes: [src-3]
+      Templus publica 1.800 m² IT, mientras que AtlasEdge daba más de 2.400 m² de
+      superficie técnica. Son cifras de diferente alcance; ninguna acredita superficie
+      construida total.
+    fuentes: [src-1, src-atlasedge-ficha]
+  - campo: potencia
+    descripcion: >-
+      AtlasEdge publicaba 3 MVA de potencia aparente para MAD001 en su ficha histórica.
+      No se convierte a MW ni se equipara a los MW del operador actual o del directorio.
+    fuentes: [src-1, src-4, src-atlasedge-ficha]
 
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -63,7 +78,7 @@ fuentes:
     editor: "Templus"
     tipo: empresa
     fecha_consulta: "2026-08-29"
-    cita: "Densidad por rack 4 kW – 15 kW Superficie IT 1.800 m² Total power 3,2 MW ... Nivel Tier III Ready"
+    cita: "Densidad por rack 4 kW – 15 kW [...] Superficie IT 1.800 m² [...] Total power 3,2 MW [...] Tier III Ready [...] 100% renovable"
   - id: src-2
     url: "https://www.peeringdb.com/fac/4085"
     titulo: "Templus DC Madrid MAD02"
@@ -86,3 +101,10 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-29"
     cita: "Madrid (MAD001) Av. de Manoteras, 42B, Hortaleza, 28050 Madrid, Spain 3.00 MW"
+  - id: src-atlasedge-ficha
+    url: "https://atlasedge.com/wp-content/uploads/2021/10/AtlasEdge_Madrid-DC_DataSheet.pdf#page=2"
+    titulo: "AtlasEdge MAD001 Data Centre Specification — pp. 2–4 (ficha del anterior operador)"
+    editor: "AtlasEdge"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Over 2.400m2 technical space [...] 3 MVA of power available [...] Wet cooling tower, CRAH and CRAC [...] Avenida de Manoteras 42B"

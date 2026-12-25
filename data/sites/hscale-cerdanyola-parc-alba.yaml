@@ -14,11 +14,12 @@ ubicacion:
   municipio: "Cerdanyola del Vallès"
   provincia: "Barcelona"
   ccaa: "Cataluña"
-  direccion: "Carrer de Creu Casas i Sicart, Parc de l'Alba, entre Cerdanyola del Vallès y Sant Cugat del Vallès"
-  lat: 41.485618
-  lon: 2.1076426
-  precision: aproximada
-  fuentes: [src-baxtel, src-nominatim]
+  direccion: "Parc de l'Alba, parcelas PC1-M-07 y PC2-10, Cerdanyola del Vallès"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-baxtel, src-parcalba-informe5]
 
 estado: en_construccion
 estado_detalle: >-
@@ -27,11 +28,17 @@ estado_detalle: >-
   distingue 50 MW IT planificados para el campus y 80 MVA de potencia disponible. No hay
   confirmación de puesta en servicio. Se conservan las previsiones iniciales de 15 MW para el primer
   edificio y 60 MW para el campus, así como el objetivo de 2025, como antecedentes discrepantes.
+  En septiembre de 2025 el Consorci del Parc de l'Alba documentó tierras, desbroce
+  y cerramiento de fase 1 ya ejecutados en las parcelas PC1-M-07 y PC2-10, un edificio
+  multiuso licenciado y aún sin empezar, y el edificio de CPD y oficinas de PC2-10
+  en ejecución. No implica que todos los edificios del campus estuviesen en obra
+  ni confirma su entrega.
 estado_fuentes:
   - src-accio
   - src-cerdanyola
   - src-hscale-bcn1-20261017
   - src-hscale-inventario-20261017
+  - src-parcalba-informe5
 
 potencia:
   - tipo: no_especificado
@@ -165,11 +172,12 @@ incertidumbres:
       - src-hscale-bcn1-20261017
   - campo: ubicacion
     descripcion: >-
-      Las coordenadas son el centroide del Parc de l'Alba según Nominatim, no la parcela concreta.
-    fuentes: [src-nominatim]
+      Se retira el centroide del Parc de l'Alba según Nominatim. El informe del Consorci
+      identifica PC1-M-07 y PC2-10, pero no se dispone de coordenadas verificadas de las parcelas.
+    fuentes: [src-nominatim, src-parcalba-informe5]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-accio
@@ -229,3 +237,13 @@ fuentes:
     tipo: empresa
     fecha_consulta: 2026-10-17
     cita: 80MVA POWER AVAILABLE [...] 50 MW PLANNED IT LOAD [...] 1.2 TARGET DESIGN PUE
+  - id: src-parcalba-informe5
+    url: "https://www.parcdelalba.cat/biblioteca/items/3218_A/Informe_5_CPDU_signat.pdf#page=17"
+    titulo: "Seguiment i control ambiental del Parc de l'Alba, informe número 5 (septiembre de 2025)"
+    editor: "Consorci Urbanístic del Centre Direccional de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Página PDF 12, sección 2.1.2.1: parcelas PC1-M-07 y PC2-10, tierras, desbroce y
+      cerramiento de fase 1. Página PDF 17, sección 2.2.2.2: CPD y oficinas en PC2-10,
+      edifici en execució.

@@ -22,7 +22,10 @@ estado_detalle: >-
   Tercero de los centros del primer Proyecto de Interés General de Aragón de Amazon
   (AAI de 27 de julio de 2020). En 2025 se tramitó ante INAGA una evaluación de impacto
   ambiental simplificada por modificación del centro de datos.
-estado_fuentes: [src-1, src-2, src-3]
+  La AAI original (§2.1, página BOA 17999) describe una parcela de 157.727,78 m², una huella prevista de
+  36.726 m² y una superficie construida proyectada de 46.088,5 m² incluidas las entreplantas, con dos
+  edificios y dos salas de datos por edificio. No son mediciones de obra ejecutada.
+estado_fuentes: [src-1, src-2, src-3, src-aai-superficie-2020]
 fecha_puesta_en_servicio: "2022-11"
 
 potencia:
@@ -44,6 +47,8 @@ fases:
   - nombre: "Edificio B"
     estado: operativo
     fuentes: [src-1]
+
+superficie_parcela_m2: 157728
 
 agua:
   circuito: hibrido
@@ -90,8 +95,12 @@ incertidumbres:
       anuncio de INAGA de 2025 da "Ronda de Valdabra, 23 (PLHUS)". Se conservan ambas.
     fuentes: [src-1, src-2]
 
+  - campo: superficie_parcela_m2
+    descripcion: "Superficie del emplazamiento declarada en la AAI de 2020 (157.727,78 m², redondeados al entero más próximo); no se acredita la superficie construida actual."
+    fuentes: [src-aai-superficie-2020]
+
 confianza: alta
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -158,3 +167,11 @@ fuentes:
     fecha_publicacion: "2020-08-07"
     fecha_consulta: "2026-08-31"
     cita: "Electricidad. El consumo anual de electricidad para el desarrollo de la actividad es de 739.900 MWh."
+  - id: src-aai-superficie-2020
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1125625724545&type=pdf#page=11"
+    titulo: "AAI de 27 de julio de 2020, §2.1, página 17999: descripción del emplazamiento y edificios proyectados"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2020-08-07"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 157.727,78 m²; superficie construida proyectada: 46.088,5 m²."

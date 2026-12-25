@@ -18,7 +18,11 @@ ubicacion:
   fuentes: [src-2]
 
 estado: operativo
-estado_detalle: "Centro carrier-neutral de proximidad en el polígono de Julián Camarillo."
+estado_detalle: >-
+  Centro carrier-neutral de proximidad en el polígono de Julián Camarillo.
+  La ficha oficial declara 1.000 m² de superficie IT, densidades de 4 a 15 kW
+  por rack y nivel Tier III Ready (no certificación). Declara energía 100 %
+  renovable, sin medición anual publicada.
 estado_fuentes: [src-1]
 
 potencia:
@@ -30,7 +34,7 @@ potencia:
     fecha_dato: "2026-08-29"
     fuentes: [src-1]
 
-superficie_construida_m2: 1000
+superficie_construida_m2: null
 enlaces_proyecto:
   - "https://templus.com/data-centers/madrid-mad03/"
 
@@ -38,9 +42,12 @@ incertidumbres:
   - campo: potencia
     descripcion: "Templus no indica si los 1,5 MW son carga TI o potencia total instalada."
     fuentes: [src-1]
+  - campo: superficie_construida_m2
+    descripcion: "Los 1.000 m² publicados por Templus son superficie IT; no consta la superficie construida total."
+    fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -49,7 +56,7 @@ fuentes:
     editor: "Templus"
     tipo: empresa
     fecha_consulta: "2026-08-29"
-    cita: "Densidad por rack 4 kW – 15 kW Superficie IT 1.000 m² Total power 1,5 MW ... Nivel Tier III Ready"
+    cita: "Densidad por rack 4 kW – 15 kW [...] Superficie IT 1.000 m² [...] Total power 1,5 MW [...] Tier III Ready [...] 100% renovable"
   - id: src-2
     url: "https://www.peeringdb.com/fac/14020"
     titulo: "Templus DC Madrid MAD03"

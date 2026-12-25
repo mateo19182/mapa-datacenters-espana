@@ -28,8 +28,14 @@ estado_detalle: >-
   sitúa al de Espinardo «con la mitad de capacidad» que el valenciano y precisa que El
   Corte Inglés adquirió en octubre de 2024 el 50 % que no controlaba a su socio mexicano
   Six Sigma por 29 millones de euros, y que la filial cambió de denominación en noviembre
-  de 2025.
-estado_fuentes: [src-1, src-2, src-3, src-4]
+  de 2025. El operador fecha la apertura en 2014. Uptime Institute acredita la
+  certificación Tier IV Constructed Facility (instalación construida), no solo el diseño.
+  La ficha técnica de abril de 2025 identifica 172 m² de suelo técnico en fase 1,
+  capacidad máxima de 78 racks, densidad media de colocation de 6 kW por rack y
+  máxima de 16 kW por rack. Son capacidades de diseño, no ocupación ni potencia
+  IT operativa medidas.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-kumo-ficha-murcia, src-kumo-centros, src-kio-uptime]
+fecha_puesta_en_servicio: "2014"
 
 potencia:
   - tipo: no_especificado
@@ -41,8 +47,18 @@ potencia:
     fuentes: [src-1]
     nota: "«Con 172 m2 construidos y 193 Kw»; la fuente no especifica el tipo de potencia."
 
-superficie_construida_m2: 172
-refrigeracion: null
+fases:
+  - nombre: "Fase 1 — suelo técnico"
+    estado: operativo
+    superficie_m2: 172
+    fuentes: [src-kumo-ficha-murcia]
+
+superficie_construida_m2: null
+refrigeracion: >-
+  La ficha técnica de abril de 2025 indica free cooling indirecto, redundancia
+  2N en climatización y suministro eléctrico, y PUE de diseño de 1,4, no PUE
+  medido. La instalación fotovoltaica descrita está destinada a iluminación.
+  No se publica WUE ni consumo eléctrico anual medido.
 
 incertidumbres:
   - campo: potencia
@@ -55,9 +71,24 @@ incertidumbres:
       dos cifras está muy por encima de los 193 kW registrados. No se calcula ningún valor
       derivado: se deja constancia del choque.
     fuentes: [src-1, src-2, src-4]
+  - campo: potencia
+    descripcion: >-
+      La ficha técnica del operador presenta dos acometidas de 1,4 MW en su
+      primera página y una cifra de 1,28 MW en la tabla de la segunda página.
+      No queda confirmado que ambas cifras sean comparables ni su alcance
+      eléctrico. No se suman acometidas redundantes ni se reinterpretan como
+      potencia IT, acceso a red concedido o capacidad en servicio.
+    fuentes: [src-kumo-ficha-murcia]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La prensa de 2024 describía 172 m² construidos, pero la ficha técnica del
+      operador atribuye esos 172 m² al suelo técnico de la fase 1. Se conserva
+      exclusivamente con ese alcance; la superficie construida total sigue sin
+      confirmación.
+    fuentes: [src-1, src-kumo-ficha-murcia]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -98,3 +129,24 @@ fuentes:
     fecha_publicacion: "2026-06-12"
     fecha_consulta: "2026-08-31"
     cita: "Ese nuevo centro se une al que Kumo ya tenía en el campus de Espinardo, en Murcia, aunque con la mitad de capacidad. [...] En octubre de 2024, El Corte Inglés adquirió el 50% que no controlaba y que estaba en manos de su socio mexicano Six Sigma, por un precio de 29 millones de euros [...] Un año después de la transacción, en noviembre del año pasado, la compañía cambió su denominación a la actual, Kumo Networks."
+  - id: src-kumo-ficha-murcia
+    url: "https://www.kumonetworks.es/wp-content/uploads/2025/04/Datasheet-DC-Murcia-14-04-2025_compressed.pdf#page=1"
+    titulo: "Ficha técnica DC Murcia — versión 14 de abril de 2025, pp. 1–2"
+    editor: "Kumo Networks"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Sala de cómputo de 172 m2 [...] PUE por diseño de 1.4"
+  - id: src-kumo-centros
+    url: "https://www.kumonetworks.es/centros-de-datos/"
+    titulo: "Data centers — Campus universitario Espinardo, Murcia"
+    editor: "Kumo Networks"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "En 2014 abrimos nuestro primer Centro de Datos nacional en el Campus Universitario Espinardo (Murcia)."
+  - id: src-kio-uptime
+    url: "https://uptimeinstitute.com/clients/kio-networks"
+    titulo: "Client Story: KIO Networks — Tier-Ready Award, Mexico (Overview, certificación del CPD de Murcia)"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "The KIO Networks Data Center in Murcia Spain is certified as Tier IV Constructed Facility by Uptime Institute."

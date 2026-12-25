@@ -24,8 +24,13 @@ estado_detalle: >-
   El 10 de noviembre de 2026 se celebró el acto de primera piedra, con la instalación del primer
   pilar, al que asistió el consejero de Digitalización de la Comunidad de Madrid. Según la prensa,
   la primera fase es de 6 MW con una inversión inicial de 200 millones de euros, y el objetivo es
-  llegar a 11,7 MW en 2028; esa fecha es una previsión. No consta apertura.
-estado_fuentes: [ src-1, src-cartera-20261017, src-pilar-20261110, src-obra-20261111 ]
+  llegar a 11,7 MW en 2028. El operador detalla que el suelo quedó energizado en el tercer
+  trimestre de 2022, los permisos llegaron en el tercero de 2025 y la obra empezó en julio de
+  2026. Prevé estructura en el segundo semestre de 2027, primera fase lista para servicio en
+  el primer semestre de 2028 (FAQ: primer trimestre), obras eléctricas en el segundo trimestre
+  de 2028 y segunda fase lista en el primer trimestre de 2029. Es calendario previsto y no
+  consta apertura; energizar el suelo no equivale a operar el CPD.
+estado_fuentes: [ src-1, src-cartera-20261017, src-pilar-20261110, src-obra-20261111, src-mad01-operador-20261225 ]
 
 potencia:
   - tipo: it
@@ -58,9 +63,12 @@ potencia:
     fecha_dato: "2026-08-31"
     fuentes: [src-1]
 
-superficie_construida_m2: 5240
+superficie_parcela_m2: 5240
 inversion_anunciada_eur: 200000000
-refrigeracion: "Diseño con refrigeración sin agua («waterless cooling»), según la ficha de la compañía."
+refrigeracion: >-
+  Diseño con refrigeración sin agua («waterless cooling») y enfriadoras con condensación por
+  aire; la ficha técnica prevé tres módulos de 2 MW y PUE medio de diseño de 1,25, no una
+  medición operativa. El operador declara diseño conforme a Tier III y objetivo LEED Platinum, sin certificación acreditada.
 
 agua:
   circuito: sin_agua
@@ -74,8 +82,10 @@ incertidumbres:
     descripcion: >-
       Los 9 MW «on site» y los 8,6 MW «secured» adicionales son potencia de acceso y no se
       comparan ni se suman con los 6 + 5,7 MW de carga TI de las dos fases. La ficha de producto
-      y la cartera global de Goodman dan cifras coherentes entre sí.
-    fuentes: [src-1, src-2]
+      y la ficha actual mantienen 6 + 5,7 MW TI, aunque el FAQ de la misma página declara 11 MW (6 + 5 MW) y describe hasta 11 MW
+      en la primera edificación en otro diseño. Se conservan las fases publicadas en la ficha principal, no se
+      añade una cifra total ni se interpreta el FAQ como modificación de capacidad.
+    fuentes: [src-1, src-2, src-mad01-operador-20261225]
   - campo: ubicacion
     descripcion: >-
       La dirección publicada por Goodman es una calle provisional del ámbito de la antigua fábrica
@@ -85,23 +95,23 @@ incertidumbres:
   - campo: estado
     descripcion: >-
       El inicio de obra se acredita por el acto del 10 de noviembre de 2026, no por la cartera mixta
-      de obra y preconstrucción del informe Q1 FY26. No se ha localizado nota de Goodman ni licencia
-      municipal; la inversión de 200 millones y el objetivo de 11,7 MW en 2028 proceden de prensa
-      especializada. Los 11,7 MW coinciden con la suma de las dos fases de la ficha de Goodman, pero
-      no se registran como cifra aparte.
-    fuentes: [ src-q1-fy26, src-pilar-20261110, src-obra-20261111 ]
-  - campo: potencia
-    descripcion: La cartera actual vuelve a publicar 6 MW IT, pero no confirma la entrega de esos MW ni
-      las ampliaciones 5,7 MW IT y 8,6 MW eléctricos de la ficha histórica. Los enlaces históricos
-      no devolvieron su contenido durante esta revisión; sus lecturas se conservan con su
-      procedencia y sin atribuirles operación.
-    fuentes: [ src-1, src-2, src-cartera-20261017 ]
+      de obra y preconstrucción del informe Q1 FY26. Goodman confirma el inicio de obra en julio
+      de 2026 y publica previsiones de entrega; no se ha localizado la resolución municipal
+      original. La inversión de 200 millones procede de prensa especializada.
+    fuentes: [ src-q1-fy26, src-pilar-20261110, src-obra-20261111, src-mad01-operador-20261225 ]
+  - campo: superficie_parcela_m2
+    descripcion: "La ficha técnica (p. 7) identifica 5.240 m² como superficie total de parcela, no superficie construida."
+    fuentes: [src-mad01-ficha]
+  - campo: refrigeracion
+    descripcion: "El PUE medio 1,25 es de diseño, no medido durante explotación."
+    fuentes: [src-mad01-ficha]
 
 enlaces_proyecto:
   - "https://es.goodman.com/en/our-properties/properties-for-lease/mad-01"
+  - "https://es.goodman.com/en/data-centres/madrid/mad01"
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -162,3 +172,17 @@ fuentes:
       de procesamiento de datos de la multinacional en Madrid contará con una inversión de 200
       millones de euros en una primera fase de 6 MW, pero con el objetivo de que el proyecto crezca
       hasta los 11,7 MW en el año 2028.
+  - id: src-mad01-operador-20261225
+    url: "https://es.goodman.com/en/data-centres/madrid/mad01"
+    titulo: "Goodman MAD01 — ficha actual, milestones y FAQ"
+    editor: "Goodman"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Power secured, construction started July 2026 ... 11.7 MW ... First phase of 6 MW IT and second phase of 5,7 MW IT"
+  - id: src-mad01-ficha
+    url: "https://es.goodman.com/-/media/project/goodman/spain/files/property/properties-for-lease/mad01/es_mad-01_data-centre_digibrochure_en.pdf#page=7"
+    titulo: "Goodman MAD01 Data Centre — ficha técnica, p. 7"
+    editor: "Goodman"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Total plot 5,240 sqm"

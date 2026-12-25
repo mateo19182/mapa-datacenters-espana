@@ -13,24 +13,26 @@ ubicacion:
   municipio: "Cerdanyola del Vallès"
   provincia: "Barcelona"
   ccaa: "Cataluña"
-  direccion: "Parc de l'Alba, Camí Ral, Cerdanyola del Vallès"
+  direccion: "Parc de l'Alba, parcela CPD-01.01 (Camí Ral / entorno de Avinguda de la Ciència), Cerdanyola del Vallès"
   lat: null
   lon: null
   no_derivar: true
   precision: municipio
-  fuentes: [src-1, src-2, src-alba]
+  fuentes: [src-1, src-2, src-alba, src-parcalba-a8-memoria]
 
 estado: permisos_concedidos
 estado_detalle: >-
   Panattoni compró la parcela al Consorci del Parc de l'Alba y obtuvo la licencia
   de obra para la primera fase de 42 MW. En enero de 2025 anunció adjudicar la
-  conexión eléctrica y terminarla en junio; no se ha localizado acta de terminación
-  ni confirmación primaria del inicio del edificio. El dosier de marzo de 2026
+  conexión eléctrica y terminarla en junio. El informe ambiental del Consorci de
+  septiembre de 2025 confirma la licencia de CPD-01 y las obras exteriores A8
+  prácticamente terminadas, pero no la recepción de esas obras, su energización
+  ni el inicio del edificio. El dosier de marzo de 2026
   declara el acceso de 42 MW concedido y la licencia disponible. La entrega de la
   fase 1 a finales de 2026 sigue siendo una previsión. La segunda fase (DC02) figura en
   directorios como planificada para 2028. La compraventa se formalizó el 11 de
   abril de 2023 por 30,67 millones de euros según el INCASÒL.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-panattoni-licencia]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-panattoni-licencia, src-parcalba-informe5]
 
 potencia:
   - tipo: instalada_total
@@ -98,8 +100,13 @@ conexion_electrica:
     El dosier de Panattoni escribe "at 25 kW" donde el contexto indica 25 kV; el
     reportaje sobre el proyecto IRYDA describe la SE Codonyers como 220/25 kV.
     El mismo dosier añade que el operador de red ha identificado la parcela como
-    emplazamiento posible de una nueva subestación.
-  fuentes: [src-4, src-5]
+    emplazamiento posible de una nueva subestación. El proyecto de urbanización A8
+    prevé cuatro circuitos en media tensión y cuatro reservas entre SE Codonyers y
+    la parcela CPD-01.01. El Consorci documenta aprobación del proyecto el 14/11/2024,
+    acta de replanteo el 21/05/2025 y obras exteriores prácticamente acabadas en
+    septiembre de 2025 (revegetación pendiente). No consta recepción ni puesta
+    en servicio, tampoco permiso adicional de acceso o capacidad por circuito.
+  fuentes: [src-4, src-5, src-parcalba-a8-memoria, src-parcalba-informe5]
 
 superficie_parcela_m2: 60859
 superficie_construida_m2: 50169
@@ -111,8 +118,9 @@ incertidumbres:
       El punto anterior era el centroide del Parc de l'Alba, no la parcela del
       proyecto. Se retira hasta disponer de un pin identificado. El INCASÒL sitúa la
       parcela a lo largo de la Avinguda de la Ciència, mientras que el directorio
-      Baxtel la sitúa en Camí Ral.
-    fuentes: [src-2, src-3, src-alba]
+      Baxtel la sitúa en Camí Ral. La memoria A8 identifica CPD-01.01; no se
+      fijan coordenadas sin contrastar el plano de parcela.
+    fuentes: [src-2, src-3, src-alba, src-parcalba-a8-memoria]
   - campo: potencia
     descripcion: >-
       La fuente da 88 MW como "potencia total instalada" del campus y desglosa 42
@@ -138,19 +146,21 @@ incertidumbres:
     descripcion: >-
       El dosier del promotor menciona que el operador de red ha identificado la
       parcela como posible emplazamiento de una nueva subestación, pero no se ha
-      localizado la autorización administrativa de la instalación eléctrica ni
-      la potencia de acceso de la fase 2.
-    fuentes: [src-4]
+      localizado autorización sectorial, acta de recepción o puesta en servicio
+      de los circuitos exteriores ni potencia de acceso de la fase 2. La aprobación
+      urbanística y el avance físico de A8 no acreditan ninguno de esos hitos.
+    fuentes: [src-4, src-parcalba-informe5, src-parcalba-a8-memoria]
   - campo: estado
     descripcion: >-
       Baxtel etiqueta el proyecto como en construcción, pero la nota primaria de
       enero de 2025 anunciaba las obras futuras y el dosier de marzo de 2026
-      ofrece desarrollar el edificio con licencia y acceso concedidos. Se conserva
-      el último hito acreditado sin dar el calendario por ejecutado.
-    fuentes: [src-2, src-4, src-panattoni-licencia]
+      ofrece desarrollar el edificio con licencia y acceso concedidos. El informe
+      del Consorci de septiembre de 2025 confirma esa licencia y avance de las
+      obras eléctricas exteriores, pero no obras del edificio ni apertura.
+    fuentes: [src-2, src-4, src-panattoni-licencia, src-parcalba-informe5]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-panattoni-licencia
@@ -227,3 +237,22 @@ fuentes:
     cita: >-
       Parc de l'Alba, Cerdanyola del Vallès, Vallès Occidental, Barcelona,
       Catalunya, España — lat 41.4856180, lon 2.1076426
+  - id: src-parcalba-informe5
+    url: "https://www.parcdelalba.cat/biblioteca/items/3218_A/Informe_5_CPDU_signat.pdf#page=12"
+    titulo: "Seguiment i control ambiental del Parc de l'Alba, informe número 5 (septiembre de 2025)"
+    editor: "Consorci Urbanístic del Centre Direccional de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Página PDF 12, sección 2.1.2.1: licencia de CPD-01. Página PDF 17, sección
+      2.2.1.4: aprobación del proyecto A8 el 14/11/2024, replanteo el 21/05/2025,
+      obras prácticamente terminadas en septiembre con revegetación pendiente.
+  - id: src-parcalba-a8-memoria
+    url: "https://www.parcdelalba.cat/biblioteca/items/3089_A/PU_Fase_A8_Tom1_Memoria_i_annexos_SG.pdf#page=7"
+    titulo: "Projecte d'urbanització fase A8: línies elèctriques al Parc de l'Alba (memòria i annexos)"
+    editor: "Consorci Urbanístic del Centre Direccional de Cerdanyola del Vallès"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Memoria, secciones 1–3 y 6: cuatro líneas de media tensión y cuatro reservas
+      desde SE Codonyers para alimentar el CPD-01, parcela CPD-01.01.

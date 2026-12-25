@@ -26,7 +26,12 @@ estado_detalle: >-
   Cuatro centros operativos (MAD1-MAD4) en el polígono de Julián Camarillo. MAD4 en servicio desde
   2023. Un quinto centro, MAD5, cuenta con suelo adquirido en el mismo entorno pero sin fecha de
   apertura fijada.
-estado_fuentes: [ src-5, src-6, src-7 ]
+  El 10-K de 2025, Item 2 (pp. 50–51), recoge para Madrid cuatro edificios, 352.000 ft² de superficie neta
+  alquilable (NRSF), 56.000 ft² en desarrollo activo y ocupación del 79,1 % a 31 de diciembre de 2025. La
+  ocupación se calcula sobre superficie alquilable, excluye desarrollo activo y futuro, e incluye
+  estimaciones del gestor y zonas comunes; no es ocupación TI. El operador presenta actualmente más de 250
+  proveedores de nube/red y más de 320 clientes en Madrid, no por edificio.
+estado_fuentes: [src-5, src-6, src-7, src-dlr-10k-2025, src-dlr-mad12, src-dlr-mad3, src-dlr-mad4]
 
 potencia:
   - tipo: no_especificado
@@ -114,9 +119,9 @@ fases:
     estado: anunciado
     fuentes: [ src-6, src-7 ]
 
-superficie_construida_m2: 41700
+superficie_construida_m2: null
 inversion_anunciada_eur: 300000000
-refrigeracion: "Refrigeración 2N+1 en los cuatro edificios del campus (ficha de Digital Realty)."
+refrigeracion: "Las tres fichas técnicas del operador (MAD1/2, MAD3, MAD4) especifican refrigeración N+1, UPS 2N y generadores N+1."
 enlaces_proyecto:
   - "https://www.digitalrealty.com/data-centers/emea/madrid"
 
@@ -125,7 +130,7 @@ incertidumbres:
     descripcion: >-
       MAD4: la compañía habla de 32 MW y el directorio OCOLO de 30 MW. MAD5: EjePrime, citando al
       director general de Digital Realty España, da 20-24 MW; Brainsre, citando a Idealista, da
-      20-40 MW. Ninguna fuente aclara si son MW TI o de conexión.
+      20-40 MW. Ninguna de estas fuentes identifica estos valores como MW TI o de conexión.
     fuentes: [ src-6, src-7, src-8 ]
   - campo: superficie_construida_m2
     descripcion: >-
@@ -143,14 +148,22 @@ incertidumbres:
   - campo: potencia.ambito
     descripcion: Las dos previsiones de 24 y 40 MW de MAD5 son lecturas rivales de un único edificio, no
       fases sumables. MAD1, MAD2, MAD3 y MAD4 son edificios diferentes; MAD4 conserva su
-      contradicción de 30 frente a 32 MW. Las cifras siguen sin tipo de MW publicado.
+      contradicción de 30 frente a 32 MW. Las cifras atribuidas expresamente a MAD5 siguen sin tipo de MW publicado.
     fuentes:
       - src-6
       - src-7
       - src-8
 
+  - campo: superficie_construida_m2
+    descripcion: "La cifra anterior 41.700 m² era colocation del campus, no superficie construida. Los PDF técnicos del operador publican espacio de clientes de 11.000, 4.200, 8.700 y 35.000 m² para MAD1–4, respectivamente, distinto de las superficies de edificio de las páginas web. El 10-K utiliza NRSF; no se suman ni equiparan estas magnitudes."
+    fuentes: [src-1, src-2, src-3, src-4, src-5, src-dlr-10k-2025, src-dlr-mad12, src-dlr-mad3, src-dlr-mad4]
+
+  - campo: potencia
+    descripcion: "El informe de resultados 4T2024 de Digital Realty comunica la adquisición de tres acres de suelo en Madrid por unos 25 M€, capaz de soportar hasta 24 MW IT. No identifica MAD5 ni su dirección; por tanto no se tipifica como IT de MAD5 ni se suma a la capacidad."
+    fuentes: [src-dlr-4t24]
+
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -187,8 +200,8 @@ fuentes:
     titulo: "Madrid Data Center & Colocation, Spain | Digital Realty"
     editor: "Digital Realty"
     tipo: empresa
-    fecha_consulta: "2026-08-29"
-    cita: "449k ft² Total colocation space of 41.7k m²."
+    fecha_consulta: "2026-12-25"
+    cita: "449k ft² Total colocation space of 41.7k m² (consulta 2026-08-29); ficha vigente 250+ proveedores de nube/red y 320+ clientes."
   - id: src-6
     url: "https://www.ejeprime.com/industrial/digital-realty-invertira-500-millones-en-dos-nuevos-data-\
       center-en-madrid-y-barcelona"
@@ -221,3 +234,39 @@ fuentes:
     tipo: asociacion
     fecha_consulta: "2026-08-29"
     cita: "Digital Realty Madrid MAD1-2 | C/ Albasanz 71 | 28037 Madrid"
+  - id: src-dlr-10k-2025
+    url: "https://www.sec.gov/Archives/edgar/data/1494877/000110465926015365/dlr-20251231x10k.htm"
+    titulo: "Digital Realty Trust, 2025 Form 10-K, Item 2 Properties, pp. 50–51, Madrid"
+    editor: "SEC / Digital Realty"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Madrid: 4 buildings; 352,000 ft² NRSF; 56,000 ft² active development; 79.1% occupancy."
+  - id: src-dlr-4t24
+    url: "https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-fourth-quarter-2024-results"
+    titulo: "Digital Realty Reports Fourth Quarter 2024 Results, Investment Activity"
+    editor: "Digital Realty"
+    tipo: empresa
+    fecha_publicacion: "2025-02-13"
+    fecha_consulta: "2026-12-25"
+    cita: "Madrid land acquisition: approximately €25 million; potential support of up to 24 MW of IT capacity."
+  - id: src-dlr-mad12
+    url: "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2401_MAD1_MAD2_Property_Factsheet_EN.pdf"
+    titulo: "Digital Realty MAD1/MAD2 Property Factsheet, p. 2"
+    editor: "Digital Realty"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Chiller N+1; UPS 2N; generator N+1; dual-entry fibre."
+  - id: src-dlr-mad3
+    url: "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2401_MAD3_Property_Factsheet_EN.pdf"
+    titulo: "Digital Realty MAD3 Property Factsheet, p. 2"
+    editor: "Digital Realty"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Chiller N+1; UPS 2N; generator N+1; dual-entry fibre."
+  - id: src-dlr-mad4
+    url: "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2401_MAD4_Property_Factsheet_EN.pdf"
+    titulo: "Digital Realty MAD4 Property Factsheet, p. 2"
+    editor: "Digital Realty"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Chiller N+1; UPS 2N; generator N+1; dual-entry fibre."

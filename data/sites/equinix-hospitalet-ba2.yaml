@@ -21,7 +21,12 @@ estado: operativo
 estado_detalle: >-
   Segundo IBX de Equinix en el área de Barcelona. Inaugurado el 19 de septiembre
   de 2024 con presencia del conseller d'Empresa i Treball de la Generalitat.
-estado_fuentes: [src-2]
+  El 10-K de 2023 (p. 49 PDF) preveía 650 armarios comercializables y 56 MUSD de capex para la fase I,
+  objetivo 2T2024; son previsiones a 31 de diciembre de 2023, no recuento instalado ni ocupación a la
+  apertura. La ficha técnica actual del IBX distingue 2.522 m² de colocation, densidad mínima por armario de
+  5 kVA, UPS 2N, generadores N+1, refrigeración N+1 y autonomía de respaldo de al menos 30 horas a plena
+  carga.
+estado_fuentes: [src-2, src-eqx-10k-2023, src-4]
 fecha_puesta_en_servicio: "2024-09"
 
 potencia:
@@ -42,8 +47,8 @@ refrigeracion: >-
   Energía 100% renovable; diseño orientado a certificación LEED. El edificio se
   organiza en un bloque técnico de tres plantas con un data hall de unos 1.000 m²
   por planta, cada uno con sistemas propios de energía y climatización, y usa
-  confinamiento de pasillo caliente. Redundancia 2N en alimentación y N+1 en
-  refrigeración según la ficha del IBX.
+  confinamiento de pasillo caliente. Redundancia de UPS 2N y N+1 en refrigeración según la tabla técnica del
+  IBX; su cabecera publica N+1 de alimentación.
 
 incertidumbres:
   - campo: ubicacion
@@ -65,14 +70,11 @@ incertidumbres:
     fuentes: [src-2, src-4]
   - campo: superficie_construida_m2
     descripcion: >-
-      ACCIÓ y El Periódico dan 2.500 m²; la ficha del IBX publica «27,147 Square
-      feet (ft²)» y el relato de la visita describe tres data halls de unos 1.000
-      m² cada uno. Las tres lecturas no se reconcilian y no se convierten
-      unidades.
+      ACCIÓ describe 2.500 m² de edificio construido; la ficha del IBX publica explícitamente 2.522 m² de colocation (27.147 pies²), y el relato de visita menciona tres salas de unos 1.000 m² cada una. Se conserva la superficie de edificio publicada por ACCIÓ, sin equiparar estos ámbitos ni conciliar sus discrepancias.
     fuentes: [src-2, src-3, src-4]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -110,8 +112,13 @@ fuentes:
     titulo: "Barcelona BA2"
     editor: "Equinix"
     tipo: empresa
-    fecha_consulta: "2026-08-31"
-    cita: >-
-      Tech specs ... 27,147 Square feet (ft²) 2N Power redundancy N+1 Cooling
-      redundancy 99.9999%+ Global Guaranteed Uptime ... Carretera del Mig 219,
-      L'Hospitalet de Llobregat
+    fecha_consulta: "2026-12-25"
+    cita: "Colocation Space 2,522 m²; minimum cabinet density 5 kVA; UPS 2N; generator and cooling N+1; autonomy 30 hours or more."
+  - id: src-eqx-10k-2023
+    url: "https://investor.equinix.com/sec-filings/annual-reports/content/0001628280-24-005350/0001628280-24-005350.pdf#page=49"
+    titulo: "Equinix Form 10-K 2023, p. 49 PDF, proyectos IBX en construcción"
+    editor: "Equinix"
+    tipo: empresa
+    fecha_publicacion: "2024-02-16"
+    fecha_consulta: "2026-12-25"
+    cita: "BA2 phase I: Q2 2024, 650 sellable cabinets, $56 million total capex."

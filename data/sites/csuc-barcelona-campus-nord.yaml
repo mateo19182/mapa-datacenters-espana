@@ -54,19 +54,21 @@ computo:
     modalidad: instalado
     sistema: "Pirineus III — bloque GPU"
     modelo: "NVIDIA H100 de 80 GB HBM, 2 por nodo"
+    ambito: particion
     nodos: 29
+    unidades: 58
     tipo_unidad: acelerador
     rendimiento: 1.59
     rendimiento_unidad: pflops
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [src-res]
+    fecha_dato: "2026-12-01"
+    fuentes: [src-res, src-csuc-jt2024, src-ibec-gliaub]
     nota: >-
-      El recuento total de aceleradores queda vacío a propósito: ni la RES ni el CSUC publican
-      la cifra agregada, solo 29 nodos con dos H100 cada uno. Multiplicarlas sería deducir un
-      dato que ninguna fuente da.
+      La presentación del CSUC de mayo de 2024 publica explícitamente 58 GPU para Pirineus III;
+      la convocatoria del IBEC de diciembre de 2026 confirma 58 H100 de 80 GB. La fecha
+      corresponde a la corroboración documental, no a la instalación de los equipos.
 
 incertidumbres:
   - campo: potencia
@@ -90,7 +92,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -143,3 +145,19 @@ fuentes:
       III - GPU | Peak performance 1.59 PFlop/s | Main memory 11 TB | Number of nodes and cores
       29 nodes (1 856 cores + GPU) | Main nodes characteristics 2x AMD Epyc 9334 2.7 GHz 2x
       NVIDIA H100 80 GB HBM
+  - id: src-csuc-jt2024
+    url: "https://rediris.es/jt/jt2024/programa/ponencias/?id=jt2024-jt--a20b1c2.%5B2024%5D+Mejora+de+la+eficiencia+energ%C3%A9tica+del+CSUC+con+las+nuevas+infraestructuras.pdf#page=15"
+    titulo: "Mejora de la eficiencia energética del CSUC con las nuevas infraestructuras, pp. 14–15"
+    editor: "CSUC / RedIRIS"
+    tipo: oficial
+    fecha_publicacion: "2024-05-29"
+    fecha_consulta: "2026-12-25"
+    cita: "# GPUs 4 58 1350,00%"
+  - id: src-ibec-gliaub
+    url: "https://ibecbarcelona.eu/es/group-leader-position-in-ai-and-data-science-for-bioengineering/"
+    titulo: "Group Leader Position in AI and Data Science for Bioengineering"
+    editor: "IBEC"
+    tipo: oficial
+    fecha_publicacion: "2026-12-01"
+    fecha_consulta: "2026-12-25"
+    cita: "featuring 58 NVIDIA H100 GPUs with 80 GB memory each"

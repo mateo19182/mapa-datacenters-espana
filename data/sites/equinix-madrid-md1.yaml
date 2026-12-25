@@ -19,12 +19,16 @@ ubicacion:
   fuentes: [src-1, src-2]
 
 estado: operativo
-estado_detalle: "IBX en servicio; Equinix entró en España en 2017 con la compra de Itconic."
+estado_detalle: >-
+  IBX en servicio; Equinix entró en España en 2017 con la compra de Itconic. La ficha técnica actual
+  publica 1.736 m² de colocation (18.686 pies²), densidad mínima de 2 kVA por armario, UPS,
+  generadores y refrigeración N+1, autonomía mínima de 30 horas a plena carga. Su cabecera
+  publica redundancia de alimentación 2N, que no debe equipararse con el UPS N+1 de la tabla.
 estado_fuentes: [src-1]
 
 potencia: []
 
-superficie_construida_m2: 1736
+superficie_construida_m2: null
 refrigeracion: "Redundancia de refrigeración N+1 (ficha técnica Equinix)."
 enlaces_proyecto:
   - "https://www.equinix.com/data-centers/europe-colocation/spain-colocation/madrid-data-centers/md1"
@@ -36,8 +40,12 @@ incertidumbres:
       armario de 2 kVA y redundancia N+1). No se ha localizado una cifra de MW trazable.
     fuentes: [src-1]
 
+  - campo: superficie_construida_m2
+    descripcion: "La cifra anterior 1.736 m² corresponde explícitamente al espacio de colocation, no a superficie total construida del edificio."
+    fuentes: [src-1]
+
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -45,8 +53,8 @@ fuentes:
     titulo: "Madrid MD1"
     editor: "Equinix"
     tipo: empresa
-    fecha_consulta: "2026-08-29"
-    cita: "Address Calle Isabel Colbrand, 6-8 1st floor 28050 Madrid Spain ... Colocation Space 1,736 m 2 (18,686 ft 2 )"
+    fecha_consulta: "2026-12-25"
+    cita: "Calle Isabel Colbrand 6-8, 1st floor; Colocation Space 1,736 m²; minimum cabinet density 2 kVA; UPS, generator and cooling N+1; autonomy 30 hours or more."
   - id: src-2
     url: "https://www.peeringdb.com/fac/179"
     titulo: "Equinix MD1 - Madrid"
