@@ -1,0 +1,81 @@
+id: enagas-madrid-cpd-principal
+nombre: "Enagás — CPD principal Madrid"
+alias: ["CPD Enagás Madrid"]
+tipo: edificio
+operador: Enagás
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-enagas-cmi, src-enagas-2014]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos corporativo principal de Enagás situado en Madrid,
+  distinto del centro de Zaragoza que la empresa puso en servicio en 2013.
+  La ficha institucional actual de Enagás los describe como centros
+  diferenciados que prestan servicio a la compañía. La nota de julio
+  de 2014 de Enagás y Gobierno de Aragón corrobora esa distinción. No se
+  acredita oferta comercial de colocation ni ubicación técnica concreta
+  de este CPD en la ciudad.
+estado_fuentes: [src-enagas-cmi, src-enagas-2014]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni capacidad de acometida, superficie técnica, GPU, PUE o WUE verificables.
+    fuentes: [src-enagas-cmi]
+  - campo: ubicacion
+    descripcion: >-
+      El operador sitúa el CPD principal en Madrid sin identificar un
+      recinto técnico concreto. No se usa la dirección postal de la sede
+      corporativa como localización de la instalación.
+    fuentes: [src-enagas-cmi, src-enagas-2014]
+  - campo: certificacion
+    descripcion: >-
+      Uptime Institute lista un proyecto de Enagás denominado Green Data
+      Center en Madrid, con design documents Tier IV. El operador y su
+      ingeniería identifican Green Data Center en Zaragoza; por tanto no
+      se atribuye al CPD principal de Madrid dicha certificación.
+    fuentes: [src-enagas-cmi, src-quark, src-uptime]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-enagas-cmi
+    url: "https://www.enagas.es/es/transicion-energetica/innovacion-digitalizacion/centro-metrologia-innovacion/"
+    titulo: "Enagás — Centro de Metrología e Innovación y Green Data Center"
+    editor: Enagás
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Segundo Centro de Proceso de Datos [...] que está interconectado y sincronizado con el CPD principal, ubicado en Madrid"
+  - id: src-enagas-2014
+    url: "https://www.enagas.es/content/dam/enagas/es/ficheros/sala-de-comunicacion/actualidad/notas-de-prensa/2014/NP%20Arag%C3%B3n-Enag%C3%A1s%2025%2007%202014.pdf#page=1"
+    titulo: "Enagás y Gobierno de Aragón — visita al CPD de Zaragoza, julio de 2014, p. 1"
+    editor: "Enagás / Gobierno de Aragón"
+    tipo: empresa
+    fecha_publicacion: "2014-07-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Segundo Centro de Proceso de Datos de Enagás [...] interconectado con el CPD de Madrid"
+  - id: src-quark
+    url: "https://quarkts.com/enagas-ganador-de-la-categoria-innovation-in-the-micro-data-center-en-los-dcd-awards-emea-2013/"
+    titulo: "Quark — proyecto Green Data Center Enagás Zaragoza"
+    editor: Quark
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Enagás Green Data Center en Zaragoza, España"
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — Enagás Green Data Center (discrepancia de municipio)"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Enagás [...] Madrid, Spain [...] Green Data Center [...] Tier IV Certification of Design Documents"

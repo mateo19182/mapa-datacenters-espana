@@ -27,7 +27,17 @@ estado_detalle: >-
   Son trámites distintos; no acreditan autorización definitiva del centro ni obras.
 estado_fuentes: [src-aai, src-plan]
 
-potencia: []
+potencia:
+  - tipo: it
+    valor_mw: 48
+    ambito: edificio
+    referencia: "Proyecto básico AAI, cuatro salas de 12 MW IT"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2025-07-29"
+    fuentes: [src-aai-resumen-potencia]
+    nota: "Capacidad IT total de diseño; no potencia instalada, contratada ni en servicio."
+
+superficie_parcela_m2: 98418
 fases: []
 
 conexion_electrica:
@@ -44,11 +54,21 @@ incertidumbres:
     fuentes: [src-aai, src-alcance]
   - campo: potencia
     descripcion: >-
-      El documento de alcance menciona un CPD de 70 MW y un recinto de
-      98.418 m² con la subestación reductora Perales. No desglosa allí la
-      carga de TI ni acredita los MW de acceso concedidos. La línea de
+      El documento de alcance menciona 70 MW de CPD sin tipificar la carga;
+      el proyecto básico de julio de 2025 cifra en 48 MW IT el diseño de
+      cuatro salas. Son magnitudes distintas, no sumables. No constan
+      MW de acceso concedidos ni fecha de energización. La línea de
       220 kV indica tensión, no capacidad en MW.
-    fuentes: [src-alcance, src-plan]
+    fuentes: [src-alcance, src-plan, src-aai-resumen-potencia]
+  - campo: superficie_parcela
+    descripcion: >-
+      El ámbito topográfico de 98.418 m² incluye la subestación Perales.
+      El proyecto básico distingue 98.998 m² catastrales y un error de
+      delimitación junto a la carretera. No es superficie construida.
+    fuentes: [src-aai-resumen-parcela, src-alcance]
+  - campo: empleo
+    descripcion: "El proyecto básico estima una presencia media simultánea de 116 trabajadores en el edificio, no una cifra de puestos creados."
+    fuentes: [src-aai-resumen-empleo]
   - campo: estado
     descripcion: >-
       El anuncio municipal contempla aprobación definitiva del acuerdo
@@ -58,7 +78,7 @@ incertidumbres:
     fuentes: [src-plan, src-aai]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-aai
@@ -84,3 +104,24 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "Centro de Proceso de Datos de 70 MW"
+  - id: src-aai-resumen-potencia
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/4._resumen_no_tecnico_aai.pdf#page=15"
+    titulo: "Proyecto básico AAI Daganzo — Resumen no técnico Rev. 01, 29 de julio de 2025, p. 15"
+    editor: "Comunidad de Madrid (documento Quark para Cignus)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Configuración de cuatro salas de 12 MW IT cada una y total de 48 MW IT."
+  - id: src-aai-resumen-parcela
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/4._resumen_no_tecnico_aai.pdf#page=8"
+    titulo: "Proyecto básico AAI Daganzo — Resumen no técnico, p. 8"
+    editor: "Comunidad de Madrid (documento Quark para Cignus)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Diferencia entre superficie topográfica y catastral de las cinco parcelas."
+  - id: src-aai-resumen-empleo
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/4._resumen_no_tecnico_aai.pdf#page=22"
+    titulo: "Proyecto básico AAI Daganzo — Resumen no técnico, p. 22"
+    editor: "Comunidad de Madrid (documento Quark para Cignus)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Estimación de presencia simultánea de personal en el edificio."

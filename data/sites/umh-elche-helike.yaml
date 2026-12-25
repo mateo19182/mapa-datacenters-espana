@@ -21,10 +21,26 @@ estado: operativo
 estado_detalle: >-
   La UMH sitúa su Clúster de Computación Científica en el CPD de Hélike en su anuncio
   de 2018 y en la memoria institucional 2022–2023. El portal del clúster mantiene información
-  de acceso y un inventario por nodos. Es una infraestructura académica, no comercial.
-estado_fuentes: [src-umh-2018, src-umh-memoria, src-umh-ccc]
+  de acceso y un inventario por nodos. La revista de servicios informáticos
+  de 2013 distingue el CPD de Hélike (Elche) del situado en el edificio
+  departamental del campus de Sant Joan d'Alacant. El anexo de mantenimiento
+  de 2015 describe el conjunto histórico de 140 m² de sala IT y sala técnica
+  en Elche, no la superficie del edificio. Dispone entonces de alimentación
+  ininterrumpida redundante y grupo de emergencia. Es una infraestructura
+  académica, no comercial.
+estado_fuentes: [src-umh-2018, src-umh-memoria, src-umh-ccc, src-umh-ticbites, src-umh-anexo-area]
 
 potencia: []
+refrigeracion: >-
+  El pliego de mantenimiento de 2015 describe seis UTAs de condensación por aire
+  en configuración 5+1, 51,3 kW frigoríficos sensibles por unidad, con impulsión
+  bajo suelo técnico. Son datos térmicos históricos, no MW eléctricos del CPD, y
+  no acreditan el equipamiento actual.
+agua:
+  circuito: desconocido
+  sistema: "Condensación por aire e instalación para humidificación según el pliego de 2015."
+  nota: El agua de humidificación no acredita consumo anual ni circuito de refrigeración actual; sin WUE publicado.
+  fuentes: [src-umh-anexo-clima]
 
 computo:
   - tipo: gpu
@@ -62,7 +78,7 @@ incertidumbres:
     fuentes: [src-umh-2018, src-mapa-helike]
 
 confianza: media
-ultima_verificacion: "2026-12-20"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-umh-2018
@@ -94,3 +110,24 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-20"
     cita: "Helike [...] Latitud 38,27605° [...] Longitud-0,69454°"
+  - id: src-umh-ticbites
+    url: "https://si.umh.es/files/2013/06/TicBites-01.pdf#page=13"
+    titulo: "TicBites 01 — El nuevo CPD, p. 13"
+    editor: Universidad Miguel Hernández
+    tipo: oficial
+    fecha_publicacion: "2013"
+    fecha_consulta: "2026-12-25"
+  - id: src-umh-anexo-clima
+    url: "https://contratacion.umh.es/files/2015/05/Anexo-I.pdf#page=23"
+    titulo: Anexo I de mantenimiento de CPDs UMH, instalaciones históricas, pp. 21–23
+    editor: Universidad Miguel Hernández
+    tipo: oficial
+    fecha_publicacion: "2015"
+    fecha_consulta: "2026-12-25"
+  - id: src-umh-anexo-area
+    url: "https://contratacion.umh.es/files/2015/05/Anexo-I.pdf#page=27"
+    titulo: Anexo I de mantenimiento de CPDs UMH, superficies IT y técnica, p. 27
+    editor: Universidad Miguel Hernández
+    tipo: oficial
+    fecha_publicacion: "2015"
+    fecha_consulta: "2026-12-25"

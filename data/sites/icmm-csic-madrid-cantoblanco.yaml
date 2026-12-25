@@ -1,0 +1,116 @@
+id: icmm-csic-madrid-cantoblanco
+nombre: "Instituto de Ciencia de Materiales de Madrid (ICMM-CSIC) — CPD de cálculo científico"
+alias: ["ICMM HPC", "ICMM — clúster de cálculo", "ICMM — CPD"]
+tipo: edificio
+operador: "Instituto de Ciencia de Materiales de Madrid (CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Calle Sor Juana Inés de la Cruz 3, Campus de Cantoblanco"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-contacto, src-boe]
+
+estado: operativo
+estado_detalle: >-
+  El BOE identifica en 2022 un Centro de Proceso de Datos de Cálculo
+  Científico del ICMM en Cantoblanco. El propio ICMM incluye el clúster
+  de cálculo científico entre sus servicios generales y mantiene una
+  comisión de computación. El inventario institucional BCBHub del CSIC
+  identifica su HPC como alojado en un CPD del CSIC y no compartido
+  con otra institución. La sede del ICMM está en la calle Sor Juana
+  Inés de la Cruz 3. No se trata del clúster Hydra del IFT ni del
+  Centro de Computación Científica de la UAM.
+estado_fuentes: [src-boe, src-servicios, src-comision, src-bcb]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "HPC — clúster de cálculo científico del ICMM"
+    operador_computo: ICMM-CSIC
+    modelo: "NVIDIA Tesla V100, P100, K80, GeForce RTX 3090 y RTX 4090"
+    unidades: 163
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-bcb, src-servicios, src-boe]
+    nota: >-
+      Recuento literal agregado de 163 GPU publicado por BCBHub,
+      sin fecha de corte del inventario ni desglose por modelo. No
+      se interpreta la nomenclatura comercial como cantidad de chips
+      y no se suma ningún subtotal inferido.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "HPC — clúster de cálculo científico del ICMM"
+    operador_computo: ICMM-CSIC
+    unidades: 179
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-bcb]
+    nota: >-
+      BCBHub indica 179 nodos, 6486 CPU según su propia terminología,
+      58,544 TB de RAM y 552 TB de respaldo. No se convierten las
+      CPU en núcleos o hilos ni se confunde el respaldo con el
+      almacenamiento útil.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      La plataforma BCBHub no publica fecha de corte del inventario
+      ni recuentos por modelo. No consta una auditoría física
+      contemporánea de las tarjetas publicadas.
+    fuentes: [src-bcb]
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT, acometida eléctrica ni indicadores de sostenibilidad del CPD.
+  - campo: ubicacion
+    descripcion: Se conoce el centro y su sede; no se fija un punto geográfico exacto de la sala.
+    fuentes: [src-contacto, src-boe]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76537/"
+    titulo: "BCBHub — HPC Instituto de Ciencia de Materiales de Madrid"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Gpus Number | 163"
+  - id: src-boe
+    url: "https://www.boe.es/boe/dias/2022/09/06/pdfs/BOE-A-2022-14589.pdf#page=25"
+    titulo: "BOE 6 de septiembre de 2022 — oferta laboral ICMM, entrada 027, p. 25"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Centro de Proceso de Datos de Cálculo Científico"
+  - id: src-servicios
+    url: "https://www.icmm.csic.es/en/investigacion-y-transferencia/general-services"
+    titulo: "ICMM — General Services"
+    editor: ICMM-CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Scientific computing cluster"
+  - id: src-comision
+    url: "https://www.icmm.csic.es/es/icmm/comisiones"
+    titulo: "ICMM — comisiones"
+    editor: ICMM-CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "gestor clúster de cálculo"
+  - id: src-contacto
+    url: "https://www.icmm.csic.es/es/icmm/contacto"
+    titulo: "ICMM — contacto y sede"
+    editor: ICMM-CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Sor Juana Ines de la Cruz, 3"

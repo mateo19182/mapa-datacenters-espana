@@ -1,0 +1,57 @@
+id: telefonica-madrid-beskar-cnso
+nombre: "Telefónica de España — Data Center Beskar CNSO"
+alias: ["Data Center Beskar CNSO"]
+tipo: edificio
+operador: "Telefónica de España, S.A.U."
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-beskar-uptime]
+
+estado: desconocido
+estado_detalle: >-
+  Centro de datos denominado Beskar CNSO, identificado como proyecto de
+  Telefónica de España en Madrid por Uptime Institute. El organismo de
+  certificación acredita Tier III de documentos de diseño y de instalación
+  construida, lo que respalda su existencia física, sin acreditar operación
+  efectiva ni fecha de puesta en servicio. Aunque Telefónica identifica
+  instalaciones de CNSO en Aravaca, no se ha documentado correspondencia
+  exacta entre la sala o edificio del CPD certificado y esas instalaciones.
+  No se atribuye el centro a un inmueble específico ni se duplican otros
+  centros comerciales de Telefónica o de otros operadores.
+estado_fuentes: [src-beskar-uptime]
+
+potencia: []
+
+incertidumbres:
+  - campo: estado
+    descripcion: Certificaciones de diseño y construcción no son prueba de operación comercial, inventario activo ni fecha de puesta en servicio.
+    fuentes: [src-beskar-uptime]
+  - campo: modelo
+    descripcion: No se ha comprobado oferta comercial de colocación. Se conserva perfil corporativo del proyecto de Telefónica según la identificación del cliente.
+    fuentes: [src-beskar-uptime]
+  - campo: ubicacion
+    descripcion: Municipio Madrid en el registro de certificación; no hay atribución inequívoca a un recinto concreto ni pin exacto verificado.
+    fuentes: [src-beskar-uptime]
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, GPU, PUE o WUE verificables.
+    fuentes: [src-beskar-uptime]
+
+confianza: media
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-beskar-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — Data Center Beskar CNSO"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Telefónica de España S.A.U. [...] Madrid, Spain [...] Data Center Beskar CNSO [...] Tier III Certification of Design Documents [...] Tier III Certification of Constructed Facility"

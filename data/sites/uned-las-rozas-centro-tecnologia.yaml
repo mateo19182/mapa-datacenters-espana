@@ -14,11 +14,12 @@ ubicacion:
   precision: municipio
   fuentes: [src-1, src-2]
 estado: operativo
-estado_detalle: "El pliego de ampliación identifica el emplazamiento como el CPD principal de la UNED y documenta servidores y almacenamiento existentes. Es distinto del CPD de respaldo de Ciudad Universitaria."
-estado_fuentes: [src-1, src-2]
+estado_detalle: "El pliego de ampliación identifica el emplazamiento como el CPD principal de la UNED y documenta servidores y almacenamiento existentes. El pliego AM15-2011 ya contemplaba el traslado de los servidores desde el anterior CPD de Bravo Murillo 38 al nuevo de Las Rozas, sin acreditar la fecha efectiva de dicho traslado. El pliego de mantenimiento NC3/2018 confirma que Las Rozas disponía de pasillo frío, tres unidades refrigerantes integradas en los racks y un SAI modular documentado con 60 kW; esa potencia histórica del equipo de respaldo no es carga TI o acometida del CPD. Es distinto del CPD de respaldo de Ciudad Universitaria, que la universidad describía como activo junto al principal en febrero de 2025."
+estado_fuentes: [src-1, src-2, src-uned-2011, src-uned-2018, src-uned-premio2025]
 potencia: []
+refrigeracion: "El mantenimiento de 2018 acredita arquitectura de pasillo frío con refrigeración integrada en racks; no consta PUE ni configuración actual."
 confianza: media
-ultima_verificacion: "2026-12-22"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-1
     url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=%2Bvhlq3%2FzAO%2Fr7flQc9SEpgepXqqbaUOtqncgS07Js4gSHWW43gIOWF0CrzcoQv1g89wT%2F%2B%2FjQzK6t7m2aleiwOkQ4sITEQfATF4lYT6dA70%3D&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
@@ -32,3 +33,24 @@ fuentes:
     editor: "UNED"
     tipo: oficial
     fecha_consulta: "2026-12-22"
+  - id: src-uned-2011
+    url: "https://portal.uned.es/pls/portal/docs/PAGE/UNED_MAIN/PAPELERA/GERENCIA/PROCEDIMIENTOS%20ABIERTOS/PROCEDIMIENTO%20ABIERTO%20AM%2015-2011/AM%2015-2011%20PLIEGO%20PRESCRIPCIONES%20T%C3%89CNICAS.PDF#page=2"
+    titulo: Pliego AM 15-2011, infraestructura y traslado al nuevo CPD de Las Rozas, p. 2
+    editor: UNED
+    tipo: oficial
+    fecha_publicacion: "2011"
+    fecha_consulta: "2026-12-25"
+  - id: src-uned-2018
+    url: "https://portal.uned.es/pls/portal/docs/PAGE/UNED_MAIN/PAPELERA/GERENCIA/PROCEDIMIENTOS/NEG%20CON%20PUBLICIDAD%20NC%203-2018/PLIEGO%20DE%20PRESCRIPCIONES%20TECNICAS.PDF#page=1"
+    titulo: Pliego NC 3-2018, mantenimiento del pasillo frío del CPD de Las Rozas, p. 1
+    editor: UNED
+    tipo: oficial
+    fecha_publicacion: "2018"
+    fecha_consulta: "2026-12-25"
+  - id: src-uned-premio2025
+    url: "https://www.uned.es/universidad/inicio/en/noticias/mostrarnoticia.html?noticia=la-uned-premiada-por-su-innovacion-en-los-centros-de-datos"
+    titulo: La UNED, premiada por su innovación en los centros de datos
+    editor: UNED
+    tipo: oficial
+    fecha_publicacion: "2025-02-14"
+    fecha_consulta: "2026-12-25"

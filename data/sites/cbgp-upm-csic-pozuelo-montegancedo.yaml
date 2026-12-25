@@ -1,0 +1,123 @@
+id: cbgp-upm-csic-pozuelo-montegancedo
+nombre: "Centro de Biotecnología y Genómica de Plantas (CBGP UPM-INIA/CSIC) — clúster de bioinformática"
+alias: ["CBGP — Lenovo nodes", "CBGP Bioinformatics Support Unit", "BSU CBGP"]
+tipo: edificio
+operador: "Centro de Biotecnología y Genómica de Plantas (UPM-INIA/CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Pozuelo de Alarcón
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Campus de Montegancedo, Autopista M-40, km 38, CBGP"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-contacto, src-bsu]
+
+estado: operativo
+estado_detalle: >-
+  Emplazamiento de computación científica del CBGP. La unidad
+  de bioinformática describe su propio clúster dedicado físicamente
+  situado en el CBGP, con dos servidores GPU y nodos de cálculo
+  y memoria. BCBHub confirma dos tarjetas de la familia V100/A100.
+  La UPM ubica la unidad de soporte en el edificio principal del
+  CBGP, sin precisar la sala física de servidores. Se diferencia
+  de la infraestructura de supercomputación CesViMa, situada también
+  en el campus de Montegancedo y mencionada como recurso adicional
+  en fuentes universitarias. No se ha acreditado un CPD dedicado
+  en el CBGP.
+estado_fuentes: [src-bsu, src-unidad, src-bcb, src-cesvima]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Clúster de bioinformática CBGP"
+    operador_computo: CBGP
+    modelo: "NVIDIA Tesla V100 y A100"
+    unidades: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-bcb, src-unidad]
+    nota: >-
+      Dos GPU declaradas explícitamente en BCBHub, sin fecha de corte
+      ni desglose por modelo. La unidad científica confirma dos
+      servidores GPU de esas familias, sin especificar cuántas
+      tarjetas incluye cada servidor. No se suman los servidores
+      al recuento de aceleradores.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Clúster de bioinformática CBGP"
+    operador_computo: CBGP
+    modelo: Intel Xeon
+    unidades: 23
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-bcb, src-unidad]
+    nota: >-
+      BCBHub publica 23 nodos, 1000 CPU, 100 TB de archivo y
+      20 TB de respaldo. La unidad propia describe 18 nodos de
+      cálculo, un nodo de 1,5 TB RAM, dos servidores GPU y
+      sistema BeeGFS central de 576 TB. Fechas de corte y
+      perímetros no equivalentes verificados; no se suman.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Se conoce el clúster físico instalado en CBGP; no se ha
+      verificado que disponga de un CPD dedicado. El laboratorio
+      B30A es la ubicación declarada de la unidad y no acredita
+      la posición exacta del hardware. BCBHub no publica fecha
+      de corte ni desglose por modelo de las dos GPU.
+    fuentes: [src-bsu, src-unidad, src-bcb]
+  - campo: potencia
+    descripcion: No se ha acreditado potencia IT, acometida ni indicadores ambientales.
+  - campo: ubicacion
+    descripcion: No se fija punto geográfico exacto de la sala.
+    fuentes: [src-contacto, src-bsu]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76544/"
+    titulo: "BCBHub — Lenovo nodes, CBGP"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Gpus Number | 2; Gpus Type | NVIDIA V100 y A100"
+  - id: src-unidad
+    url: "https://www.cbgp.upm.es/index.php/en/services/bioinformatics-unit"
+    titulo: "CBGP — Bioinformatics service unit"
+    editor: CBGP UPM-INIA/CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "a dedicated computing cluster located at the CBGP"
+  - id: src-bsu
+    url: "https://www.upm.es/recursosidi/en/infraestructura/bioinformatic-support-unit-bsu/"
+    titulo: "UPM — Bioinformatics Support Unit"
+    editor: Universidad Politécnica de Madrid
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Laboratorio B30A de la planta baja del edificio principal del CBGP"
+  - id: src-contacto
+    url: "https://www.cbgp.upm.es/index.php/es/el-cbgp/contacto"
+    titulo: "CBGP — contacto y sede"
+    editor: CBGP UPM-INIA/CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Pozuelo de Alarcón, Madrid"
+  - id: src-cesvima
+    url: "https://www.upm.es/sfs/Rectorado/Vicerrectorado%20de%20Investigacion/OPI/ciencia_excelente/MSCA/2022/EOI_MSCA-PF_UPM_call%202022_Raquel%20Iglesias.pdf#page=1"
+    titulo: "UPM — Expression of Interest 2022, recursos CBGP y CesViMa"
+    editor: Universidad Politécnica de Madrid
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "bioinformatics clusters for computational analysis. In addition"
