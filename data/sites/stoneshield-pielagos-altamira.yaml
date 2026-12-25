@@ -24,8 +24,14 @@ estado: en_tramitacion
 estado_detalle: >-
   Anunciado en febrero de 2025 por el Gobierno de Cantabria y Stoneshield Capital.
   Declarado Proyecto Empresarial Estratégico por el Consejo de Gobierno de Cantabria
-  el 19 de junio de 2025, el primero en obtener esa figura. La primera fase de
-  terrenos se vendió a la promotora en mayo de 2025. El desarrollo se articula
+  el 19 de junio de 2025, el primero en obtener esa figura, con efectos desde su publicación
+  en el BOC de 11 de julio. Tras la solicitud de 22 de mayo, los informes de 2 y 3 de junio
+  no formularon objeciones sobre la coherencia territorial o urbanística. La declaración
+  reduce plazos administrativos, con excepciones, y no aprueba la inversión ni autoriza la
+  puesta en marcha. La adjudicación definitiva del suelo de fase 1 fue el 3 de julio de 2025
+  y SEPIDES formalizó la venta el 4 de julio por 9.492.450 € IVA incluido (solo suelo). La compradora
+  Tavira 424 Servicios Corporativos, S.L. pasó a denominarse XDC North Coast, S.L., filial íntegra
+  de XDC Properties; no acredita el futuro operador comercial. El desarrollo se articula
   mediante Proyectos Singulares de Interés Regional (PSIR) en tres fases; el inicio
   de obras de la fase 1 estaba previsto para enero de 2026 y la plena operación
   para 2032. La presentación del proyecto describe un campus modular de 12 módulos
@@ -38,7 +44,7 @@ estado_detalle: >-
   eléctrica: el proyecto necesita que el Ministerio para la Transición Ecológica
   incluya dos nuevas posiciones en la subestación de Penagos en la planificación de
   la red de transporte, y las obras previstas para enero de 2026 no habían comenzado.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-ser-20261012]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-ser-20261012, src-boc-20250619, src-sodercan-20250711, src-bopca-20260910]
 
 potencia:
   - tipo: no_especificado
@@ -106,17 +112,17 @@ fases:
     estado: en_tramitacion
     superficie_m2: 103054
     fuentes: [src-1, src-3, src-4]
-    nota: "374.572 m² de superficie del ámbito y 103.054 m² construidos."
+    nota: "374.572 m² de superficie del ámbito y 103.054 m² de superficie construida prevista."
   - nombre: "Fase 2 — Altamira 2 (1 edificio, 81 MW carga IT)"
     estado: anunciado
     superficie_m2: 51436
     fuentes: [src-1, src-3, src-4]
-    nota: "131.200 m² de superficie del ámbito y 51.436 m² construidos."
+    nota: "131.200 m² de superficie del ámbito y 51.436 m² de superficie construida prevista."
   - nombre: "Fase 3 — Altamira 3 (1 edificio, 81 MW carga IT)"
     estado: anunciado
     superficie_m2: 51436
     fuentes: [src-1, src-3, src-4]
-    nota: "130.660 m² de superficie del ámbito y 51.436 m² construidos."
+    nota: "130.660 m² de superficie del ámbito y 51.436 m² de superficie construida prevista."
 
 conexion_electrica:
   subestacion: "SE Penagos"
@@ -176,7 +182,10 @@ empleo:
     fuentes: [src-4]
     nota: null
 
-enlaces_proyecto: []
+enlaces_proyecto:
+  - https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=422571
+  - https://parlamento-cantabria.es/sites/default/files/bop-capitulos/11L5300-2142-2_firmado.pdf
+  - https://www.sodercan.es/publicada-en-el-boc-la-declaracion-del-campus-altamira-como-proyecto-empresarial-estrategico/
 
 incertidumbres:
   - campo: potencia
@@ -234,7 +243,7 @@ incertidumbres:
     fuentes: [src-1, src-4]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-ser-20261012
@@ -310,3 +319,28 @@ fuentes:
       Consejo de Gobierno "previsiblemente en diciembre", de modo que las obras
       comenzarían en enero de 2026. Mientras, las de las fases 2 y 3 se acometerían a
       partir de noviembre 2028, para que el campus comience a operar en 2032.
+
+  - id: src-boc-20250619
+    url: https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=422571
+    titulo: "BOC 133, CVE-2025-6137, acuerdo de 19 de junio de 2025 (pp. 2–4)"
+    editor: Gobierno de Cantabria
+    tipo: oficial
+    fecha_publicacion: 2025-07-11
+    fecha_consulta: 2026-12-25
+    cita: "Esta declaración no implica la aprobación del proyecto de inversión, ni la autorización de su puesta en marcha"
+  - id: src-sodercan-20250711
+    url: https://www.sodercan.es/publicada-en-el-boc-la-declaracion-del-campus-altamira-como-proyecto-empresarial-estrategico/
+    titulo: Publicada en el BOC la declaración del Campus Altamira como proyecto empresarial estratégico
+    editor: SODERCAN (Gobierno de Cantabria)
+    tipo: oficial
+    fecha_publicacion: 2025-07-11
+    fecha_consulta: 2026-12-25
+    cita: Venta formalizada el 4 de julio por 9.492.450 euros IVA incluido; compradora XDC North Coast, S.L.
+  - id: src-bopca-20260910
+    url: https://parlamento-cantabria.es/sites/default/files/bop-capitulos/11L5300-2142-2_firmado.pdf#page=1
+    titulo: "BOPCA 362, respuesta 11L/5300-2142 (p. 18423)"
+    editor: Parlamento de Cantabria
+    tipo: oficial
+    fecha_publicacion: 2026-09-10
+    fecha_consulta: 2026-12-25
+    cita: "habiéndose acordado la adjudicación definitiva con fecha 3 de julio de 2025."

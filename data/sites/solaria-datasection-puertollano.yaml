@@ -35,8 +35,8 @@ estado_detalle: >-
   autorización ambiental integrada (AAI-CR-120) y del estudio de impacto ambiental
   (S478/2026/DG/00170) del «Proyecto de centro de datos de 40 MW (30 MW IT)», promovido por
   Solaria Energía y Medio Ambiente. Es evaluación ordinaria en curso, sin AAI ni declaración de
-  impacto ambiental resueltas.
-estado_fuentes: [src-eldiario, src-solaria, src-ser, src-ayto-20260921, src-ayto-20260924, src-docm-20261130]
+  impacto ambiental resueltas. En su Capital Markets Day del 19 de noviembre de 2026, Solaria presentó Puertollano con 140 MW de potencia bruta prevista y objetivo de disponibilidad en diciembre de 2027. Las cuentas consolidadas 2025 (nota 10) mantenían la antigua fábrica como activo para la venta, con negociaciones en curso y cierre previsto en 2026, no confirmado.
+estado_fuentes: [src-eldiario, src-solaria, src-ser, src-ayto-20260921, src-ayto-20260924, src-docm-20261130, src-solaria-cmd-20261119, src-solaria-cuentas-2025]
 
 potencia:
   - tipo: no_especificado
@@ -95,6 +95,18 @@ potencia:
       - src-miciudadreal-20261123
     nota: Quince grupos diésel de 3.750 kVA y uno de 625 kVA, según la prensa. Son MW térmicos de
       respaldo, no capacidad del centro.
+
+  - tipo: no_especificado
+    valor_mw: 140
+    ambito: edificio
+    referencia: Puertollano, Gross Power publicada por Solaria en Capital Markets Day
+    estado_asociado: anunciado
+    fecha_dato: "2026-11-19"
+    fuentes: [src-solaria-cmd-20261119]
+    nota: >-
+      Potencia bruta del proyecto global de Puertollano, con hito RFS previsto en diciembre de 2027.
+      No es la carga IT; no se suma a la primera fase de 40 MW (30 MW IT) en evaluación ambiental
+      ni a las previsiones anteriores de ampliación de 100 MW. La cifra no acredita entrega.
 
 fases:
   - nombre: "Primera fase — reconversión de las salas blancas"
@@ -219,8 +231,25 @@ incertidumbres:
       - src-miciudadreal-20261123
       - src-docm-20261130
 
+  - campo: potencia
+    descripcion: >-
+      El Capital Markets Day de noviembre de 2026 publica 140 MW brutos del proyecto, sin desglose.
+      Coincide aritméticamente con la primera fase de 40 MW y los 100 MW de segunda fase anunciada,
+      pero la compañía no identifica la relación exacta. La ficha conserva los 30 MW IT de fase 1 en
+      evaluación ambiental; no atribuye la capacidad global a IT ni agrega los valores.
+    fuentes: [src-solaria-cmd-20261119, src-ayto-20260921, src-docm-20261130]
+  - campo: propietario
+    descripcion: >-
+      La nota 10 de las cuentas consolidadas 2025 mantiene la antigua fábrica de Puertollano en
+      activos no corrientes mantenidos para la venta (28,9 M€ valor neto contable al cierre 2025).
+      Solaria esperaba completar la venta durante 2026, con negociación en curso, sin aportar
+      confirmación de cierre ni comprador. No se modifica la titularidad.
+    fuentes: [src-solaria-cuentas-2025]
+
 confianza: baja
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
+
+superficie_parcela_m2: 41456
 
 fuentes:
   - id: src-solaria
@@ -324,4 +353,18 @@ fuentes:
       construida total de 22.302,05 metros cuadrados [...] se estima una demanda eléctrica anual de
       328.500 MWh —con un coeficiente de eficiencia energética (PUE) medio anual de 1,25—, un consumo de
       agua de 1.286,31 metros cúbicos al año [...] (111,60 MWt en total)
-superficie_parcela_m2: 41456
+  - id: src-solaria-cmd-20261119
+    url: "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B57c0e386-9adf-41af-b936-cd188e1661ad%7D#page=29"
+    titulo: "Solaria Capital Markets Day 2026, p. 29, Data Center Projects"
+    editor: "Solaria / CNMV"
+    tipo: empresa
+    fecha_publicacion: "2026-11-19"
+    fecha_consulta: "2026-12-25"
+    cita: "Puertollano: 140 MW gross power; Dec 2027 Ready for Service."
+  - id: src-solaria-cuentas-2025
+    url: "https://solariaenergia.com/assets/4ab6a7f126500edd3fdbe2cdbcd4f63cf9fe02ac57fc3b61d28669adcaffc111/CCAA-SEMA-consolidadas-2025.pdf#page=48"
+    titulo: "Cuentas anuales consolidadas Solaria 2025, Nota 10, p. 39 (PDF p. 48), activos no corrientes mantenidos para venta"
+    editor: "Solaria"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Venta de la planta prevista en 2026, negociaciones en curso a formulación de las cuentas."

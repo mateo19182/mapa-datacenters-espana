@@ -7,7 +7,7 @@ alias:
 tipo: edificio
 operador: "MERLIN Edged"
 propietario: "MERLIN Properties SOCIMI"
-cliente_ancla: "Meta (según prensa especializada; no confirmado por MERLIN)"
+cliente_ancla: "Nebius (contrato de 18 MW confirmado por MERLIN)"
 modelo: mayorista
 
 ubicacion:
@@ -29,13 +29,16 @@ estado_detalle: >-
   MAD01 está abierto y Edged lo clasifica como operativo, con 20 MW de carga crítica. MERLIN
   identifica esa capacidad como 20 MW IT. En sus resultados de los nueve primeros meses de 2026
   declara la Fase I del Plan MEGA, de la que forma parte Getafe, completamente equipada y alquilada,
-  y señala que Madrid-Getafe empezó a generar flujo de caja en noviembre. Prevé además una
+  y señala que Madrid-Getafe empezó a generar flujo de caja en noviembre. La presentación
+  corporativa de octubre de 2026, p. 44, confirma suministro de potencia desde octubre y el
+  estado plenamente operativo y alquilado de la fase I. No precisa el día. Prevé además una
   repotenciación de 6 MW en Getafe, en negociaciones de alquiler avanzadas.
 estado_fuentes:
   - src-1
   - src-3
   - src-spec-mad01
   - src-merlin-9m26
+  - src-merlin-deck-10m26
 
 potencia:
   - tipo: no_especificado
@@ -116,46 +119,52 @@ enlaces_proyecto:
 
 computo:
   - tipo: gpu
-    modalidad: acceso
+    modalidad: previsto
     ambito: sistema
     sistema: "Infraestructura de IA de Nebius en Madrid"
     operador_computo: "Nebius"
     tipo_unidad: acelerador
-    estado: operativo
+    estado: anunciado
     fecha_dato: "2026-08-11"
     fuentes:
       - src-nebius
       - src-nebius-merlin
+      - src-nebius-spot
+      - src-nebius-region
     nota: >-
       Nebius contrató 18 MW de capacidad en este edificio —la mayor parte de sus 20 MW— para
-      despliegues de GPU de alta densidad, su primera instalación en España. Ni Nebius ni Edged
-      publican modelo ni número de aceleradores, así que el registro consta sin recuento: lo
-      documentado es la contratación de potencia para cómputo de IA, no el hardware.
+      despliegues de GPU de alta densidad, su primera instalación en España. MERLIN confirma el
+      contrato, no la entrega del clúster ni su inventario físico. Nebius publicaba a 24/12/2026
+      precio spot de RTX PRO 6000 para eu-south1 (Madrid), pero la documentación no vincula esta
+      disponibilidad regional al edificio MAD01. No se asigna modelo, cantidad ni estado de servicio
+      efectivo al hardware de este inmueble.
 
 incertidumbres:
   - campo: cliente_ancla
     descripcion: >-
       La prensa especializada inmobiliaria atribuye a Meta la condición de cliente principal de los
-      tres centros españoles de MERLIN (Madrid, Barcelona y Álava). MERLIN no ha confirmado
-      públicamente la identidad del inquilino; en 2022 declinó revelarla.
-    fuentes: [ src-5, src-6 ]
+      tres centros españoles de MERLIN (Madrid, Barcelona y Álava), sin confirmación directa. Para
+      este edificio MERLIN sí ha confirmado posteriormente un contrato de 18 MW con Nebius;
+      no consta quién ocupa la capacidad restante ni evidencia de que Meta arriende espacio aquí.
+    fuentes: [ src-5, src-6, src-nebius-merlin ]
   - campo: potencia
     descripcion: >-
-      Ni Edged ni MERLIN precisan si los 20 MW son carga TI o potencia total, por lo que sus cifras
-      se registran como no_especificado. La ingeniería del proyecto sí los llama «20 MW para uso
-      IT», de modo que hay una lectura tipificada y dos sin tipificar del mismo número.
-    fuentes: [ src-1, src-3, src-7 ]
+      La ficha de Edged y el comunicado de enero de 2025 no tipificaban los 20 MW; la ingeniería
+      y las presentaciones de MERLIN de julio y octubre de 2026 sí confirman 20 MW IT. Las
+      lecturas históricas no tipificadas corresponden al mismo edificio y no son adicionales.
+    fuentes: [ src-1, src-3, src-7, src-merlin-6m26, src-merlin-deck-10m26 ]
   - campo: potencia.estado_asociado
     descripcion: La nota de MERLIN de enero de 2025 y las fichas de Edged presentan 20 MW en operación.
       El informe 6M26 distinguía 20 MW IT equipados y conexiones finales previstas para octubre. El
       informe 9M26 da la Fase I por completamente equipada y alquilada y sitúa en noviembre el
-      inicio del flujo de caja de Getafe; no publica el día de la energización completa. No se
-      inventa una cifra operativa intermedia.
+      inicio del flujo de caja de Getafe; la presentación de octubre documenta potencia suministrada
+      en octubre de 2026, pero no publica el día exacto. No se inventa una cifra operativa intermedia.
     fuentes:
       - src-3
       - src-spec-mad01
       - src-merlin-6m26
       - src-merlin-9m26
+      - src-merlin-deck-10m26
   - campo: potencia
     descripcion: Colliers publica 16 MW IT adicionales en Getafe sin identificar edificio ni hito
       eléctrico. No se añaden a los 20 MW de MAD01 ni a los 48 MW previstos de MAD02.
@@ -171,7 +180,7 @@ incertidumbres:
       - src-spec-mad01
 
 confianza: alta
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -312,3 +321,25 @@ fuentes:
       Madrid-Getafe ha comenzado a generar flujo de caja en noviembre. [...] La Fase III (386 MW IT)
       [...] Esta fase incluye además oportunidades de repotenciación de 20 MW en Lisboa y 6 MW en
       Madrid-Getafe (ambos en negociaciones de alquiler avanzadas).
+  - id: src-merlin-deck-10m26
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/10/Presentacion-corporativa-10_26-3.pdf#page=44"
+    titulo: "MERLIN Properties · presentación corporativa octubre 2026, p. 44, detalle Fase I"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-10"
+    fecha_consulta: "2026-12-25"
+    cita: "Fase I totalmente alquilada y operativa al 100% desde octubre de 2026"
+  - id: src-nebius-spot
+    url: "https://nebius.com/spot-prices"
+    titulo: "Nebius · Live Spot Preemptible VM prices"
+    editor: "Nebius"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    nota: "La tarifa variable consultada el 24/12/2026 lista RTX PRO 6000 en eu-south1. No identifica centro físico."
+  - id: src-nebius-region
+    url: "https://docs.nebius.com/postgresql"
+    titulo: "Nebius AI Cloud · Managed Service for PostgreSQL, regiones"
+    editor: "Nebius"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "eu-south1: Madrid, Spain"

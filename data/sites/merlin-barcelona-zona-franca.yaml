@@ -26,12 +26,18 @@ estado_detalle: >-
   total según CoreWeave. El anuncio prevé 10.224 H200 y una ampliación Blackwell en 2026. La
   documentación vigente de CoreWeave confirma servicio H200 en Barcelona, sin inventario completo
   por edificio. El informe semestral de MERLIN de julio de 2026 le asigna 22 MW IT equipados y
-  alquilados, y el de noviembre lo da por plenamente operativo tras su repotenciación.
+  alquilados, y el de noviembre lo da por plenamente operativo tras su repotenciación. La
+  presentación corporativa de octubre de 2026 confirma 22 MW IT suministrados y 100% alquilados.
+  Indica un 10,3% de energía de autoconsumo (indicador de la presentación, sin periodo de
+  medición ni consumo absoluto publicado). El EINF 2025 recoge un único lote de 15 MW IT
+  arrendado en octubre de 2024 por operador de IA; no equivale por sí solo a GPUs instaladas.
 estado_fuentes:
   - src-2
   - src-5
   - src-regiones-20261014
   - src-merlin-9m26
+  - src-merlin-deck-10m26
+  - src-merlin-einf-2025
 fecha_puesta_en_servicio: "2025-05"
 
 potencia:
@@ -153,7 +159,7 @@ incertidumbres:
       - src-regiones-20261014
 
 confianza: alta
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -249,3 +255,19 @@ fuentes:
     cita: >-
       La Fase I (64 MW IT) se encuentra completamente equipada y alquilada. Barcelona y
       Bilbao-Arasur ya están plenamente operativos, incluida la repotenciación de Barcelona
+  - id: src-merlin-deck-10m26
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/10/Presentacion-corporativa-10_26-3.pdf#page=44"
+    titulo: "MERLIN Properties · presentación corporativa octubre 2026, p. 44, detalle Fase I"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-10"
+    fecha_consulta: "2026-12-25"
+    cita: "Fase I totalmente alquilada y operativa al 100% desde octubre de 2026"
+  - id: src-merlin-einf-2025
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/02/EINF-2025-9.pdf#page=21"
+    titulo: "MERLIN Properties · Estado de Información No Financiera 2025, evolución Data Centers"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-02"
+    fecha_consulta: "2026-12-25"
+    nota: "Contratos de alquiler de la Fase I por emplazamiento y año, no inventario GPU."

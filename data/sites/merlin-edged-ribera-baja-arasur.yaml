@@ -30,8 +30,15 @@ estado_detalle: >-
   concedió el 17 de noviembre de 2026 la declaración de impacto ambiental y la autorización
   ambiental integrada AAI00498 de los edificios ARA4 y ARA5, pero MERLIN ya había pasado esos dos
   edificios y la repotenciación de Arasur 01 (162 MW en conjunto) a su cartera de proyectos
-  futuros por retrasos administrativos en las infraestructuras eléctricas.
-estado_fuentes: [ src-1, src-2, src-4, src-5, src-merlin-9m26, src-aai00498 ]
+  futuros por retrasos administrativos en las infraestructuras eléctricas. La presentación de
+  octubre de 2026 acredita 22 MW IT de BIL03 suministrados y plenamente alquilados, con 29,2% de
+  energía de autoconsumo (sin periodo de medición ni consumo absoluto publicado, solo indicador
+  de la presentación para BIL03). El EINF 2025 documenta un lote de 18 MW IT de BIL03
+  arrendado en 2025 a un operador de IA no identificado; no acredita GPUs instaladas.
+  El folleto EMTN (mayo de 2026) indica ARA02 48 MW IT prealquilados íntegramente y potencia
+  disponible y licencias de construcción de ARA01 aseguradas según MERLIN, no un permiso de acceso
+  oficial.
+estado_fuentes: [ src-1, src-2, src-4, src-5, src-merlin-9m26, src-aai00498, src-merlin-deck-10m26, src-merlin-einf-2025, src-merlin-emtn26 ]
 fecha_puesta_en_servicio: "2024-12"
 
 potencia:
@@ -288,7 +295,7 @@ incertidumbres:
       - src-3
 
 confianza: alta
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -429,3 +436,27 @@ fuentes:
       [...] El consumo máximo de agua de la red municipal será de 3.680 m³/año, destinado a usos
       sanitarios. La refrigeración no consumirá agua durante su funcionamiento. [...] El no
       iniciar la actividad autorizada en la presente Resolución en un plazo de cinco años
+  - id: src-merlin-deck-10m26
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/10/Presentacion-corporativa-10_26-3.pdf#page=44"
+    titulo: "MERLIN Properties · presentación corporativa octubre 2026, p. 44, detalle Fase I"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-10"
+    fecha_consulta: "2026-12-25"
+    cita: "Fase I totalmente alquilada y operativa al 100% desde octubre de 2026"
+  - id: src-merlin-einf-2025
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/02/EINF-2025-9.pdf#page=21"
+    titulo: "MERLIN Properties · Estado de Información No Financiera 2025, evolución Data Centers"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-02"
+    fecha_consulta: "2026-12-25"
+    nota: "Contratos de alquiler de la Fase I por emplazamiento y año, no inventario GPU."
+  - id: src-merlin-emtn26
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/05/Merlin-EMTN-2026-Base-Prospectus-Final.pdf#page=97"
+    titulo: "MERLIN Properties · EMTN Base Prospectus mayo 2026, sección Data Centres"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-05"
+    fecha_consulta: "2026-12-25"
+    nota: "pp. 97–98: BIL03 22 MW IT operativos, BIO-ARA02 48 MW IT prealquilados, BIO-01 con potencia disponible y licencias según el emisor."

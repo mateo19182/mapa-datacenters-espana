@@ -18,8 +18,15 @@ ubicacion:
   fuentes: [src-2]
 
 estado: operativo
-estado_detalle: "acens declara 6.000 m² de data centers propios repartidos entre Barcelona y Madrid."
-estado_fuentes: [src-1, src-2]
+estado_detalle: >-
+  Acens declara 6.000 m² de data centers propios repartidos entre Barcelona y Madrid.
+  En la ficha de su servicio de correo Cloud Office identifica expresamente su CPD de
+  Alcobendas con redundancia N+1 de los elementos críticos. El operador describe una
+  red troncal nacional propia en anillo, que interconecta sus CPDs con puntos de presencia
+  y centro de intercambio de tráfico. Su declaración de origen exclusivamente renovable
+  corresponde al conjunto de los centros propios en España, sin desglose de consumo de
+  este emplazamiento.
+estado_fuentes: [src-1, src-2, src-cloud-office, src-infraestructura]
 
 potencia:
   - tipo: no_especificado
@@ -46,7 +53,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -70,3 +77,17 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Calle De San Rafael Alcobendas Comunidad de Madrid 28108 ESP ... Operated by Acens Technologies ... The data center located at Calle de San Rafael, Alcobendas, operated by Acens Technologies in Madrid, offers a robust environment for housing critical IT infrastructure. It features a power capacity of 2.4 MW"
+  - id: src-cloud-office
+    url: "https://www.acens.com/correo-profesional/"
+    titulo: "Correo Cloud Office — disponibilidad del CPD de Alcobendas"
+    editor: "Acens"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "El Data Center de acens en Alcobendas (Madrid) [...] redundancia n+1 de todos los elementos críticos"
+  - id: src-infraestructura
+    url: "https://www.acens.com/corporativo/infraestructura/"
+    titulo: "Acens — Infraestructura"
+    editor: "Acens"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Data Centers propios en Barcelona y Madrid [...] propia red troncal nacional, con topología en anillo [...] origen de nuestra energía es exclusivamente renovable"

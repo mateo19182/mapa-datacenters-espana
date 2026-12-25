@@ -94,6 +94,7 @@ conexion_electrica:
     construcción de la ampliación de la SET Esquedas 220 kV; la resolución no nombra a AWS
     ni el centro de datos.
 
+superficie_parcela_m2: 488170
 superficie_construida_m2: 70449
 inversion_anunciada_eur: null
 refrigeracion: >-
@@ -144,8 +145,13 @@ incertidumbres:
       el documento no desglosa contratación directa, indirecta o de construcción.
     fuentes: [src-1]
 
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      Parcela lucrativa resultante del convenio urbanístico; distinta de los 566.940,45 m² del ámbito total de la ordenación Walqa (p. 24). La cifra de 488.170,39 m² se registra redondeada al entero más próximo.
+    fuentes: [src-piga-parcela-2025]
+
 confianza: alta
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -204,3 +210,11 @@ fuentes:
     fecha_publicacion: "2026-12-03"
     fecha_consulta: "2026-12-19"
     cita: "centro de datos AWS en Walqa, actualmente en construcción"
+  - id: src-piga-parcela-2025
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1408863980707#page=154"
+    titulo: "Orden FOM/1040/2025, 22 de agosto, aprobación definitiva parcial de PIGA ampliación AWS, p. 154, superficie de parcela industrial"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-08-25"
+    fecha_consulta: "2026-12-25"
+    cita: "Superficie de parcela: 488.170,39 m²."

@@ -1,0 +1,104 @@
+id: iac-la-laguna-cpd
+nombre: "Instituto de Astrofísica de Canarias — CPD sede central de La Laguna"
+alias: ["CPD del IAC en La Laguna", "CPD sede central IAC", "HPC dinamo"]
+tipo: edificio
+operador: "Instituto de Astrofísica de Canarias (IAC) — Servicios Informáticos"
+propietario: "Consorcio Público Instituto de Astrofísica de Canarias"
+modelo: corporativo
+
+ubicacion:
+  municipio: "San Cristóbal de La Laguna"
+  provincia: "Santa Cruz de Tenerife"
+  ccaa: Canarias
+  direccion: "Sede central del IAC, calle Vía Láctea s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-iac-sede, src-iac-memoria]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la sede central del IAC, en Tenerife, distinto del
+  CPD CALP en Breña Baja, del observatorio y del edificio IACTEC. La memoria
+  del IAC de 2021 documenta salas técnicas con climatización, extinción y
+  seguridad física; ese año se incorporaron ocho servidores de cálculo
+  intensivo a La Laguna, se amplió el almacenamiento del HPC dinamo y se
+  instalaron cabinas de GRANTECAN. El IAC distingue sus dos CPD centrales
+  en La Laguna y La Palma. La documentación de SIE describe los nodos de
+  cálculo compartidos (burros), varios con GPU, y su integración con la
+  monitorización ambiental de la sala. El sistema HTCondor comprende
+  también ordenadores de sobremesa, por lo que su inventario global no se
+  interpreta como inventario exclusivo de este CPD. Los recursos de
+  TeideHPC y LaPalma no se atribuyen a la sede central. No se ofrece como
+  colocación comercial.
+estado_fuentes: [src-iac-memoria, src-iac-sostenibilidad, src-iac-burros, src-iac-condor]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El manual público confirma GPU en nodos de cálculo, pero remite a la
+      documentación interna para la lista de equipos disponible actualmente.
+      El boletín de marzo de 2025 anunció dos equipos con RTX 2080 Ti; no
+      constituye un censo actual y no se suma a otros equipos históricos.
+      No se publica un recuento inequívoco de aceleradores físicamente
+      atribuibles al CPD con su estado actual.
+    fuentes: [src-iac-burros, src-iac-condor, src-iac-noticias]
+  - campo: potencia
+    descripcion: >-
+      No se ha verificado potencia TI o de acometida, superficie ni PUE.
+      Los datos ambientales del IAC combinan ambos CPD y no se imputan a
+      La Laguna.
+    fuentes: [src-iac-memoria, src-iac-sostenibilidad]
+  - campo: ubicacion
+    descripcion: Se conoce el emplazamiento de la sede central; no se asigna un pin a la sala técnica.
+    fuentes: [src-iac-memoria, src-iac-sede]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-iac-sede
+    url: "https://www.iac.es/es/contacto"
+    titulo: "Contacto — sedes del IAC"
+    editor: "Instituto de Astrofísica de Canarias"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Sede Central [...] C/ Vía Láctea, s/n"
+  - id: src-iac-memoria
+    url: "https://www.iac.es/system/files/documents/2023-10/Memoria%20IAC%202021.pdf#page=56"
+    titulo: "Memoria anual IAC 2021 — Centro de Proceso de Datos, p. 56"
+    editor: "Instituto de Astrofísica de Canarias"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Al CPD de la sede de La Laguna se han incorporado equipos de cálculo intensivo (ocho servidores)"
+  - id: src-iac-sostenibilidad
+    url: "https://www.iac.es/es/medio-ambiente-y-sostenibilidad/computing"
+    titulo: "Computación — Medio ambiente y sostenibilidad"
+    editor: "Instituto de Astrofísica de Canarias"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "dos unidades centrales de proceso de datos (CPD) en La Laguna y La Palma"
+  - id: src-iac-burros
+    url: "https://research.iac.es/sieinvens/docs/supercomputing/burros/index.html"
+    titulo: "Burros — manual SIE, configuración GPU y monitorización de CPD"
+    editor: "Instituto de Astrofísica de Canarias — SIE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "In those burros that have GPUs, their usage is also tracked with Slurm"
+  - id: src-iac-condor
+    url: "https://research.iac.es/sieinvens/docs/supercomputing/htcondor/index.html"
+    titulo: "HTCondor — manual SIE, alcance de equipos"
+    editor: "Instituto de Astrofísica de Canarias — SIE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "desktop PCs at the IAC Headquarters in La Laguna"
+  - id: src-iac-noticias
+    url: "https://research.iac.es/sieinvens/SINFIN/ITNews/index.php"
+    titulo: "ITNews — índice de boletines del SIE (marzo de 2025, núm. 13)"
+    editor: "Instituto de Astrofísica de Canarias — SIE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Two new public burros available, with two RTX2080Ti GPUs each"
