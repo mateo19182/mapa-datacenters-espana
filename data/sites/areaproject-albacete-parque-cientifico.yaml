@@ -17,21 +17,37 @@ ubicacion:
   fuentes: [src-operador, src-ubicacion]
 
 estado: operativo
-estado_detalle: "CPD comercial del Parque Científico y Tecnológico de Castilla-La Mancha en Albacete, creado en 2009 por Area Project y el Parque. El operador ofrece housing, alojamiento y servicios cloud. Su dossier histórico documenta 100 m² de espacio técnico en el edificio principal, no la superficie construida total ni una medición actual."
-estado_fuentes: [src-operador, src-dossier]
+estado_detalle: >-
+  CPD comercial del Parque Científico y Tecnológico de Castilla-La Mancha en
+  Albacete, creado en 2009 por Area Project y el Parque. El operador ofrece
+  housing, alojamiento y servicios cloud. Su dossier histórico (2015)
+  documenta 100 m² de espacio técnico en el edificio principal, no la
+  superficie construida total ni una medición actual. Describe UPS 2N,
+  generadores N+1, 24 horas de autonomía de depósitos y entrada redundante
+  de fibra. Certificado ISO/IEC 27001:2022 EC01280-ES de TÜV Saarland, con
+  alcance de explotación y control de los sistemas e infraestructuras del
+  CPD en la sede de Albacete, válido del 14/11/2024 al 13/11/2027.
+estado_fuentes: [src-operador, src-dossier, src-ubicacion]
+fecha_puesta_en_servicio: "2009"
 
 potencia: []
 
 incertidumbres:
   - campo: potencia
-    descripcion: "No consta potencia IT o de acceso a red en las fuentes consultadas."
-    fuentes: [src-operador]
+    descripcion: >-
+      No consta potencia IT o de acceso a red del CPD. El dossier histórico (p. 3)
+      indica dos acometidas de 15 MVA cada una, sin aclarar el perímetro del suministro
+      respecto al edificio del Parque. No se adicionan ni se convierten en MW, y no
+      se registra como potencia de acceso concedida. Su p. 7 ilustra un ejemplo de
+      alojamiento de un rack con carga máxima IT de 2,5 kW, no una densidad actual ni
+      media instalada.
+    fuentes: [src-operador, src-dossier, src-dossier-ejemplo]
   - campo: ubicacion
     descripcion: "Se conserva la dirección publicada sin asignar un punto no verificado."
     fuentes: [src-operador, src-ubicacion]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-operador
@@ -44,10 +60,11 @@ fuentes:
   - id: src-ubicacion
     url: "https://www.areaproject.com/aps/resources/source/secciones/calidad/areaproject-iso-27001-24-27.pdf#page=1"
     titulo: "Certificado de gestión de la seguridad de la información, sede y alcance del CPD"
-    editor: "AENOR / Area Project"
+    editor: "TÜV Saarland Certification GmbH"
     tipo: empresa
     fecha_consulta: "2026-12-19"
-    cita: "Paseo de la Innovación, 3, Edificio I+D Empresas Parque Científico y Tecnológico de Albacete."
+    fecha_publicacion: "2024-11-14"
+    cita: "ISO/IEC 27001:2022; certificado EC01280-ES válido desde 14.11.2024 hasta 13.11.2027"
   - id: src-dossier
     url: "https://www.areaproject.com/areaproject/resources/source/areas/centro-proceso-datos/dossier-cpd-areaproject-2015-02-06.pdf#page=3"
     titulo: "Centro de datos en Albacete, dossier del operador (p. 3)"
@@ -55,3 +72,11 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-19"
     cita: "100m² de espacio técnico en el edificio principal del Parque Científico y Tecnológico de Albacete."
+
+  - id: src-dossier-ejemplo
+    url: "https://www.areaproject.com/areaproject/resources/source/areas/centro-proceso-datos/dossier-cpd-areaproject-2015-02-06.pdf#page=7"
+    titulo: "Centro de datos en Castilla-La Mancha — ejemplo del servicio, p. 7"
+    editor: "Area Project"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Carga máxima equipos IT total: 2,5 kW"

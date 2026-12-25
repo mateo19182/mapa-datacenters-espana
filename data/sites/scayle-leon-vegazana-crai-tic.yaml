@@ -1,0 +1,167 @@
+id: scayle-leon-vegazana-crai-tic
+nombre: "SCAYLE — CPD CRAI-TIC (Caléndula, Campus de Vegazana)"
+alias: ["SCAYLE sede actual", "CPD1 Carlos Redondo Gil", "CPD2 SCAYLE", "Caléndula"]
+tipo: edificio
+operador: "Fundación Centro de Supercomputación de Castilla y León (SCAYLE)"
+propietario: "Universidad de León"
+modelo: corporativo
+
+ubicacion:
+  municipio: León
+  provincia: León
+  ccaa: Castilla y León
+  direccion: "Edificio CRAI-TIC, calle Diario de León s/n, Campus de Vegazana, Universidad de León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-crai-ule, src-crai-legal]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de SCAYLE dentro del edificio CRAI-TIC de la Universidad de León, en
+  el Campus de Vegazana. La universidad documentó en marzo de 2022 una nueva sala
+  de CPD en el mismo edificio, adicional a la sala original instalada en 2009.
+  La nueva climatización ocupaba casi 100 m², magnitud distinta de superficie
+  construida. El Anuario SCAYLE 2024 distingue CPD1 (Carlos Redondo Gil),
+  dedicado al supercomputador Caléndula, y CPD2, donde se alojan los sistemas
+  de almacenamiento, comunicaciones y cloud. Las dos salas forman un único
+  emplazamiento. La memoria describe la renovación de 2023–2024 con 235
+  nuevos servidores y 140 H100, incluida la instalación y puesta en producción.
+  La nueva sede propia de calle Profesor Gaspar Morocho es otro emplazamiento
+  en construcción, cuya migración de equipos y servicios estaba prevista por
+  la Junta para abril de 2027, con final antes de terminar el año. No se
+  acredita traslado a la nueva sede a 25 de diciembre de 2026.
+estado_fuentes: [src-crai-ule, src-crai-anuario, src-crai-legal, src-jcyl-20261211]
+
+potencia: []
+
+refrigeracion: >-
+  La memoria de SCAYLE describe dos salas con tecnologías de climatización
+  distintas; CPD1 alberga equipamiento de mayor densidad y cargas térmicas,
+  mientras que CPD2 está destinado a almacenamiento, comunicaciones y cloud.
+  La universidad anunció en 2022 trabajos de climatización para la segunda sala.
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Caléndula — clúster principal"
+    operador_computo: SCAYLE
+    modelo: "NVIDIA H100, A100 y V100"
+    unidades: 181
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-crai-servicio, src-crai-anuario, src-crai-manual]
+    nota: >-
+      Recuento agregado literal publicado por SCAYLE (181 GPU), sin fecha del
+      inventario. La renovación documentada en el anuario 2024 incorporó 140
+      H100 y el manual identifica 140 H100 SXM5 de 80 GB repartidas en 35
+      servidores; esta cifra es un subconjunto del total, no una fila adicional
+      sumable. El manual describe también servidores con A100 de 40 GB y V100;
+      no se reconstruyen los totales por modelo a partir de nodos. Caléndula se
+      aloja en el CPD1 del CRAI-TIC según la documentación del centro. El
+      mismo equipamiento no se computa para la nueva sede Gaspar Morocho
+      mientras no se acredite su traslado.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Caléndula"
+    operador_computo: SCAYLE
+    modelo: "Intel Xeon, AMD EPYC y NVIDIA Grace"
+    unidades: 300
+    tipo_unidad: nodo
+    estado: operativo
+    rendimiento: 6.7
+    rendimiento_unidad: pflops
+    rendimiento_tipo: pico
+    rendimiento_precision: fp64
+    fuentes: [src-crai-servicio, src-crai-manual, src-crai-anuario]
+    nota: >-
+      El operador publica 300 servidores y más de 18.000 núcleos, red InfiniBand
+      NDR/HDR y Lustre de 650 TB. El manual indica 308 TB de RAM y Rpeak de
+      6,7 PFlop/s, mientras que la página de servicio lo redondea a 7 PFlop/s.
+      No se agregan los servidores de la renovación al inventario total.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El número agregado de 181 GPU se publica en el catálogo sin fecha de censo.
+      El anuario acredita el despliegue de la renovación en 2024, no una
+      comprobación física a la fecha de consulta. La migración de los recursos
+      a la nueva sede está anunciada para 2027 y no se presume realizada.
+    fuentes: [src-crai-servicio, src-crai-anuario, src-jcyl-20261211]
+  - campo: potencia
+    descripcion: >-
+      No se han verificado MW TI ni potencia de acceso. El anuario de 2024
+      declara ocupación de alrededor del 50 % de los espacios en rack en las
+      dos salas, sin recuento absoluto ni medida contemporánea. La superficie
+      de climatización anunciada en marzo de 2022 no representa toda la
+      superficie técnica o construida. Los 450.000 euros de aquel equipamiento
+      y los más de 6 millones de la renovación posterior no se suman como
+      coste del edificio.
+    fuentes: [src-crai-ule, src-crai-anuario]
+  - campo: ubicacion
+    descripcion: >-
+      Se conoce el edificio CRAI-TIC y su dirección. No se fija un punto
+      geográfico exacto de las salas. No confundir con la nueva sede de calle
+      Profesor Gaspar Morocho.
+    fuentes: [src-crai-ule, src-crai-aviso, src-jcyl-20261211]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-crai-ule
+    url: "https://www.unileon.es/noticias/calendula-da-un-salto-cualitativo-para-situarse-entre-los-tres-mejores-supercomputadores"
+    titulo: "Caléndula da un salto cualitativo — visita a las salas del CRAI-TIC"
+    editor: "Universidad de León"
+    tipo: oficial
+    fecha_publicacion: "2022-03-02"
+    fecha_consulta: "2026-12-25"
+    cita: "se haya habilitado una nueva sala en el mismo edificio"
+  - id: src-crai-anuario
+    url: "https://www.scayle.es/wp-content/uploads/ANUARIO/ANUARIO_2024/Anuario_SCAYLE_2024.pdf#page=9"
+    titulo: "Anuario SCAYLE 2024 — Sistemas y Supercomputación, pp. 9–10 del PDF"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "CPD1 - Carlos Redondo Gil [...] CPD2 [...] 140 tarjetas gráficas NVIDIA H100"
+  - id: src-crai-aviso
+    url: "https://www.scayle.es/aviso-legal/"
+    titulo: "Aviso legal — sede de SCAYLE"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Edificio CRAI-TIC, Campus de Vegazana de la Universidad de León"
+  - id: src-crai-legal
+    url: "https://www.scayle.es/wp-content/uploads/2026/04/a3674516-fbc7-43a7-b9e6-41745aede628.pdf#page=1"
+    titulo: "SCAYLE — acceso al CPD, identificación de sede"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Edificio CRAI-TIC, C/Diario de León s/n, Campus de Vegazana"
+  - id: src-crai-servicio
+    url: "https://www.scayle.es/caracteristicas-servicio/"
+    titulo: "Características del servicio de supercomputación"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "181 GPUs NVIDIA (V100, A100, H100)"
+  - id: src-crai-manual
+    url: "https://apps.scayle.es/manual/es/hpc/infraestructura"
+    titulo: "Infraestructura — documentación SCAYLE"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_publicacion: "2026-04-16"
+    fecha_consulta: "2026-12-25"
+    cita: "300 servidores, 308TB de memoria RAM, 6.7 PetaFLOPS (Rpeak)"
+  - id: src-jcyl-20261211
+    url: >-
+      https://comunicacion.jcyl.es/web/jcyl/Comunicacion/es/Plantilla100Detalle/1284877983892/NotaPrensa/1285705646933/Comunicacion
+    titulo: "El Plan Estratégico de SCAYLE 2028-2031 refuerza la supercomputación"
+    editor: "Junta de Castilla y León"
+    tipo: oficial
+    fecha_publicacion: "2026-12-11"
+    fecha_consulta: "2026-12-14"
+    cita: "El proceso de migración de los equipos y servicios a las nuevas instalaciones comenzará en abril de 2027"

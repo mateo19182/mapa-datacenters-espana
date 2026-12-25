@@ -20,8 +20,13 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Centro de datos propio de ASAC en el Parque Tecnológico de Asturias, con
-  certificación oficial Tier III del Uptime Institute. En 2025 se inauguró una
+  Centro de datos propio de ASAC en el Parque Tecnológico de Asturias, inaugurado
+  públicamente en mayo de 2015, con certificaciones Tier III de diseño y de
+  instalación construida del Uptime Institute. La configuración inicial descrita por
+  Schneider Electric en 2015 incluía 32 armarios, 20 destinados a equipamiento,
+  seis a climatización y cinco a SAI/distribución eléctrica (la fuente no desglosa
+  el armario restante); la capacidad máxima del sistema inicial se declaró en 160 kW
+  sin tipificar. No representa la capacidad actual del CPD. En 2025 se inauguró una
   ampliación que duplica su capacidad de cómputo y almacenamiento y eleva su
   eficiencia energética un 18%. Está organizado en «cubos» de armarios rack de alta
   densidad y la compañía contempla un tercer cubo a medio plazo. La ampliación se
@@ -33,7 +38,7 @@ estado_detalle: >-
   unido al primero por un anillo de fibra óptica, que no se documenta en esta ficha.
   La nota de la compañía que anunció la ampliación preveía cinco nuevos puestos de
   trabajo, sin confirmar su creación posterior.
-estado_fuentes: [src-1, src-2, src-3, src-4]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-schneider-2015, src-inauguracion-2015, src-uptime]
 
 potencia:
   - tipo: instalada_total
@@ -52,7 +57,8 @@ potencia:
 fases:
   - nombre: "Data Center 1 — instalación original"
     estado: operativo
-    fuentes: [src-1]
+    fecha_puesta_en_servicio: "2015-05"
+    fuentes: [src-1, src-schneider-2015, src-inauguracion-2015]
   - nombre: "Ampliación (segundo cubo)"
     estado: operativo
     fecha_puesta_en_servicio: "2025-04"
@@ -65,8 +71,11 @@ inversion_anunciada_eur: 7400000
 refrigeracion: >-
   Aire enfriado por chillers de agua/glicol con contención de pasillo caliente, más
   free cooling que aprovecha el aire exterior; enfriadoras redundantes N+1 y extinción
-  de incendios por agua nebulizada. Centro de transformación propio alimentado con
-  energía 100% renovable.
+  de incendios por agua nebulizada. El proveedor de la instalación original
+  describió en 2015 dos enfriadoras inverter/free-cooling de potencia frigorífica
+  declarada de 130 kW, un generador de 400 kVA y gestión DCIM StruxureWare; no es
+  un inventario actual. Centro de transformación propio alimentado con energía 100%
+  renovable.
 
 agua:
   circuito: cerrado
@@ -90,12 +99,14 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      El único dato eléctrico absoluto publicado es «1MVA» del centro de
+      El dato eléctrico absoluto de la ampliación es «1MVA» del centro de
       transformación. No es MW IT ni potencia de conexión concedida; no se convierte.
+      Los 160 kW del sistema original de 2015 son históricos y no identifican carga
+      IT o potencia contratada; no se suman al transformador de 2025.
       La nota de 2023 añade que la ampliación aumentaría «su potencia energética en
       un 50%», un incremento porcentual sin cifra de partida que no permite derivar
       la potencia resultante.
-    fuentes: [src-1, src-2]
+    fuentes: [src-1, src-2, src-schneider-2015]
   - campo: inversion_anunciada_eur
     descripcion: >-
       7,4 M€ es la inversión acumulada en el Data Center 1 desde su inicio; 4,3 M€
@@ -113,13 +124,14 @@ incertidumbres:
     fuentes: [src-1, src-3]
   - campo: fecha_puesta_en_servicio
     descripcion: >-
-      No se ha verificado con fuente primaria la fecha de la inauguración original.
-      La Nueva España sitúa el inicio de la inversión de ASAC en su Data Center en
-      2014; otras piezas de prensa la sitúan en 2015. Campo omitido.
-    fuentes: [src-1, src-4]
+      La inversión original y el proyecto constructivo datan de 2014; la
+      inauguración pública está documentada en mayo de 2015 por el proveedor de
+      tecnología y cobertura contemporánea. Se usa el mes de apertura, no la fecha
+      de certificación o de inicio de inversión.
+    fuentes: [src-4, src-schneider-2015, src-inauguracion-2015]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -199,3 +211,28 @@ fuentes:
       euros en su Data Center [...] los responsables de la empresa avanzaron durante
       el acto de presentación de las nuevas instalaciones, que también tienen prevista
       para este 2025 una nueva actuación de alrededor de 1,75 millones de euros
+  - id: src-schneider-2015
+    url: "https://aslan.es/schneider-electric-asac-comunicaciones-inauguro-hoy-su-nuevo-datacenter-referente-en-el-sector-al-ser-el-unico-con-certificacion-oficial-tier-iii-en-el-norte-de-espana/"
+    titulo: "SCHNEIDER ELECTRIC: ASAC Comunicaciones inauguró hoy su nuevo Datacenter"
+    editor: "Schneider Electric / Asociación @aslan"
+    tipo: empresa
+    fecha_publicacion: "2015-05-08"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      32 armarios rack, de los cuales 20 están destinados a equipamiento, 6 a climatización y 5 a SAIs y distribución eléctrica
+  - id: src-inauguracion-2015
+    url: "https://www.asturiasmundial.com/noticia/72988/asac-comunicaciones-inaugura-nuevo-datacenter-llanera/"
+    titulo: "ASAC Comunicaciones inaugura su nuevo Datacenter en Llanera"
+    editor: "Asturias Mundial"
+    tipo: prensa_general
+    fecha_publicacion: "2015-05-06"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      inauguró esta mañana su Datacenter, en sus también nuevas instalaciones del Parque Tecnológico de Asturias
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute Awards — Spain"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "ASAC DataCenter1 — Tier III Certification of Design Documents; Tier III Certification of Constructed Facility"

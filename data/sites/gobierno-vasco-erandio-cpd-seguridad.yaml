@@ -1,0 +1,67 @@
+id: gobierno-vasco-erandio-cpd-seguridad
+nombre: "Gobierno Vasco — CPD Erandio (Batera, sede secundaria)"
+alias: ["CPD Bizkaia", "CPD de Erandio", "CPD DGTSI"]
+tipo: edificio
+operador: "Gobierno Vasco — Departamento de Seguridad (DGTSI) / EJIE (servicios Batera)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Erandio
+  provincia: Vizcaya
+  ccaa: "País Vasco"
+  direccion: "Sede del Departamento de Seguridad"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ejie-pliego, src-peticseg]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos físico en la sede del Departamento de Seguridad
+  del Gobierno Vasco en Erandio. El PETICSEG 2020–2024 identifica el CPD de la
+  Dirección de Gestión de Telecomunicaciones y Sistemas Informáticos (DGTSI),
+  que aloja equipamiento también de EJIE. El catálogo de servicios EJIE v4.2
+  distingue dos centros del servicio institucional Batera: Vitoria-Gasteiz
+  como sede principal y Erandio para contingencia. El pliego de EJIE de 2020
+  identifica el CPD Bizkaia en esa sede, distinto del CPD Araba. Se trata de
+  un único centro compartido, no un CPD independiente por cada entidad alojada.
+  El papel de contingencia no se confunde con operación ordinaria activa de
+  las cargas de Batera.
+estado_fuentes: [src-ejie-cat, src-ejie-pliego, src-peticseg]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se han verificado MW TI ni acometida, superficie técnica, inventario GPU, PUE o WUE.
+    fuentes: [src-ejie-cat, src-peticseg]
+  - campo: ubicacion
+    descripcion: Se conoce municipio y sede departamental, sin pin exacto ni delimitación técnica del CPD.
+    fuentes: [src-ejie-pliego]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-ejie-cat
+    url: "https://www.ejie.euskadi.eus/contenidos/informacion/ejie2021_servicios_catalogo/es_def/adjuntos/Catalogo-de-servicios-v4.2.pdf?noicon=#page=41"
+    titulo: "EJIE — catálogo de servicios v4.2, p. 41: IaaS"
+    editor: EJIE
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El CPD de Erandio tiene el rol de site secundario y de DR (Disaster Recovery)"
+  - id: src-ejie-pliego
+    url: "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso32360/es_doc/adjuntos/clausulas_admin_particulares1.pdf#page=16"
+    titulo: "Pliego oficial EJIE — lugares de ejecución, p. 16"
+    editor: "Gobierno Vasco — EJIE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "CPD Bizkaia: Sede del Departamento de seguridad, Erandio"
+  - id: src-peticseg
+    url: "https://bideoak2.euskadi.eus/2021/10/01/news_72112/PETICSEG_210428.pdf#page=13"
+    titulo: "PETICSEG 2020–2024 — convergencia tecnológica, p. 13"
+    editor: "Departamento de Seguridad del Gobierno Vasco"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Centro de Proceso de Datos -CPD- de la DGTSI, ubicado en la central de Erandio"

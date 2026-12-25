@@ -1,0 +1,131 @@
+id: ignis-villalbilla-data-beta-ii
+nombre: "IGNIS Data Beta II — Villalbilla"
+alias: ["CPD Data Beta II", "IGNIS Data Beta II"]
+tipo: campus
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Villalbilla"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  direccion: "Cuatro parcelas de la alternativa seleccionada al noroeste del núcleo de Villalbilla"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-madrid-alcance-ubicacion, src-madrid-alcance-parcelas, src-boe-set]
+
+estado: en_tramitacion
+estado_detalle: >-
+  IGNIS DATA ALFA, S.L.U. promueve el PEI Data Beta II, presentado el 20 de
+  marzo de 2026. La evaluación ambiental estratégica se inició el 9 de abril.
+  El Documento de Alcance SIA 26/037 de 24 de julio describe dos edificios
+  de CPD y tres edificios logísticos. Su interés para la Aceleradora de
+  Inversiones no equivale a aprobación del PEI. En febrero el BOE publicó
+  la información pública del proyecto eléctrico asociado, no su autorización.
+estado_fuentes: [src-madrid-alcance, src-madrid-alcance-red, src-boe-set]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 181.52
+    ambito: campus
+    referencia: "Demanda concedida en Ardoz 220 kV (según Documento de Alcance)"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-07-24"
+    fuentes: [src-madrid-alcance-red, src-boe-set]
+    nota: >-
+      Capacidad de acceso y conexión de demanda descrita como concedida en
+      el Documento de Alcance; no se ha comprobado el permiso original, su
+      vigencia o ejecución. Una publicación del BOE de febrero menciona
+      181,62 MW de potencia del CPD, sin identificarla como IT ni como la
+      misma magnitud; no se suma ni se usa para reemplazar la demanda
+      de 181,52 MW. No acredita servicio eléctrico.
+
+conexion_electrica:
+  subestacion: "Ardoz 220 kV (Red Eléctrica)"
+  tension_kv: 220
+  titular_red: "Red Eléctrica"
+  mw_concedidos: 181.52
+  nota: >-
+    Capacidad de demanda según Documento de Alcance. Se proyecta SET Beta II
+    220/20 kV y línea subterránea de alimentación en Villalbilla; el BOE
+    SET02/25 publica la solicitud de autorización y un presupuesto
+    eléctrico de 17.435.343,87 euros, no inversión total del CPD.
+  fuentes: [src-madrid-alcance-red, src-boe-set]
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El CPD está en Villalbilla, no en Anchuelo, que solo resulta afectado por
+      la canalización de fibra. Las cuatro parcelas de la alternativa
+      seleccionada abarcan 326.721,06 m² en el documento ambiental, no
+      superficie construida; el alcance exige estudiar suelo no urbanizable
+      protegido y hábitats. No se fija punto sin georreferenciación.
+    fuentes: [src-madrid-alcance-ubicacion, src-madrid-alcance-parcelas]
+  - campo: potencia
+    descripcion: >-
+      No consta potencia IT, reparto de carga entre edificios ni prueba de
+      energización. El alcance cifra en 181,52 MW la capacidad de demanda;
+      el aviso eléctrico de febrero cita 181,62 MW del CPD sin tipología
+      equiparable. No se deduce inventario GPU.
+    fuentes: [src-madrid-alcance-red, src-boe-set]
+  - campo: agua
+    descripcion: >-
+      Las previsiones de agua para el edificio administrativo de cada CPD
+      son 665 m³/año; cada nave logística tiene previsión separada de
+      949 m³/año. No constituyen medición del CPD ni demanda de refrigeración.
+    fuentes: [src-madrid-alcance-agua]
+  - campo: estado
+    descripcion: "No se acredita aprobación del plan, declaración ambiental, licencia de obras, comienzo de ejecución ni puesta en servicio."
+    fuentes: [src-madrid-alcance, src-boe-set]
+  - campo: operador
+    descripcion: "La documentación identifica a la promotora, no al operador futuro o propietario final."
+    fuentes: [src-madrid-alcance]
+
+confianza: media
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-madrid-alcance
+    url: "https://www.comunidad.madrid/docs/2026-07/cma_26-037_260724s_dgu_resoluc.pdf?VersionId=B_KRU4GV5uy_ZkClo9fsuQelWjZcR5GW#page=1"
+    titulo: "SIA 26/037 — Documento de Alcance del PEI Data Beta II"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Identificación de IGNIS DATA ALFA y fechas de inicio de la evaluación ambiental estratégica."
+  - id: src-madrid-alcance-red
+    url: "https://www.comunidad.madrid/docs/2026-07/cma_26-037_260724s_dgu_resoluc.pdf?VersionId=B_KRU4GV5uy_ZkClo9fsuQelWjZcR5GW#page=9"
+    titulo: "Documento de Alcance SIA 26/037 — demanda, instalaciones y edificios"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "181,52 MW de demanda en Ardoz 220 kV y configuración del complejo de dos CPD."
+  - id: src-madrid-alcance-agua
+    url: "https://www.comunidad.madrid/docs/2026-07/cma_26-037_260724s_dgu_resoluc.pdf?VersionId=B_KRU4GV5uy_ZkClo9fsuQelWjZcR5GW#page=10"
+    titulo: "Documento de Alcance SIA 26/037 — previsiones de agua"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Previsiones diferenciadas para usos administrativos y logísticos."
+  - id: src-madrid-alcance-ubicacion
+    url: "https://www.comunidad.madrid/docs/2026-07/cma_26-037_260724s_dgu_resoluc.pdf?VersionId=B_KRU4GV5uy_ZkClo9fsuQelWjZcR5GW#page=13"
+    titulo: "Documento de Alcance SIA 26/037 — alternativas y municipios"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "CPD en Villalbilla; Anchuelo queda afectado solo por la canalización de fibra."
+  - id: src-madrid-alcance-parcelas
+    url: "https://www.comunidad.madrid/docs/2026-07/cma_26-037_260724s_dgu_resoluc.pdf?VersionId=B_KRU4GV5uy_ZkClo9fsuQelWjZcR5GW#page=14"
+    titulo: "Documento de Alcance SIA 26/037 — alternativa seleccionada"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "326.721,06 m² en cuatro parcelas y análisis ambiental requerido."
+  - id: src-boe-set
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3291"
+    titulo: "BOE 6 de febrero de 2026 — Información pública SET Beta II, expediente SET02/25"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Solicitud relativa a subestación y línea del Data Beta II en Villalbilla; presupuesto del proyecto eléctrico."

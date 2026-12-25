@@ -1,0 +1,145 @@
+id: upv-valencia-asic-4l
+nombre: "Universitat Politècnica de València — CPD ASIC, edificio 4L"
+alias: ["CPD ASIC Campus de Vera", "UPV Sirius"]
+tipo: edificio
+operador: "Universitat Politècnica de València — Área de Sistemas de Información y Comunicaciones (ASIC)"
+propietario: "Universitat Politècnica de València"
+modelo: corporativo
+
+ubicacion:
+  municipio: Valencia
+  provincia: Valencia
+  ccaa: Comunidad Valenciana
+  direccion: "Edificio 4L (Biblioteca General), Campus de Vera, Camino de Vera s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-upv-ppt, src-upv-catenerg]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la UPV en el edificio 4L del Campus de Vera. El estudio
+  CATENERG describe una sala técnica de 120 m² en la planta baja, con refrigeración
+  permanente de los servidores, en una configuración anterior a Sirius.
+  El PPT del expediente MY22/ASIC/S/47 exige que el nuevo clúster quede
+  instalado en la sala de servidores del edificio 4L. Su evaluación técnica
+  identifica a Atos y el modelo BullSequana XH3000; la UPV presentó el 2 de
+  septiembre de 2024 el sistema Sirius del mismo fabricante y modelo,
+  explícitamente suministrado e instalado, con ocho H100 y ya en funcionamiento.
+  El catálogo ASIC continúa ofreciendo el servicio para docencia e investigación.
+  No se crea una ficha aparte para Sirius ni para el anterior Rigel.
+estado_fuentes: [src-upv-catenerg, src-upv-ppt, src-upv-eval, src-upv-sirius, src-upv-asic]
+
+potencia: []
+
+refrigeracion: >-
+  El catálogo ASIC describe refrigeración líquida directa al chip y free cooling
+  para Sirius; publica PUE 1,12 del sistema. El informe de valoración de la oferta
+  Atos califica ese mismo valor como estimación de la solución. No es PUE anual
+  medido de todo el CPD ni acredita el consumo de energía del conjunto.
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "UPV Sirius — partición acelerada"
+    operador_computo: "UPV ASIC"
+    modelo: "NVIDIA HGX H100, 80 GB"
+    unidades: 8
+    tipo_unidad: acelerador
+    nodos: 2
+    estado: operativo
+    fecha_dato: "2024-09-02"
+    fuentes: [src-upv-sirius, src-upv-asic, src-upv-ppt, src-upv-eval]
+    nota: >-
+      Recuento literal de ocho tarjetas H100 en dos nodos GPU en la noticia de
+      lanzamiento de 2024; el catálogo ASIC confirma 80 GB por tarjeta y cuatro
+      GPU por nodo. Las cuatro conexiones NDR de 400 Gb/s por nodo acelerado
+      que publica el catálogo no son capacidad eléctrica. La cifra anunciada de
+      535 TFLOPS para GPU e IA no se asigna a una precisión numérica no indicada.
+      La instalación física en 4L está corroborada por el PPT y la evaluación
+      del suministro Atos BullSequana XH3000, cuyo modelo coincide con Sirius.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: particion
+    sistema: "UPV Sirius — nodos de cómputo"
+    operador_computo: "UPV ASIC"
+    modelo: "Intel Xeon 8480, 56 núcleos"
+    unidades: 3696
+    tipo_unidad: nucleo
+    nodos: 33
+    estado: operativo
+    fecha_dato: "2024-09-02"
+    fuentes: [src-upv-sirius, src-upv-asic]
+    nota: >-
+      Recuento publicado de 33 nodos de cálculo y 3.696 núcleos. No se adicionan
+      los 1.584 núcleos de la ampliación prevista en septiembre de 2024 sin
+      evidencia de recepción e instalación.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      La noticia de septiembre de 2024 acredita existencia y operación de Sirius;
+      la localización se corrobora por el pliego de instalación y la evaluación
+      del mismo suministro Atos BullSequana XH3000. No se ha localizado acta de
+      recepción ni censo físico posterior. La ampliación prevista de CPU y GPU
+      (2.408 TFLOPS adicionales anunciados) no equivale a compra ni a inventario.
+      El pliego describe el anterior Rigel y dos sistemas con Tesla M2075, sin
+      recuento inequívoco de tarjetas ni inventario operativo contemporáneo;
+      no se suman a Sirius. El catálogo ASIC describe 168 TB brutos Lustre y
+      almacenamiento Isilon separado.
+    fuentes: [src-upv-ppt, src-upv-eval, src-upv-sirius, src-upv-asic]
+  - campo: potencia
+    descripcion: >-
+      No se acredita potencia IT, contratada ni de acceso a red, ni consumo
+      eléctrico anual total del CPD. Los 120 m² del estudio histórico corresponden
+      a la sala técnica, no a superficie total construida del edificio. El PUE
+      1,12 corresponde a la solución Sirius y no se extrapola al conjunto.
+      La recuperación de calor del estudio CATENERG es una propuesta, no una
+      actuación implantada acreditada.
+    fuentes: [src-upv-catenerg, src-upv-eval, src-upv-asic]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio 4L, pero no se fija un punto geográfico exacto de la sala.
+    fuentes: [src-upv-ppt, src-upv-catenerg]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-upv-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=baace0db-3cdc-4008-a247-e34cc01fb526&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=6"
+    titulo: "PPT MY22/ASIC/S/47 — adquisición de equipamiento del clúster de cálculo científico, §4, p. 6"
+    editor: "UPV — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "instalada en la sala de servidores del edificio 4L del campus de Vera"
+  - id: src-upv-eval
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=9a536dbb-065e-4ecc-b5ba-23482c6ef8e7&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=1"
+    titulo: "Informe técnico de valoración MY22/ASIC/S/47, pp. 1–2"
+    editor: "UPV — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "ATOS | BULLSEQUANA XH3000 [...] La estimación del PUE es de 1,12"
+  - id: src-upv-sirius
+    url: "https://www.upv.es/noticias-upv/noticia-14761-upv-sirius-es.html"
+    titulo: "UPV Sirius — presentación y puesta en marcha"
+    editor: "Universitat Politècnica de València"
+    tipo: oficial
+    fecha_publicacion: "2024-09-02"
+    fecha_consulta: "2026-12-25"
+    cita: "BullSequana XH3000, suministrados e instalados por la tecnológica Atos [...] 8 tarjetas gráficas [...] Nvidia H100"
+  - id: src-upv-asic
+    url: "https://www.upv.es/entidades/asic/cluster-hpc-sirius/"
+    titulo: "Nuevo clúster HPC de cálculo científico: Sirius — catálogo técnico"
+    editor: "UPV — ASIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "2 nodos acelerados con 4 GPUs NVIDIA HGX H100, de 80GB"
+  - id: src-upv-catenerg
+    url: "https://catenerg.webs.upv.es/wp-content/uploads/2021/10/00_Memoria-TFM-Pablo-Amador.pdf#page=84"
+    titulo: "Análisis energético del campus de Vera, CATENERG, §4.4.1, p. 84 PDF"
+    editor: "UPV — Cátedra CATENERG"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "una única sala de 120 m2 que se encuentra en la planta baja del edificio 4L"

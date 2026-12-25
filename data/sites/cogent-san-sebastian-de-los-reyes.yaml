@@ -26,7 +26,10 @@ estado_detalle: >-
   San Sebastián de los Reyes. Hostealo publica dos servidores de inferencia alojados aquí:
   uno con cuatro NVIDIA RTX PRO 6000 Blackwell de 96 GB y otro con cuatro NVIDIA RTX 6000 Ada
   de 48 GB. Las páginas consultadas no publican la fecha de instalación de estos equipos.
-estado_fuentes: [src-cogent-centro, src-hostealo-ia, src-hostealo-colocation]
+  La ficha oficial de Cogent anuncia 5.382 pies cuadrados de espacio (aprox. 500 m²,
+  perímetro no especificado), armarios de 42U, HVAC, alimentación con SAI y
+  generador auxiliar y conectividad neutral, sin número de racks ni MW.
+estado_fuentes: [src-cogent-centro, src-hostealo-ia, src-hostealo-colocation, src-cogent-esp-dc]
 fecha_puesta_en_servicio: null
 
 potencia: []
@@ -89,7 +92,7 @@ incertidumbres:
     fuentes: [src-hostealo-ia, src-hostealo-colocation]
 
 confianza: media
-ultima_verificacion: "2026-10-15"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-cogent-centro
@@ -120,3 +123,11 @@ fuentes:
     tipo: asociacion
     fecha_consulta: "2026-10-15"
     cita: "Cogent Madrid [...] Cogent Communications, Inc. [...] Subestacion Electrica de REE, PD Majuelos Nuevos [...] San Sebastian de los Reyes [...] 40.565558 -3.605486"
+
+  - id: src-cogent-esp-dc
+    url: "https://www.cogentco.com/en/cogent-spain/361-esp-dc"
+    titulo: "Cogent Madrid Data Center — Key Features"
+    editor: "Cogent Communications"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "5,382 Sq. Feet, 42U Cabinets [...] UPS backup generator"

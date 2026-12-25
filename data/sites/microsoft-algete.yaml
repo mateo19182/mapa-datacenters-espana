@@ -12,10 +12,12 @@ ubicacion:
   municipio: "Algete"
   provincia: "Madrid"
   ccaa: "Comunidad de Madrid"
+  direccion: "Calle Torrecilla, 26, polígono industrial Río de Janeiro (solicitud de actividad de 2021)"
   lat: null
   lon: null
   precision: municipio
-  fuentes: [src-1]
+  no_derivar: true
+  fuentes: [src-1, src-bocm-actividad-20210810]
 
 estado: en_construccion
 estado_detalle: >-
@@ -27,8 +29,10 @@ estado_detalle: >-
   identificado como MAD02, y la licencia de actividad de la subestación de Iberdrola para
   Microsoft, y dejó pendientes el anexo de la licencia de actividad de la subestación de
   Microsoft y la licencia de 66 kV. El Ayuntamiento y la prensa local describen un complejo con
-  dos centros de procesamiento de datos.
-estado_fuentes: [ src-1, src-2, src-3, src-ms-comunidad-20260305 ]
+  dos centros de procesamiento de datos. El BOCM de 10 de agosto de 2021 identifica la
+  solicitud de actividad de Microsoft para un centro de datos en calle Torrecilla, 26;
+  el anuncio abre un trámite de información pública, no concede la licencia.
+estado_fuentes: [ src-1, src-2, src-3, src-ms-comunidad-20260305, src-bocm-actividad-20210810 ]
 
 potencia: []
 
@@ -64,13 +68,14 @@ incertidumbres:
       esta ficha.
     fuentes: [ src-1, src-2, src-ms-comunidad-20260305 ]
   - campo: ubicacion
-    descripcion: El BOCM identifica la subestación del Datacenter en calle Torrecilla, polígono Río de
-      Janeiro. No establece la parcela o el edificio del CPD; no se usa el punto UTM de la SET como
-      coordenada de servidores.
-    fuentes: [ src-1, src-bocm-set-20221121 ]
+    descripcion: El anuncio municipal de actividad de 2021 sitúa el CPD solicitado en la finca de
+      calle Torrecilla 26, polígono Río de Janeiro. La SET tiene otra evidencia en la misma calle;
+      no se usa el punto UTM de la SET como coordenada de servidores, ni se ha verificado el pin de
+      un edificio concreto.
+    fuentes: [ src-1, src-bocm-set-20221121, src-bocm-actividad-20210810 ]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -120,3 +125,14 @@ fuentes:
     fecha_consulta: "2026-10-17"
     cita: Autorizar a Microsoft Ibérica, S.R.L., la construcción de una subestación denominada ST
       Microsoft SE Algete Datacenter
+
+  - id: src-bocm-actividad-20210810
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2021/08/10/BOCM-20210810-48.PDF#page=1"
+    titulo: "BOCM núm. 189, p. 249 — Información pública de solicitud de actividad de centro de datos informáticos en Algete"
+    editor: Ayuntamiento de Algete / BOCM
+    tipo: oficial
+    fecha_publicacion: "2021-08-10"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      El Ayuntamiento somete a información pública la solicitud de Microsoft Ibérica para un centro de
+      datos informáticos en calle Torrecilla, 26 (polígono industrial Río de Janeiro).

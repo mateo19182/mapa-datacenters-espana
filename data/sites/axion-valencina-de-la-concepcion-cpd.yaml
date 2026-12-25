@@ -1,0 +1,69 @@
+id: axion-valencina-de-la-concepcion-cpd
+nombre: "Axion — Centro de datos Andalucía (Valencina de la Concepción)"
+alias: ["CPD Axion Andalucía", "Axión Datacenter"]
+tipo: edificio
+operador: "Axion Infraestructuras de Telecomunicaciones, S.A."
+modelo: colocation
+
+ubicacion:
+  municipio: Valencina de la Concepción
+  provincia: Sevilla
+  ccaa: Andalucía
+  direccion: "Instalaciones de Axion en Valencina de la Concepción"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-axion-lanzamiento, src-dantia-cert]
+
+estado: operativo
+estado_detalle: >-
+  CPD comercial de Axion en Valencina de la Concepción. Axion anunció el
+  lanzamiento del servicio de centro de datos el 5 de noviembre de 2012,
+  indicando la construcción de un nuevo centro de datos en este municipio.
+  Su folleto comercial describe alojamiento y conectividad para servicios
+  de terceros. El certificado AENOR ENS-2024/0021 de Dantia, de enero de 2026,
+  distingue su CPD de Jerez y la infraestructura de alojamiento externa
+  en Axion Andalucía, Valencina de la Concepción. Se registra únicamente
+  la instalación física de Axion; el uso por Dantia no es un segundo CPD.
+estado_fuentes: [src-axion-lanzamiento, src-axion-folleto, src-dantia-cert]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI, acometida, superficie técnica, racks instalados, GPU, PUE o WUE verificables.
+    fuentes: [src-axion-folleto, src-dantia-cert]
+  - campo: estado
+    descripcion: El anuncio del servicio data de noviembre de 2012; no se ha verificado un acta independiente de fecha de puesta en servicio ni ocupación actual.
+    fuentes: [src-axion-lanzamiento, src-dantia-cert]
+  - campo: ubicacion
+    descripcion: Municipio contrastado en anuncio de operador y certificación de un cliente de alojamiento; no se fija un pin exacto.
+    fuentes: [src-axion-lanzamiento, src-dantia-cert]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-axion-lanzamiento
+    url: "https://www.axion.es/novedades-en-servicios/"
+    titulo: "Axion — lanzamiento de su servicio de datacenter, 5 de noviembre de 2012"
+    editor: Axion
+    tipo: empresa
+    fecha_publicacion: "2012-11-05"
+    fecha_consulta: "2026-12-25"
+    cita: "Construcción de un nuevo centro de datos [...] ubicado en Valencina de la Concepción (Sevilla)"
+  - id: src-axion-folleto
+    url: "https://www.axion.es/wp-content/uploads/2019/11/Folleto-Servicio-Datacenter.pdf#page=1"
+    titulo: "Axion — folleto de servicio de centro de datos"
+    editor: Axion
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Como servicio especializado de coubicación ofrecemos el servicio Data Center"
+  - id: src-dantia-cert
+    url: "https://www.dantia.es/wp-content/uploads/2026/01/Certificado-ENS-2024_0021_2026-01-16.pdf#page=1"
+    titulo: "AENOR — certificado ENS-2024/0021 de Dantia, p. 1"
+    editor: "AENOR / Dantia"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "CPD externo Axion Andalucía [...] Valencina de la Concepción (Sevilla)"

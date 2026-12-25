@@ -25,12 +25,16 @@ estado_detalle: >-
   adquirió unos 30.000 m² de suelo industrial en La Maquinista con el apoyo
   institucional del Ajuntament de Barcelona y de la Generalitat a través de
   ACCIÓ; la operación la asesoró Cushman & Wakefield. No se ha publicado
-  calendario de obra. Baxtel indica año previsto 2029.
+  calendario de obra. Baxtel indica año previsto 2029. El 18 de diciembre de 2026 entró en
+  vigor la suspensión municipal temporal de nuevas licencias para el epígrafe 6311
+  (procesamiento de datos, hosting y actividades relacionadas). Tiene duración máxima de un
+  año y excepciones; no se ha acreditado cómo se aplica al expediente concreto de Ark.
 estado_fuentes:
   - src-1
   - src-2
   - src-3
   - src-cushman-20260318
+  - src-bcn-20261218
 
 potencia:
   - tipo: it
@@ -85,8 +89,13 @@ incertidumbres:
     descripcion: >-
       No se ha localizado el expediente urbanístico municipal ni licencia de
       obra. Baxtel da 2029 como año previsto; ni la compañía ni la prensa
-      publicaron calendario en el anuncio de marzo de 2026.
-    fuentes: [src-1, src-2]
+      publicaron calendario en el anuncio de marzo de 2026. La suspensión municipal
+      vigente desde el 18/12/2026 excluye, entre otros supuestos, solicitudes anteriores a
+      su ejecutividad, expedientes con informe urbanístico previo favorable vigente y
+      proyectos designados estratégicos de común acuerdo con la Generalitat. Se desconoce
+      si Ark encaja en alguna excepción; la medida no acredita bloqueo ni cancelación
+      de este proyecto.
+    fuentes: [src-1, src-2, src-bcn-20261218]
   - campo: ubicacion
     descripcion: >-
       No se han obtenido coordenadas de fuente; la localización se conoce solo a
@@ -95,7 +104,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-25
 
 fuentes:
   - id: src-1
@@ -144,3 +153,14 @@ fuentes:
     fecha_publicacion: 2026-03-18
     cita: un suelo industrial de 30.000 m² en La Maquinista
     fecha_consulta: 2026-10-17
+
+  - id: src-bcn-20261218
+    url: "https://ajuntament.barcelona.cat/premsa/2026/12/18/barcelona-suspen-temporalment-la-concessio-de-llicencies-per-a-la-installacio-de-centres-de-processament-de-dades/"
+    titulo: "Barcelona suspèn temporalment la concessió de llicències per a la instal·lació de centres de processament de dades"
+    editor: Ajuntament de Barcelona
+    tipo: oficial
+    fecha_publicacion: 2026-12-18
+    fecha_consulta: 2026-12-25
+    cita: >-
+      Suspensión temporal del epígrafe 6311 en el municipio, efectiva desde el 18 de diciembre tras
+      su publicación en el BOPB, con excepciones y duración máxima prevista de un año.

@@ -23,8 +23,12 @@ estado_detalle: >-
   La web del operador, consultada en agosto de 2026, presenta la instalación en servicio con el
   nombre comercial «ipcore MAD-NE»: 1.200 m² de edificio en Madrid capital, racks de 42U con
   alimentación A+B, potencia contratable de 1 a 5 kW por rack, UPS y distribución eléctrica 2N y
-  respaldo con generación de emergencia.
-estado_fuentes: [src-2]
+  respaldo con generación de emergencia, y dos entradas de fibra. La propia
+  compañía describe el centro como alojamiento casi exclusivo de Ran Networks
+  antes de que su venta en 2020 abriera el inmueble al mercado. Declara continuidad
+  de sus servicios durante el apagón de 28 de abril de 2025, sin que ello suponga
+  una medición de disponibilidad anual.
+estado_fuentes: [src-2, src-ipcore-historia]
 
 potencia:
   - tipo: no_especificado
@@ -71,7 +75,7 @@ incertidumbres:
     fuentes: [src-2, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -95,3 +99,11 @@ fuentes:
     tipo: consultora
     fecha_consulta: "2026-08-31"
     cita: "Madrid IPcore 001 is a colocation data centre operated by IPcore in Madrid, Spain. The site is operational, with 2 MW of live capacity."
+
+  - id: src-ipcore-historia
+    url: "https://www.ipcore.com/empresa/"
+    titulo: "ipcore, empresa española de colocation y conectividad — MAD-NE"
+    editor: "IPCore Datacenters, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Tras la venta de Ran Networks en 2020, ipcore abrió la instalación al mercado."

@@ -26,8 +26,11 @@ estado_detalle: >-
   centros de datos de Sant Adrià y la Zona Franca. Edificio de dos plantas con
   ocho salas de sistemas submarinos de 16 racks cada una, dos Meet-Me Rooms y
   una sala de colocation en la primera planta, con topología de diseño Tier IV
-  declarada.
-estado_fuentes: [src-2, src-3, src-5, src-6]
+  declarada. El operador informa de dos sistemas de cable alojados (capacidad
+  para ocho) e ISO/IEC 27001 en su web; la descripción Tier IV es de topología,
+  no una certificación física. La memoria CSUC 2024 identifica la estación
+  como su cuarto punto de presencia CATNIX.
+estado_fuentes: [src-2, src-3, src-5, src-6, src-csuc2024, src-web-cls]
 
 potencia:
   - tipo: no_especificado
@@ -41,6 +44,14 @@ potencia:
       La compañía dice "it is prepared to house telecommunications equipment up
       to 1MWatt of electrical power". Es capacidad declarada del edificio, no
       carga TI contratada.
+  - tipo: it
+    valor_mw: 0.65
+    ambito: edificio
+    referencia: "Carga IT del proyecto Barcelona CLS, ingeniería y gestión de construcción"
+    estado_asociado: desconocido
+    fecha_dato: "2022"
+    fuentes: [src-bglobal]
+    nota: Dato de proyecto del diseñador (finalización indicada en 2022), no carga IT operativa acreditada ni consumo observado.
 
 superficie_construida_m2: 2657
 inversion_anunciada_eur: 8000000
@@ -57,33 +68,40 @@ incertidumbres:
     fuentes: [src-2, src-3, src-6]
   - campo: potencia
     descripcion: >-
-      El único valor publicado es el 1 MW que la propia AFR-IX declara como
-      capacidad del edificio para alojar equipo de telecomunicaciones. No consta
-      la potencia contratada ni la de acceso. Baxtel mantiene su cifra tras muro
-      de pago.
-    fuentes: [src-4, src-6]
+      AFR-IX declara 1 MW de capacidad del edificio para alojar equipos de telecomunicaciones.
+      El diseñador B-Global Tech da 650 kW de carga IT del proyecto de 2022 y la ingeniería
+      ejecutora Climava indica 1,2 MW de suministro eléctrico total de diseño para su actuación
+      2023–2024. Las capacidades difieren en tipo, fecha y alcance, no se suman ni acreditan
+      carga actual o permisos de acceso. Climava describe 48 racks iniciales con ampliación
+      posible a 112, a 7,5 kW nominales por rack, sin reconstruir capacidad a partir de esos racks.
+    fuentes: [src-4, src-6, src-bglobal, src-climava]
   - campo: superficie_construida_m2
     descripcion: >-
       Los 2.657 m² son la dimensión total del edificio según la propia AFR-IX.
       Dentro de esa cifra conviven una sala de colocation de 400 m² en la primera
       planta y una «room for data center» de 380 m² con capacidad para 160 racks
       que la compañía menciona por separado, sin que quede claro si son el mismo
-      espacio.
-    fuentes: [src-4, src-5, src-6]
+      espacio. El diseñador documenta 1.100 m² IT del proyecto y menciona otros 500 m²
+      disponibles para CPD; el contratista de 2023–2024 describe una actuación de 2.197,70 m².
+      No se añaden o suman a la superficie del edificio ni se interpretan como superficie IT en servicio.
+    fuentes: [src-4, src-5, src-6, src-bglobal, src-climava]
 
 agua:
-  circuito: sin_agua
+  circuito: desconocido
   sistema: >-
-    Free cooling directo mediante unidades CRAH con módulo de aire exterior,
-    confinamiento de pasillo frío y control de humedad integrado.
+    El operador describe free cooling directo con CRAH y confinamiento de pasillo frío;
+    el diseñador describe chillers con free cooling indirecto y el ejecutor de 2023–2024
+    especifica agua para refrigeración entre 8 y 14 °C y plantas enfriadoras N+2.
   origen: null
   nota: >-
-    La compañía declara «Zero water consumption» entre los atributos de
-    sostenibilidad del edificio. No publica consumos residuales ni WUE.
-  fuentes: [src-5]
+    La compañía anuncia consumo de agua nulo, pero el contratista documenta agua como
+    fluido de climatización. El uso de agua como fluido no implica consumo neto; las fuentes
+    no aclaran perímetro, circuito, reposición ni medición anual del consumo. No se clasifica
+    como circuito sin agua ni se asigna un WUE de cero.
+  fuentes: [src-5, src-bglobal, src-climava]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -144,3 +162,28 @@ fuentes:
       telecommunications equipment up to 1MWatt of electrical power ... the
       installation of 194 photovoltaic solar panels in two areas of the roof
       (which will provide 1.07GWh of power annually)
+  - id: src-bglobal
+    url: "https://www.b-global.tech/en/portfolio/barcelona-cable-landing-station/"
+    titulo: Barcelona Cable Landing Station — diseño y dirección de construcción
+    editor: B-Global Tech
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "IT surface area: 1.100 m²; IT load: 650 kW; Completion: 2022"
+  - id: src-climava
+    url: "https://climava.com/project/cpd-barcelona-landing-station-afr-ix/"
+    titulo: CPD Barcelona Landing Station AFR-IX — actuación 2023–2024
+    editor: Climava
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+  - id: src-csuc2024
+    url: "https://www.csuc.cat/sites/default/files/2025-03/MA24.pdf#page=43"
+    titulo: CSUC Memòria 2024, CATNIX, p. 43
+    editor: CSUC
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-web-cls
+    url: "https://barcelonacls.com/"
+    titulo: Barcelona Cable Landing Station — infraestructura y servicios
+    editor: AFR-IX telecom
+    tipo: empresa
+    fecha_consulta: "2026-12-25"

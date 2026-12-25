@@ -26,8 +26,11 @@ estado_detalle: >-
   presentó la documentación del PIGA el 21 de febrero de 2026 y el Plan se aprobó
   inicialmente por Orden de 24 de junio, sometiéndose a información y participación pública
   junto con su documentación ambiental. INAGA tramitó en febrero de 2026 las consultas
-  previas para el documento de alcance del estudio ambiental estratégico.
-estado_fuentes: [src-1, src-2, src-4]
+  previas para el documento de alcance del estudio ambiental estratégico. El acuerdo de 11 de
+  febrero de 2026 redelimitó el ámbito e incluyó la estación de medida fiscal, declaró utilidad
+  pública y urgente ocupación respecto de los terrenos afectados; en marzo se abrió información
+  pública de la relación de bienes y derechos. No aclara ejecución física ni aprobación definitiva.
+estado_fuentes: [src-1, src-2, src-4, src-boa-redelimitacion, src-boa-ocupacion]
 
 potencia:
   - tipo: it
@@ -103,16 +106,18 @@ conexion_electrica:
   titular_red: "Red Eléctrica de España — SE Peñaflor 400 kV"
   mw_solicitados: 300
   mw_concedidos: null
-  fuentes: [src-1, src-2]
+  fuentes: [src-1, src-2, src-boa-redelimitacion]
   nota: >-
     "El suministro se realizará en alta tensión (400 kV) desde la Subestación de Peñaflor,
     conectando con una subestación propia situada dentro del ámbito del campus". El PIGA
     incluye además cuatro líneas subterráneas de alta tensión de 66 kV y cuatro
     subestaciones 66/11 kV, una por edificio. La memoria declara 150 MW asegurados; no
-    se registra esa declaración como permiso concedido sin el documento de acceso.
+    se registra esa declaración como permiso concedido sin el documento de acceso. La Orden
+    inicial de julio de 2026 recoge que la documentación presentada afirma disponer de permisos de
+    150 MW; es constatación del contenido del expediente, no publicación del permiso mismo.
 
-superficie_parcela_m2: 799073
-superficie_construida_m2: 300000
+superficie_parcela_m2: 692691
+superficie_construida_m2: null
 inversion_anunciada_eur: 2360000000
 refrigeracion: >-
   Circuito cerrado de agua enfriada compartido por refrigeración directa al chip mediante
@@ -167,6 +172,15 @@ enlaces_proyecto:
   - "https://www.aragon.es/-/piga-tillion-aragon"
 
 incertidumbres:
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La Orden de aprobación inicial (BOA de 7 de julio de 2026) distingue 799.072,63 m²s de
+      sector, 692.690,60 m²s de uso lucrativo industrial ILT (dato redondeado en la ficha),
+      99.013 m² de zonas verdes y 7.368,83 m² de viario público. Los 300.000 m²t son
+      edificabilidad urbanística, no superficie realmente construida. Se recoge superficie
+      industrial planificada, no parcela privada adquirida o nave terminada. Las extensiones de
+      52 y 28 ha de las dos fases son aproximaciones brutas del plan.
+    fuentes: [src-1, src-2]
   - campo: potencia
     descripcion: >-
       La memoria urbanística denomina 300 MW a la potencia eléctrica total y demanda del campus,
@@ -201,11 +215,14 @@ incertidumbres:
     descripcion: >-
       Se retira el centroide municipal de Villamayor de Gállego que figuraba como coordenada
       del campus. No se ha recuperado un pin identificado de la parcela. En el mismo municipio
-      se proyectan otros campus de Microsoft, AWS y ACS, que son emplazamientos distintos.
-    fuentes: [src-1, src-3]
+      se proyectan otros campus de Microsoft, AWS y ACS, que son emplazamientos distintos. El
+      acuerdo de 11/02/2026 advierte que la parcela de estación de medida fiscal comparte referencia
+      catastral con el subámbito de infraestructura auxiliar de Microsoft, sin superposición de
+      superficies; no constituye prueba de ubicación de los edificios de datos.
+    fuentes: [src-1, src-3, src-boa-redelimitacion]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-aai-202605
@@ -291,3 +308,22 @@ fuentes:
       Tal y como refleja la documentación, Azora prevé una demanda total de 300 MW, a dividir a
       partes iguales entre los cuatro edificios, de los cuales ya se encuentran asegurados
       150 MW, con ampliación solicitada hasta completar el total.
+
+  - id: src-boa-redelimitacion
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1439136190606#page=2"
+    titulo: "BOA núm. 47, Orden PEJ/415/2026 — acuerdo de 11 de febrero de 2026: redelimitación y urgente ocupación, Tillion Aragón"
+    editor: Boletín Oficial de Aragón
+    tipo: oficial
+    fecha_publicacion: "2026-03-10"
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      La estación de medida fiscal de Tillion se añade a la delimitación del plan; el subámbito
+      auxiliar de Microsoft situado en la misma referencia catastral no se superpone.
+  - id: src-boa-ocupacion
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1440653330505&type=pdf#page=1"
+    titulo: "BOA núm. 55 — Resolución de 9 de marzo de 2026 sobre información pública de bienes y derechos Tillion"
+    editor: Boletín Oficial de Aragón
+    tipo: oficial
+    fecha_publicacion: "2026-03-20"
+    fecha_consulta: "2026-12-25"
+    cita: "Trámite de información pública de veinte días respecto de los bienes y derechos cuya necesidad de ocupación fue declarada en febrero."

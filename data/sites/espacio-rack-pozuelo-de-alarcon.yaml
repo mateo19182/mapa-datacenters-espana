@@ -19,8 +19,13 @@ ubicacion:
   fuentes: [src-1, src-2]
 
 estado: operativo
-estado_detalle: "CPD propio con racks privados; certificaciones ISO 27001, ISO 9001 y Esquema Nacional de Seguridad."
-estado_fuentes: [src-1]
+estado_detalle: >-
+  CPD propio con racks privados. El operador declara certificaciones ISO 27001,
+  ISO 9001 y Esquema Nacional de Seguridad; anuncia redundancia eléctrica en racks,
+  SAI N+1, grupos electrógenos 2N y PUE 1,5, sin periodo de medición especificado.
+  La página de instalaciones describe más de 450 m² de superficie supervisada,
+  no una medición independiente de superficie IT, y conectividad con Global Switch e Interxion.
+estado_fuentes: [src-1, src-espaciorack-infra]
 
 potencia:
   - tipo: no_especificado
@@ -35,15 +40,16 @@ potencia:
       estimado a pleno desarrollo que no se registra por ser una estimación suya.
 
 superficie_construida_m2: 1200
-refrigeracion: "Sala técnica de 450 m² con contención de pasillo frío en cubos; PUE declarado de 1,5 por un directorio comercial."
+refrigeracion: "Sala técnica de 450 m² con contención de pasillo frío en cubos según directorio; el operador declara PUE 1,5 sin periodo de medida."
 
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      El operador no publica potencia, superficie ni PUE. Las cifras registradas (3 MW, 1.200 m²
-      de edificio, 450 m² de sala técnica y PUE de 1,5) proceden de dos directorios comerciales y
-      no están confirmadas por Espacio Rack, ni tipificadas como carga TI o potencia total.
-    fuentes: [src-1, src-3, src-4]
+      Los 3 MW registrados y 1.200 m² de edificio proceden de directorios comerciales;
+      los MW no están tipificados ni confirmados por Espacio Rack como carga TI o total.
+      El operador sí publica PUE 1,5 y más de 450 m² de superficie supervisada, sin
+      definir la ventana de medida ni equipararla a la sala técnica mencionada en el directorio.
+    fuentes: [src-1, src-3, src-4, src-espaciorack-infra]
   - campo: tipo
     descripcion: >-
       Un directorio del sector señala que Espacio Rack presta servicio desde tres centros de
@@ -53,7 +59,7 @@ incertidumbres:
     fuentes: [src-5]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -91,3 +97,11 @@ fuentes:
     tipo: consultora
     fecha_consulta: "2026-08-31"
     cita: "Espacio Rack is a provider of data center solutions active in the Madrid area since 2012 ... Services are available in three separate data centers, located in Global Switch's Madrid fac"
+
+  - id: src-espaciorack-infra
+    url: "https://www.espaciorack.com/centro-de-datos-en-madrid/"
+    titulo: "Centro de Datos en Madrid para Empresas — instalaciones de Espacio Rack"
+    editor: "Espacio Rack"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "más de 450 m² de superficie supervisada [...] SAI y dos generadores"

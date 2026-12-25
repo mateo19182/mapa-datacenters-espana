@@ -1,0 +1,78 @@
+id: ejie-vitoria-gasteiz-cpd-principal
+nombre: "EJIE — CPD principal Araba (Vitoria-Gasteiz)"
+alias: ["EJIE Araba Data Center", "CPD Araba", "Batera — site principal"]
+tipo: edificio
+operador: "EJIE, S.A. — Sociedad Informática del Gobierno Vasco"
+modelo: corporativo
+
+ubicacion:
+  municipio: Vitoria-Gasteiz
+  provincia: Álava
+  ccaa: "País Vasco"
+  direccion: "Avenida del Mediterráneo 14"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ejie-aau, src-ejie-cat]
+
+estado: operativo
+estado_detalle: >-
+  CPD principal de la Sociedad Informática del Gobierno Vasco para servicios
+  públicos vascos. La autorización ambiental única de 2 de octubre de 2025
+  lo ubica en Av. del Mediterráneo 14 y describe 1.000 m² de instalaciones
+  (sin acreditar superficie bruta construida), licencia de actividad de
+  4 de febrero de 2010, licencia de apertura de 28 de noviembre de 2011 y
+  cuatro grupos electrógenos para emergencia y mantenimiento. El catálogo
+  de servicios v4.2 identifica Vitoria-Gasteiz como sede principal del
+  Datacenter de convergencia Batera y Erandio como sede de recuperación
+  ante desastre distinta. Uptime Institute acredita Tier III de documentos
+  de diseño y de instalación construida para EJIE Araba Data Center.
+  No se acredita oferta comercial de colocation.
+estado_fuentes: [src-ejie-aau, src-ejie-cat, src-ejie-uptime]
+
+potencia: []
+
+agua:
+  circuito: desconocido
+  origen: "Red pública municipal"
+  nota: "La autorización ambiental describe agua de red y efluentes sanitarios; no se identifica consumo ni circuito de refrigeración específico del CPD."
+  fuentes: [src-ejie-aau]
+
+incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: "La autorización da 1.000 m² de instalaciones, sin identificar superficie bruta del edificio ni área TI."
+    fuentes: [src-ejie-aau]
+  - campo: potencia
+    descripcion: "El número de grupos electrógenos no acredita potencia IT ni capacidad de acometida. No se han verificado MW, PUE o GPU del centro."
+    fuentes: [src-ejie-aau, src-ejie-cat]
+  - campo: ubicacion
+    descripcion: "Dirección verificada en la autorización; no se asigna pin exacto a la sala técnica."
+    fuentes: [src-ejie-aau]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-ejie-aau
+    url: "https://www.euskadi.eus/contenidos/anuncio_tablon/aau001282_ejie_sa/eu_def/adjuntos/aau001282_sol_2024_001_res.pdf#page=7"
+    titulo: "Autorización ambiental única EJIE, resolución de 2 de octubre de 2025, pp. 1 y 7"
+    editor: "Gobierno Vasco — Viceconsejería de Medio Ambiente"
+    tipo: oficial
+    fecha_publicacion: "2025-10-02"
+    fecha_consulta: "2026-12-25"
+    cita: "El centro (CPD) principal [...] C/ Avenida del Mediterráneo nº 14 [...] 1000 m² de instalaciones"
+  - id: src-ejie-cat
+    url: "https://www.ejie.euskadi.eus/contenidos/informacion/ejie2021_servicios_catalogo/es_def/adjuntos/Catalogo-de-servicios-v4.2.pdf?noicon=#page=41"
+    titulo: "EJIE — catálogo de servicios v4.2, p. 41: IaaS"
+    editor: EJIE
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El CPD de Vitoria-Gasteiz se considera el site principal [...] El CPD de Erandio tiene el rol de site secundario y de DR"
+  - id: src-ejie-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — EJIE Araba Data Center"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "EJIE Araba Data Center [...] Tier III Certification of Design Documents [...] Tier III Certification of Constructed Facility"

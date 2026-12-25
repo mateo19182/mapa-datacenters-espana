@@ -1,0 +1,68 @@
+id: ree-san-sebastian-de-los-reyes-cpd-control
+nombre: "Red Eléctrica de España — CPD del Centro de Control Eléctrico"
+alias: ["CPD REE", "CPD del Centro de Control Eléctrico de Red Eléctrica"]
+tipo: edificio
+operador: "Red Eléctrica de España, S.A.U."
+modelo: corporativo
+
+ubicacion:
+  municipio: San Sebastián de los Reyes
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-typsa, src-uptime]
+
+estado: desconocido
+estado_detalle: >-
+  CPD corporativo construido para apoyar el control eléctrico de Red Eléctrica
+  de España. La ficha de ingeniería TYPSA lo localiza en San Sebastián de los
+  Reyes y fecha su proyecto en 2022, con 1.402 m² construidos como alcance
+  declarado, dirección de obra y servicios de puesta en servicio. Uptime
+  Institute registra separadamente las certificaciones Tier III de documentos
+  de diseño y de instalación construida del CPD, lo que acredita la existencia
+  física de la instalación. No se ha verificado fecha de operación efectiva
+  ni inventario de cargas: la certificación de construcción no demuestra
+  el servicio operativo. No se confunde con subestaciones o proyectos de
+  acceso a red ni se atribuye capacidad comercial.
+estado_fuentes: [src-typsa, src-uptime]
+
+potencia: []
+
+incertidumbres:
+  - campo: estado
+    descripcion: La fecha de la ficha de proyecto de TYPSA y las certificaciones no prueban una fecha de operación efectiva.
+    fuentes: [src-typsa, src-uptime]
+  - campo: potencia
+    descripcion: Sin potencia TI ni capacidad de acometida atribuibles de forma inequívoca, GPU o métricas de ocupación.
+    fuentes: [src-typsa]
+  - campo: superficie_construida_m2
+    descripcion: La ficha de ingeniería declara 1.402 m² de superficie construida en el alcance del proyecto; no se ha contrastado medición final del edificio.
+    fuentes: [src-typsa]
+  - campo: inversion_anunciada_eur
+    descripcion: El presupuesto de construcción de 5,7 millones de euros publicado por TYPSA no se interpreta como inversión efectivamente ejecutada o total del proyecto.
+    fuentes: [src-typsa]
+  - campo: ubicacion
+    descripcion: Municipio contrastado en ingeniería y certificación, sin pin exacto del CPD.
+    fuentes: [src-typsa, src-uptime]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-typsa
+    url: "https://www.typsa.com/proyectos/centro-de-proceso-de-datos-para-la-red-electrica-espanola/"
+    titulo: "TYPSA — Centro de Proceso de Datos para Red Eléctrica Española"
+    editor: TYPSA
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "2022 [...] 1.402 m2 construidos [...] CPD [...] para el control eléctrico de la compañía"
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — CPD del Centro de Control Eléctrico de Red Eléctrica"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "CPD del Centro de Control Eléctrico de Red Eléctrica [...] Tier III Certification of Constructed Facility [...] Tier III Certification of Design Documents"

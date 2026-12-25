@@ -19,13 +19,16 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Centro de proceso de datos propio de Inditex, junto a la sede del grupo en Arteixo. Certificado
-  Tier IV de fiabilidad por el Uptime Institute y LEED Platino de sostenibilidad. La empresa que
+  Centro de proceso de datos propio de Inditex, junto a la sede del grupo en Arteixo. Con
+  LEED Platino de sostenibilidad y Tier IV de diseño y construcción por Uptime Institute. La empresa que
   ejecutó la instalación eléctrica en 2016 describe una configuración en espejo con doble
   alimentación de 1.600 kVA cada una conectada en anillo, dos grupos de dos generadores de
   emergencia de 1.000 kVA y un doble sistema de alimentación ininterrumpida. Ninguna fuente
   publica carga TI ni potencia de conexión a la red.
-estado_fuentes: [src-1, src-2]
+  El registro oficial de Uptime Institute acredita Tier IV de diseño e instalación
+  construida en Arteixo; aparecen dos reconocimientos de construcción, sin que ello
+  establezca dos emplazamientos o una potencia doble.
+estado_fuentes: [src-1, src-2, src-uptime-es-20261225]
 
 potencia:
   - tipo: instalada_total
@@ -63,7 +66,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -94,3 +97,10 @@ fuentes:
       CPD, que dispone de una configuración en espejo con doble alimentación de potencia 1.600 KVA
       cada uno conectada en anillo, dos grupos de dos generadores de emergencia de 1.000 KVA y un
       doble sistema de alimentación ininterrumpida (SAI)
+  - id: src-uptime-es-20261225
+    url: "https://uptimeinstitute.com/uptime-institute-awards/datacenter/inditex-data-center/424?l="
+    titulo: "Uptime Institute Awards Spain — INDITEX DATA CENTER"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "INDITEX DATA CENTER [...] Tier IV Certification of Design Documents [...] Tier IV Certification of Constructed Facility"

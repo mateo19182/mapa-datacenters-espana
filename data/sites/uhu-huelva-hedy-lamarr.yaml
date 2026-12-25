@@ -19,14 +19,24 @@ estado_detalle: >-
   La Universidad de Huelva inauguró en febrero de 2024 el edificio Hedy Lamarr,
   sede del Servicio de Informática y Comunicaciones y del CPD. Una memoria
   institucional de 2025 sitúa los servicios digitales universitarios en esta misma
-  infraestructura. Es un centro universitario, distinto de los centros comerciales.
-estado_fuentes: [src-uhu-inauguracion, src-uhu-memoria]
-fecha_puesta_en_servicio: "2024-02-23"
+  infraestructura. El Consejo de Gobierno de junio de 2023 ya describía la sala
+  del CPD terminada, a diferencia del resto del edificio, por lo que la
+  inauguración de 2024 no acredita por sí sola el día de entrada en servicio
+  técnico del equipamiento. La planta baja reúne la sala del CPD y oficinas; la
+  superficie construida de 1.885 m² corresponde al edificio completo, no al
+  CPD. La pasarela con el edificio Alan Turing une sus servicios, sin acreditar
+  otro CPD. La memoria del grado de Física de 2025 describe dos generadores y
+  supervisión automatizada. Es un centro universitario, distinto de los centros comerciales.
+estado_fuentes: [src-uhu-inauguracion, src-uhu-memoria, src-uhu-consejo20230627, src-uhu-recursos2025]
+refrigeracion: "La inauguración del edificio Hedy Lamarr de febrero de 2024 describe plantas de refrigeración en la cubierta, protegidas del sol mediante una estructura de sombra. No consta PUE o WUE medido."
 potencia: []
 incertidumbres:
   - campo: ubicacion
-    descripcion: No se asignan coordenadas ni se utiliza la superficie total del edificio como área del CPD.
+    descripcion: Los 1.885 m² son del edificio mixto, no de la sala técnica; no se asigna esta superficie al CPD, ni coordenadas precisas.
     fuentes: [src-uhu-inauguracion]
+  - campo: fecha_puesta_en_servicio
+    descripcion: La fecha 23 de febrero de 2024 es la inauguración institucional del inmueble; la sala CPD estaba terminada antes de junio de 2023, sin fecha acreditada de conexión de equipos.
+    fuentes: [src-uhu-inauguracion, src-uhu-consejo20230627]
   - campo: potencia
     descripcion: No se ha localizado potencia IT, de acceso ni inventario de GPU atribuible al CPD.
     fuentes: [src-uhu-memoria]
@@ -46,3 +56,18 @@ fuentes:
     editor: Universidad de Huelva
     tipo: oficial
     fecha_consulta: "2026-12-25"
+  - id: src-uhu-consejo20230627
+    url: "https://transparencia.uhu.es/transparenciaUHU/node/2927/download/Informe_20230627.pdf#page=5"
+    titulo: Informe del Consejo de Gobierno de 27 de junio de 2023, p. 5
+    editor: Universidad de Huelva
+    tipo: oficial
+    fecha_publicacion: "2023-06-27"
+    fecha_consulta: "2026-12-25"
+    cita: "El edificio, en su interior, sólo tenía terminada la sala que acoge al CPD."
+  - id: src-uhu-recursos2025
+    url: "https://uhu.es/sites/fexp/files/2025-05/GradoFisica-6_Recursos_materiales.pdf#page=2"
+    titulo: Memoria de recursos materiales del grado de Física, p. 2
+    editor: Universidad de Huelva
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "dos generadores que permiten la alimentación ininterrumpida del Centro de Procesos de Datos"

@@ -19,8 +19,11 @@ estado: operativo
 estado_detalle: >-
   Centro de datos científico conjunto del PRBB, descrito por el Consorcio en julio de 2024:
   sala técnica de 120 m² en servicio que aloja los servidores de los centros de investigación
-  y equipamiento común. La reforma de 2024 modernizó la climatización y reforzó la carga del
-  suelo. En 2023 el CRG licitó una ampliación de su clúster de 8 H100 de 80 GB para este CPD;
+  y equipamiento común. La publicación de 17 de julio de 2024 estimaba que sólo quedaba libre
+  el 4 % del espacio, alojaba unas 6.500 CPU (sin definición del criterio de recuento) y
+  almacenaba unos 10,4 PB de información. Son cifras históricas, no ocupación o capacidad
+  disponible actual. La reforma de 2024 modernizó la climatización y elevó la carga admisible del
+  suelo de 400 a hasta 1.500 kg/m² en casi toda la sala. En 2023 el CRG licitó una ampliación de su clúster de 8 H100 de 80 GB para este CPD;
   el pliego CRG02/25 confirma un servidor de 8 H100 de 80 GB en uso en 2025, junto con otros
   dos servidores (10 RTX 2080 y 8 RTX 4000 ADA). Para estos últimos no se ha localizado documento
   que identifique su alojamiento por separado: no se agregan a la ficha.
@@ -28,6 +31,16 @@ estado_detalle: >-
   No se atribuye aquí Correfoc de la UPF: sigue sin host verificado.
 estado_fuentes: [src-prbb, src-crg-2023, src-crg-2025, src-crg-adj]
 potencia: []
+refrigeracion: >-
+  Reforma documentada en julio de 2024: seis máquinas nuevas de climatización de agua
+  reemplazan las antiguas de gas refrigerante y se conectan plantas enfriadoras centrales
+  del edificio a grupos electrógenos principales. Los racks se alojan en cubículos con
+  contención y suministro de aire frío desde el suelo. No consta consumo de agua ni PUE.
+agua:
+  circuito: desconocido
+  sistema: "Climatización con agua fría de las plantas enfriadoras del edificio y contención de aire frío en cubículos."
+  nota: La publicación describe la tecnología, sin precisar el circuito hidráulico, consumo ni WUE.
+  fuentes: [src-prbb]
 
 computo:
   - tipo: gpu
@@ -57,7 +70,7 @@ computo:
 
 incertidumbres:
   - campo: potencia
-    descripcion: "No consta potencia eléctrica o de TI del CPD, ni del clúster."
+    descripcion: "No consta potencia eléctrica o de TI del CPD, ni del clúster. La ocupación de superficie estimada en julio de 2024 no refleja carga eléctrica."
     fuentes: [src-prbb]
   - campo: computo
     descripcion: "La foto de partida de CRG02/25 identifica 26 GPU del CRG (8 H100, 8 RTX 4000 ADA, 10 RTX 2080). Se atribuyen únicamente las 8 H100 con respaldo documental específico de alojamiento, sin sumar las 4 pedidas en 2025 ni la flota de Correfoc/UPF."
@@ -66,7 +79,7 @@ incertidumbres:
     descripcion: "La publicación identifica el edificio y su dirección, sin coordenadas verificadas de la sala."
     fuentes: [src-prbb, src-contacto]
 confianza: baja
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-prbb
     url: "https://ellipse.prbb.org/es/el-prbb-reforma-el-cpd-para-optimizar-su-rendimiento-presente-y-futuro/"

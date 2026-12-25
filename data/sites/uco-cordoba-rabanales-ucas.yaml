@@ -21,8 +21,16 @@ estado_detalle: >-
   La Universidad de Córdoba ubica el equipamiento de la Unidad de Computación
   Avanzada y Supercomputación (UCAS) en su CPD del edificio Ramón y Cajal.
   La unidad ofrece acceso remoto para investigación. Es un emplazamiento
-  universitario distinto de los centros comerciales de Córdoba.
-estado_fuentes: [src-ucas-hpc, src-ucas-servicio]
+  universitario distinto de los centros comerciales de Córdoba. El informe de
+  gestión 2020/2021 indica que en abril de 2021 acabó la habilitación del nuevo
+  CPD de Rabanales para sustituir los dos CPD previos (campus y Rectorado),
+  aunque aún faltaba electrónica de red. Las cuentas de 2022 identifican el
+  contrato 2021/00037 de electrónica de red como instalación del nuevo CPD de
+  Ramón y Cajal. La UCO comunicó que el 26 de noviembre de 2022 acabó el
+  traslado de los servidores de gestión desde Rectorado; por tanto, no se
+  cuentan Rectorado ni los anteriores equipos como emplazamientos vigentes
+  independientes. No se fija la fecha de puesta en servicio del clúster UCAS.
+estado_fuentes: [src-ucas-hpc, src-ucas-servicio, src-uco-gestion2021, src-uco-cuentas2022, src-uco-traslado2022]
 potencia: []
 
 computo:
@@ -53,7 +61,7 @@ incertidumbres:
     fuentes: [src-ucas-hpc, src-uco-b200]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-ucas-hpc
     url: "https://www.uco.es/ucas/?page_id=42"
@@ -76,3 +84,23 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "adquirir e instalar un sistema de computación de altas prestaciones (NVIDIA DGX B200)"
+  - id: src-uco-gestion2021
+    url: "https://helvia.uco.es/xmlui/bitstream/handle/10396/24841/informe_gestion_claustro_2020_2021.pdf?isAllowed=y&sequence=1#page=78"
+    titulo: Informe anual de gestión curso 2020/2021, p. 78
+    editor: Universidad de Córdoba
+    tipo: oficial
+    fecha_publicacion: "2021"
+    fecha_consulta: "2026-12-25"
+  - id: src-uco-cuentas2022
+    url: "https://www.uco.es/gestion/gestioneconomica/images/doc/liquidacion/2022-5_CCAA_2022_ANEXO_3_Y_4.pdf#page=51"
+    titulo: Cuentas anuales 2022, anexos 3 y 4, p. 51, contrato 2021/00037
+    editor: Universidad de Córdoba
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-uco-traslado2022
+    url: "https://www.uco.es/servicios/actualidad/institucional/item/147663-culminado-con-exito-el-traslado-de-del-centro-de-proceso-de-datos-al-campus-de-rabanales"
+    titulo: Culminado con éxito el traslado del Centro de Proceso de Datos al Campus de Rabanales
+    editor: Universidad de Córdoba
+    tipo: oficial
+    fecha_publicacion: "2022-11-28"
+    fecha_consulta: "2026-12-25"
