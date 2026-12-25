@@ -1,0 +1,80 @@
+id: giss-madrid-orcasitas-cpd
+nombre: "Gerencia de Informática de la Seguridad Social — CPD principal Madrid (Orcasitas)"
+alias: ["CPD GISS Madrid", "CPD Orcasitas"]
+tipo: edificio
+operador: "Gerencia de Informática de la Seguridad Social (GISS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  direccion: "Complejo de Orcasitas de la Gerencia de Informática de la Seguridad Social"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-giss-visita, src-giss-contrato]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos corporativo de los servicios centrales de la
+  Gerencia de Informática de la Seguridad Social, en Orcasitas. La visita
+  ministerial de junio de 2024 documenta las instalaciones existentes y
+  distingue las obras del futuro centro de Soria. La formalización del
+  expediente 2024/7030 en julio de 2025 comprende mantenimiento de equipos
+  críticos de los dos CPD de GISS, en Orcasitas y Torrejón de Ardoz, durante
+  24 meses según la licitación. El contrato de 2026 identifica ambos recintos.
+  La futura migración a Soria no acredita cierre ni fecha de cese de actividad
+  de Orcasitas; tampoco se afirma qué cargas están instaladas actualmente.
+estado_fuentes: [src-giss-visita, src-giss-contrato, src-giss-licitacion, src-giss-2026]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI o de red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-giss-contrato, src-giss-visita]
+  - campo: estado
+    descripcion: No se ha verificado calendario de migración completa a Soria, cese de la instalación existente ni un inventario actual de cargas.
+    fuentes: [src-giss-visita, src-giss-2026]
+  - campo: ubicacion
+    descripcion: Se conoce el complejo de Orcasitas, sin pin exacto a la sala técnica.
+    fuentes: [src-giss-visita]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-giss-visita
+    url: "https://revista.seg-social.es/-/la-ministra-elma-saiz-visita-la-giss"
+    titulo: "Revista de la Seguridad Social — visita a la GISS, 13 de junio de 2024"
+    editor: "Ministerio de Inclusión, Seguridad Social y Migraciones"
+    tipo: oficial
+    fecha_publicacion: "2024-06-13"
+    fecha_consulta: "2026-12-25"
+    cita: "Instalaciones del complejo de Orcasitas [...] junto al Centro de Procesamiento de Datos"
+  - id: src-giss-contrato
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-25785"
+    titulo: "BOE — formalización de contratos, expediente 2024/7030"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2025-07-07"
+    fecha_consulta: "2026-12-25"
+    cita: "Los dos centros de proceso de datos [...] Orcasitas [...] Torrejón Ardoz"
+  - id: src-giss-licitacion
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-6079"
+    titulo: "BOE — licitación 2024/7030, mantenimiento de los dos CPD"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2025-02-21"
+    fecha_consulta: "2026-12-25"
+    cita: "Mantenimiento [...] de los dos centros de proceso de datos [...] 24 meses"
+  - id: src-giss-2026
+    url: "https://boe.es/diario_boe/txt.php?id=BOE-B-2026-10160"
+    titulo: "BOE — formalización de mantenimiento, expediente 2025/7040"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2026-04-01"
+    fecha_consulta: "2026-12-25"
+    cita: "Complejo de Orcasitas y centro de respaldo de Torrejón"

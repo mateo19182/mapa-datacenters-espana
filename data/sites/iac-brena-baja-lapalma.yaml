@@ -66,11 +66,13 @@ computo:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      Ni la RES ni el IAC publican potencia eléctrica, carga TI ni superficie de la sala. El IAC
-      describe la sala con detalle inusual —capacidad de carga del suelo técnico, temperatura de
-      consigna, redundancia eléctrica y de frío— y no da ninguna cifra en vatios. Campo de
-      potencia vacío.
-    fuentes: [src-res, src-iac-super]
+      El Anexo III del estudio de sostenibilidad del IAC estima para 2019, suponiendo
+      funcionamiento continuo, 49 kW de la sala CPD CALP (429 MWh/año) y 84 kW del
+      superordenador LaPalma (736 MWh/año). La metodología diferencia ambos conceptos;
+      no se suman, ni se convierten en carga TI, capacidad de acometida, consumo medido
+      o cifra actual de toda la instalación. No consta superficie de la sala ni potencia
+      TI o de acceso inequívoca y actual.
+    fuentes: [src-res, src-iac-super, src-iac-estudio2019]
   - campo: computo
     descripcion: >-
       La ficha del nodo en la RES da «Main memory 27 648 TB», cifra imposible que corresponde a
@@ -86,7 +88,7 @@ incertidumbres:
     fuentes: [src-osm]
 
 confianza: media
-ultima_verificacion: "2026-09-01"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-res
@@ -136,3 +138,9 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-09-01"
     cita: "Breña Baja, Santa Cruz de Tenerife, Canarias, España — lat 28.6304235, lon -17.7904002"
+  - id: src-iac-estudio2019
+    url: "https://www.iac.es/system/files/documents/2021-11/Estudio%20Sostenibilidad_IAC_web.pdf#page=20"
+    titulo: "Estudio sobre sostenibilidad medioambiental del IAC y propuestas de actuación — Anexo III, potencia y consumos anuales en 2019"
+    editor: Instituto de Astrofísica de Canarias
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

@@ -1,0 +1,109 @@
+id: ignis-san-sebastian-de-los-reyes-data-beta-i
+nombre: "IGNIS Data Beta I — San Sebastián de los Reyes"
+alias: ["CPD Data Beta I", "IGNIS Data Beta I"]
+tipo: campus
+operador: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "San Sebastián de los Reyes"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  direccion: "Parcela catastral 28134A024000840000XT (emplazamiento objeto del PEI)"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-madrid-alcance-ubicacion, src-madrid-alcance-campus]
+
+estado: en_tramitacion
+estado_detalle: >-
+  IGNIS DATA ALFA, S.L. promueve el PEI Data Beta I, presentado el 9 de marzo
+  de 2026. La evaluación ambiental estratégica se inició el 7 de abril; el
+  Documento de Alcance SIA 26/036 de 30 de septiembre describe dos edificios
+  de CPD. Los permisos eléctricos de demanda no equivalen a aprobación
+  urbanística, autorización de obra ni suministro en servicio.
+estado_fuentes: [src-madrid-alcance, src-madrid-alcance-campus]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 250
+    ambito: campus
+    referencia: "Demanda concedida en Arroyo de la Vega 220 kV (según Documento de Alcance)"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-09-30"
+    fuentes: [src-madrid-alcance-red]
+    nota: >-
+      El Documento de Alcance del PEI recoge que la capacidad de acceso y
+      conexión de demanda está concedida. No se ha comprobado el permiso
+      eléctrico original, ni su vigencia o ejecución. No es potencia IT ni
+      suministro en servicio; no se reparte entre edificios.
+
+conexion_electrica:
+  subestacion: "Arroyo de la Vega 220 kV (Red Eléctrica)"
+  tension_kv: 220
+  titular_red: "Red Eléctrica"
+  mw_concedidos: 250
+  nota: >-
+    Capacidad de demanda descrita en el Documento de Alcance, no medida.
+    El diseño incluye una SET Beta I 220/20 kV en el campus y su conexión
+    con Arroyo de la Vega Renovables y el nudo de transporte, así como
+    asociación con autoconsumo solar PFOT-326.
+  fuentes: [src-madrid-alcance-red, src-madrid-alcance-campus]
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El CPD se emplaza en San Sebastián de los Reyes; el municipio de
+      Alcobendas se afecta por infraestructura exterior. No se fija punto
+      sin georreferenciar el plano; las 21,25 ha del PEI incluyen líneas
+      y no son superficie neta de parcela del campus.
+    fuentes: [src-madrid-alcance-ubicacion, src-madrid-alcance-red, src-madrid-alcance-campus]
+  - campo: superficie_construida
+    descripcion: >-
+      El diseño describe dos edificios idénticos, con cuatro salas y un
+      edificio IT de 7.899 m² cada uno; no es una superficie ejecutada
+      ni engloba el resto de edificios técnicos.
+    fuentes: [src-madrid-alcance-campus]
+  - campo: potencia
+    descripcion: "No consta potencia IT, reparto entre edificios, fecha de energización ni inventario GPU."
+    fuentes: [src-madrid-alcance-red, src-madrid-alcance-campus]
+  - campo: estado
+    descripcion: "Documento de Alcance de evaluación ambiental estratégica, no aprobación del PEI, declaración ambiental, licencia de obras ni fecha de puesta en servicio."
+    fuentes: [src-madrid-alcance]
+  - campo: operador
+    descripcion: "El expediente identifica a la promotora; no acredita el futuro operador o propietario."
+    fuentes: [src-madrid-alcance]
+
+confianza: media
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-madrid-alcance
+    url: "https://www.comunidad.madrid/docs/2026-10/26-036_260930s_dgu_resoluc.pdf?VersionId=47lpZt6z9ZmeV9vqIisK4_jwUqdb.K92#page=1"
+    titulo: "SIA 26/036 — Documento de Alcance del PEI Data Beta I"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Identificación de IGNIS DATA ALFA y apertura de la evaluación ambiental estratégica."
+  - id: src-madrid-alcance-ubicacion
+    url: "https://www.comunidad.madrid/docs/2026-10/26-036_260930s_dgu_resoluc.pdf?VersionId=47lpZt6z9ZmeV9vqIisK4_jwUqdb.K92#page=8"
+    titulo: "Documento de Alcance SIA 26/036 — parcela y ámbitos del PEI, pp. 8–9"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Identificación catastral del emplazamiento y necesidad de comprobar los límites."
+  - id: src-madrid-alcance-red
+    url: "https://www.comunidad.madrid/docs/2026-10/26-036_260930s_dgu_resoluc.pdf?VersionId=47lpZt6z9ZmeV9vqIisK4_jwUqdb.K92#page=11"
+    titulo: "Documento de Alcance SIA 26/036 — demanda y ámbito de actuación"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "250 MW de demanda en Arroyo de la Vega 220 kV y asociación con autoconsumo PFOT-326."
+  - id: src-madrid-alcance-campus
+    url: "https://www.comunidad.madrid/docs/2026-10/26-036_260930s_dgu_resoluc.pdf?VersionId=47lpZt6z9ZmeV9vqIisK4_jwUqdb.K92#page=12"
+    titulo: "Documento de Alcance SIA 26/036 — configuración y ubicación del campus"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Dos edificios iguales de CPD en San Sebastián de los Reyes y subestación transformadora del campus."

@@ -1,0 +1,80 @@
+id: unicaja-ronda-cpd
+nombre: "Unicaja Banco — CPD Ronda"
+alias: ["Data Center Ronda", "Centro de Proceso de Datos de Unicaja"]
+tipo: edificio
+operador: "Unicaja Banco, S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: Ronda
+  provincia: Málaga
+  ccaa: Andalucía
+  direccion: "Centro de proceso de datos de Unicaja en Ronda"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-unicaja-aenor, src-unicaja-dnv]
+
+estado: operativo
+estado_detalle: >-
+  Centro corporativo de Unicaja Banco en Ronda. AENOR certifica el sistema
+  de gestión de seguridad de la información ISO/IEC 27001:2022 para el
+  CPD de Ronda (certificado SI-0005/2007, emisión del 18 de julio de 2025
+  y vigencia indicada hasta el 18 de julio de 2028). La certificación
+  ISO 50001 de DNV de enero de 2026 incluye expresamente el centro de
+  proceso de datos de Ronda y actividades de soporte a la red bancaria.
+  El acuerdo a largo plazo de diciembre de 2023 con Kyndryl contempla
+  la renovación futura de las infraestructuras tecnológicas del centro,
+  sin acreditar cambio de titularidad o entrega de nuevas instalaciones.
+  Uptime Institute acredita Tier III de documentos de diseño para la fase 1,
+  no de instalación construida.
+estado_fuentes: [src-unicaja-aenor, src-unicaja-dnv, src-kyndryl, src-uptime]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni de red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-unicaja-aenor, src-unicaja-dnv]
+  - campo: estado
+    descripcion: No se ha comprobado recepción de la renovación tecnológica, estado de nuevas fases ni cierre del centro existente.
+    fuentes: [src-kyndryl, src-unicaja-dnv]
+  - campo: ubicacion
+    descripcion: Certificación con sede de CPD específica en Ronda; sin pin exacto de sala o edificio.
+    fuentes: [src-unicaja-aenor]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-unicaja-aenor
+    url: "https://www.unicajabanco.com/content/dam/unicaja/unicaja-corporacion/documentos-corporacion/codigos-y-politicas/certificado-sistema-gestion-seguridad-informacion.pdf#page=1"
+    titulo: "AENOR — ISO/IEC 27001:2022, certificado SI-0005/2007, p. 1"
+    editor: "AENOR / Unicaja Banco"
+    tipo: empresa
+    fecha_publicacion: "2025-07-18"
+    fecha_consulta: "2026-12-25"
+    cita: "CENTRO DE PROCESO DE DATOS [...] RONDA (MÁLAGA) [...] Última emisión: 2025-07-18 [...] Expiración: 2028-07-18"
+  - id: src-unicaja-dnv
+    url: "https://www.unicajabanco.com/content/dam/unicaja/unicaja-corporacion/documentos-corporacion/medioambiente/ISO_50001-ESP-C821832-0-20260130.pdf#page=2"
+    titulo: "DNV — certificado de sistema de gestión de la energía ISO 50001, p. 2"
+    editor: "DNV / Unicaja Banco"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Centro de Proceso de datos, 29400, Ronda, Málaga [...] Centro de proceso de datos que da soporte a toda la red"
+  - id: src-kyndryl
+    url: "https://www.kyndryl.com/es/es/about-us/news/2023/12/it-services-for-unicaja-banco"
+    titulo: "Acuerdo tecnológico Unicaja Banco y Kyndryl, 6 de diciembre de 2023"
+    editor: Kyndryl
+    tipo: empresa
+    fecha_publicacion: "2023-12-06"
+    fecha_consulta: "2026-12-25"
+    cita: "Renovación futura de las principales infraestructuras del centro de procesos de datos [...] Ronda"
+  - id: src-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — DATA CENTER RONDA, PHASE 1"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "DATA CENTER RONDA, PHASE 1 [...] Tier III Certification of Design Documents"

@@ -1,0 +1,114 @@
+id: rsi-docalia-alcobendas-cpd
+nombre: "Rural Servicios Informáticos — CPD Alcobendas (edificio Docalia)"
+alias: ["CPD Docalia", "CPD Docalia, S.L., Phase 1", "Segundo CPD RSI"]
+tipo: edificio
+operador: "Rural Servicios Informáticos, S.L."
+modelo: corporativo
+
+ubicacion:
+  municipio: Alcobendas
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  direccion: "Edificio Docalia, Avenida Peñalara 35, Parque Empresarial Valdelacasa"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-docalia-contacto, src-idom-2014, src-rsi-2025]
+
+estado: operativo
+estado_detalle: >-
+  Segundo CPD corporativo de RSI, en el edificio compartido con Docalia S.L.,
+  del Grupo Caja Rural. IDOM documenta el diseño y dirección de obra del
+  edificio de usos mixtos en Valdelacasa, que aloja el CPD de RSI junto
+  con actividades industriales y administrativas. El EINF 2024 y el EINF
+  2025 de RSI identifican y miden el centro de Alcobendas. El listado de
+  Uptime Institute acredita Tier III de documentos de diseño e instalación
+  construida para el CPD Docalia, fase 1. Se cuenta una sola vez: las
+  denominaciones Docalia y segundo CPD RSI corresponden al mismo emplazamiento.
+  El proyecto de arquitectura de 2014 no demuestra la fecha de puesta en
+  servicio de la sala.
+estado_fuentes: [src-rsi-2025, src-rsi-2024, src-idom-2014, src-idom, src-docalia-uptime]
+
+potencia: []
+
+energia:
+  - consumo_gwh_ano: 1.824
+    referencia: "Consumo eléctrico anual medido y publicado por RSI — CPD Alcobendas"
+    fecha_dato: "2025"
+    fuentes: [src-rsi-2025]
+    nota: "1.824.000 kWh, equivalentes a 1.824 GWh; no potencia ni consumo exclusivo TI."
+  - consumo_gwh_ano: 1.678517
+    referencia: "Consumo eléctrico anual medido y publicado por RSI — CPD Alcobendas"
+    fecha_dato: "2024"
+    fuentes: [src-rsi-2024]
+    nota: "1.678.517 kWh, equivalentes a 1.678517 GWh; no potencia ni consumo exclusivo TI."
+
+incertidumbres:
+  - campo: energia
+    descripcion: >-
+      El EINF 2025 confirma contraste de la medición del CPD de Alcobendas
+      en el sistema de gestión energética PME. El dato de garantía de origen
+      100 % renovable de 2025 describe el perímetro de suministro del EINF;
+      en el EINF 2024 se afirma específicamente esa condición para el CPD
+      Alcobendas. No se dispone de PUE medido ni potencia del centro.
+    fuentes: [src-rsi-2025, src-rsi-2024]
+  - campo: ubicacion
+    descripcion: >-
+      Se conoce el edificio del parque empresarial por fuentes de Docalia,
+      RSI e IDOM; no se fija un pin exacto a la sala técnica ni se atribuye
+      al CPD la superficie del edificio de uso mixto.
+    fuentes: [src-docalia-contacto, src-idom, src-rsi-2025]
+  - campo: agua
+    descripcion: El centro queda explícitamente fuera del perímetro de medición de agua del EINF; no se ha verificado consumo.
+    fuentes: [src-rsi-2025]
+  - campo: potencia
+    descripcion: Sin potencia TI o red, superficie técnica, GPU o fecha de puesta en servicio exacta verificadas.
+    fuentes: [src-rsi-2025, src-idom-2014]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-rsi-2025
+    url: "https://www.ruralserviciosinformaticos.com/cms/estatico/bl/rsi/web/es/rsi/html/assets/docs/CCAA_RSI_2026_Sin-informe.pdf?exp=TRUE#page=123"
+    titulo: "RSI — Estado de Información No Financiera 2025, p. 70 (PDF 123)"
+    editor: "Rural Servicios Informáticos"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Segundo Centro de Datos en Alcobendas [...] Durante el 2025 el consumo de este CPD ha sido de 1.824.000 kWh (1.824 GWh)"
+  - id: src-rsi-2024
+    url: "https://www.ruralserviciosinformaticos.com/cms/estatico/bl/rsi/web/es/rsi/html/assets/downloads/Cuentas-Anuales-e-Informe-de-Gestion-2024.pdf#page=121"
+    titulo: "RSI — EINF 2024, p. 66 (PDF 121)"
+    editor: "Rural Servicios Informáticos"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Durante el 2024 el consumo de este CPD ha sido de 1.678.517 kWh (1.678517 GWh)"
+  - id: src-idom-2014
+    url: "https://www.idom.com/wp-content/uploads/2020/03/2014_Annual_Report_ESP_A4.pdf#page=172"
+    titulo: "IDOM Report 2014 — Nueva sede de Docalia, p. 172"
+    editor: IDOM
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "El nuevo edificio debería albergar, además, el Centro de Proceso de Datos (CPD) de otra empresa de su grupo Rural Servicios Informáticos (RSI)"
+  - id: src-idom
+    url: "https://www.idom.com/proyecto/centro-de-proceso-de-datos-docalia/"
+    titulo: "IDOM — Centro de Proceso de Datos Docalia"
+    editor: IDOM
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Instalaciones propias de un Centro de Proceso de Datos CPD [...] uso industrial de DOCALIA"
+  - id: src-docalia-contacto
+    url: "https://docalia.com/politica-de-privacidad/"
+    titulo: "Docalia — domicilio de la entidad"
+    editor: Docalia
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Avenida Peñalara, 35 (Parque Empresarial Valdelacasa) 28108 Alcobendas"
+  - id: src-docalia-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
+    titulo: "Uptime Institute — CPD Docalia, S.L., Phase 1"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "CPD Docalia,S.L., Phase 1 [...] Tier III Certification of Design Documents [...] Tier III Certification of Constructed Facility"

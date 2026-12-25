@@ -50,7 +50,17 @@ test('los inventarios físicos de GPU se distinguen de acceso, previsión y tras
   assert.equal(h200.unidades, null)
   const anunciado = ficha('merlin-barcelona-zona-franca').computo.find((c) => c.unidades === 10224)
   assert.equal(anunciado.modalidad, 'previsto')
-  assert.ok(ficha('scayle-leon-gaspar-morocho').computo.every((c) => c.modalidad === 'sin_confirmar'))
+  // Caléndula sigue en CRAI-TIC; el futuro traslado a Gaspar Morocho no añade otro inventario.
+  assert.deepEqual(ficha('scayle-leon-gaspar-morocho').computo, [])
+  const calendula = ficha('scayle-leon-vegazana-crai-tic').computo.filter((c) => c.tipo === 'gpu')
+  assert.equal(calendula.length, 1)
+  assert.equal(calendula[0].modalidad, 'instalado')
+  assert.equal(calendula[0].unidades, 181)
+  assert.equal(calendula[0].ambito, 'sistema')
+  const sirius = ficha('upv-valencia-asic-4l').computo.filter((c) => c.tipo === 'gpu')
+  assert.equal(sirius.length, 1)
+  assert.equal(sirius[0].modalidad, 'instalado')
+  assert.equal(sirius[0].unidades, 8)
 })
 
 test('los tres nuevos emplazamientos no reciben coordenadas de oficinas o recintos por inferencia', () => {

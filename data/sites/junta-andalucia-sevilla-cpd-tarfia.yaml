@@ -27,9 +27,19 @@ estado_detalle: >-
   Son hitos del supercomputador, no fechas de puesta en servicio del CPD. El piloto de
   JuntaGPT se desarrolló inicialmente sobre Hércules según la memoria de julio de 2025,
   con traslado posterior a infraestructura propia previsto pero no confirmado.
-estado_fuentes: [src-junta-operacion, src-cica-hpc, src-cica-acuerdo-20260211, src-cica-ada-20260529, src-cica-juntagpt-2025]
+  SANDETEL identifica los sistemas de información de housing de Tarfia en el
+  alcance de su certificación ENS categoría alta; se refiere a esos sistemas,
+  no a una certificación física de toda la infraestructura.
+estado_fuentes: [src-junta-operacion, src-cica-hpc, src-cica-acuerdo-20260211, src-cica-ada-20260529, src-cica-juntagpt-2025, src-sandetel-calidad]
 
 potencia: []
+refrigeracion: >-
+  Pliego 23-00031 del 25 de enero de 2023 describe tres salas climáticamente
+  independientes y cinco cerramientos de pasillos fríos completos más dos
+  parciales en Tarfia I. El pliego 25-00175 firmado el 2 de marzo de 2026
+  contempla sustituir unidades de climatización de las tres salas por doce nuevas
+  UTAs; no acredita recepción ni puesta en servicio de esta renovación. No
+  se publica PUE, ni se convierten las potencias frigoríficas en potencia TI.
 
 computo:
   - tipo: cpu_hpc
@@ -132,4 +142,24 @@ fuentes:
     titulo: "Memoria del expediente JuntaGPT, p. 3"
     editor: "Junta de Andalucía"
     tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-sandetel-calidad
+    url: "https://www.juntadeandalucia.es/organismos/sandetel/estructura/transparencia/informacion-institucional-organizativa/conoce-sandetel/calidad.html"
+    titulo: Calidad y Medioambiente — certificaciones y alcance por servicio
+    editor: SANDETEL / Junta de Andalucía
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+  - id: src-sandetel-pasillofrio2023
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/131059#page=5"
+    titulo: Pliego 23-00031 — cerramientos de pasillos fríos en CPD Tarfia, p. 5
+    editor: SANDETEL
+    tipo: oficial
+    fecha_publicacion: "2023-01-25"
+    fecha_consulta: "2026-12-25"
+  - id: src-sandetel-utas2026
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/375364#page=5"
+    titulo: Pliego 25-00175 — mejora de climatización CPD Tarfia, pp. 4–5
+    editor: SANDETEL
+    tipo: oficial
+    fecha_publicacion: "2026-03-02"
     fecha_consulta: "2026-12-25"

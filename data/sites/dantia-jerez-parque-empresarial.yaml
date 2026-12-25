@@ -14,20 +14,29 @@ ubicacion:
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: ["src-visita","src-contacto"]
+  fuentes: ["src-visita","src-contacto","src-ens"]
 
 estado: operativo
-estado_detalle: "Centro de datos de DANTIA con housing y servidores cloud. El operador ubica sus recursos replicados en Jerez y Madrid; se incorpora únicamente el emplazamiento de Jerez, identificado con el parque empresarial, no el segundo alojamiento de Madrid."
-estado_fuentes: ["src-cloud","src-housing"]
+estado_detalle: >-
+  Centro de datos de DANTIA con housing y servidores cloud. AENOR certifica
+  los sistemas de información de categoría ENS Media para hosting y housing
+  (ENS-2024/0021), inicialmente 14/03/2024, conformidad 14/03/2026 y válido
+  hasta el 14/03/2028. El alcance comprende la instalación del Parque
+  Empresarial de Jerez (calle de la Agricultura, parcela D-10) y un CPD
+  externo de Axion Andalucía en Valencina de la Concepción (Sevilla).
+  DANTIA comunica además recursos replicados en Jerez y Madrid, pero no
+  acredita en esa ciudad un inmueble propio. Aquí se registra exclusivamente
+  el emplazamiento físico de Jerez.
+estado_fuentes: ["src-cloud","src-housing","src-ens"]
 potencia: []
 
 incertidumbres:
   - campo: potencia
-    descripcion: "No consta capacidad eléctrica o TI; tampoco se verifica un edificio propio en Madrid."
-    fuentes: ["src-cloud"]
+    descripcion: "No consta capacidad eléctrica o TI; tampoco se verifica un edificio propio en Madrid. El certificado de categoría Media describe alcance de servicios, no una certificación de potencia o categoría Tier del inmueble."
+    fuentes: ["src-cloud","src-ens"]
 
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: "src-cloud"
@@ -58,3 +67,12 @@ fuentes:
     tipo: "empresa"
     fecha_consulta: "2026-12-23"
     cita: "alojamiento de los servidores y equipos de tu empresa en el DataCenter de DANTIA Tecnología"
+
+  - id: src-ens
+    url: "https://www.dantia.es/wp-content/uploads/2026/01/Certificado-ENS-2024_0021_2026-01-16.pdf#page=1"
+    titulo: "AENOR ENS-2024/0021 — servicios de housing y alojamiento en nube, p. 1"
+    editor: "AENOR"
+    tipo: empresa
+    fecha_publicacion: "2026-01-16"
+    fecha_consulta: "2026-12-25"
+    cita: "PARQUE EMPRESARIAL, C/ DE LA AGRICULTURA, PARCELA D-10. [...] CPD EXTERNO AXION ANDALUCÍA"

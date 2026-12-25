@@ -25,12 +25,16 @@ estado: en_tramitacion
 estado_detalle: El BOCYL de 16 de septiembre de 2026 inicia la tramitación del Proyecto Regional y
   su información pública, con evaluación ambiental ordinaria. Prevé 200 MW IT en cinco edificios y
   funcionamiento aislado de la red, con solar, baterías y motores. No acredita aprobación
-  definitiva, AAI concedida ni obras iniciadas.
+  definitiva, AAI concedida ni obras iniciadas. En contestación parlamentaria fechada el 26 de
+  octubre de 2026 y publicada el 18 de diciembre, la Junta reafirmó que la evaluación ambiental
+  ordinaria y los procedimientos de autorización seguían entonces en curso; no se trata de una
+  resolución ambiental ni de una constatación de obras.
 
 estado_fuentes:
   - src-bocyl-20260916
   - src-proyecto-regional-202609
   - src-basico-r04
+  - src-boccl-20261218
 
 potencia:
   - tipo: it
@@ -109,9 +113,12 @@ incertidumbres:
   - campo: inversion_anunciada_eur
     descripcion: El presupuesto de ejecución de la memoria básica distingue coste total, margen y precio
       de venta, y su alcance no permite equipararlo sin más a la inversión del conjunto con parque
-      solar. No se registra una cifra única de inversión anunciada del campus.
+      solar. La respuesta escrita de la Junta de 26 de octubre estima en torno a 4.600 M€ para
+      el conjunto (CPD, infraestructura energética y resto de ejecución); se conserva como
+      referencia del proyecto combinado, no CAPEX exclusivo del CPD, sin fijar cifra estructurada.
     fuentes:
       - src-basico-r04
+      - src-boccl-20261218
   - campo: agua
     descripcion: Se han resuelto el periodo anual y el desglose primario. La cifra periodística de 1,36
       millones de litros diarios no coincide con ese balance y no se adopta sin explicar alcance o
@@ -123,10 +130,12 @@ incertidumbres:
       - src-laopinion
   - campo: empleo
     descripcion: La memoria calcula 430 personas para edificios independientes o 372 con gestión
-      unificada, más personal de la planta energética. Son escenarios de diseño, no empleo creado ni
-      una única previsión cerrada.
+      unificada. La respuesta escrita de 26 de octubre confirma 372–430 directos del CPD,
+      alrededor de 69 del área de energía y 9 vinculados a la explotación fotovoltaica. Son
+      estimaciones sectoriales, no empleo creado ni una única previsión cerrada.
     fuentes:
       - src-basico-r04
+      - src-boccl-20261218
   - campo: ubicacion
     descripcion: La memoria regional identifica dos parcelas previstas del polígono. Se retira el
       centroide municipal; falta un pin nominal o coordenada inequívoca del emplazamiento en un
@@ -142,7 +151,7 @@ incertidumbres:
       - src-cortes-pnl-20261008
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-25
 
 fuentes:
   - id: src-elespanol
@@ -251,3 +260,15 @@ fuentes:
     fecha_publicacion: 2026-07
     fecha_consulta: 2026-10-17
     cita: 6.281,65 m3/año; 11.911,6 m3/año; 1.163,969 MWt; focos F25 a F29 de emergencia
+
+  - id: src-boccl-20261218
+    url: "https://sirdoc.ccyl.es/sirdoc/PDF/PUBLOFI/BO/CCL/12L/BOCCL1200072/BOCCL-12-002371.pdf#page=1"
+    titulo: "BOCCL 72/12 — Contestación PE/000421-2 sobre el Data Center Hiperescalar IA Zamora, fechada 26/10/2026"
+    editor: Cortes de Castilla y León
+    tipo: oficial
+    fecha_publicacion: 2026-12-18
+    fecha_consulta: 2026-12-25
+    cita: >-
+      200 MW IT en cinco edificios. Evaluación ambiental ordinaria en curso a la fecha de la
+      contestación. Inversión estimada del conjunto en torno a 4.600 M€; entre 372 y 430 empleos
+      directos del CPD, unos 69 del área de energía y 9 de la explotación fotovoltaica.

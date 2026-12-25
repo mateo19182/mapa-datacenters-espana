@@ -49,9 +49,12 @@ incertidumbres:
   - campo: potencia
     descripcion: >-
       No se ha verificado potencia TI o de acometida, superficie ni PUE.
-      Los datos ambientales del IAC combinan ambos CPD y no se imputan a
-      La Laguna.
-    fuentes: [src-iac-memoria, src-iac-sostenibilidad]
+      Aunque el resumen ambiental combina ambos CPD, su Anexo III separa una estimación
+      histórica para 2019 de 48 kW de la sala CPD de la sede central y 420 MWh/año
+      suponiendo funcionamiento continuo. No es energía anual medida ni potencia TI,
+      capacidad eléctrica de acometida o dato actual; no se atribuye LaPalma ni el total
+      de ambas sedes a La Laguna.
+    fuentes: [src-iac-memoria, src-iac-sostenibilidad, src-iac-estudio2019]
   - campo: ubicacion
     descripcion: Se conoce el emplazamiento de la sede central; no se asigna un pin a la sala técnica.
     fuentes: [src-iac-memoria, src-iac-sede]
@@ -102,3 +105,9 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-25"
     cita: "Two new public burros available, with two RTX2080Ti GPUs each"
+  - id: src-iac-estudio2019
+    url: "https://www.iac.es/system/files/documents/2021-11/Estudio%20Sostenibilidad_IAC_web.pdf#page=20"
+    titulo: "Estudio sobre sostenibilidad medioambiental del IAC y propuestas de actuación — Anexo III, potencia y consumos anuales en 2019"
+    editor: Instituto de Astrofísica de Canarias
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

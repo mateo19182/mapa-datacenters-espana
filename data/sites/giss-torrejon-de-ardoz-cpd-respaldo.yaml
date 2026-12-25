@@ -1,0 +1,87 @@
+id: giss-torrejon-de-ardoz-cpd-respaldo
+nombre: "Gerencia de Informática de la Seguridad Social — CPD de respaldo de Torrejón de Ardoz"
+alias: ["Centro de respaldo GISS Torrejón", "CPD Torrejón GISS"]
+tipo: edificio
+operador: "Gerencia de Informática de la Seguridad Social (GISS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Torrejón de Ardoz
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-giss-contrato, src-giss-sala, src-giss-redes]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de respaldo de la Gerencia de Informática de la Seguridad Social,
+  distinto del centro principal existente en Orcasitas (Madrid) y del nuevo
+  centro en construcción en Soria. La documentación de contratación de
+  2014 acredita una sala de centro de proceso de datos en el Centro de
+  Respaldo de Torrejón de Ardoz. El expediente 2024/7030, formalizado en
+  2025, identifica los dos centros de proceso de datos existentes con
+  mantenimiento independiente. La memoria justificativa de material de redes
+  de alta velocidad distingue las salas de ambos centros. Esta infraestructura
+  presta una función de respaldo; no se presume carga activa ordinaria,
+  inventario actual ni fecha de transformación del centro.
+estado_fuentes: [src-giss-contrato, src-giss-licitacion, src-giss-2026, src-giss-sala, src-giss-redes]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI o de red, superficie técnica, GPU, PUE, WUE ni inventario de cargas verificables.
+    fuentes: [src-giss-contrato, src-giss-redes]
+  - campo: estado
+    descripcion: No consta la puesta en servicio exacta ni efecto futuro del traslado del CPD principal a Soria sobre este respaldo.
+    fuentes: [src-giss-sala, src-giss-2026]
+  - campo: ubicacion
+    descripcion: Emplazamiento confirmado en Torrejón de Ardoz; no se asigna pin exacto.
+    fuentes: [src-giss-sala, src-giss-redes]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-giss-contrato
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-25785"
+    titulo: "BOE — formalización de contratos, expediente 2024/7030"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2025-07-07"
+    fecha_consulta: "2026-12-25"
+    cita: "Los dos centros de proceso de datos [...] Orcasitas [...] Torrejón Ardoz"
+  - id: src-giss-licitacion
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-6079"
+    titulo: "BOE — licitación 2024/7030, mantenimiento de los dos CPD"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2025-02-21"
+    fecha_consulta: "2026-12-25"
+    cita: "Mantenimiento [...] de los dos centros de proceso de datos [...] 24 meses"
+  - id: src-giss-2026
+    url: "https://boe.es/diario_boe/txt.php?id=BOE-B-2026-10160"
+    titulo: "BOE — formalización de mantenimiento, expediente 2025/7040"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2026-04-01"
+    fecha_consulta: "2026-12-25"
+    cita: "Complejo de Orcasitas y centro de respaldo de Torrejón"
+  - id: src-giss-sala
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2014-12047"
+    titulo: "BOE — licitación de ampliación de sala del centro de proceso de datos de respaldo"
+    editor: BOE
+    tipo: oficial
+    fecha_publicacion: "2014-04-03"
+    fecha_consulta: "2026-12-25"
+    cita: "Sala del Centro de Proceso de Datos en el Centro de Respaldo [...] Torrejón de Ardoz"
+  - id: src-giss-redes
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=c7e8ab3e-9f69-4de3-b36f-93e4391a5ffc&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=5"
+    titulo: "Memoria justificativa GISS — material de redes de alta velocidad, p. 5"
+    editor: "Gerencia de Informática de la Seguridad Social — PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Salas de los Centros de Proceso de Datos [...] Servicios Centrales de la GISS y del Centro de Respaldo de Torrejón de Ardoz"

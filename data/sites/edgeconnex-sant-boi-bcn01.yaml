@@ -25,8 +25,10 @@ estado_detalle: >-
   ficha técnica vigente describe los 8,4 MW N+1 como «diseño inicial» y sitúa la
   instalación junto a una subestación de la red de transporte. En 2023 la
   compañía anunció la ampliación de la capacidad eléctrica del campus a 8 MW y su
-  conexión directa a la Barcelona Cable Landing Station de AFR-IX.
-estado_fuentes: [src-2, src-3]
+  conexión directa a la Barcelona Cable Landing Station de AFR-IX. La página
+  comercial de BCN anuncia 8 MW N+1 disponibles para servicio (RFS); la cifra
+  no prueba ocupación ni equivale a carga IT.
+estado_fuentes: [src-2, src-3, src-rfs, src-ficha-2023, src-ficha-2024]
 
 potencia:
   - tipo: no_especificado
@@ -40,7 +42,8 @@ potencia:
       vigente lo formula como «8.4 MW N+1 initial design». No precisa si es carga
       TI o potencia instalada.
 
-superficie_construida_m2: 3000
+superficie_construida_m2: null
+refrigeracion: "Ficha técnica del operador: unidades CRAC redundadas N+1; declara ISO 27001, PCI-DSS y SOC 2 Type 2 en su apartado de estándares y certificaciones, sin reproducir los certificados de alcance."
 
 conexion_electrica:
   nota: >-
@@ -66,16 +69,15 @@ incertidumbres:
     fuentes: [src-2]
   - campo: potencia
     descripcion: >-
-      Directorios terceros citan cifras de 2 MW y 3,4 MW para esta instalación,
-      frente a los 8,4 MW que publica la compañía. No se ha localizado la fuente
-      primaria de las cifras menores. Una reimpresión de S&P Global de julio de
-      2023 titulaba que EdgeConneX «amplía la capacidad de potencia de su campus
-      en Barcelona a 8 MW», cifra que tampoco coincide exactamente con los 8,4 MW
-      de la ficha técnica.
-    fuentes: [src-2, src-3, src-4]
+      La ficha técnica 2023 del propio operador cuantifica 3,4 MW N+1 y prevé
+      8,4 MW. La ficha posterior mantiene 8,4 MW de diseño/capacidad N+1, mientras
+      que la página comercial anuncia 8 MW N+1 RFS. Se conserva la lectura total
+      de 8,4 MW sin tipificar, no se suman los 3,4 MW ni los 8 MW a esa cifra ni
+      se atribuyen a carga IT. No se localizó fuente primaria de los 2 MW de directorios.
+    fuentes: [src-2, src-3, src-4, src-rfs, src-ficha-2023]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -115,3 +117,25 @@ fuentes:
       EdgeConneX expands the power capacity of its campus in Barcelona to 8 MW
       ... The company is connecting its campus to the Barcelona Cable Landing
       Station and expanding its power capacity
+
+  - id: src-rfs
+    url: "https://go.edgeconnex.com/barcelona-ad-0"
+    titulo: "EdgeConneX Barcelona — disponibilidad comercial"
+    editor: "EdgeConneX"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "8MW N+1 DATA CENTER RFS NOW"
+  - id: src-ficha-2023
+    url: "https://www.edgeconnex.com/wp-content/uploads/2021/03/ECX-22-26-BARCELONA-2023-DATA-SHEET-V2.pdf#page=2"
+    titulo: "BCN01 — ficha técnica del operador, versión 2023, p. 2"
+    editor: "EdgeConneX"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "3.4 MW N+1; planned for 8.4 MW"
+  - id: src-ficha-2024
+    url: "https://www.edgeconnex.com/wp-content/uploads/2024/09/Barcelona-Data-Sheet.pdf#page=2"
+    titulo: "BCN01 — ficha de especificaciones técnicas, p. 2"
+    editor: "EdgeConneX"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "N+1 CRACs [...] ISO 27001, PCI-DSS, and SOC 2 Type 2"

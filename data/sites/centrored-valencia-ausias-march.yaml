@@ -17,17 +17,29 @@ ubicacion:
   fuentes: ["src-operador","src-direccion"]
 
 estado: operativo
-estado_detalle: "CentroRed identifica un centro de alojamiento de 500 m² repartidos en dos plantas y ofrece housing. El operador identifica a Digital Value S.L. como su matriz; no se crea una ficha aparte para las denominaciones del mismo inmueble."
+estado_detalle: >-
+  CentroRed identifica un centro de alojamiento de 500 m² repartidos en dos
+  plantas, incluidas áreas auxiliares, y una sala técnica de 150 m² con
+  armarios de 19 pulgadas. El operador ofrece housing y calcula una capacidad
+  teórica de 1.100 servidores a partir de las unidades de rack y una ocupación
+  media de 2U por servidor; no equivale a flota instalada u ocupación. Su
+  ficha técnica, sin fecha de publicación, describe generadores, SAI
+  redundados y equipos de 3 kVA por armario, sin convertir a kW/rack, y
+  multihoming BGP y conexión directa redundante con Espanix. Las entidades
+  de telecomunicaciones identificadas en esa ficha no se tratan como listado
+  de carriers verificado a fecha actual. El operador identifica a Digital
+  Value S.L. como su matriz; no se crea una ficha aparte para las
+  denominaciones del mismo inmueble.
 estado_fuentes: ["src-operador","src-borme"]
 potencia: []
 
 incertidumbres:
   - campo: potencia
-    descripcion: "La superficie descrita incluye espacios técnicos y auxiliares; no se conoce potencia."
+    descripcion: "Los 500 m² incluyen espacios técnicos y auxiliares de dos plantas, con 150 m² de sala técnica. No se conoce potencia IT o acceso concedido; los 3 kVA por armario no se convierten en carga IT ni se multiplican por racks inferidos."
     fuentes: ["src-operador"]
 
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: "src-operador"
@@ -36,7 +48,7 @@ fuentes:
     editor: "CentroRed"
     tipo: "empresa"
     fecha_consulta: "2026-12-23"
-    cita: "CentroRed gestiona un centro de alojamiento de Internet (Data Center o CPD) de 500 m2 ubicado en Valencia"
+    cita: "Centro de alojamiento [...] de 500 m2; la sala técnica donde se sitúan los equipos ocupa 150m2. La capacidad del Centro de Datos es de 1.100 servidores de datos."
   - id: "src-direccion"
     url: "https://centrored.com/contacto/"
     titulo: "Contacto"

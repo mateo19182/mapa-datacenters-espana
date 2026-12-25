@@ -1,0 +1,90 @@
+id: rsi-tres-cantos-cpd
+nombre: "Rural Servicios Informáticos — CPD Tres Cantos I"
+alias: ["RSI Tres Cantos I", "Data Center RSI, Tres Cantos I"]
+tipo: edificio
+operador: "Rural Servicios Informáticos, S.L."
+modelo: corporativo
+
+ubicacion:
+  municipio: Tres Cantos
+  provincia: Madrid
+  ccaa: "Comunidad de Madrid"
+  direccion: "Sede de RSI, Avenida de la Industria 23"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-rsi-sede, src-rsi-2025, src-rsi-uptime]
+
+estado: operativo
+estado_detalle: >-
+  Centro corporativo de Rural Servicios Informáticos (RSI), proveedor tecnológico
+  del sector financiero. El EINF 2025 identifica un centro de datos en las
+  instalaciones de Tres Cantos y un segundo centro de datos en Alcobendas,
+  alojado en un edificio compartido con Docalia (no se trata de un tercer
+  centro). El listado de Uptime Institute acredita Tier III de documentos
+  de diseño y de instalación construida para Tres Cantos I, fase 1.
+  El EINF de 2025 comunica crecimiento de equipos TI en ambos centros.
+  No se acredita oferta de colocation comercial.
+estado_fuentes: [src-rsi-2025, src-rsi-2024, src-rsi-uptime]
+
+potencia: []
+
+incertidumbres:
+  - campo: energia
+    descripcion: >-
+      El conjunto de instalaciones de Tres Cantos y el CPD Alcobendas suma
+      5.410.566 kWh de electricidad en 2025 según EINF (4.866.079 en 2024).
+      No se imputa el agregado ni la diferencia restante a la carga TI
+      o al consumo exclusivo de este CPD, puesto que el perímetro incluye
+      las instalaciones generales de Tres Cantos. El suministro del perímetro
+      declarado de 2025 dispone de garantía de origen renovable del 100 %,
+      y se anuncia recuperación de calor de enfriadoras; no es una medición
+      individual del centro.
+    fuentes: [src-rsi-2025, src-rsi-2024]
+  - campo: agua
+    descripcion: >-
+      El EINF 2025 recoge 6.210 m³ de agua de red en las instalaciones de
+      Tres Cantos en 2025 (6.603 m³ en 2024), excluyendo el centro de Alcobendas
+      y las oficinas de Bilbao y Valladolid. No se asigna esta cifra al uso
+      de refrigeración del CPD, ni se ha publicado WUE del centro.
+    fuentes: [src-rsi-2025, src-rsi-2024]
+  - campo: potencia
+    descripcion: Sin potencia TI ni de red, superficie técnica, GPU o PUE verificables.
+    fuentes: [src-rsi-2025, src-rsi-uptime]
+  - campo: ubicacion
+    descripcion: Se conoce el municipio y la dirección de las instalaciones de RSI; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-rsi-sede, src-rsi-2025]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-rsi-2025
+    url: "https://www.ruralserviciosinformaticos.com/cms/estatico/bl/rsi/web/es/rsi/html/assets/docs/CCAA_RSI_2026_Sin-informe.pdf?exp=TRUE#page=123"
+    titulo: "RSI — Estado de Información No Financiera 2025, pp. 70–71 (PDF 123–124)"
+    editor: "Rural Servicios Informáticos"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Las instalaciones de Tres Cantos donde se encuentra un Centro de Datos [...] 5.410.566 kWh"
+  - id: src-rsi-2024
+    url: "https://www.ruralserviciosinformaticos.com/cms/estatico/bl/rsi/web/es/rsi/html/assets/downloads/Cuentas-Anuales-e-Informe-de-Gestion-2024.pdf#page=121"
+    titulo: "RSI — EINF 2024, pp. 66–67 (PDF 121–122)"
+    editor: "Rural Servicios Informáticos"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "RSI dispone de un segundo Centro de Datos en Alcobendas"
+  - id: src-rsi-sede
+    url: "https://www.ruralserviciosinformaticos.com/cms/estatico/bl/rsi/web/es/rsi/html/proposito.html"
+    titulo: "RSI — sede y propósito"
+    editor: "Rural Servicios Informáticos"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Avenida de la Industria, 23, CP: 28760, Tres Cantos, Madrid"
+  - id: src-rsi-uptime
+    url: "https://uptimeinstitute.com/uptime-institute-awards/list?clientId=&countryName=&ipp=10&page=16&tierLevel=3"
+    titulo: "Uptime Institute — Data Center RSI, Tres Cantos I, Phase 1"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Data Center RSI, Tres Cantos I, Phase 1 [...] Tier III Certification of Design Documents [...] Tier III Certification of Constructed Facility"

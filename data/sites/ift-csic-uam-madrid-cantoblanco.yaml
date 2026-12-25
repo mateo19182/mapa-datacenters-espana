@@ -1,0 +1,127 @@
+id: ift-csic-uam-madrid-cantoblanco
+nombre: "Instituto de Física Teórica (IFT UAM-CSIC) — CPD Hydra"
+alias: ["IFT — CPD", "Hydra", "Instituto de Física Teórica Campus de Cantoblanco"]
+tipo: edificio
+operador: "Instituto de Física Teórica (UAM-CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Edificio IFT, calle Nicolás Cabrera 13–15, Campus de Cantoblanco, UAM"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ift-infra, src-ift-memoria]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico propio del Instituto de Física Teórica, centro mixto UAM-CSIC,
+  situado en el edificio IFT de Cantoblanco. Su memoria anual 2016 describe
+  una sala técnica de unos 70 m², suelo técnico, climatización redundante,
+  SAI de 150 kVA, grupo electrógeno y extinción por gas en aquel momento.
+  Identifica Hydra como su principal recurso local de cálculo científico.
+  El catálogo actual del instituto sigue identificando Hydra como su
+  infraestructura principal. La plataforma BCBHub del CSIC confirma
+  explícitamente que Hydra está hospedado en un CPD del CSIC y publica
+  un inventario de 16 GPU de varios modelos. No se confunde con el Centro de
+  Computación Científica de la UAM ni sus servicios de acceso.
+estado_fuentes: [src-ift-memoria, src-ift-infra, src-ift-bcb]
+
+potencia: []
+
+refrigeracion: >-
+  La memoria de 2016 acredita climatización y control de humedad redundantes en
+  el CPD IFT. No se ha comprobado el estado de los sistemas de climatización
+  ni su eficiencia medida posterior.
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Hydra — infraestructura de computación científica del IFT"
+    operador_computo: IFT
+    modelo: "NVIDIA A100, H200, V100 y GK110GL"
+    unidades: 16
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ift-bcb, src-ift-memoria, src-ift-infra, src-ift-hydra]
+    nota: >-
+      Recuento literal agregado de 16 GPU en el índice BCBHub del CSIC, sin
+      fecha de corte del inventario. Identifica los modelos A100, H200, V100
+      y dos GK110GL, sin desglosar cantidades para los tres primeros.
+      Se conserva el total único; no se suma el subtotal GK110GL ni el
+      equipamiento Galilea descrito en la memoria 2016. La página de
+      especificaciones Hydra publica 100 nodos duales pero no da otro
+      inventario inequívoco de tarjetas.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Hydra"
+    operador_computo: IFT
+    modelo: "Intel Xeon y AMD EPYC"
+    unidades: 100
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-ift-bcb, src-ift-hydra]
+    nota: >-
+      El portal BCBHub y la página técnica publican 100 nodos, con tecnologías
+      Infiniband QDR, FDR y HDR descritas en esta última. El inventario BCBHub
+      informa de 22,74 TB de RAM, 402 TB de almacenamiento y 390 TB de
+      respaldo. No se suma el respaldo al almacenamiento disponible.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Los 16 aceleradores de Hydra son el recuento institucional de BCBHub
+      sin fecha de corte publicada ni desglose completo de modelos. La
+      memoria histórica describe otras máquinas (Galilea con cuatro Tesla
+      C2070 en 2016), cuya continuidad y posible solapamiento no constan.
+      No se añaden al inventario. No consta una auditoría física
+      contemporánea de las tarjetas publicadas.
+    fuentes: [src-ift-bcb, src-ift-memoria, src-ift-hydra]
+  - campo: potencia
+    descripcion: >-
+      No se ha verificado potencia IT ni de conexión de red vigente. Los
+      150 kVA de SAI de 2016 no son MW IT; los aproximadamente 70 m² de
+      sala técnica no son superficie construida del edificio.
+    fuentes: [src-ift-memoria]
+  - campo: ubicacion
+    descripcion: Se conoce el edificio propio del IFT; no se fija un punto geográfico exacto de la sala.
+    fuentes: [src-ift-infra, src-ift-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-25"
+
+fuentes:
+  - id: src-ift-infra
+    url: "https://www.ift.uam-csic.es/es/ift/infraestructuras/"
+    titulo: "Infraestructuras — computación y sede del IFT"
+    editor: "Instituto de Física Teórica (UAM-CSIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Su principal recurso es el HPC cluster Hydra"
+  - id: src-ift-memoria
+    url: "https://www.ift.uam-csic.es/sites/default/files/Memoria_2016_web_final.pdf#page=39"
+    titulo: "Memoria anual IFT 2016 — instalaciones de computación científica, p. 39"
+    editor: "Instituto de Física Teórica (UAM-CSIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "El edificio IFT está equipado con un moderno Centro de Procesamiento de Datos (CPD)"
+  - id: src-ift-bcb
+    url: "https://bcbhub.csic.es/cpds/76532/"
+    titulo: "BCBHub — Hydra, inventario de infraestructura de cálculo"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Gpus Number | 16 [...] Nvidia A100, H200, V100 y 2 GK110GL"
+  - id: src-ift-hydra
+    url: "https://www.ift.uam-csic.es/hydra/specifications.html"
+    titulo: "IFT Hydra — especificaciones técnicas"
+    editor: "Instituto de Física Teórica"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "Hydra is made of 100 dual nodes"

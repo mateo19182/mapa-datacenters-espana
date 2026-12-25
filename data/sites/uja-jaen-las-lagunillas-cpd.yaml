@@ -21,7 +21,12 @@ estado_detalle: >-
   2026 también identifica el CPD. La universidad prevé unificar los CPD de gestión e
   investigación. No consta que el traslado o la integración se hayan completado. Se conserva
   un solo emplazamiento institucional a escala de campus, sin deducir una sala concreta.
-estado_fuentes: [src-uja-estrategia, src-uja-recurso, src-uja-cict]
+  El informe de eficiencia de diciembre de 2013 describe dos ampliaciones
+  anteriores del CPD del edificio D1 (Zabaleta), con adaptación de climatización,
+  alimentación eléctrica, redes y supervisión. La acometida de 650 kW y el consumo
+  de 905.990 kWh en 2013 corresponden al edificio D1, de uso mixto, no exclusivamente
+  al CPD ni a la infraestructura actual; la memoria registra 733.929 kWh en 2012.
+estado_fuentes: [src-uja-estrategia, src-uja-recurso, src-uja-cict, src-uja-energia2013]
 potencia: []
 incertidumbres:
   - campo: ubicacion
@@ -34,8 +39,8 @@ incertidumbres:
     descripcion: No se ha comprobado qué clústeres o aceleradores están físicamente en este CPD.
     fuentes: [src-uja-cict]
   - campo: potencia
-    descripcion: No consta potencia IT ni de conexión de este emplazamiento.
-    fuentes: [src-uja-estrategia, src-uja-recurso]
+    descripcion: No consta potencia IT ni de conexión de este emplazamiento. Los 650 kW históricos son la capacidad de acometida a D1, no la carga IT o capacidad exclusiva del CPD. El consumo observado del inmueble no es energía anual del CPD.
+    fuentes: [src-uja-estrategia, src-uja-recurso, src-uja-energia2013]
 confianza: baja
 ultima_verificacion: "2026-12-25"
 fuentes:
@@ -75,3 +80,10 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-25"
     cita: "integrar en un mismo espacio físico y lógico el CPD de Gestión y el de Investigación"
+  - id: src-uja-energia2013
+    url: "https://www.ujaen.es/gobierno/vicpro/sites/gobierno_vicpro/files/uploads/79-Planes_EE_2013%20.pdf#page=23"
+    titulo: Plan de eficiencia y ahorro energético de la Unidad Técnica, diciembre de 2013, pp. 23–24 (D1)
+    editor: Universidad de Jaén
+    tipo: oficial
+    fecha_publicacion: "2013"
+    fecha_consulta: "2026-12-25"

@@ -21,14 +21,25 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Inaugurado el 07/07/2026 tras siete meses de renovación de la instalación existente.
-  Certificación Tier III y ENS categoría Alta. No es una construcción nueva: se trata de la
+  El operador declara conformidad con estándares Tier III; la prensa de julio de 2026 atribuye certificación Tier III y ENS categoría Alta, sin acreditar el alcance de premio Uptime en la fuente primaria consultada. No es una construcción nueva: se trata de la
   ampliación del CPD que Nunsys adquirió en 2018 y que en su día perteneció a Tissat,
   empresa creada por la Generalitat, Iberdrola y Telefónica y vendida después a Wahala. El
   plan de la compañía prevé inyecciones económicas adicionales durante los cinco años
   siguientes; el centro presta servicio a 1.500 clientes y factura cerca de 3 millones de
   euros anuales, con el objetivo de llegar a 10 millones en un lustro.
-estado_fuentes: [src-1, src-2, src-3]
+estado_fuentes: [src-1, src-2, src-3, src-nunsys-dc, src-nunsys-ampliacion, src-nunsys-apagon]
 fecha_puesta_en_servicio: "2026-07"
+
+potencia:
+  - tipo: no_especificado
+    valor_mw: 1.5
+    ambito: edificio
+    referencia: "Potencia instalada de la fase operativa publicada por Nunsys en 2025"
+    estado_asociado: operativo
+    fecha_dato: "2025"
+    fuentes: [src-nunsys-apagon, src-nunsys-dc]
+    nota: >-
+      Nunsys comunica 1,5 MW instalados tras el apagón de abril de 2025; su ficha técnica sin fecha repite 1,5 MW de suministro eléctrico de fase actual. No identifica carga IT o acceso concedido, ni acredita la puesta en servicio de los 3 MW de fase II tras la renovación.
 
 fases:
   - nombre: "CPD renovado 2026"
@@ -37,7 +48,9 @@ fases:
     superficie_m2: 450
     fuentes: [src-1, src-2]
 
-superficie_construida_m2: 450
+superficie_construida_m2: null
+refrigeracion: >-
+  El operador declara sistemas de climatización Mitsubishi y LIEBERT-HIROSS redundados N+1, BGP4 multioperador y suministro redundante. La nota de 2025 confirma planta fotovoltaica propia y continuidad de servicio durante el apagón; no cuantifica generación o consumo.
 inversion_anunciada_eur: 10000000
 
 empleo:
@@ -55,11 +68,12 @@ empleo:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      Ninguna de las fuentes consultadas publica potencia eléctrica (ni MW IT ni de
-      conexión). Solo constan 450 m², 150 racks y capacidad para 5.000 servidores. La
-      cobertura de la inauguración de julio de 2026 —Expansión, DatacenterDynamics, Europa
-      Press, Las Provincias, Valencia Plaza— repite los mismos tres datos sin añadir MW.
-    fuentes: [src-1, src-2, src-3, src-4]
+      La fuente primaria de 2025 y la ficha técnica del operador identifican 1,5 MW instalados/suministro de la fase actual y objetivo de 3 MW para la fase II. El anuncio de renovación de 2024 daba 3,5 MW como objetivo. No se adicionan a 1,5 MW ni se registran como capacidad efectivamente entregada. La prensa de julio de 2026 no aporta actualización de MW. Ninguna de estas fuentes identifica potencia IT o acceso concedido.
+    fuentes: [src-nunsys-dc, src-nunsys-apagon, src-nunsys-ampliacion, src-1, src-4]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      En 2024 Nunsys distinguía 5.000 m² del conjunto de dos edificios (uno de oficinas), 1.200 m² de espacio TI y un objetivo de 320 racks. La nota de 2025 describe 3.000 m² sin precisar perímetro y 140 racks, también publicados por la ficha técnica de 42U; la ampliación prevista hasta 320 no consta entregada. La prensa de julio de 2026 informa de 450 m² en la renovación, 150 racks y capacidad de alojamiento de hasta 5.000 servidores. Son datos con distinto alcance o fecha; no se suman, ni se imputa 450 m² como superficie construida total o los 5.000 servidores como inventario.
+    fuentes: [src-nunsys-ampliacion, src-nunsys-apagon, src-nunsys-dc, src-1, src-4]
   - campo: empleo
     descripcion: >-
       Dos lecturas del mismo dato el mismo día: Expansión atribuye 120 personas ya
@@ -68,7 +82,7 @@ incertidumbres:
     fuentes: [src-2, src-3]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -103,3 +117,25 @@ fuentes:
     fecha_publicacion: "2026-07-08"
     fecha_consulta: "2026-08-31"
     cita: "El nuevo centro de datos ha sido completamente renovado durante un proceso de siete meses y dispone de 450 metros cuadrados, 150 racks y capacidad para alojar hasta 5.000 servidores [...] Actualmente, el centro de datos presta servicio a 1.500 clientes y genera una facturación anual cercana a los 3 millones de euros."
+
+  - id: src-nunsys-dc
+    url: "https://www.nunsys.com/datacenter-nunsys-cloud/"
+    titulo: "Nunsys Cloud Data Center — alojamiento, suministro, climatización y comunicaciones"
+    editor: "Nunsys Group"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "140 racks de 42U. Potencia de 1,5 MW (Fase Actual). Potencia 3 MW (Fase II)."
+  - id: src-nunsys-apagon
+    url: "https://www.nunsys.com/data-center-nunsys-group-continuidad-apagon-nacional/"
+    titulo: "El data center de Nunsys Group garantiza la continuidad total durante el apagón nacional (2025)"
+    editor: "Nunsys Group"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "una potencia instalada de 1,5 MW (en proceso de ampliación a 3 MW) y 140 racks"
+  - id: src-nunsys-ampliacion
+    url: "https://www.nunsys.com/ampliacion-data-center-cpd-espana/"
+    titulo: "Nunsys Group inicia la ampliación de su Centro de Datos (junio de 2024)"
+    editor: "Nunsys Group"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "5.000 metros cuadrados distribuidos en dos edificios contiguos [...] una capacidad de TI de 1.200 metros cuadrados"

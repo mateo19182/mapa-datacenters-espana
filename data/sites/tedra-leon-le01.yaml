@@ -17,8 +17,20 @@ ubicacion:
   fuentes: [src-operador]
 
 estado: operativo
-estado_detalle: "Centro de datos propio del operador en su sede de León. Ofrece colocation y housing con elección de operador de telecomunicaciones; aloja el nodo principal de Tedra Cloud y su centro de operaciones. No se atribuyen a LE01 las instalaciones de otras ciudades que el operador enumera en su red."
-estado_fuentes: [src-operador]
+estado_detalle: >-
+  Centro de datos propio del operador en su sede de León, identificado por la
+  cronología de Tedra como su primer CPD en 2023. Ofrece colocation y housing
+  con elección de operador de telecomunicaciones; aloja el nodo principal de
+  Tedra Cloud y su centro de operaciones con equipo propio. La ficha de LE01
+  describe redundancia energética N+1, doble acometida, SAI y grupos
+  electrógenos. AENOR certifica sistemas y servicios de categoría ENS Alta,
+  certificado ENS-2024/0024, inicial 1/04/2024, renovación 1/04/2026 y válido
+  hasta el 1/04/2028; incluye la sede de León y el CPD proveedor Digital Realty
+  (Interxion), Albasanz 71 en Madrid. El servicio de colocación,
+  interconexión, backup y cloud forma parte del alcance. El emplazamiento de
+  terceros de Madrid no es un segundo CPD propio de Tedra.
+estado_fuentes: [src-operador, src-historia, src-ens]
+fecha_puesta_en_servicio: "2023"
 
 potencia: []
 
@@ -31,7 +43,7 @@ incertidumbres:
     fuentes: [src-operador]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-operador
@@ -41,3 +53,19 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-19"
     cita: "LE01 | León — Sede central C. La Cepeda, 10 | Carrier Neutral: elija libremente su operador. Colocation, housing y nodo principal de Tedra Cloud."
+
+  - id: src-historia
+    url: "https://tedra.com/es/empresa/"
+    titulo: "Sobre Tedra — trayectoria, año 2023 y certificaciones"
+    editor: "Tedra"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "2023 Primer data center propio de Tedra (LE01)"
+  - id: src-ens
+    url: "https://public-assets-s3.tedracdn.com/Certificado_ENS_TEDRA_GLOBAL_SOLUTIONS.pdf#page=1"
+    titulo: "AENOR ENS-2024/0024 — certificado y alcance, pp. 1–2"
+    editor: "AENOR"
+    tipo: empresa
+    fecha_publicacion: "2026-04-01"
+    fecha_consulta: "2026-12-25"
+    cita: "Certificación inicial: 2024-04-01; válida hasta: 2028-04-01. Calle Cepeda, 10, León; CPD de proveedor Digital Realty, Albasanz 71, Madrid."

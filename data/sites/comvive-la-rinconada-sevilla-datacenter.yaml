@@ -20,10 +20,13 @@ ubicacion:
 
 estado: ampliacion_en_construccion
 estado_detalle: Centro operativo de Comvive en La Rinconada, con sala técnica desde 2017 y marca
-  Sevilla Datacenter desde 2019. La página técnica declara un suministro actual de 150 kW, sin fecha
+  Sevilla Datacenter desde 2019. En octubre de 2025 el dosier describe una sala de 120 m² con 46
+  racks instalados; su capacidad de alojamiento de al menos 2.500 servidores no es un recuento de
+  equipos instalados. La web del operador describe tres cubos independientes, conectividad neutra
+  y doble alimentación A/B. La página técnica declara un suministro actual de 150 kW, sin fecha
   del dato. El dosier de octubre de 2025 describe una ampliación en marcha para alcanzar 1 MW de
   potencia eléctrica y añadir 120 racks; no se ha localizado recepción de esa ampliación.
-estado_fuentes: [src-1, src-2, src-3, src-4]
+estado_fuentes: [src-1, src-2, src-3, src-4, src-cpd-operador, src-electrica-operador]
 
 potencia:
   - tipo: no_especificado
@@ -61,8 +64,10 @@ superficie_parcela_m2: 1200
 superficie_construida_m2: 1100
 inversion_anunciada_eur: 1000000
 refrigeracion: >-
-  Free-cooling y confinamiento de pasillo frío/caliente. Instalación fotovoltaica en cubierta que
-  cubre en torno al 15% del consumo; el resto de la energía contratada es de origen renovable.
+  Refrigeración redundante N+1 con free-cooling automático y confinamiento de pasillos
+  frío/caliente. Instalación fotovoltaica propia en cubierta; Comvive ha descrito una cobertura
+  aproximada del 15% del consumo y declara energía contratada 100% renovable. No se aporta
+  medición anual ni balance de energía del sitio.
 enlaces_proyecto:
   - "https://sevilladatacenter.com/"
 
@@ -107,7 +112,7 @@ incertidumbres:
       de suponerlo seco.
     fuentes: [src-4]
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-25
 fuentes:
   - id: src-1
     url: "https://www.comvive.es/blog/nace-sevilla-datacenter-el-mayor-centro-de-datos-de-andalucia/"
@@ -154,3 +159,19 @@ fuentes:
       en el año 2017 decidimos ponernos manos a la obra y montar desde cero una sala técnica de
       100m2, ampliables, en nuestras instalaciones de San José de la Rinconada (P.I. El Cáñamo II),
       para alojar 46 Armarios rack
+  - id: src-cpd-operador
+    url: "https://sevilladatacenter.com/cpd-datacenter-neutro-sevilla/"
+    titulo: "Sevilla Datacenter Neutro | CPD con Alta Disponibilidad en Andalucía"
+    editor: "Sevilla Datacenter (Comvive)"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      La sala CPD cuenta con 120 m² y 46 armarios rack, organizados en tres cubos independientes
+  - id: src-electrica-operador
+    url: "https://sevilladatacenter.com/infraestructura-electrica-datacenter/"
+    titulo: "Infraestructura Eléctrica para CPD: Energía Segura y Eficiente"
+    editor: "Sevilla Datacenter (Comvive)"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: >-
+      Energía 100% renovable contratada [...] Placas solares fotovoltaicas de última generación

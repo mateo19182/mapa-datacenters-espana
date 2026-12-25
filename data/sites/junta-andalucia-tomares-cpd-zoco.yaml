@@ -21,8 +21,11 @@ estado_detalle: >-
   Centro público de proceso de datos en la sede Zoco de SANDETEL. El pliego de
   2026 lo identifica como un CPD en explotación, en una sede física distinta de
   Tarfia. Es infraestructura corporativa de la Junta de Andalucía, no una mera
-  oficina de la agencia ni el nuevo CPD El Palenque.
-estado_fuentes: [src-junta-operacion, src-junta-almacenamiento]
+  oficina de la agencia ni el nuevo CPD El Palenque. SANDETEL declara
+  conformidad ENS categoría alta para sus sistemas de housing en Zoco y
+  categoría media para hosting y AndalucíaCERT en este mismo CPD. Los alcances
+  de sistemas de información no son una certificación física del recinto.
+estado_fuentes: [src-junta-operacion, src-junta-almacenamiento, src-sandetel-calidad]
 
 potencia: []
 
@@ -35,7 +38,7 @@ incertidumbres:
     fuentes: [src-junta-operacion]
 
 confianza: alta
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-junta-operacion
@@ -52,3 +55,9 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "CPD-ZOCO […] Avenida de la Arboleda s/n, 41940 Tomares (Sevilla)"
+  - id: src-sandetel-calidad
+    url: "https://www.juntadeandalucia.es/organismos/sandetel/estructura/transparencia/informacion-institucional-organizativa/conoce-sandetel/calidad.html"
+    titulo: Calidad y Medioambiente — certificaciones y alcance por servicio
+    editor: SANDETEL / Junta de Andalucía
+    tipo: oficial
+    fecha_consulta: "2026-12-25"

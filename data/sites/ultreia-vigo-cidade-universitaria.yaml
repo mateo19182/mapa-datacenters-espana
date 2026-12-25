@@ -15,8 +15,15 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 estado: operativo
-estado_detalle: "Ultreia identifica su sede como un centro de datos físico propio y ofrece alojamiento de equipos y nube local. Se registra la instalación física, no sus servicios cloud ni las redes de terceros."
-estado_fuentes: [src-1, src-2]
+estado_detalle: >-
+  Ultreia identifica su sede como un centro de datos físico propio y ofrece
+  alojamiento de equipos y nube local. Documenta alimentación ininterrumpida
+  con respaldo de generadores redundantes, fases diferenciadas y ATS para
+  equipos con una sola fuente, más control de temperatura, humedad y calidad
+  del aire. La presentación gráfica de la web no permite establecer un
+  inventario de racks. Se registra la instalación física, no sus servicios
+  cloud ni las redes de terceros.
+estado_fuentes: [src-1, src-2, src-empresa]
 potencia: []
 incertidumbres:
   - campo: potencia
@@ -26,7 +33,7 @@ incertidumbres:
     descripcion: "La dirección está publicada; no se fija una coordenada de edificio sin verificar el punto exacto."
     fuentes: [src-1]
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-1
     url: "https://www.ultreia.es/contacto/"
@@ -42,3 +49,11 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-19"
     cita: "nube local, datacenter físico y sysadmin en Vigo"
+
+  - id: src-empresa
+    url: "https://ultreia.es/empresa/"
+    titulo: "Ultreia Comunicaciones — instalaciones, datacenter propio Vigo"
+    editor: "Ultreia Comunicaciones, S.L."
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "Alimentación ininterrumpida de primer nivel con respaldo de generadores redundantes"

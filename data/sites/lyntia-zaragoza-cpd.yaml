@@ -20,18 +20,22 @@ estado_detalle: >-
   Uno de los cinco centros de datos propios de Lyntia que el operador identifica
   y ofrece para colocation. El expediente CNMC C/1422/23 documenta estos cinco CPD
   auxiliares en operación. No se equiparan los demás centros de red de Lyntia con
-  centros de datos propios.
-estado_fuentes: [src-lyntia-colo, src-cnmc-operacion]
+  centros de datos propios. La descripción de Lyntia del conjunto de sus cinco CPD
+  indica construcción entre 2019 y 2022, espacios de montaje en un rango de 300–400
+  m² y capacidades energéticas entre 300 y 800 kW, sin identificar los valores de
+  cada inmueble. Describe MMR redundantes y aprovechamiento de temperatura exterior
+  para la refrigeración. No se asigna a esta ficha un tamaño, fecha o potencia del rango.
+estado_fuentes: [src-lyntia-colo, src-cnmc-operacion, src-lyntia-infra]
 potencia: []
 incertidumbres:
   - campo: ubicacion
     descripcion: "Las fuentes indican la ciudad, no la parcela o dirección del CPD ni su límite municipal exacto."
     fuentes: [src-lyntia-colo, src-cnmc-operacion]
   - campo: potencia
-    descripcion: "No consta potencia eléctrica, carga IT ni inventario GPU publicado del emplazamiento."
-    fuentes: [src-lyntia-colo, src-cnmc-operacion]
+    descripcion: "La fuente técnica aporta solo el rango energético de los cinco CPD (300–800 kW, no tipificados). No publica potencia concreta, carga IT, acceso ni inventario GPU de este emplazamiento; no se reparte ni extrapola el rango."
+    fuentes: [src-lyntia-colo, src-cnmc-operacion, src-lyntia-infra]
 confianza: baja
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-lyntia-colo
     url: "https://www.lyntia.com/servicios/colocation/"
@@ -47,3 +51,11 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-24"
     cita: "LYNTIA presta servicios de coubicación en centros de datos operando 5 centros de datos auxiliares en Alicante, Huelva, Jaén, Sevilla y Zaragoza"
+
+  - id: src-lyntia-infra
+    url: "https://www.lyntia.com/en/news/data-centre-hosting-or-a-lyntia-data-centre/"
+    titulo: "Lyntia — infraestructuras de la cartera de cinco centros de datos"
+    editor: "Lyntia"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "built between 2019 and 2022 [...] energy capacities ranging from 300 to 800 KW"

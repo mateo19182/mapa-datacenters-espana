@@ -41,85 +41,7 @@ refrigeracion: "Uno de los frentes principales de la obra son los sistemas de re
 enlaces_proyecto:
   - "https://www.scayle.es/infraestructuras/"
 
-computo:
-  - tipo: cpu_hpc
-    ambito: sistema
-    sistema: "Caléndula"
-    modelo: "Varias arquitecturas (Intel Xeon Platinum 8462Y y 8358, AMD EPYC 9374F, NVIDIA Grace)"
-    unidades: 300
-    tipo_unidad: nodo
-    rendimiento: 6.7
-    rendimiento_unidad: pflops
-    rendimiento_tipo: pico
-    rendimiento_precision: fp64
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-manual ]
-    nota: >-
-      Cifra global del supercomputador, con 308 TB de memoria RAM. Manda sobre la suma de las
-      particiones registradas abajo. El equipo está hoy en el Campus de Vegazana y migra a esta
-      sede, así que la cifra describe la máquina, no todavía el edificio.
-    modalidad: sin_confirmar
-  - tipo: gpu
-    ambito: sistema
-    sistema: "Caléndula"
-    unidades: 181
-    tipo_unidad: acelerador
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-scayle ]
-    nota: >-
-      Recuento agregado que publica SCAYLE para el clúster actual, sin desglose por modelo, junto a
-      18.000 núcleos y 7 PFlop/s. Es la cifra de ámbito sistema; las particiones de abajo la
-      detallan parcialmente y no se suman a ella.
-    modalidad: sin_confirmar
-  - tipo: gpu
-    sistema: "Caléndula — arquitectura AMD Genoa"
-    modelo: "NVIDIA H100 SXM5 de 80 GB, 4 por servidor en 35 servidores AMD EPYC 9374F"
-    unidades: 140
-    tipo_unidad: acelerador
-    nodos: 35
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-manual ]
-    nota: >-
-      Es el núcleo del servicio avanzado de IA del centro: soporta entrenamiento distribuido y
-      cargas intensivas de inferencia de modelos de lenguaje abiertos.
-    modalidad: sin_confirmar
-  - tipo: gpu
-    sistema: "Caléndula — arquitectura Intel Ice Lake"
-    modelo: "NVIDIA Tesla A100 de 40 GB, 1 por servidor en 26 servidores Intel Xeon Platinum 8358"
-    nodos: 26
-    tipo_unidad: acelerador
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-manual ]
-    nota: >-
-      El recuento total no lo publica la fuente, que solo da servidores y tarjetas por servidor.
-      Este equipamiento previo se ha reorientado a formación y pruebas de concepto.
-    modalidad: sin_confirmar
-  - tipo: gpu
-    sistema: "Caléndula — arquitectura Intel Cascade Lake y Broadwell"
-    modelo: "NVIDIA Tesla V100: 1 por servidor en 7 servidores Cascade Lake y 8 NVLink en un servidor
-      Broadwell"
-    nodos: 8
-    tipo_unidad: acelerador
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-manual ]
-    nota: "La fuente no publica el total de tarjetas V100 y aquí no se deduce."
-    modalidad: sin_confirmar
-  - tipo: cpu_hpc
-    sistema: "Caléndula — arquitectura NVIDIA Grace"
-    modelo: "NVIDIA Grace CPU Superchip de 144 núcleos"
-    unidades: 1
-    tipo_unidad: procesador
-    nodos: 1
-    estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-manual ]
-    nota: null
-    modalidad: sin_confirmar
+computo: []
 
 incertidumbres:
   - campo: potencia
@@ -144,15 +66,14 @@ incertidumbres:
       de la nueva sede.
     fuentes: [ src-3, src-osm ]
   - campo: computo
-    descripcion: El inventario de Caléndula describe equipamiento del servicio SCAYLE. No se ha
-      confirmado el traslado ni la ubicación de cada partición en el nuevo edificio. Se conserva el inventario institucional con modalidad sin_confirmar para este
-      emplazamiento.
-    fuentes:
-      - src-manual
-      - src-scayle
-      - src-3
-      - src-4
-      - src-jcyl-20261211
+    descripcion: >-
+      El inventario de Caléndula corresponde al servicio SCAYLE alojado en el edificio
+      CRAI-TIC del Campus de Vegazana (ficha scayle-leon-vegazana-crai-tic).
+      La memoria de 2024 distingue allí dos salas técnicas que forman un único
+      emplazamiento, y describe la instalación en producción de la renovación del
+      superordenador. No se asigna a esta futura sede ningún recuento mientras
+      no se confirme el traslado; se evita sumar dos veces el mismo equipamiento.
+    fuentes: [src-manual, src-scayle, src-jcyl-20261211, src-crai-anuario, src-crai-ule]
   - campo: estado
     descripcion: >-
       La cobertura de marzo de 2026 describía trabajos de migración y la de mayo preveía operar
@@ -168,7 +89,7 @@ incertidumbres:
     fuentes: [src-jcyl-20261211]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -280,3 +201,18 @@ fuentes:
       inversión destinada a estos trabajos alcanzará los cinco millones de euros [...] El proceso de
       migración de los equipos y servicios a las nuevas instalaciones comenzará en abril de 2027 y
       está previsto que concluya antes de finalizar ese mismo año.
+  - id: src-crai-anuario
+    url: "https://www.scayle.es/wp-content/uploads/ANUARIO/ANUARIO_2024/Anuario_SCAYLE_2024.pdf#page=9"
+    titulo: "Anuario SCAYLE 2024 — Sistemas y Supercomputación, pp. 9–10 del PDF"
+    editor: "SCAYLE"
+    tipo: oficial
+    fecha_consulta: "2026-12-25"
+    cita: "CPD1 - Carlos Redondo Gil [...] CPD2 [...] 140 tarjetas gráficas NVIDIA H100"
+  - id: src-crai-ule
+    url: "https://www.unileon.es/noticias/calendula-da-un-salto-cualitativo-para-situarse-entre-los-tres-mejores-supercomputadores"
+    titulo: "Caléndula da un salto cualitativo — visita a las salas del CRAI-TIC"
+    editor: "Universidad de León"
+    tipo: oficial
+    fecha_publicacion: "2022-03-02"
+    fecha_consulta: "2026-12-25"
+    cita: "se haya habilitado una nueva sala en el mismo edificio"
