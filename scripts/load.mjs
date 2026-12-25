@@ -13,6 +13,7 @@ import {
   revisarCoherenciaNorma,
 } from './schema.mjs'
 import { cargarContexto } from './contexto.mjs'
+import { cargarClasificacion } from './clasificacion-instalaciones.mjs'
 
 export const RAIZ = fileURLToPath(new URL('..', import.meta.url))
 export const DIR_SITIOS = join(RAIZ, 'data/sites')
@@ -120,6 +121,7 @@ export function cargarSitios() {
     incidencias.push({ fichero: dup.a, nivel: 'aviso', msg: `posible duplicado de ${dup.b}: ${dup.motivo}` })
   }
 
+  incidencias.push(...cargarClasificacion(RAIZ, sitios).incidencias)
   return { sitios, incidencias }
 }
 

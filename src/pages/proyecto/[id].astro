@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import Fuente from '../../components/Fuente.astro'
 import PotenciaProyecto from '../../components/PotenciaProyecto.astro'
+import { NATURALEZA_ETIQUETA, GPU_EVIDENCIA_ETIQUETA } from '../../lib/naturaleza-instalacion.js'
 import { MODALIDAD_COMPUTO_ETIQUETA, MODALIDAD_COMPUTO_DESCRIPCION } from '../../lib/computo.js'
 import { alcanceComputo, avisoComputo, modeloComputo } from '../../lib/computo-presentacion.js'
 import CronologiaProyecto from '../../components/CronologiaProyecto.astro'
@@ -116,6 +117,9 @@ const ubicacionTexto = [s.ubicacion.municipio, s.ubicacion.provincia, s.ubicacio
         {ubicacionTexto && <span>{ubicacionTexto}</span>}
         <span>{s.operador ? <a href={`/compania/${slug(s.operador)}`}>{s.operador}</a> : 'Operador sin determinar'}</span>
         <span>Verificado el <time datetime={s.ultima_verificacion}>{fechaLegible(s.ultima_verificacion)}</time></span>
+      </p>
+      <p class="pequeno"><strong>{NATURALEZA_ETIQUETA[s.naturaleza_instalacion]}</strong> · {GPU_EVIDENCIA_ETIQUETA[s.gpu_evidencia]}
+        {s.naturaleza_nota && <>. {s.naturaleza_nota}<sup>{refs(s.naturaleza_fuentes).map((n, i) => <>{i > 0 && ','}<a href={`#fuente-${s.fuentes[n - 1].id}`}>{n}</a></>)}</sup></>}
       </p>
       {presentacion.resumen && (
         <p class="resumen-breve">

@@ -3,6 +3,7 @@ import Listado from './Listado.astro'
 import Termino from './Termino.astro'
 import { nombreProyecto } from '../lib/nombres.js'
 import { ETAPAS_CAPACIDAD } from '../lib/capacidad.js'
+import { NATURALEZA_ETIQUETA, NATURALEZA_FILTRO_ETIQUETA, GPU_EVIDENCIA_ETIQUETA, GPU_FILTRO_ETIQUETA } from '../lib/naturaleza-instalacion.js'
 import { ESTADO_ETIQUETA, ORDEN_ESTADOS, CONFIANZA_ETIQUETA, MODELO_ETIQUETA, fechaLegible, numero, slug } from '../lib/etiquetas.js'
 const { sitios, mostrarOperador = true, mostrarRegion = true } = Astro.props
 const regiones = [...new Set(sitios.map((s) => s.ubicacion.ccaa).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'))
@@ -10,6 +11,8 @@ const filtros = [
   { nombre: 'estado', parametro: 'e', varios: true, etiqueta: 'Estado', opciones: ORDEN_ESTADOS.filter((e) => sitios.some((s) => s.estado === e)).map((e) => ({ valor: e, etiqueta: ESTADO_ETIQUETA[e] })) },
   ...(mostrarRegion ? [{ nombre: 'region', parametro: 'r', etiqueta: 'Comunidad', opciones: regiones.map((r) => ({ valor: r, etiqueta: r })) }] : []),
   ...(mostrarOperador ? [{ nombre: 'operador', parametro: 'o', etiqueta: 'Operador', avanzado: true, opciones: [...new Set(sitios.map((s) => s.operador).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).map((o) => ({ valor: o, etiqueta: o })) }] : []),
+  { nombre: 'naturaleza', parametro: 'instalacion', etiqueta: 'Instalación', opciones: Object.entries(NATURALEZA_FILTRO_ETIQUETA).map(([valor, etiqueta]) => ({ valor, etiqueta })) },
+  { nombre: 'gpu', parametro: 'gpu', varios: true, etiqueta: 'Evidencia de GPU', opciones: Object.entries(GPU_FILTRO_ETIQUETA).map(([valor, etiqueta]) => ({ valor, etiqueta })) },
   { nombre: 'modelo', parametro: 't', etiqueta: 'Modelo', avanzado: true, opciones: [...new Set(sitios.map((s) => s.modelo).filter(Boolean))].map((m) => ({ valor: m, etiqueta: MODELO_ETIQUETA[m] ?? m })) },
   { nombre: 'confianza', parametro: 'c', etiqueta: 'Confianza', avanzado: true, opciones: ['alta', 'media', 'baja'].map((c) => ({ valor: c, etiqueta: CONFIANZA_ETIQUETA[c] })) },
 ]
@@ -33,12 +36,13 @@ const ordenes = [
       </tr></thead>
       <tbody>
         {sitios.map((s) => (
-          <tr data-list-item data-busca={[s.nombre, nombreProyecto(s), s.operador, s.ubicacion.municipio, s.ubicacion.ccaa, ...s.alias].filter(Boolean).join(' ')}
+          <tr data-list-item data-busca={[s.nombre, nombreProyecto(s), s.operador, s.ubicacion.municipio, s.ubicacion.ccaa, ...s.alias, ...s.computo.filter((c) => c.tipo === 'gpu').flatMap((c) => [c.modelo, c.sistema])].filter(Boolean).join(' ')}
+            data-naturaleza={s.naturaleza_instalacion} data-gpu={s.gpu_evidencia}
             data-operador={s.operador ?? ''} data-modelo={s.modelo ?? ''} data-confianza={s.confianza} data-nombre={nombreProyecto(s)} data-estado={s.estado} data-region={s.ubicacion.ccaa ?? ''}
             data-ordenestado={ORDEN_ESTADOS.indexOf(s.estado)} data-it={s.resumen_potencia.it?.valor_mw ?? ''}
             data-sintipo={s.resumen_potencia.no_especificado?.valor_mw ?? ''} data-conexion={s.resumen_potencia.conexion_red?.valor_mw ?? ''} data-verificacion={s.ultima_verificacion ?? ''}
             data-capacidades={JSON.stringify(Object.fromEntries(Object.keys(ETAPAS_CAPACIDAD).map((etapa) => [etapa, Object.fromEntries([['it', 'it'], ['conexion', 'conexion_red'], ['sintipo', 'no_especificado']].map(([campo, tipo]) => { const r = s.potencia_por_etapa?.[etapa]?.[tipo]; return [campo, [r?.valor_mw ?? null, Boolean(r?.discrepancia || r?.disputada)]] }))])))}>
-            <td><a href={`/proyecto/${s.id}`}>{nombreProyecto(s)}</a></td>
+            <td><a href={`/proyecto/${s.id}`}>{nombreProyecto(s)}</a><span class="pequeno silencio"><br />{NATURALEZA_ETIQUETA[s.naturaleza_instalacion]}<br />{GPU_EVIDENCIA_ETIQUETA[s.gpu_evidencia]}</span></td>
             {mostrarOperador && <td class="operador" data-etiqueta="Operador">{s.operador ? <a href={`/compania/${slug(s.operador)}`}>{s.operador}</a> : <span class="silencio">No publicado</span>}</td>}
             <td data-etiqueta="Ubicación">{s.ubicacion.municipio ?? 'Sin determinar'}{mostrarRegion && <span class="pequeno silencio"><br />{s.ubicacion.ccaa}</span>}</td>
             <td data-etiqueta="Estado"><span class={`etiqueta estado-${s.estado}`}><span class="punto" aria-hidden="true"></span>{ESTADO_ETIQUETA[s.estado]}</span></td>

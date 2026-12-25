@@ -486,3 +486,24 @@ suspende nada: el estado solo cambia con una resolución citada.
 La exportación genera además `conciliacion.json`: por ámbito, los MW IT publicados por los
 centros comerciales en servicio, aparte las cifras sin tipificar y los emplazamientos sin
 cifra. `/mercado` lo compara con las consultoras sin rellenar huecos.
+
+### Naturaleza del emplazamiento (mapa)
+
+`data/clasificacion-instalaciones.yaml` contiene una revisión editorial independiente de la
+potencia y de `computo[]`. `cpd` enumera las fichas de CPD físicos o proyectos de CPD
+respaldados por sus fuentes. `computo` y `no_acreditada` son mapas de identificadores a
+`{ nota, fuentes: [id_de_fuente_de_la_ficha] }`: documentan respectivamente otros
+emplazamientos de cómputo donde no se acredita un CPD dedicado y emplazamientos cuya naturaleza
+física no se ha podido establecer. Una clasificación omitida se señala como pendiente y se
+presenta como naturaleza sin acreditar. Al incorporar una ficha, revisar y actualizar esta
+clasificación; los identificadores repetidos, inexistentes o las referencias de fuente
+inválidas son errores de validación. No se clasifica por el número de GPU, los MW ni el
+modelo comercial.
+
+La exportación `sitios.json` incluye `naturaleza_instalacion`, `naturaleza_nota`,
+`naturaleza_fuentes` y `gpu_evidencia`. Esta última se deriva de las filas GPU documentadas:
+recuento publicado de hardware instalado (no un total), instalación documentada sin
+recuento inequívoco, otra evidencia (compra, previsión, acceso o sin confirmar) y sin dato
+publicado. «Sin dato» no significa que no haya GPU. El mapa y la tabla filtran estas dos
+dimensiones de forma independiente, y los círculos siguen representando MW y estado.
+No se modifica el cómputo documentado ni se suman sistemas y particiones.

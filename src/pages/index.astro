@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import sitios from '../data/sitios.json'
 import resumen from '../data/resumen.json'
 import { ETAPAS_CAPACIDAD } from '../lib/capacidad.js'
+import { NATURALEZA_FILTRO_ETIQUETA, GPU_FILTRO_ETIQUETA } from '../lib/naturaleza-instalacion.js'
 import UltimosCambios from '../components/UltimosCambios.astro'
 import { ESTADO_ETIQUETA, ORDEN_ESTADOS, MODELO_ETIQUETA, numero } from '../lib/etiquetas.js'
 import indicadores from '../data/indicadores.json'
@@ -41,12 +42,16 @@ const franja = [
     <a href="/estado">Estado del sector</a>
   </div>
   <div class="barra-exploracion">
-    <label class="buscar-mapa" for="filtro-texto"><span class="solo-lectores">Buscar emplazamientos</span><input id="filtro-texto" type="search" placeholder="Nombre, operador, municipio…" autocomplete="off" /></label>
+    <label class="buscar-mapa" for="filtro-texto"><span class="solo-lectores">Buscar emplazamientos</span><input id="filtro-texto" type="search" placeholder="Nombre, operador, municipio, GPU…" autocomplete="off" /></label>
     <div class="estados-rapidos" aria-label="Filtrar por estado">
       <button type="button" data-grupo-estado="todos" aria-pressed="true">Todos</button>
       <button type="button" data-grupo-estado="operativos" aria-pressed="false">Operativos</button>
       <button type="button" data-grupo-estado="construccion" aria-pressed="false">En construcción</button>
       <button type="button" data-grupo-estado="proyectos" aria-pressed="false">En proyecto</button>
+    </div>
+    <div class="filtros-instalacion" aria-label="Tipo de instalación y GPU">
+      <label for="filtro-naturaleza"><span>Instalación</span><select id="filtro-naturaleza" data-filtro="naturaleza"><option value="">Todas</option>{Object.entries(NATURALEZA_FILTRO_ETIQUETA).map(([v, e]) => <option value={v}>{e}</option>)}</select></label>
+      <label for="filtro-gpu"><span>Evidencia de GPU</span><select id="filtro-gpu" data-filtro="gpu"><option value="">Cualquiera</option>{Object.entries(GPU_FILTRO_ETIQUETA).map(([v, e]) => <option value={v}>{e}</option>)}</select></label>
     </div>
     <div class="vistas-mapa"><button id="alternar-panel" type="button" aria-expanded="false" aria-controls="panel-filtros">Lista y filtros</button><a href="/proyectos" id="ver-listado" data-ver-listado>Tabla</a><a class="novedades-movil" href="/actualizaciones">Cambios</a></div>
   </div>
@@ -80,7 +85,7 @@ const franja = [
           <p class="ayuda">Red y centrales de OpenStreetMap. Potencia instalada en {numero(resumen.centrales_con_potencia)} centrales. {resumen.generacion_dia ? `Generación medida del ${resumen.generacion_dia}.` : 'Sin generación medida.'} <a href="/metodologia#capas">Origen de las capas</a>.</p>
         </fieldset>
       </details>
-      <details class="lectura-mapa"><summary>Capacidad y leyenda</summary><p id="suma" class="pequeno"></p><p class="ayuda">Círculo hueco: sin dato para la etapa elegida. Atenuado: ubicación municipal. Las etapas no se suman.</p><a class="pequeno" href="/metodologia">Metodología</a></details>
+      <details class="lectura-mapa"><summary>Capacidad y leyenda</summary><p id="suma" class="pequeno"></p><p class="ayuda">Círculo hueco: sin dato para la etapa elegida. Atenuado: ubicación municipal. Las etapas no se suman. La forma distingue el tipo de instalación; la marca GPU indica evidencia publicada, no ausencia de hardware. Los recuentos de GPU son por registro y no se suman.</p><a class="pequeno" href="/metodologia">Metodología</a></details>
       <ol id="lista-resultados" class="lista"><li class="sin-js"><a href="/proyectos">Ver emplazamientos</a></li></ol>
     </aside>
     <div class="zona-mapa">
@@ -89,7 +94,23 @@ const franja = [
       <aside id="panel-detalle" class="detalle-flotante" hidden></aside>
       <details class="novedades-mapa" open><summary>Últimos cambios</summary><UltimosCambios compacto mostrarTitulo={false} /></details>
       <div class="leyenda" aria-label="Leyenda del mapa">
-        {estadosPresentes.map((e) => <span class={`leyenda-item estado-${e}`}><span class="punto"></span>{ESTADO_ETIQUETA[e]}</span>)}
+        <div class="leyenda-naturaleza" aria-label="Tipo de instalación">
+          <span class="leyenda-item"><span class="figura figura-cpd" aria-hidden="true"></span>CPD o proyecto</span>
+          <span class="leyenda-item"><span class="figura figura-computo" aria-hidden="true"></span>Otro cómputo</span>
+          <span class="leyenda-item"><span class="figura figura-no-acreditada" aria-hidden="true"></span>Naturaleza sin acreditar</span>
+        </div>
+        <div class="leyenda-gpu" aria-label="Evidencia de GPU">
+          <span class="leyenda-item"><span class="figura-gpu figura-gpu-recuento" aria-hidden="true">+</span>GPU instalada · cifra</span>
+          <span class="leyenda-item"><span class="figura-gpu" aria-hidden="true">·</span>GPU instalada · sin cifra inequívoca</span>
+          <span class="leyenda-item"><span class="figura-gpu" aria-hidden="true">?</span>GPU · instalación sin acreditar</span>
+          <span class="leyenda-item leyenda-sin-dato">Sin marca GPU: sin dato publicado</span>
+        </div>
+        <div class="leyenda-estados">
+          {estadosPresentes.map((e) => <span class={`leyenda-item estado-${e}`}><span class="punto"></span>{ESTADO_ETIQUETA[e]}</span>)}
+        </div>
+        <details class="leyenda-estados-movil"><summary>Color: estado · tamaño: MW</summary><div>
+          {estadosPresentes.map((e) => <span class={`leyenda-item estado-${e}`}><span class="punto"></span>{ESTADO_ETIQUETA[e]}</span>)}
+        </div></details>
         <span id="leyenda-capas" class="leyenda-capas" hidden></span>
       </div>
     </div>
@@ -255,6 +276,9 @@ const franja = [
     white-space: nowrap;
   }
 
+  .lista :global(.fila-naturaleza), .lista :global(.fila-gpu) { font-size: .72rem; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lista :global(.fila-gpu) { color: var(--tinta-3); }
+
   .lista :global(.fila-mw) {
     font-variant-numeric: tabular-nums;
     font-size: 0.9rem;
@@ -311,6 +335,20 @@ const franja = [
     gap: 0.3rem;
   }
 
+  .leyenda-naturaleza, .leyenda-gpu, .leyenda-estados, .leyenda-estados-movil > div {
+    display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .15rem .65rem;
+  }
+  .leyenda-gpu, .leyenda-estados {
+    padding-top: .3rem; margin-top: .15rem; border-top: 1px solid var(--borde);
+  }
+  .leyenda-estados-movil { display: none; }
+  .figura { width: .63rem; height: .63rem; flex: none; border: 1.5px solid var(--tinta); }
+  .figura-cpd { border-radius: 50%; }
+  .figura-computo { transform: rotate(45deg); }
+  .figura-gpu { display: inline-flex; align-items: center; justify-content: center; width: .82rem; height: .82rem; line-height: 1; border-radius: .12rem; font-size: .73rem; font-weight: bold; border: 1.5px solid var(--tinta); }
+  .figura-gpu-recuento { background: var(--tinta); color: var(--papel); }
+  .leyenda-sin-dato { color: var(--tinta-3); font-size: .7rem; }
+  .leyenda-capas[hidden] { display: none; }
   .leyenda-capas {
     display: flex;
     flex-basis: 100%;
@@ -404,6 +442,12 @@ const franja = [
     margin: 0;
     font-variant-numeric: tabular-nums;
   }
+
+  .detalle-flotante :global(.detalle-gpu) { border-top: 1px solid var(--borde); margin: .55rem 0 .75rem; padding-top: .65rem; }
+  .detalle-flotante :global(.detalle-gpu p) { margin: .15rem 0 .3rem; }
+  .detalle-flotante :global(.detalle-gpu ul) { list-style: none; padding: 0; margin: .4rem 0; font-size: .8rem; }
+  .detalle-flotante :global(.detalle-gpu li) { margin: .45rem 0; overflow-wrap: anywhere; }
+  .detalle-flotante :global(.detalle-gpu li small) { display: block; color: var(--tinta-3); line-height: 1.35; }
 
   .detalle-flotante :global(.boton-ficha) {
     display: inline-block;
@@ -541,6 +585,11 @@ const franja = [
   .estados-rapidos button { padding: .35rem .65rem; font-size: .76rem; background: transparent; border-color: transparent; }
   .estados-rapidos [aria-pressed='true'] { background: var(--acento-suave); color: var(--acento); border-color: var(--borde); }
   .vistas-mapa { margin-left: auto; font-size: .8rem; gap: .8rem; }
+  .filtros-instalacion { display: flex; flex-wrap: wrap; gap: .4rem .55rem; }
+  .filtros-instalacion label { display: flex; flex-direction: column; min-width: 0; font-size: .68rem; color: var(--tinta-3); gap: .18rem; }
+  .filtros-instalacion select { width: 10.5rem; min-width: 0; font-size: .76rem; }
+  .filtros-instalacion label:last-child select { width: 12.5rem; }
+
   .novedades-movil { display: none; }
   .filtros-principales { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; padding: .8rem 1rem; border-bottom: 1px solid var(--borde); }
   .filtros-principales label { min-width: 0; }
@@ -563,6 +612,9 @@ const franja = [
     .barra-exploracion { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; padding: .55rem .75rem; }
     .buscar-mapa { flex-basis: calc(100% - 7.5rem); min-width: 0; }
     .estados-rapidos { order: 3; grid-column: 1 / -1; overflow-x: auto; flex-wrap: nowrap; }
+    .filtros-instalacion { order: 4; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem; }
+    .filtros-instalacion select, .filtros-instalacion label:last-child select { width: 100%; }
+
     .estados-rapidos button { white-space: nowrap; flex: none; }
     .vistas-mapa { gap: .5rem; margin-left: 0; }
     .vistas-mapa #ver-listado { display: none; }
@@ -573,7 +625,14 @@ const franja = [
     .panel { position: absolute; z-index: 20; inset: 0; border-right: 0; visibility: hidden; pointer-events: none; transform: translateX(-100%); transition: transform .2s ease; }
     .panel.abierto { transform: none; visibility: visible; pointer-events: auto; }
     .novedades-mapa { display: none; }
-    .leyenda { display: none; }
+    .leyenda { bottom: 3.7rem; max-width: calc(100% - 1.5rem); font-size: .67rem; padding: .35rem .5rem; gap: .1rem .5rem; }
+    .leyenda-estados { display: none; }
+    .leyenda-estados-movil { display: block; flex-basis: 100%; font-size: .64rem; }
+    .leyenda-estados-movil > summary { cursor: pointer; margin: .1rem 0 !important; color: var(--tinta-3); }
+    .leyenda-estados-movil > div { max-height: 6rem; overflow: auto; margin: .25rem 0; }
+    .leyenda-sin-dato { font-size: .63rem; }
+    .zona-mapa:has(.detalle-flotante:not([hidden])) .leyenda { display: none; }
+
     .detalle-flotante { top: .75rem; right: 3.4rem; width: calc(100% - 4.2rem); }
     .zona-mapa :global(.aviso-mapa) { top: .6rem; }
   }

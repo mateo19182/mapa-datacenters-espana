@@ -10,6 +10,8 @@ import { ETAPAS_CAPACIDAD, propiedadesCapacidad } from '../src/lib/capacidad.js'
 import { ESTADOS, TIPOS_CAPACIDAD, PRECISIONES } from './schema.mjs'
 import { prepararActualizaciones } from './actualizaciones.mjs'
 import { inventarioComputo } from '../src/lib/computo.js'
+import { gpuDocumentadas, evidenciaGpu } from '../src/lib/naturaleza-instalacion.js'
+import { cargarClasificacion } from './clasificacion-instalaciones.mjs'
 import { estadoFuente, prepararRevision } from './revision.mjs'
 import { informeFuentes } from './source-report.mjs'
 import { informeSeguimiento, fusionarHistorial } from './source-review.mjs'
@@ -210,6 +212,14 @@ const sitios = q('SELECT * FROM sitios ORDER BY nombre').map((s) => {
   }
 })
 
+// Mantener la clasificación en las descargas, sin modificar potencia ni hardware.
+const { clasificaciones, incidencias: incidenciasClasificacion } = cargarClasificacion(RAIZ, sitios)
+if (incidenciasClasificacion.some((i) => i.nivel === 'error')) throw new Error(incidenciasClasificacion.filter((i) => i.nivel === 'error').map((i) => i.msg).join('; '))
+for (const s of sitios) {
+  Object.assign(s, clasificaciones.get(s.id))
+  s.gpu_evidencia = evidenciaGpu(gpuDocumentadas(s))
+}
+
 // --- vistas derivadas --------------------------------------------------------
 
 const normaliza = (s) =>
@@ -321,6 +331,8 @@ const sitiosGeo = geojson(
     municipio: s.ubicacion.municipio,
     modelo: s.modelo,
     confianza: s.confianza,
+    naturaleza_instalacion: s.naturaleza_instalacion,
+    gpu_evidencia: s.gpu_evidencia,
     precision: s.ubicacion.precision,
     coordenada_derivada: s.ubicacion.coordenada_derivada ?? false,
     mw_it: s.resumen_potencia.it?.valor_mw ?? null,
@@ -561,10 +573,14 @@ escribir(
     municipio: s.ubicacion.municipio,
     modelo: s.modelo,
     confianza: s.confianza,
+    naturaleza_instalacion: s.naturaleza_instalacion,
+    gpu_evidencia: s.gpu_evidencia,
     precision: s.ubicacion.precision,
     coordenada_derivada: s.ubicacion.coordenada_derivada ?? false,
     lat: s.ubicacion.lat,
     lon: s.ubicacion.lon,
+    naturaleza_nota: s.naturaleza_nota,
+    gpu_detalles: gpuDocumentadas(s),
     alias: s.alias,
     mw_it: s.resumen_potencia.it?.valor_mw ?? null,
     mw_conexion: s.resumen_potencia.conexion_red?.valor_mw ?? null,
