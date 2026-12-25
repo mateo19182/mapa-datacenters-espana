@@ -15,10 +15,17 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 estado: operativo
-estado_detalle: "El certificado de calidad de Altia identifica la parcela 32 como su Data Center Vigo y describe el alcance de colocation, housing y hosting. No es el laboratorio universitario VQCC ni la oficina de Altia en la ciudad."
-estado_fuentes: [src-1, src-2]
+estado_detalle: "El certificado de calidad de Altia identifica la parcela 32 como su Data Center Vigo y describe el alcance de colocation, housing y hosting. No es el laboratorio universitario VQCC ni la oficina de Altia en la ciudad. El informe de sostenibilidad de 2025 publica un PUE de 1,70 al cierre de 2025; el de 2024 publica 1,83 al cierre de 2024."
+estado_fuentes: [src-1, src-2, src-altia-pue-2025, src-altia-pue-2024]
 potencia: []
 incertidumbres:
+  - campo: refrigeracion
+    descripcion: >-
+      La memoria de 2025 compara su PUE de 1,70 con 2,1 al cierre de 2024, aunque el
+      gráfico indica una disminución del 7,4% y la memoria anterior publica 1,83 al cierre
+      de 2024 (desde 2 al cierre de 2023). Se mantienen las cifras tal como están fechadas,
+      sin calcular una reducción conciliada ni interpretarlas como consumo anual.
+    fuentes: [src-altia-pue-2025, src-altia-pue-2024]
   - campo: potencia
     descripcion: "Las fuentes consultadas no publican MW de TI ni potencia de acceso."
     fuentes: [src-1]
@@ -26,7 +33,7 @@ incertidumbres:
     descripcion: "La dirección está publicada; no se fija una coordenada de edificio sin verificar el punto exacto."
     fuentes: [src-1]
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-25"
 fuentes:
   - id: src-1
     url: "https://www.altia.es/documentos/certificados/2024-05/9001_CAST-ALTIA_CONSULTORES_signed#page=2"
@@ -43,3 +50,17 @@ fuentes:
     fecha_publicacion: "2024-07-17"
     fecha_consulta: "2026-12-19"
     cita: "el ‘data center’ de Vigo, con 2.500 metros cuadrados"
+  - id: src-altia-pue-2025
+    url: "https://www.altiacompany.com/sites/default/files/2026-04/Altia-Informe-Sostenibilidad-25-ES.pdf#page=74"
+    titulo: "Altia — Informe de sostenibilidad 2025, p. 74"
+    editor: "Altia"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "PUE 1,70 a cierre de 2025"
+  - id: src-altia-pue-2024
+    url: "https://www.altiacompany.com/sites/default/files/2025-10/Informe_de_Sostenibilidad_Altia_2024.pdf#page=69"
+    titulo: "Altia — Informe de sostenibilidad 2024, p. 69"
+    editor: "Altia"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "PUE 1,83 a cierre de 2024"

@@ -27,8 +27,11 @@ estado_detalle: >-
   operativo desde noviembre de 2012. El operador identifica su nave en Pago de Cambea 13 y
   publica capacidad para 100 racks y 3.000 servidores físicos. La entrevista de septiembre de
   2026 con sus responsables y HPE describe el despliegue físico de HPE Private Cloud AI en
-  este centro de Granada, sin modelos ni recuento de GPU.
-estado_fuentes: [src-2, src-3, src-4, src-sedes-20261017, src-housing-20261017, src-hpe-20260922]
+  este centro de Granada, sin modelos ni recuento de GPU. La memoria anual de 2020 documenta
+  la instalación de fotovoltaica en la cubierta en mayo-junio, a pleno rendimiento desde julio:
+  generó 86.799,81 kWh de autoconsumo en el segundo semestre de 2020, con inversión superior
+  a 80.000 euros en las placas. El operador confirma la instalación solar en marzo de 2026.
+estado_fuentes: [src-2, src-3, src-4, src-sedes-20261017, src-housing-20261017, src-hpe-20260922, src-trevenque-memoria2020, src-trevenque-solar2026]
 fecha_puesta_en_servicio: "2012-11"
 
 potencia: []
@@ -58,6 +61,12 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
+      Los 86.799,81 kWh de la memoria 2020 son generación fotovoltaica histórica del segundo
+      semestre, no consumo anual, potencia TI ni generación actual. La estimación de ahorro
+      anual del 15–20% tampoco es una medición.
+    fuentes: [src-trevenque-memoria2020, src-trevenque-solar2026]
+  - campo: potencia
+    descripcion: >-
       No se publica potencia eléctrica del centro. El catálogo actual describe capacidad para
       100 racks y 3.000 servidores, distinta de los más de 5.000 servidores de las noticias
       históricas. Son capacidades de alojamiento, no inventario instalado ni MW.
@@ -83,7 +92,7 @@ incertidumbres:
     fuentes: [src-hpe-20260922]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-25"
 
 fuentes:
   - id: src-1
@@ -158,3 +167,18 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-10-17"
     cita: "Cloud Center Andalucía [...] Calle Pago de Cambea [...] 37.20076° [...] -3.65699° [...] way 591288487"
+  - id: src-trevenque-memoria2020
+    url: "https://www.trevenque.es/wp-content/uploads/2021/06/Memoria-Anual-2020.pdf#page=22"
+    titulo: "Grupo Trevenque — Memoria Anual 2020, pp. 40–41, PDF p. 22"
+    editor: "Grupo Trevenque"
+    tipo: empresa
+    fecha_consulta: "2026-12-25"
+    cita: "creando un total de 86.799.81 kWh"
+  - id: src-trevenque-solar2026
+    url: "https://www.trevenque.es/actualidades/data-center/trevenque-group-muestra-su-data-center-en-granada-sostenible/"
+    titulo: "Trevenque Group muestra su Data Center en Granada sostenible"
+    editor: "Grupo Trevenque"
+    tipo: empresa
+    fecha_publicacion: "2026-03-19"
+    fecha_consulta: "2026-12-25"
+    cita: "Data Center en Granada sostenible"
