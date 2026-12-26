@@ -1,0 +1,78 @@
+id: udl-lleida-rectorat-cpd
+nombre: "Universitat de Lleida — CPD Rectorat"
+alias: ["CPD UdL Rectorat", "Clúster de càlcul LOG"]
+tipo: edificio
+operador: "Universitat de Lleida"
+modelo: corporativo
+
+ubicacion:
+  municipio: Lleida
+  provincia: Lleida
+  ccaa: Cataluña
+  direccion: "Edifici del Rectorat de la Universitat de Lleida"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-udl-2010, src-udl-computo]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional ubicado en el Edifici del Rectorat de la Universitat
+  de Lleida. La universidad publicó la entrada del nuevo centro de
+  procesamiento de datos en octubre de 2010. El catálogo actual del
+  Servei de computació de la UdL documenta el clúster de cálculo de su
+  grupo LOG y ubica físicamente sus ordenadores en la misma sala del
+  CPD Rectorat. No se confunden con los despachos del grupo en el Campus
+  Cappont ni se atribuyen al centro todos los equipos de la universidad.
+estado_fuentes: [src-udl-2010, src-udl-computo]
+
+potencia: []
+
+computo:
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Clúster de cálculo del grupo LOG"
+    operador_computo: "Universitat de Lleida — grupo LOG"
+    modelo: "Intel Xeon Silver 4110, AMD 7402 y AMD EPYC 7443"
+    unidades: 880
+    tipo_unidad: nucleo
+    estado: operativo
+    fuentes: [src-udl-computo]
+    nota: >-
+      Recuento literal de núcleos del clúster en el catálogo institucional,
+      que también enumera trece nodos PowerEdge R740, diez R7525 y otros
+      cuatro R7525. La fecha de corte del inventario no está publicada.
+      No es recuento GPU ni inventario completo del CPD.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-udl-2010, src-udl-computo]
+  - campo: computo
+    descripcion: El catálogo presenta el inventario del grupo LOG sin fecha de corte; no se presume la totalidad del clúster institucional.
+    fuentes: [src-udl-computo]
+  - campo: ubicacion
+    descripcion: Edificio Rectorat acreditado; no se asigna pin exacto a la sala.
+    fuentes: [src-udl-computo]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-udl-2010
+    url: "https://www.cgt.udl.cat/ca/serveis/oficina/Noticies/5-doctubre-de-2010/"
+    titulo: "UdL — nuevo Centre de Processament de Dades, 5 de octubre de 2010"
+    editor: "Universitat de Lleida"
+    tipo: oficial
+    fecha_publicacion: "2010-10-05"
+    fecha_consulta: "2026-12-26"
+    cita: "Ubicat a la primera planta de l'edifici del Rectorat, el nou Centre de Processament de Dades (CPD)"
+  - id: src-udl-computo
+    url: "https://recercaitransferencia.udl.cat/ca/transferencia/serveis-cientificotecnics/serveis/Servei-de-computacio-/"
+    titulo: "UdL — Servei de computació, equipament i ubicació"
+    editor: "Universitat de Lleida"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Compta amb 880 nuclis [...] Centre de Processament de Dades, situat a l’Edifici del Rectorat"

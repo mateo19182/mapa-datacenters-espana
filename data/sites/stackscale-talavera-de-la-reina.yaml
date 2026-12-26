@@ -28,7 +28,11 @@ estado_detalle: >-
   de 54 racks en unos 800 metros cuadrados. Conecta con Aire Networks, Lyntia,
   Avatel, Reintel y Telefónica, y con los puntos neutros AMS-IX, LINX, DE-CIX,
   Equinix y ESPANIX. Certificaciones ISO 9001, 14001, 22301, 27001, 27017 y 27018.
-estado_fuentes: [src-stackscale, src-aire, src-silicon]
+  El certificado histórico de Aire Networks AENOR ENS-2024/0054,
+  categoría ALTA y servicios de colocation/IaaS, identifica este emplazamiento como CPD
+  corporativo (Talavera, Puebla de México 58). Su vigencia era de julio de 2024 a julio de 2026;
+  no se ha localizado renovación; no se presenta como certificación actual.
+estado_fuentes: [src-stackscale, src-aire, src-silicon, src-aire-ens2024, src-aire-einf2022]
 fecha_puesta_en_servicio: "2022"
 
 potencia: []
@@ -85,7 +89,7 @@ incertidumbres:
     fuentes: [src-silicon]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-stackscale
@@ -146,3 +150,18 @@ fuentes:
     cita: >-
       Calle Puebla de México, La Piedad, Puerta Cuartos, Talavera de la Reina,
       Toledo, Castilla-La Mancha, 45600, España — lat 39.9569433, lon -4.8440534
+  - id: src-aire-ens2024
+    url: "https://grupoaire.es/pdf/certificaciones/aire-networks/Certificado_ENS_2024.pdf#page=2"
+    titulo: "AENOR ENS-2024/0054, pp. 1–2: alcance y emplazamientos"
+    editor: "AENOR Confía / Aire Networks"
+    tipo: empresa
+    fecha_publicacion: "2024-07-15"
+    fecha_consulta: "2026-12-26"
+    cita: "Certificación histórica de categoría ALTA para colocation e IaaS, con anexo de CPD corporativo Talavera, Puebla de México 58; válida hasta 15 de julio de 2026."
+  - id: src-aire-einf2022
+    url: "https://www.grupoaire.es/pdf/informe-einf-grupo-aire-2022.pdf#page=9"
+    titulo: "Estado de información no financiera consolidado 2022, p. 12"
+    editor: "Grupo Aire"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "El informe de gestión del ejercicio 2022 documenta la inauguración de los CPD de Talavera y Málaga durante el año."

@@ -25,10 +25,13 @@ estado_detalle: >-
   colocación, capacidad e IP. Grace Hopper amarró en Sopelana en septiembre de 2021.
   Lanzado en octubre de 2019 para canalizar la capacidad del cable Marea, es
   carrier-neutral, opera con energía 100% renovable y declara especificaciones
-  Tier III. Entre los operadores conectados figuran Telefónica, Arelion, Colt
+  Tier III; no se acredita certificación de Uptime Institute. La nota de lanzamiento del
+  29 de octubre de 2019 lo describe listo para funcionar, con 2.000 m² de perímetro no tipificado
+  (no superficie construida acreditada). Entre los operadores conectados figuran Telefónica, Arelion, Colt
   Technology Services, EXA, Sipartech y Euskaltel. En febrero de 2024 recibió el
   premio a la Excelencia en Conectividad de los DCM Awards.
-estado_fuentes: [src-1, src-2, src-3]
+estado_fuentes: [src-1, src-2, src-3, src-4]
+fecha_puesta_en_servicio: "2019-10"
 
 potencia:
   - tipo: no_especificado
@@ -36,10 +39,11 @@ potencia:
     ambito: edificio
     referencia: "Potencia máxima ofertada por el hub"
     fecha_dato: "2020-12-16"
-    fuentes: [src-1]
+    fuentes: [src-1, src-4]
     nota: >-
       La nota de Telxius dice «offering up to 4 MW of power», sin precisar si es
-      carga TI o potencia instalada.
+      carga TI o potencia instalada. La nota de lanzamiento de 2019 ya cita el mismo máximo;
+      no se suma a la capacidad TI publicada en 2024.
   - tipo: it
     valor_mw: 2
     ambito: edificio
@@ -78,7 +82,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -111,3 +115,11 @@ fuentes:
       shop" for advanced colocation services [...] with existing connections
       including, among others, Telefónica, Arelion, Colt Technology Services, EXA,
       Sipartech and Euskaltel [...] all while running on 100% renewable energy
+  - id: src-4
+    url: "https://telxius.com/telxius-anuncia-el-lanzamiento-de-una-infraestructura-construida-a-medida-en-emea-el-hub-de-comunicaciones-de-derio/"
+    titulo: "Telxius anuncia el lanzamiento del Hub de Comunicaciones de Derio"
+    editor: "Telxius"
+    tipo: empresa
+    fecha_publicacion: "2019-10-29"
+    fecha_consulta: "2026-12-26"
+    cita: "Lanzamiento de instalación lista para funcionar, 2.000 m², hasta 4 MW, neutralidad de operadores y especificaciones Tier III."

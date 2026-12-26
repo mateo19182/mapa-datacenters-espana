@@ -29,7 +29,11 @@ estado_detalle: >-
   objetivo de certificación Tier III. La ficha comercial del propio operador, consultada en
   octubre de 2026, aún describe VAL01 como «Tier III Ready», con 400 m² de superficie IT,
   0,6 MW de «total power», densidades de 2 a 12 kW por rack y disponibilidad «Q3 2026».
-estado_fuentes: [src-1, src-2, src-4, src-ampliacion-20260513, src-aire-valencia-20240321]
+  El certificado histórico del operador anterior, Aire Networks, AENOR ENS-2024/0054,
+  categoría ALTA y servicios de colocation/IaaS, identifica este emplazamiento como CPD
+  corporativo (Paterna, Louis Pasteur 6). Su vigencia era de julio de 2024 a julio de 2026;
+  no acredita certificación de Templus ni continuidad tras el cambio de operador.
+estado_fuentes: [src-1, src-2, src-4, src-ampliacion-20260513, src-aire-valencia-20240321, src-aire-ens2024]
 fecha_puesta_en_servicio: "2013"
 
 potencia:
@@ -103,7 +107,7 @@ incertidumbres:
     fuentes: [src-3, src-4, src-ampliacion-20260513]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-ampliacion-20260513
@@ -167,3 +171,11 @@ fuentes:
     fecha_publicacion: "2024-03-21"
     fecha_consulta: "2026-12-25"
     cita: "en funcionamiento desde 2013 [...] más de 500 metros cuadrados y más de 85 racks [...] 800 metros cuadrados de paneles solares"
+  - id: src-aire-ens2024
+    url: "https://grupoaire.es/pdf/certificaciones/aire-networks/Certificado_ENS_2024.pdf#page=2"
+    titulo: "AENOR ENS-2024/0054, pp. 1–2: alcance y emplazamientos"
+    editor: "AENOR Confía / Aire Networks"
+    tipo: empresa
+    fecha_publicacion: "2024-07-15"
+    fecha_consulta: "2026-12-26"
+    cita: "Certificación histórica de categoría ALTA para colocation e IaaS, con anexo de CPD corporativo Paterna, Louis Pasteur 6; válida hasta 15 de julio de 2026."

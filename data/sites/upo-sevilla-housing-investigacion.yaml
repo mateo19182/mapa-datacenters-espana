@@ -1,0 +1,71 @@
+id: upo-sevilla-housing-investigacion
+nombre: "Universidad Pablo de Olavide — CPD de investigación"
+alias: ["Centro de Housing y Hosting UpoNet-INV", "Centro de Housing Investigadores UPO"]
+tipo: edificio
+operador: "Universidad Pablo de Olavide"
+modelo: corporativo
+
+ubicacion:
+  municipio: null
+  provincia: Sevilla
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-campus, src-memoria2324]
+
+estado: operativo
+estado_detalle: >-
+  Instalación física dedicada a alojamiento de equipos de investigación, puesta en marcha en el curso 2011–2012. El plan de servicios la identifica como CPD propio para servidores de investigación, situado en un edificio diferente de los dos CPDs corporativos. Las memorias 2022–2023 y 2023–2024 confirman equipos instalados y la existencia del centro; no se cuenta como adquisición separada cada rack o equipo. Las fuentes históricas discrepan sobre el edificio exacto, por lo que no se identifica.
+estado_fuentes: [src-memoria2324, src-plan, src-housing, src-memoria2223]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-memoria2324, src-plan]
+  - campo: ubicacion
+    descripcion: El campus se extiende por tres municipios; no se asigna municipio ni pin sin evidencia del emplazamiento concreto.
+    fuentes: [src-campus, src-memoria2324]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-campus
+    url: "https://www.upo.es/la-upo/el-campus/plano-y-ubicacion/"
+    titulo: "UPO — Plano y ubicación del campus"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Entre los términos municipales de Sevilla, Dos Hermanas y Alcalá de Guadaíra."
+  - id: src-memoria2324
+    url: "https://www.upo.es/cms1/export/sites/upo/cic/documentos/memorias/memoria_2023-2024.pdf#page=26"
+    titulo: "UPO — Memoria TIC curso 2023–2024"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Inventario de los CPDs del campus (p. 26)."
+  - id: src-plan
+    url: "https://www.upo.es/cms1/export/sites/upo/cic/sgs/documentos/SGS_CIC.pdf#page=14"
+    titulo: "UPO — Plan de Gestión del Servicio"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Identificación de centros de datos físicos institucionales y de investigación (p. 14)."
+  - id: src-housing
+    url: "https://www.upo.es/memoria1112/docs/Inform_y_Comunicac_011_012.pdf#page=26"
+    titulo: "UPO — Memoria TIC curso 2011–2012"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Puesta en marcha del Centro de Housing y Hosting de UpoNet-INV (p. 26)."
+  - id: src-memoria2223
+    url: "https://www.upo.es/cms1/export/sites/upo/memoria2223/documentos/UPO-en-CIFRAS.pdf#page=36"
+    titulo: "UPO — UPO en cifras, curso 2022–2023"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Equipos instalados en el centro de Housing (p. 36)."

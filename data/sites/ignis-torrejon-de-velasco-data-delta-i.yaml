@@ -48,8 +48,33 @@ conexion_electrica:
     de Velasco Renovables y la SET Delta I del campus.
   fuentes: [src-madrid-die]
 
+superficie_parcela_m2: 178100
+
 enlaces_proyecto: ["https://www.comunidad.madrid/transparencia/sia-26121-plan-especial-infraestructuras-data-delta-i-referente-infraestructura-del-centro-proceso"]
 incertidumbres:
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La tabla 1 del Documento Inicial Estratégico cifra el ámbito del complejo
+      CPD en 17,81 ha. Incluye la SET interna (1,18 ha) y los centros de
+      transformación internos (0,096 ha); no se suman ni se incluyen las
+      superficies de las líneas exteriores. El valor corresponde al ámbito
+      de diseño, no a propiedad acreditada o superficie construida. La memoria
+      describe una ocupación aproximada de 19.620 m² para los edificios, sin
+      precisar el reparto de superficie; no se registra como obra ejecutada.
+    fuentes: [src-die-ambito]
+  - campo: agua
+    descripcion: >-
+      Una alternativa de saneamiento plantea depurar aguas grises con capacidad
+      de tratamiento aproximada de 30.000 litros/día en condiciones punta; la
+      otra prevé impulsión a la red municipal. No es consumo observado de agua,
+      retirada anual ni demanda de refrigeración.
+    fuentes: [src-die-agua]
+  - campo: conectividad
+    descripcion: >-
+      La documentación incluye una oferta de conectividad de hasta 1 Tbps,
+      dependiente de obra civil y configuración; no acredita fibra instalada,
+      capacidad contratada o servicio en funcionamiento.
+    fuentes: [src-die-fibra]
   - campo: ubicacion
     descripcion: >-
       Se documentan parcelas y plano; no se fija un punto de mapa sin verificar
@@ -70,7 +95,7 @@ incertidumbres:
     fuentes: [src-madrid-promotor]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-madrid-expediente
@@ -101,3 +126,22 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "Centro de Datos: Edificio A [...] Centro de Datos: Edificio B"
+  - id: src-die-ambito
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/ii_documento_inicial_estrategico.pdf#page=8"
+    titulo: "Data Delta I — Documento Inicial Estratégico, tabla 1 y §2.1.1, pp. 7–8"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Ámbito de 17,81 hectáreas del complejo de CPD, con infraestructura interna diferenciada."
+  - id: src-die-agua
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/ii_documento_inicial_estrategico.pdf#page=10"
+    titulo: "Data Delta I — Documento Inicial Estratégico, §§2.1.1.2.1–2.1.1.2.2, pp. 9–10"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+  - id: src-die-fibra
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/ii_documento_inicial_estrategico.pdf#page=11"
+    titulo: "Data Delta I — Documento Inicial Estratégico, §2.1.1.3, pp. 10–11"
+    editor: "Comunidad de Madrid (documento del promotor)"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"

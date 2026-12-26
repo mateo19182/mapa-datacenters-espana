@@ -28,14 +28,24 @@ estado_detalle: >-
   instalación de servicio comparable con los nodos de la Red Española de Supercomputación. El
   CITIC es un centro de investigación creado en 2008 e impulsado por la Universidade da Coruña,
   integrado en la Red CIGUS y reconocido como Centro de Excelencia por la Xunta de Galicia. Ocupa
-  dos edificios modulares con 3.200 m² en el Campus de Elviña. Una de sus cuatro áreas de
+  dos edificios modulares en el Campus de Elviña. La página institucional señala
+  3.200 m²; la declaración DNSH de 2024 indica 3.500 m² (1.900 + 1.600).
+  Ambas cifras son del conjunto de investigación, no de la sala CPD, y se
+  conservan como referencias de distinto perímetro o fecha sin resolver.
+  Una de sus cuatro áreas de
   investigación es la computación de altas prestaciones. En 2025 creó una Comisión de
   Infraestructuras para supervisar el CPD y reforzó su capacidad de cálculo.
 estado_fuentes: [src-instalaciones, src-memoria, src-presentacion]
 
 potencia: []
 
-superficie_construida_m2: 3200
+refrigeracion: >-
+  La declaración de validación DNSH emitida el 24 de octubre de 2024 por EQA
+  describe el CPD existente con doble SAI, pasillo caliente y climatización
+  refrigerada por agua, además de un entorno de virtualización de 22 servidores.
+  El número es histórico y no se suma al inventario HPC. La validación de
+  aseguramiento limitado se refiere al proyecto estratégico de investigación
+  y no certifica el funcionamiento energético del CPD, ni su PUE o WUE.
 
 computo:
   - tipo: gpu
@@ -108,7 +118,7 @@ incertidumbres:
     fuentes: [src-instalaciones]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-instalaciones
@@ -176,3 +186,10 @@ fuentes:
     cita: >-
       Clúster HPC gestionado con SLURM: 6 nodos de cálculo y 1 nodo de acceso
       (1.408 CPUs; 9,3 TB de RAM; 20 GPU NVIDIA A100 y 2 GPU NVIDIA L40).
+  - id: src-dnsh-2024
+    url: "https://citic.udc.es/wp-content/uploads/2025/02/Declaracion-de-Validacion-y-Autoevaluacion-DNSH.pdf#page=4"
+    titulo: "Declaración de validación DNSH 947.543, pp. 3–4"
+    editor: "EQA España / CITIC"
+    tipo: oficial
+    fecha_publicacion: "2024-10-24"
+    fecha_consulta: "2026-12-26"

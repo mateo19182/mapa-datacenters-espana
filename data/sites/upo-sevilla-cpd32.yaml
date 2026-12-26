@@ -1,0 +1,64 @@
+id: upo-sevilla-cpd32
+nombre: "Universidad Pablo de Olavide — CPD principal"
+alias: ["CPD 32 UPO"]
+tipo: edificio
+operador: "Universidad Pablo de Olavide"
+modelo: corporativo
+
+ubicacion:
+  municipio: null
+  provincia: Sevilla
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-campus, src-memoria2324]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos físico principal del campus universitario, identificado como CPD propio distinto del segundo CPD y de la sala de cálculo científico. La memoria TIC 2023–2024 identifica las tres instalaciones, y la de 2025–2026 confirma que continúa en uso.
+estado_fuentes: [src-memoria2324, src-plan, src-memoria2526]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-memoria2324, src-plan]
+  - campo: ubicacion
+    descripcion: El campus se extiende por tres municipios; no se asigna municipio ni pin sin evidencia del emplazamiento concreto.
+    fuentes: [src-campus, src-memoria2324]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-campus
+    url: "https://www.upo.es/la-upo/el-campus/plano-y-ubicacion/"
+    titulo: "UPO — Plano y ubicación del campus"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Entre los términos municipales de Sevilla, Dos Hermanas y Alcalá de Guadaíra."
+  - id: src-memoria2324
+    url: "https://www.upo.es/cms1/export/sites/upo/cic/documentos/memorias/memoria_2023-2024.pdf#page=26"
+    titulo: "UPO — Memoria TIC curso 2023–2024"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Inventario de los CPDs del campus (p. 26)."
+  - id: src-plan
+    url: "https://www.upo.es/cms1/export/sites/upo/cic/sgs/documentos/SGS_CIC.pdf#page=14"
+    titulo: "UPO — Plan de Gestión del Servicio"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Identificación de centros de datos físicos institucionales y de investigación (p. 14)."
+  - id: src-memoria2526
+    url: "https://www.upo.es/cms1/export/sites/upo/memoria/tecnologias-de-la-informacion-y-telecomunicaciones/TECNOLOG-DE-LA-INFORMACION-Y-TELECOMUNICACIONES.pdf#page=8"
+    titulo: "UPO — Memoria TIC curso 2025–2026"
+    editor: "Universidad Pablo de Olavide"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Continúa identificando CPD 32 y CPD 1 (p. 8)."

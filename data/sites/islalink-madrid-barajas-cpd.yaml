@@ -1,0 +1,57 @@
+id: islalink-madrid-barajas-cpd
+nombre: "Islalink — Madrid Barajas"
+alias: ["IslaLink Madrid Center", "CPD Balalink Madrid", "Islalink Barajas"]
+tipo: edificio
+operador: "Islalink (Balalink)"
+modelo: colocation
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-coloc, src-ens]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de colocation de Islalink en Madrid-Barajas, identificado por la página comercial como uno de sus centros en España. El certificado ENS histórico de Balalink identifica expresamente un CPD en Madrid distinto de los CPDs de Valencia y Palma. El certificado ENS de ODIGO de 2025 identifica Islalink como alojamiento externo, no como una instalación propiedad de ODIGO. La oficina social de Madrid no constituye otro CPD.
+estado_fuentes: [src-coloc, src-ens, src-odigo]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-coloc, src-ens]
+  - campo: certificaciones
+    descripcion: Certificado ENS histórico de Balalink válido de julio de 2024 a julio de 2026; no se acredita renovación vigente.
+    fuentes: [src-ens]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-coloc
+    url: "https://islalink.com/co-location/"
+    titulo: "Islalink — Data Centers"
+    editor: "Islalink"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "Data Center in Madrid (Barajas)"
+  - id: src-ens
+    url: "https://islalink.com/wp-content/uploads/2026/01/Certificado-ENS-Balalink-firmado.pdf#page=1"
+    titulo: "ADOK — Certificado de conformidad ENS categoría alta 624120, Balalink"
+    editor: "ADOK Certificación"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "CPD Madrid, Palma y Valencia; vigencia hasta el 18 de julio de 2026 (p. 1)"
+  - id: src-odigo
+    url: "https://odigo.com/wp-content/uploads/2025/05/Certificado-ENS-ODIGO-2025.pdf#page=1"
+    titulo: "Certificado ENS ODIGO 2025 — alojamiento externo"
+    editor: "Entidad certificadora"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "Identificación de Islalink como CPD externo (p. 1)"

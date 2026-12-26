@@ -19,9 +19,31 @@ estado_detalle: >-
   Centro de proceso de datos corporativo del Grupo Santander, inaugurado en 2011. Los
   edificios técnicos norte y sur son parte de un mismo emplazamiento de Medio Cudeyo;
   el centro de gestión, la torre y el archivo no son emplazamientos de cómputo aparte.
+  La ficha de proyecto de TYPSA informa de 3.000 m² de salas IT sin aclarar si
+  son por edificio, junto a 35.000 m² construidos de conjunto mixto y 130 millones
+  de euros de presupuesto de construcción. En cambio, su boletín 33 describe
+  14.000 m² construidos y 3.000 m² IT por cada edificio, mientras su boletín 27
+  de diseño contempla dos edificios de 15.000 m² y otros 5.000 m² auxiliares.
+  Las cifras no son comparables sin resolver etapa y perímetro; no se estructuran
+  ni suman. El informe de sostenibilidad 2011 del banco documenta inauguración
+  el 16 de diciembre de 2011. Un discurso de marzo de 2017 describe unos 250
+  profesionales, dato histórico no equiparable al empleo actual. Participó en la gestión de la certificación LEED; esa referencia por sí
+  sola no acredita su obtención ni calificación. El informe financiero anual de
+  2019 del banco (p. 85) sí identifica LEED Gold para el centro Norte, no para el Sur
+  ni para el campus completo.
 estado_fuentes: [src-operador, src-obra, src-typsa]
-fecha_puesta_en_servicio: "2011"
+fecha_puesta_en_servicio: "2011-12-16"
 potencia: []
+
+refrigeracion: >-
+  Magaral, ingeniería de climatización de los edificios Norte y Sur, describe
+  free-cooling, enfriamiento adiabático y aprovechamiento de lluvia para este
+  último. Declara PUE 1,2 sin indicar periodo ni método de medición; no se
+  registra como KPI anual observado. No publica consumo de agua ni WUE.
+  En cuanto a energía, el BOC del 12 de mayo de 2023 (expediente SFV-263-2022) sometió a información
+  pública la solicitud de autorización para una instalación fotovoltaica de
+  autoconsumo del CTC de 3 MW nominales (3,2076 MWp). Es potencia de generación
+  de un proyecto, no carga del CPD ni confirmación de estado operativo.
 enlaces_proyecto:
   - "https://www.santanderdigitalservices.com/es/datacenters-and-monitoring"
 incertidumbres:
@@ -32,7 +54,7 @@ incertidumbres:
     descripcion: "El punto corresponde al recinto del Centro Tecnológico Cantabria, no a cada uno de sus dos edificios de procesamiento."
     fuentes: [src-mapa, src-typsa]
 confianza: media
-ultima_verificacion: "2026-12-21"
+ultima_verificacion: "2026-12-26"
 fuentes:
   - id: src-operador
     url: "https://www.santanderdigitalservices.com/es/datacenters-and-monitoring"
@@ -69,3 +91,47 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-12-21"
     cita: "Latitud 43,39096° [...] Longitud -3,75397°"
+  - id: src-magaral
+    url: "https://magaralingenieria.com/project/proyecto-climatizacion-centro-proceso-de-datos-banco-santanter/"
+    titulo: "Proyecto de climatización de los centros Norte y Sur"
+    editor: "Magaral Ingeniería"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+  - id: src-boc-pv
+    url: "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=388802#page=1"
+    titulo: "Información pública SFV-263-2022, proyecto fotovoltaico del CTC"
+    editor: "Boletín Oficial de Cantabria"
+    tipo: oficial
+    fecha_publicacion: "2023-05-12"
+    fecha_consulta: "2026-12-26"
+  - id: src-santander-2019
+    url: "https://www.santander.com/content/dam/santander-com/en/documentos/informe-financiero-anual/2019/ifa-2019-consolidated-annual-financial-report-en.pdf#page=85"
+    titulo: "Informe financiero anual consolidado 2019, p. 85"
+    editor: "Banco Santander"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+  - id: src-santander-2011
+    url: "https://www.santander.com/content/dam/santander-com/en/documentos/informe-anual-de-sostenibilidad/2011/IAS-2011-Sustainability%20report%202011-10-en.pdf#page=35"
+    titulo: "Informe de sostenibilidad de 2011, p. 33"
+    editor: "Banco Santander"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+  - id: src-typsa-boletin33
+    url: "https://www.typsa.com/wp-content/uploads/Boletin-33.pdf#page=43"
+    titulo: "Boletín 33, proyecto de construcción CTC, p. 43"
+    editor: "TYPSA"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+  - id: src-typsa-boletin27
+    url: "https://www.typsa.com/wp-content/uploads/Boletin-27.pdf#page=42"
+    titulo: "Boletín 27, proyecto CTC, p. 42"
+    editor: "TYPSA"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+  - id: src-santander-2017
+    url: "https://www.santander.com/content/dam/santander-com/en/documentos/historico-de-actualidad/2017/no-2017-03-31-banco-santanders-commitment-to-cantabria-en.pdf#page=9"
+    titulo: "Discurso del Banco Santander sobre Cantabria, 31 de marzo de 2017, p. 8"
+    editor: "Banco Santander"
+    tipo: empresa
+    fecha_publicacion: "2017-03-31"
+    fecha_consulta: "2026-12-26"

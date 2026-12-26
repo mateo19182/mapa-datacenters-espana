@@ -19,16 +19,23 @@ estado_detalle: >-
   El operador identifica dos centros de proceso de datos en edificios distintos; esta ficha
   registra uno de ellos. El CPD Juan Jordá del IFCA/Altamira es otro emplazamiento.
 estado_fuentes: [src-uc-cpd, src-uc-infra]
+fecha_puesta_en_servicio: "2000"
 potencia: []
+refrigeracion: >-
+  La ficha técnica institucional describe tres recintos de pasillo caliente,
+  refrigeración mediante aire exterior y recuperación del calor de extracción para
+  ayudar a calentar las oficinas. Sala de 75 m², además de salas auxiliares.
+  Nodo regional de RedIRIS y nodo principal de la red UNICAN. Conexión directa
+  por fibra con el CPD de Ciencias y replicación de datos críticos.
 incertidumbres:
   - campo: ubicacion
     descripcion: Se conserva la identificación institucional del edificio, sin coordenadas ni superficie deducidas.
     fuentes: [src-uc-cpd, src-uc-infra]
   - campo: potencia
-    descripcion: No consta potencia IT, eléctrica de acceso ni inventario GPU publicado atribuible al centro.
+    descripcion: No consta potencia IT, eléctrica de acceso, PUE, WUE ni inventario GPU publicado atribuible al centro. Los 75 m² corresponden a sala técnica y no a superficie total construida.
     fuentes: [src-uc-cpd]
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 fuentes:
   - id: src-uc-cpd
     url: "https://sdei.unican.es/informacion/infraestructuras/centros-de-proceso-de-datos/"

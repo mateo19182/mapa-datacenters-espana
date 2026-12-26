@@ -1,0 +1,48 @@
+id: abanca-a-coruna-sede-cpd
+nombre: "ABANCA — segundo centro de proceso de datos (A Coruña)"
+alias: ["Segundo CPD ABANCA", "CPD sede ABANCA"]
+tipo: edificio
+operador: "ABANCA"
+propietario: "ABANCA"
+modelo: corporativo
+
+ubicacion:
+  municipio: "A Coruña"
+  provincia: "A Coruña"
+  ccaa: Galicia
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-abanca]
+
+estado: operativo
+estado_detalle: >-
+  ABANCA identifica expresamente un segundo CPD corporativo en su sede
+  de A Coruña, distinto del principal de Pocomaco, en su comunicación
+  del 30 de abril de 2026. La reforma de Pocomaco citada en dicha
+  comunicación no se atribuye al segundo centro.
+estado_fuentes: [src-abanca]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-abanca]
+  - campo: ubicacion
+    descripcion: Ciudad acreditada por el operador, sin coordenadas ni dirección exacta del CPD.
+    fuentes: [src-abanca]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-abanca
+    url: "https://comunicacion.abanca.com/es/noticias/abanca-transforma-el-edificio-de-su-principal-centro-de-datos-en-un-espacio-mas-funcional-eficiente-y-sostenible/"
+    titulo: "ABANCA transforma el edificio de su principal centro de datos en un espacio más funcional, eficiente y sostenible"
+    editor: "ABANCA"
+    tipo: empresa
+    fecha_publicacion: "2026-04-30"
+    fecha_consulta: "2026-12-26"
+    cita: "Identificación de un segundo CPD del banco en su sede de A Coruña."

@@ -1,0 +1,121 @@
+id: icm-csic-barcelona-smart
+nombre: "Institut de Ciències del Mar (ICM-CSIC) — CPD SMART"
+alias: ["SMART HPC", "Sistema de computación de alto rendimiento SMART", "ICM — sala de servidores"]
+tipo: edificio
+operador: "Institut de Ciències del Mar (CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Passeig Marítim de la Barceloneta 37–49, Barcelona"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-contacto, src-aei]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional del ICM-CSIC que aloja su infraestructura de
+  computación SMART. La ayuda de equipamiento científico EQC2019-005922-P
+  de la AEI identifica la sala de servidores del ICM como ubicación
+  de la renovación del sistema SMART. El servicio científico actual
+  del ICM publica los recursos técnicos de ese sistema, incluidos dos
+  aceleradores Tesla V100, y el inventario BCBHub lo identifica como
+  alojado en un CPD del CSIC, del ICM y no compartido con otra institución.
+  No se trata del CPD del PRBB ni de sus usuarios de cómputo.
+estado_fuentes: [src-aei, src-icm, src-bcb]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "SMART HPC"
+    operador_computo: ICM-CSIC
+    modelo: "NVIDIA Tesla V100"
+    unidades: 2
+    tipo_unidad: acelerador
+    nodos: 1
+    estado: operativo
+    fuentes: [src-icm, src-bcb, src-aei]
+    nota: >-
+      Dos GPU Tesla V100 publicadas explícitamente por el servicio
+      científico del ICM y por BCBHub. El servicio identifica un nodo
+      dedicado GPU. No se conoce fecha de corte del inventario ni
+      memoria de las tarjetas.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "SMART HPC — nodos CPU"
+    operador_computo: ICM-CSIC
+    unidades: 8
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-icm]
+    nota: >-
+      El servicio describe ocho nodos CPU y un nodo GPU, 360 núcleos
+      en total, 3,5 TB RAM, red InfiniBand HDR y un sistema Lustre
+      de 235 TB. Los 400 TB de respaldo declarados en BCBHub no se
+      suman al almacenamiento Lustre.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El recuento de las dos GPU coincide en ambas fuentes sin fecha
+      de corte publicada. El campo CPU de BCBHub no es coherente con
+      la descripción técnica del servicio; se conservan los ocho
+      nodos CPU y 360 núcleos declarados por el operador, no se
+      concilian indicadores de perímetros distintos.
+    fuentes: [src-icm, src-bcb]
+  - campo: ubicacion
+    descripcion: La AEI identifica la sala de servidores del ICM; no se fija su punto geográfico exacto.
+    fuentes: [src-aei, src-contacto]
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT o de acceso, superficie técnica o indicadores de sostenibilidad.
+    fuentes: [src-aei, src-icm]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-icm
+    url: "https://www.icm.csic.es/es/servicio/computacion-cientifica"
+    titulo: "ICM — Servicio de Computación Científica"
+    editor: "Institut de Ciències del Mar (CSIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "360 núcleos de CPU, dos GPUs NVIDIA Tesla V100 y 3.5 TB de RAM"
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76548/"
+    titulo: "BCBHub — SMART"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Hosted In A CSIC Data Centre | Yes; Gpus Number | 2"
+  - id: src-aei
+    url: "https://www.aei.gob.es/ayudas-concedidas/buscador-ayudas-concedidas?area=&ccaa=All&cif=&code=&convocatory=All&gender=All&granted%5Bmax%5D=&granted%5Bmin%5D=&keywords=&name=&order=title&page=7241&province=All&sort=desc&subarea=&summary=&tit=&title=&year=All"
+    titulo: "AEI — EQC2019-005922-P, actualización del sistema SMART"
+    editor: Agencia Estatal de Investigación
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "se instalarán en la sala de servidores del ICM"
+  - id: src-aei-resolucion
+    url: "https://www.aei.gob.es/sites/default/files/stfls/MICINN/Ayudas/PE_2017_2020/PE_Generacion_Conocimiento_Fortalecimiento_Cientifico_Tecnologico/Subprograma_Infraestructuras_Investigacion_Equipamiento/FICHEROS/Resolucion_concesion_eSedeRC_EQC2019F.pdf#page=47"
+    titulo: "AEI — resolución de concesión EQC2019, proyecto SMART, p. 47"
+    editor: Agencia Estatal de Investigación
+    tipo: oficial
+    fecha_publicacion: "2019-12-05"
+    fecha_consulta: "2026-12-26"
+    cita: "EQC2019-005922-P [...] Actualización del Sistema de computación de alto rendimiento"
+  - id: src-contacto
+    url: "https://www.icm.csic.es/es/localicacion-y-contacto"
+    titulo: "ICM — localización y contacto"
+    editor: "Institut de Ciències del Mar (CSIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Passeig Marítim de la Barceloneta, 37-49"

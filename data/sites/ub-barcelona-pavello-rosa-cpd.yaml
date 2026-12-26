@@ -1,0 +1,57 @@
+id: ub-barcelona-pavello-rosa-cpd
+nombre: "Universitat de Barcelona — CPD Pavelló Rosa"
+alias: ["CPD central UB", "Centre de Processament de Dades Pavelló Rosa"]
+tipo: edificio
+operador: "Universitat de Barcelona — Àrea TIC"
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Pavelló Rosa, Recinte de la Maternitat"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-atic, src-cpd]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de los servicios centrales del área TIC de la Universitat
+  de Barcelona, en el Pavelló Rosa del Recinte de la Maternitat. La
+  página institucional de ubicación lo distingue de los puntos de
+  atención informática de otros campus. La política de acceso de la UB
+  identifica su repositorio principal de datos y el alojamiento de
+  equipos en la instalación. No se confunde con servicios que la UB
+  contrata o utiliza en CPDs de CSUC, BSC u otros proveedores.
+estado_fuentes: [src-atic, src-cpd]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-atic, src-cpd]
+  - campo: ubicacion
+    descripcion: Se identifica el pabellón universitario, sin pin exacto a la sala técnica.
+    fuentes: [src-atic]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-atic
+    url: "https://www.ub.edu/portal/ca/web/iub/on-som-"
+    titulo: "UB — Àrea TIC, ubicación de servicios centrales"
+    editor: "Universitat de Barcelona"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Pavelló Rosa del Recinte de la Maternitat [...] el Centre de Processament de Dades (CPD)"
+  - id: src-cpd
+    url: "https://www.ub.edu/atic/webs/politica/condicions_acces_cpd.html"
+    titulo: "UB — Condicions d'accés al Centre de Processament de Dades"
+    editor: "Universitat de Barcelona"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "El CPD del Pavelló Rosa [...] magatzem principal de dades"

@@ -54,7 +54,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-6]
     nota: >-
       La ficha técnica de MareNostrum 5 da 45,9 PFlops de pico para esta misma partición
@@ -71,7 +71,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-6]
     nota: >-
       Medida con Linpack, la misma partición da 175,30 PFlop/s (Rmax) frente a 249,44 PFlop/s
@@ -89,7 +89,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-6]
     nota: >-
       La RES publica otra configuración con 408 nodos, dos Grace por nodo,
@@ -105,8 +105,8 @@ computo:
     rendimiento_unidad: eflops
     rendimiento_tipo: pico
     rendimiento_precision: fp4
-    estado: operativo
-    fecha_dato: "2026-08-31"
+    estado: desconocido
+    fecha_dato: null
     fuentes: [src-6, src-8, src-res-mn5, src-bsc-ai-opening]
     nota: >-
       Los 19 EFlop/s son en FP4 y no se comparan con los PFlops en FP64 de las otras
@@ -120,6 +120,8 @@ computo:
       subtotales adicionales de GPU. La ceremonia de inauguración de octubre fue
       cancelada; las fichas técnicas y la capacidad ofertada a la RES no acreditan
       por sí mismas un acta de recepción ni la disponibilidad efectiva en esa fecha.
+      Se conserva el inventario instalado tal como lo describe el BSC, pero
+      la entrada en servicio específica de la ampliación no está acreditada.
   - tipo: qpu
     modalidad: instalado
     sistema: "MareNostrum Ona — QRed (cuántico digital)"
@@ -127,7 +129,7 @@ computo:
     unidades: 35
     tipo_unidad: qubit
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-5, src-res-mn5]
     nota: >-
       Es el último de los procesadores incorporados: el sistema pasó de 5 a 35 cúbits. No es
@@ -157,6 +159,10 @@ computo:
       a ese procesador, no a los sistemas digitales que comparte el emplazamiento.
 
 incertidumbres:
+  - campo: computo.fecha_dato
+    descripcion: >-
+      La información técnica de BSC y RES no fecha el corte de los inventarios de estas particiones. La fecha de consulta original 31 de agosto de 2026 no es una fecha de recuento o puesta en producción; se deja campo de fecha vacío. Los hitos de contratación, medición TOP500 y anuncios se mantienen separados.
+    fuentes: [src-6, src-5, src-res-mn5]
   - campo: potencia
     descripcion: >-
       Sí existen cifras publicadas, pero no son capacidad del centro y por eso no
@@ -207,7 +213,7 @@ incertidumbres:
     fuentes: [src-2]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1

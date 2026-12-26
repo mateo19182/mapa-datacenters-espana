@@ -46,7 +46,7 @@ computo:
     unidades: 115
     tipo_unidad: nodo
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: >-
       El sistema de propósito general del IFCA. La ficha del nodo en la RES cifra en 325
@@ -60,7 +60,7 @@ computo:
     tipo_unidad: acelerador
     nodos: 1
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: null
   - tipo: gpu
@@ -71,7 +71,7 @@ computo:
     tipo_unidad: acelerador
     nodos: 1
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: null
   - tipo: gpu
@@ -81,7 +81,7 @@ computo:
     nodos: 5
     tipo_unidad: acelerador
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: >-
       La tabla da dos V100 por nodo en cinco nodos y no publica el total. El recuento queda
@@ -91,6 +91,21 @@ enlaces_proyecto:
   - "https://www.res.es/es/sobre-la-res/nodos"
 
 incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El portal BCBHub publica 128 GPU para el IFCA, sin fecha de corte ni
+      perímetro físico inequívoco (enumera V100, T4 y A30, no H200). El catálogo científico-técnico del CSIC
+      describe más de 100 V100 y T4 en el servicio Cloud, más de 100 nodos
+      Cloud y más de 250 nodos HPC/HTC dentro de sus recursos institucionales.
+      No se ha comprobado si las GPU Cloud, las cifras BCBHub y las de wngpu
+      son disjuntas, actuales a una misma fecha o incluyen las GPU de 2021.
+      No se suman ni se atribuye una cantidad a Altamira fuera del inventario
+      wngpu publicado.
+    fuentes: [src-ifca-bcb, src-ifca-csic-servicio, src-hpc, src-ifca-dl-20210604]
+  - campo: computo.fecha_dato
+    descripcion: >-
+      El manual técnico del IFCA no indica fecha de corte del inventario de la partición wngpu. Se conserva la fecha de consulta en la fuente, no como fecha del dato.
+    fuentes: [src-hpc]
   - campo: potencia
     descripcion: >-
       Ni la RES, ni el IFCA, ni el Servicio Santander de Supercomputación de la
@@ -113,7 +128,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -183,3 +198,18 @@ fuentes:
     editor: "IFCA (CSIC-UC)"
     tipo: oficial
     fecha_consulta: "2026-12-25"
+
+  - id: src-ifca-bcb
+    url: "https://bcbhub.csic.es/cpds/76541/"
+    titulo: "BCBHub — HPC Instituto de Física de Cantabria"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Gpus Number | 128"
+  - id: src-ifca-csic-servicio
+    url: "https://www.csic.es/en/node/367788"
+    titulo: "CSIC — Computación avanzada del IFCA, almacenamiento de datos en disco"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "más de 100 V100 y T4"

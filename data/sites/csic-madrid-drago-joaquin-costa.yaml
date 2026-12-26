@@ -1,0 +1,148 @@
+id: csic-madrid-drago-joaquin-costa
+nombre: "CSIC — CPD de computación científica Drago"
+alias: ["HPC Drago", "DRAGO SGAI-CSIC", "CPD Organización Central Joaquín Costa"]
+tipo: edificio
+operador: "Consejo Superior de Investigaciones Científicas (SGAI)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Calle Joaquín Costa 22, Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pcap, src-ppt]
+
+estado: operativo
+estado_detalle: >-
+  CPD de cálculo científico de la Secretaría General Adjunta de
+  Informática del CSIC. La subdirectora TIC del CSIC declaró en
+  julio de 2025 que Drago estaba en producción desde 2022
+  y alojado en su CPD de Madrid. La documentación técnica y
+  administrativa del expediente 34179/25, de ampliación del
+  HPC existente, vincula este sistema al CPD de la organización
+  central en calle Joaquín Costa 22. El catálogo BCBHub y la
+  documentación del servicio describen el sistema en explotación.
+  No se confunde con los servicios científicos de centros del CSIC
+  que acceden a Drago desde otras ubicaciones.
+estado_fuentes: [src-astic, src-pcap, src-ppt, src-bcb, src-uso-h200]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "HPC Drago — infraestructura acelerada"
+    operador_computo: SGAI-CSIC
+    modelo: "NVIDIA A100, H200 y L40S"
+    unidades: null
+    tipo_unidad: acelerador
+    nodos: 19
+    estado: operativo
+    fuentes: [src-bcb, src-ppt, src-uso-h200]
+    nota: >-
+      BCBHub identifica 19 nodos GPU dentro de 308 nodos
+      y declara A100, H200 y L40S, sin cuantificar tarjetas
+      instaladas. La documentación de uso de noviembre de 2026
+      confirma pruebas ejecutadas con H200. El pliego firmado
+      en agosto de 2025 describía ocho GPU A100 existentes
+      en dos nodos acelerados; la cifra se refiere a ese
+      inventario histórico, no es un recuento actual y no
+      se suma a las 19 unidades de nodo.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "HPC Drago — nodos del sistema"
+    operador_computo: SGAI-CSIC
+    modelo: "Intel Xeon Gold 6248R y Intel Xeon Platinum 8558"
+    unidades: 308
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-bcb, src-ppt, src-astic]
+    nota: >-
+      BCBHub declara 308 nodos (incluidos los 19 acelerados),
+      16.000 CPU según su terminología, 128 TB RAM, Lustre e
+      InfiniBand. El pliego de agosto de 2025 daba 250 nodos,
+      12.000 núcleos de CPU, 48 TB RAM y pico teórico de
+      1,15 PFlop/s sin precisión indicada. Son dos inventarios
+      de distinto momento y alcance; no se suman ni se
+      convierte CPU en núcleos.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Las páginas de inventario actuales no fechan el corte ni
+      publican el número de tarjetas por nodo. Los ocho A100
+      de agosto de 2025 son una constatación histórica.
+      La ampliación del expediente 34179/25 especifica
+      servidores y requisitos GPU, no acredita el modelo ni
+      el total de aceleradores recibidos. No se asigna
+      equipamiento adicional a esta ficha sin documentación
+      de recepción o inventario.
+    fuentes: [src-bcb, src-ppt, src-astic]
+  - campo: ubicacion
+    descripcion: >-
+      El CPD se vincula al HPC existente en los pliegos de 2025.
+      Un expediente posterior de ampliación no acredita el
+      traslado del HPC ni una instalación adicional operativa.
+      No se fija punto geográfico exacto de sala.
+    fuentes: [src-ppt, src-pcap, src-boe-2026]
+  - campo: potencia
+    descripcion: No se ha verificado capacidad eléctrica IT o de acceso ni indicador ambiental del CPD.
+    fuentes: [src-ppt]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=EVzsWnQnGyUTT24peXR49ujGzVQz%2FlElAQLdi449JmpNT70Pty7sxCL5vHsbkHdeHkJiJ8iMnzxldGccazXTLZPITkW4gneR7MGBrBKSeJ4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "CSIC — PPT ampliación del HPC Drago, expediente 34179/25, pp. 1–2"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_publicacion: "2025-08-03"
+    fecha_consulta: "2026-12-26"
+    cita: "El Supercomputador HPC DRAGO, actualmente existente [...] 8 GPUs A100"
+  - id: src-pcap
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Ifi2MRG9Ng0J6uHAmC8NsTPUChqWe8pVLCsH6ZfLftaalkk9AnGGwryk9e7U%2B3QRu20SCF%2BIB4BzOyzkd4m6jtIGq%2FG3PFsDinNbRqHXLSQC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=37"
+    titulo: "CSIC — PCAP ampliación del HPC Drago, expediente 34179/25, anexo 1 punto 13"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Centro de Proceso de Datos de C/ Joaquín Costa 22, 28002"
+  - id: src-astic
+    url: "https://www.astic.es/wp-content/uploads/2025/06/REVISTA-ASTIC-FINAL-1-1.pdf#page=57"
+    titulo: "DRAGO: El CPD de Alta Computación del CSIC al Servicio de la Ciencia, pp. 57–60"
+    editor: "Subdirección TIC del CSIC (Boletic, ASTIC)"
+    tipo: oficial
+    fecha_publicacion: "2025-07"
+    fecha_consulta: "2026-12-26"
+    cita: "DRAGO –en producción desde el 2022–"
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76550/"
+    titulo: "BCBHub — HPC Drago (CSIC)"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Node Number | 308 (19 with GPUs)"
+  - id: src-uso-h200
+    url: "https://docaic.rstools.csic.es/software/alphapulldown"
+    titulo: "CSIC — Portal documentación HPC Drago, AlphaPulldown"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_publicacion: "2026-11-20"
+    fecha_consulta: "2026-12-26"
+    cita: "la prueba realizada en H200 finalizó correctamente"
+  - id: src-boe-2026
+    url: "https://boe.es/diario_boe/txt.php?id=BOE-B-2026-5739"
+    titulo: "BOE — expediente 34691/26, extensión del supercomputador Drago"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-02-25"
+    fecha_consulta: "2026-12-26"
+    cita: "Suministro de servidores de inteligencia artificial [...] para extensión del supercomputador Drago"

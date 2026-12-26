@@ -1,0 +1,121 @@
+id: geo3bcn-csic-barcelona-earth
+nombre: "Geociencias Barcelona (GEO3BCN-CSIC) — clúster EARTH"
+alias: ["EARTH", "GEO3BCN — HPC de modelización geodinámica"]
+tipo: edificio
+operador: "Geociencias Barcelona (CSIC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Calle Lluís Solé i Sabarís s/n, Barcelona"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sede, src-propuesta]
+
+estado: operativo
+estado_detalle: >-
+  Emplazamiento de computación de Geociencias Barcelona. La
+  documentación científica publicada por el CSIC identifica
+  el clúster EARTH como equipamiento propio del instituto,
+  separado de otros recursos externos de supercomputación.
+  El catálogo actual del CSIC mantiene el servicio de cálculo
+  de altas prestaciones en GEO3BCN y BCBHub identifica EARTH,
+  alojado en un CPD de CSIC, con GPU. La memoria institucional
+  de 2022 describe la gestión local de equipos de cálculo y
+  almacenamiento. No se ha acreditado la sala CPD propia
+  concreta ni un recinto dedicado separado.
+estado_fuentes: [src-propuesta, src-servicio, src-bcb, src-memoria]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: EARTH
+    operador_computo: GEO3BCN-CSIC
+    modelo: "NVIDIA GeForce RTX 3090"
+    unidades: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-bcb, src-propuesta, src-servicio]
+    nota: >-
+      Dos GPU RTX 3090 declaradas literalmente por BCBHub,
+      sin fecha de corte del inventario. No se duplican
+      recursos computacionales externos utilizados por
+      los grupos de investigación.
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: EARTH
+    operador_computo: GEO3BCN-CSIC
+    unidades: 6
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-bcb, src-propuesta]
+    nota: >-
+      BCBHub indica seis nodos, 264 CPU, 2 TB RAM y 1,5 TB
+      de almacenamiento. La documentación de propuesta
+      científica describe 312 CPU y 2,5 TB RAM de otra
+      versión o alcance; ambas fuentes no publican fecha
+      de corte ni equivalencia de recursos, no se suman.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      No se conoce fecha de corte de las dos GPU publicadas
+      por BCBHub. Se ha acreditado equipamiento propio,
+      no la posición física exacta de cada equipo dentro
+      del edificio ni un recinto CPD dedicado.
+    fuentes: [src-bcb, src-propuesta, src-memoria]
+  - campo: ubicacion
+    descripcion: Se conoce el centro institucional y su sede; no se fija punto exacto de sala.
+    fuentes: [src-sede, src-propuesta]
+  - campo: potencia
+    descripcion: No se ha acreditado capacidad IT o eléctrica, superficie o eficiencia.
+    fuentes: [src-servicio]
+
+confianza: media
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76529/"
+    titulo: "BCBHub — Earth"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Gpus Number | 2; Gpus Type | 2x NVIDIA Geforce RTX 3090"
+  - id: src-propuesta
+    url: "https://www.csic.es/sites/default/files/608344.pdf#page=1"
+    titulo: "CSIC — recursos de modelización geodinámica de GEO3BCN, p. 1"
+    editor: GEO3BCN-CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "The institute is equipped with a cluster (EARTH)"
+  - id: src-servicio
+    url: "https://www.csic.es/es/investigacion/catalogo-de-servicios-cientifico-tecnico/unidades-de-servicio/servicio-de-computacion-de-altas-prestaciones"
+    titulo: "CSIC — Servicio de computación de altas prestaciones de Geociencias Barcelona"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Servicio de computación de alto rendimiento para la simulación y cálculo"
+  - id: src-sede
+    url: "https://www.csic.es/es/el-csic/organizacion/institutos-centros-y-unidades/geociencias-barcelona"
+    titulo: "CSIC — sede de Geociencias Barcelona"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "C/ LUIS SOLE I SABARIS, S/N"
+  - id: src-memoria
+    url: "https://annualreport2022.geo3bcn.csic.es/index.php/units/"
+    titulo: "GEO3BCN annual report 2022 — Computing and Communications Service"
+    editor: GEO3BCN-CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "some server-oriented computing, storage and connectivity"

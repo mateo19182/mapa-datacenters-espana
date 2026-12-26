@@ -1,0 +1,64 @@
+id: uah-alcala-de-henares-cpd
+nombre: "Universidad de Alcalá — CPD Servicios Informáticos"
+alias: ["CPD UAH"]
+tipo: edificio
+operador: "Universidad de Alcalá"
+modelo: corporativo
+
+ubicacion:
+  municipio: Alcalá de Henares
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-redimadrid, src-uah-2026]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la Universidad de Alcalá. El pliego oficial de
+  la red de investigación REDIMadrid de 2025 identifica el CPD de los
+  Servicios Informáticos de la UAH como emplazamiento de Alcalá. La
+  contratación de 2026 de soporte a la infraestructura de virtualización
+  hiperconvergente del CPD fue adjudicada y formalizada; no se trata de
+  una propuesta de construcción. El proveedor de soporte no se cuenta
+  como un CPD distinto. Este centro no corresponde a las instalaciones
+  comerciales de otros operadores en Alcalá.
+estado_fuentes: [src-redimadrid, src-uah-2026, src-uah-adjudicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-uah-2026]
+  - campo: ubicacion
+    descripcion: Emplazamiento universitario en Alcalá de Henares; no se asigna pin exacto a la sala.
+    fuentes: [src-redimadrid]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-uah-2026
+    url: "https://licitacion.uah.es/licitacion/descargaAdjuntoPub?idAdjunto=109819#page=1"
+    titulo: "UAH — contrato formalizado de soporte de infraestructura HCI del CPD, p. 1"
+    editor: "Universidad de Alcalá"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Servicio de soporte de integrador y fabricante de la infraestructura de virtualización HCI del CPD de la Universidad de Alcalá"
+  - id: src-uah-adjudicacion
+    url: "https://licitacion.uah.es/licitacion/descargaAdjuntoPub?idAdjunto=109822#page=1"
+    titulo: "UAH — datos de adjudicación del servicio de soporte del CPD, p. 1"
+    editor: "Universidad de Alcalá"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Servicios de soporte de integrador y fabricante de la infraestructura de virtualización HCI del CPD de la Universidad de Alcalá"
+  - id: src-redimadrid
+    url: "https://software.imdea.org/tenders/2025/2025-10-externalizacion-noc-ppt.pdf#page=79"
+    titulo: "IMDEA Software — pliego técnico REDIMadrid de 2025, emplazamientos, p. 79"
+    editor: "Fundación IMDEA Software / Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Universidad de Alcalá: Servicios Informáticos CPD"

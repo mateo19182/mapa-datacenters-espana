@@ -24,7 +24,10 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Sede del principal punto neutro de interconexión IP del sur de Europa. El edificio es el
-  antiguo CPD de Banesto, en funcionamiento sin interrupción desde 1988 y remodelado después.
+  antiguo CPD de Banesto, en funcionamiento sin interrupción desde 1988 y remodelado en 2019
+  con especificaciones compatibles con Tier IV, según ESpanix, sin acreditar certificación.
+  La ficha técnica publica 2.000 m² de espacio TI, no superficie construida; declara que el
+  consumo eléctrico proviene de fuentes renovables, sin aportar medición ni periodo.
   Tiene doble acceso, desde la calle Mesena y desde la Gran Vía de Hortaleza. El inmueble forma
   parte del Campus Acciona Mesena, el antiguo complejo de Banesto y después del Banco Santander:
   104.000 m² con tres edificios —Magdalena, Cantabria y Pedreña— entre la calle Mesena y la Gran
@@ -39,13 +42,15 @@ potencia:
   - tipo: no_especificado
     valor_mw: 8
     ambito: edificio
-    referencia: "Potencia del centro de datos según la ficha técnica de ESpanix"
+    referencia: "Potencia total contratada declarada por ESpanix"
     estado_asociado: operativo
-    fecha_dato: "2026-05-11"
-    fuentes: [src-3]
+    fecha_dato: "2025-06-01"
+    fuentes: [src-3, src-4]
     nota: >-
       La ficha dice «Potencia: 8 MW. Redundancia: N+N», con capacidad del 100% de la potencia del
-      centro en cada uno de los dos circuitos. No indica si es carga TI o potencia total.
+      centro en cada uno de los dos circuitos. La nota del 1 de junio de 2025 aclara que 8 MW
+      corresponden a la potencia total contratada; no son carga TI ni permiso de acceso confirmado.
+      No se suman los dos circuitos redundantes.
 
 conexion_electrica:
   subestacion: "Dos subestaciones distintas (no identificadas)"
@@ -54,12 +59,13 @@ conexion_electrica:
   mw_solicitados: null
   mw_concedidos: null
   nota: >-
-    ESpanix declara doble acometida desde dos subestaciones distintas, con UPS y generadores en
+    ESpanix declara 8 MW totales contratados con doble acometida desde dos subestaciones distintas,
+    con UPS y generadores en
     dos circuitos separados y capacidad del 100% de la potencia del centro en cada circuito. No
-    nombra las subestaciones ni da tensión.
-  fuentes: [src-3]
+    nombra las subestaciones ni da tensión. No se acredita permiso administrativo.
+  fuentes: [src-3, src-4]
 
-superficie_construida_m2: 2000
+superficie_construida_m2: null
 refrigeracion: "Redundancia de climatización N+1. Dos depósitos de 25.000 litros de gasóleo con contrato de suministro ininterrumpido."
 enlaces_proyecto:
   - "https://www.espanix.net/en/"
@@ -68,10 +74,9 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      La ficha técnica de ESpanix da 8 MW sin decir si son de carga TI o de potencia total del
-      edificio, y los 2.000 m² que publica son «metros cuadrados IT», no superficie construida
-      del inmueble.
-    fuentes: [src-3]
+      La nota de 2025 aclara que 8 MW son de potencia total contratada, sin especificar carga TI.
+      Los 2.000 m² de la ficha corresponden a espacio TI, no superficie construida del inmueble.
+    fuentes: [src-3, src-4]
   - campo: tipo
     descripcion: >-
       Duplicado con `espanix-madrid-gran-via-hortaleza`: la documentación reunida el 31 de agosto
@@ -100,7 +105,7 @@ incertidumbres:
     fuentes: [src-2, src-3, src-4, src-5, src-6, src-7, src-8]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -131,8 +136,10 @@ fuentes:
     editor: "Asociación ESpanix"
     tipo: asociacion
     fecha_publicacion: "2025-06-01"
-    fecha_consulta: "2026-08-31"
+    fecha_consulta: "2026-12-26"
     cita: >-
+      El operador documenta la continuidad desde 1988 y la renovación de 2019; especificaciones
+      compatibles con Tier IV y 8 MW de potencia total contratada en dos acometidas.
       ESpanix, el nodo neutro de referencia nacional, nació el 13 de mayo de 1997, pero el centro
       de datos donde se constituyó es de unos años antes, 1988 para ser exactos. Desde su
       construcción el centro ha estado funcionando sin interrupciones ... El edificio que lo
