@@ -13,11 +13,11 @@ ubicacion:
   municipio: "Málaga"
   provincia: "Málaga"
   ccaa: "Andalucía"
-  direccion: "Calle Rosalind Franklin, Málaga TechPark (Parque Tecnológico de Andalucía), Campanillas, Málaga"
+  direccion: "Calle Rosalind Franklin 2, Málaga TechPark (Parque Tecnológico de Andalucía), Campanillas, Málaga"
   lat: 36.7386
   lon: -4.5589
   precision: aproximada
-  fuentes: [src-1, src-2, src-4]
+  fuentes: [src-1, src-2, src-4, src-aire-ens2024]
 
 estado: operativo
 estado_detalle: >-
@@ -29,7 +29,11 @@ estado_detalle: >-
   de racks, ancho de banda medido ni una confirmación de conexiones actuales. Las cuentas anuales
   de PTA 2022 describen un centro de 2.800 m² con inversión de 2,5 millones de euros en el Conjunto
   Vera Industrial; no se ha reconciliado su superficie con la del operador.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-aire-inauguracion, src-pta-ccaa2022]
+  El certificado histórico de Aire Networks AENOR ENS-2024/0054,
+  categoría ALTA y servicios de colocation/IaaS, identifica este emplazamiento como CPD
+  corporativo (Málaga, Rosalind Franklin 2). Su vigencia era de julio de 2024 a julio de 2026;
+  no se ha localizado renovación; no se presenta como certificación actual.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-aire-inauguracion, src-pta-ccaa2022, src-aire-ens2024, src-aire-einf2022]
 fecha_puesta_en_servicio: "2022-04"
 
 potencia:
@@ -84,7 +88,7 @@ incertidumbres:
     fuentes: [src-1, src-4, src-pta-ccaa2022]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -143,3 +147,18 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-25"
     cita: "ha inaugurado en abril un Centro de Datos de Proximidad, de 2.800 m², con una inversión de 2.500.000 €."
+  - id: src-aire-ens2024
+    url: "https://grupoaire.es/pdf/certificaciones/aire-networks/Certificado_ENS_2024.pdf#page=2"
+    titulo: "AENOR ENS-2024/0054, pp. 1–2: alcance y emplazamientos"
+    editor: "AENOR Confía / Aire Networks"
+    tipo: empresa
+    fecha_publicacion: "2024-07-15"
+    fecha_consulta: "2026-12-26"
+    cita: "Certificación histórica de categoría ALTA para colocation e IaaS, con anexo de CPD corporativo Málaga, Rosalind Franklin 2; válida hasta 15 de julio de 2026."
+  - id: src-aire-einf2022
+    url: "https://www.grupoaire.es/pdf/informe-einf-grupo-aire-2022.pdf#page=9"
+    titulo: "Estado de información no financiera consolidado 2022, p. 12"
+    editor: "Grupo Aire"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "El informe de gestión del ejercicio 2022 documenta la inauguración de los CPD de Talavera y Málaga durante el año."

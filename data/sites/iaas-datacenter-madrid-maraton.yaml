@@ -22,8 +22,10 @@ estado_detalle: >-
   Centro de datos carrier-neutral de capital español, en un edificio exento de la calle Maratón
   completamente reestructurado y ampliado entre 2021 y 2023 con alturas entre forjados de cinco
   metros. En abril de 2023 la compañía describía 2.000 m², tres salas de servidores y 200
-  armarios. La ingeniería corrió a cargo de AEON Ingeniería y la climatización de Cliatec.
-estado_fuentes: [src-1, src-2, src-3]
+  armarios. La cronología corporativa sitúa el inicio de las obras en 2020 y la apertura en
+  2023; documenta otro centro en Miguel Yuste inaugurado en 2014, sin confirmar su vigencia.
+  El operador describe acometidas de fibra por fachadas y rutas distintas. La ingeniería corrió a cargo de AEON Ingeniería y la climatización de Cliatec.
+estado_fuentes: [src-1, src-2, src-3, src-5]
 fecha_puesta_en_servicio: "2023"
 
 potencia:
@@ -45,7 +47,9 @@ refrigeracion: >-
   Free cooling directo e indirecto. El calor residual se reutiliza para climatizar las oficinas y
   la compañía prevé destinarlo a district heating al crecer la carga. El edificio tiene paneles
   fotovoltaicos que la compañía cifra en 40.000 W y una generación esperada de unos 600.000 kWh
-  al año.
+  al año; ambas cifras de 2023 son incompatibles si se refieren a los mismos paneles (40 kW
+  continuos durante 8.760 h/año equivaldrían como máximo a 350.400 kWh). No se acredita una
+  medición ni se corrigen las cifras por inferencia.
 
 incertidumbres:
   - campo: operador
@@ -58,6 +62,12 @@ incertidumbres:
       La única cifra publicada, 1,2 MW, es de abril de 2023 y no está tipificada. No se ha
       localizado ninguna actualización posterior del operador.
     fuentes: [src-2, src-3]
+  - campo: sostenibilidad
+    descripcion: >-
+      La estimación fotovoltaica de 600.000 kWh/año no es compatible con los 40 kW de potencia
+      publicados en la misma entrevista; se conserva como declaración sin reconciliar, no como
+      consumo o generación observada.
+    fuentes: [src-2]
   - campo: estado
     descripcion: >-
       En la verificación anterior la ficha quedó como desconocida por falta de fuentes. El
@@ -67,7 +77,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -99,3 +109,10 @@ fuentes:
     tipo: consultora
     fecha_consulta: "2026-08-31"
     cita: "Madrid Iaas 001 is a colocation data centre operated by Iaas Datacenter in Madrid, Spain. The site is operational, with 1.2 MW of live capacity. Total potential at full buildout is an estimated 10 MW."
+  - id: src-5
+    url: "https://iaas.es/empresa"
+    titulo: "Acerca de IaaS datacenter — cronología corporativa"
+    editor: "IaaS Datacenter Madrid"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "La historia corporativa fecha el anterior centro Miguel Yuste en 2014, inicio de construcción de Maratón en 2020 y apertura en 2023."

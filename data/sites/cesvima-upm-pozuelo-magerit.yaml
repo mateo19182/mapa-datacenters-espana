@@ -48,7 +48,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-cesvima-magerit, src-cesvima-manual]
     nota: >-
       Cifras del propio CeSViMa. La ficha del nodo en la RES da otras distintas para la misma
@@ -63,7 +63,7 @@ computo:
     nodos: 4
     tipo_unidad: acelerador
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-cesvima-magerit, src-cesvima-jobs]
     nota: >-
       CeSViMa no publica el total de aceleradores, solo nodos y tarjetas por nodo. Su manual
@@ -75,7 +75,7 @@ computo:
     nodos: 2
     tipo_unidad: acelerador
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-cesvima-magerit]
     nota: null
   - tipo: gpu
@@ -85,11 +85,15 @@ computo:
     nodos: 5
     tipo_unidad: acelerador
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-cesvima-magerit]
     nota: null
 
 incertidumbres:
+  - campo: computo.fecha_dato
+    descripcion: >-
+      Las páginas de Magerit y su manual describen configuraciones sin fecha de corte del inventario. La fecha de consulta no se presenta como fecha de recuento.
+    fuentes: [src-cesvima-magerit, src-cesvima-manual, src-cesvima-jobs]
   - campo: potencia
     descripcion: >-
       Ni la RES ni CeSViMa publican potencia eléctrica, carga TI ni superficie de la sala
@@ -107,7 +111,7 @@ incertidumbres:
     fuentes: [src-res, src-cesvima-magerit, src-cesvima-manual]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-res

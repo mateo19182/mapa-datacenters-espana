@@ -23,7 +23,10 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   CPD principal del Gobierno de Navarra en la calle Orkoien, gestionado por Nasertic y sede
-  del clúster Urederra. La ampliación inaugurada el 25 de abril de 2025 elevó la potencia
+  del clúster Urederra. La memoria 2016–2019 documenta el desdoblamiento eléctrico
+  y sustitución de los dos SAI en Orkoien; la ampliación de 2025 incorpora respaldo
+  eléctrico con autonomía declarada de 24 horas a plena carga, SAI de 2 × 400 kVA y
+  una enfriadora de 344 kW térmicos. Estos son datos de equipos, no potencia IT. La ampliación inaugurada el 25 de abril de 2025 elevó la potencia
   instalada de 200 a 400 kW y los racks de 48 a 96, con una inversión publicada de 4 millones
   de euros. Tiene un CPD de respaldo distinto en la Comisaría de la Policía Foral en Beloso.
 estado_fuentes: [src-1, src-2, src-visitas-2022, src-ampliacion-2023]
@@ -57,7 +60,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: >-
       La ficha del nodo en la RES da 487 TFlop/s para el conjunto de CPU, coherente con la suma
@@ -73,7 +76,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: null
   - tipo: gpu
@@ -88,7 +91,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: "1.280 GB de memoria HBM3 y 270.336 núcleos CUDA."
   - tipo: gpu
@@ -103,7 +106,7 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: null
   - tipo: gpu
@@ -118,11 +121,15 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
+    fecha_dato: null
     fuentes: [src-hpc]
     nota: null
 
 incertidumbres:
+  - campo: computo.fecha_dato
+    descripcion: >-
+      La página técnica de Urederra confirma la configuración pero no fecha el corte del inventario. La fecha de consulta del catálogo no es una fecha de recuento o puesta en servicio.
+    fuentes: [src-hpc]
   - campo: potencia
     descripcion: >-
       Los 400 kW publicados son potencia instalada del CPD, sin desglose de carga IT ni
@@ -146,7 +153,7 @@ incertidumbres:
     fuentes: [src-2]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -220,3 +227,9 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-10-17"
     cita: "NASERTIC [...] Sede Central [...] C. Orcoyen, s/n, 31011 Pamplona, Navarra"
+  - id: src-memoria-2019
+    url: "https://www.nasertic.es/sites/default/files/assets/files/memoria-legislatura-2016-2019.pdf#page=46"
+    titulo: "Memoria de legislatura 2016–2019, pp. 91–92"
+    editor: "Nasertic"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"

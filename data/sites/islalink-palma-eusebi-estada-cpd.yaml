@@ -1,0 +1,50 @@
+id: islalink-palma-eusebi-estada-cpd
+nombre: "Islalink — Palma de Mallorca"
+alias: ["IslaLink Mallorca Center", "CPD Balalink Palma", "Mallorca Cable Landing Station"]
+tipo: edificio
+operador: "Islalink (Balalink)"
+modelo: colocation
+
+ubicacion:
+  municipio: Palma
+  provincia: Illes Balears
+  ccaa: Illes Balears
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-coloc, src-ens]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de colocation de Islalink en Palma de Mallorca, integrado en su estación de amarre de cable submarino. La página comercial ofrece expresamente alojamiento de equipos a terceros en este emplazamiento; el certificado ENS histórico de Balalink lo identifica como CPD distinto de Madrid y Valencia. No se cuenta la estación de amarre por separado.
+estado_fuentes: [src-coloc, src-ens]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-coloc, src-ens]
+  - campo: certificaciones
+    descripcion: Certificado ENS histórico de Balalink válido de julio de 2024 a julio de 2026; no se acredita renovación vigente.
+    fuentes: [src-ens]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-coloc
+    url: "https://islalink.com/co-location/"
+    titulo: "Islalink — Data Centers"
+    editor: "Islalink"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "Mallorca Cable Landing Station"
+  - id: src-ens
+    url: "https://islalink.com/wp-content/uploads/2026/01/Certificado-ENS-Balalink-firmado.pdf#page=1"
+    titulo: "ADOK — Certificado de conformidad ENS categoría alta 624120, Balalink"
+    editor: "ADOK Certificación"
+    tipo: empresa
+    fecha_consulta: "2026-12-26"
+    cita: "CPD Madrid, Palma y Valencia; vigencia hasta el 18 de julio de 2026 (p. 1)"

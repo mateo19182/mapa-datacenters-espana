@@ -1,0 +1,49 @@
+id: uc3m-getafe-cpd
+nombre: "Universidad Carlos III de Madrid — CPD Getafe"
+alias: ["CPD UC3M Getafe"]
+tipo: edificio
+operador: "Universidad Carlos III de Madrid"
+modelo: corporativo
+
+ubicacion:
+  municipio: Getafe
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-uc3m-boel]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos propio del campus Getafe de la
+  Universidad Carlos III de Madrid, que alberga sistemas informáticos
+  corporativos. El boletín universitario del 21 de julio de 2025
+  distingue expresamente este centro del CPD del campus Leganés.
+  Son dos instalaciones físicas de la misma universidad, no dos nombres
+  de un único centro ni una oferta comercial de alojamiento.
+estado_fuentes: [src-uc3m-boel]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE verificables.
+    fuentes: [src-uc3m-boel]
+  - campo: ubicacion
+    descripcion: Campus acreditado en Getafe; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-uc3m-boel]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-uc3m-boel
+    url: "https://e-archivo.uc3m.es/rest/api/core/bitstreams/8315f107-8037-4367-87ba-88c74ec52da8/content#page=46"
+    titulo: "UC3M — BOEL de 21 de julio de 2025, identificación de CPD corporativos, pp. 45–46"
+    editor: "Universidad Carlos III de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2025-07-21"
+    fecha_consulta: "2026-12-26"
+    cita: "Sistemas de TIC corporativos ubicados en el Centro de Proceso de Datos de Getafe"

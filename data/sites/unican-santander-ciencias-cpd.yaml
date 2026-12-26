@@ -19,16 +19,23 @@ estado_detalle: >-
   El operador identifica dos centros de proceso de datos en edificios distintos; esta ficha
   registra uno de ellos. El CPD Juan Jordá del IFCA/Altamira es otro emplazamiento.
 estado_fuentes: [src-uc-cpd, src-uc-infra]
+fecha_puesta_en_servicio: "2011"
 potencia: []
+refrigeracion: >-
+  El Servicio de Informática documenta una sala de aproximadamente 70 m² en un
+  patio de la Facultad, con un único recinto de pasillo caliente, enfriamiento
+  in-row y distribución superior de instalaciones, sin suelo técnico. Aloja
+  cálculo científico del Servicio y del grupo ATC, y un nodo de la red UNICAN.
+  Conectado por fibra al CPD principal de Filología, con replicación de datos críticos.
 incertidumbres:
   - campo: ubicacion
     descripcion: Se conserva la identificación institucional del edificio, sin coordenadas ni superficie deducidas.
     fuentes: [src-uc-cpd, src-uc-infra]
   - campo: potencia
-    descripcion: No consta potencia IT, eléctrica de acceso ni inventario GPU publicado atribuible al centro.
+    descripcion: No consta potencia IT, eléctrica de acceso, PUE, WUE ni inventario GPU publicado atribuible al centro. Los aproximadamente 70 m² son sala técnica y no superficie total construida.
     fuentes: [src-uc-cpd]
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 fuentes:
   - id: src-uc-cpd
     url: "https://sdei.unican.es/informacion/infraestructuras/centros-de-proceso-de-datos/"

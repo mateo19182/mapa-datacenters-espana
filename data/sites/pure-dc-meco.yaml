@@ -24,7 +24,10 @@ estado: en_construccion
 
 estado_detalle: >-
   Pure DC identifica MAD01 en Meco y confirma una primera fase de 30 MW con permisos y
-  en construcción. Una segunda fase de 40 MW depende de obtener permisos. Los 70 MW son el potencial
+  en construcción. El promotor comunicó el 26 de noviembre de 2025 la aprobación urbanística
+  final de la primera fase, incluida la subestación privada, cuya terminación situaba a
+  principios de 2027, antes de las salas de datos. Es una previsión de obra eléctrica;
+  no acredita energización ni RFS, ni se ha localizado el acto municipal original. Una segunda fase de 40 MW depende de obtener permisos. Los 70 MW son el potencial
   completo publicado por el operador, que no tipifica la magnitud ni da fecha de entrada en
   servicio. La resolución CNMC CFT/DE/246/26, de 17/12/2026, documenta dos
   permisos de acceso de 25 MW cada uno para una única instalación en ST Meco
@@ -37,6 +40,7 @@ estado_fuentes:
   - src-pure-madrid
   - src-dcd-permisos-20251125
   - src-cnmc-246
+  - src-pure-permiso-20251126
 
 potencia:
   - tipo: conexion_red
@@ -96,14 +100,49 @@ conexion_electrica:
   fuentes: [src-1, src-2, src-cnmc-246]
 
 superficie_parcela_m2: 17650
-inversion_anunciada_eur: null
+inversion_anunciada_eur: 400000000
+
+refrigeracion: >-
+  Pure DC prevé salas modulares de alta densidad con elección de refrigeración por aire
+  o líquida y circuito cerrado. La ficha de Madrid publica PUE anualizado de 1,29 como
+  especificación de proyecto, no como medición anual del campus.
+
+agua:
+  circuito: cerrado
+  sistema: "Refrigeración por aire o líquida en circuito cerrado, según el diseño del promotor."
+  nota: >-
+    Pure DC prevé ausencia de consumo de agua en operación para ambos diseños de
+    refrigeración. La página del proyecto no publica WUE numérico (N/A). No se registra
+    un consumo cero observado, una extracción anual ni se infiere un WUE de cero.
+  fuentes: [src-pure-madrid, src-pure-permiso-20251126]
 
 incertidumbres:
   - campo: superficie_parcela_m2
     descripcion: >-
-      Brainsre cifra la parcela en unos 17.650 m² y Data Center Market en "alrededor de 18.000 m²".
-      Se registra la cifra más precisa y se deja constancia de la otra.
-    fuentes: [src-1, src-2]
+      Brainsre cifra el suelo adquirido en 2024 en unos 17.650 m² y Data Center Market en
+      alrededor de 18.000 m². La ficha actual de Pure DC publica 6,57 acres de extensión
+      del emplazamiento, sin aclarar si es el mismo suelo o un perímetro más amplio.
+      Se conserva el dato de adquisición sin convertir ni agregar las superficies.
+    fuentes: [src-1, src-2, src-pure-madrid]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La ficha actual del operador describe un edificio proyectado de 18.783 m²
+      en un campus en construcción. No acredita medición de superficie construida
+      efectiva; se conserva como dimensión de proyecto.
+    fuentes: [src-pure-madrid]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      El comunicado de noviembre de 2025 cifra en 400 millones de euros el proyecto
+      del centro de datos y su subestación privada, y en su texto prevé invertir más
+      de esa cifra. Se registra el orden de magnitud anunciado, no desembolso, inversión
+      ejecutada ni una atribución exclusiva a la primera fase.
+    fuentes: [src-pure-permiso-20251126]
+  - campo: empleo
+    descripcion: >-
+      El promotor prevé más de 400 empleos durante la construcción y más de 50
+      puestos cualificados permanentes al completar el proyecto. Son previsiones
+      distintas y no se suman ni se interpretan como puestos existentes.
+    fuentes: [src-pure-permiso-20251126]
   - campo: estado
     descripcion: El operador confirma obra y permisos para la fase 1; la fase 2 requiere permisos y no
       hay fecha de servicio publicada. Los 30/40/70 MW de la ficha actual no están tipificados ni se
@@ -119,7 +158,7 @@ incertidumbres:
       - src-3
       - src-pure-madrid
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -150,9 +189,8 @@ fuentes:
     titulo: Madrid Meco (MAD01)
     editor: Pure DC
     tipo: empresa
-    cita: "Phase 1: 30MW: Fully permitted and under construction; Phase 2: 40MW Permitting required.
-      [...] Total site capacity is 70MW"
-    fecha_consulta: 2026-10-17
+    cita: "Phase 1: 30MW: Fully permitted and under construction; Phase 2: 40MW Permitting required."
+    fecha_consulta: "2026-12-26"
   - id: src-dcd-permisos-20251125
     url: https://www.datacenterdynamics.com/en/news/pure-granted-planning-permission-for-madrid-data-center-spain/
     titulo: Pure granted planning permission for Madrid data center, Spain
@@ -170,6 +208,15 @@ fuentes:
     fecha_consulta: "2026-12-23"
     cita: "subestación Meco 132kV [...] una única demanda de hasta 25 MW, dotada de dos vías alternativas de alimentación"
 
+  - id: src-pure-permiso-20251126
+    url: "https://puredc.com/2025/11/26/pure-data-centres-receives-approval-for-e400m-for-data-centre-and-substation-in-madrid/"
+    titulo: "Pure DC — anuncio de aprobación urbanística de fase 1 en Meco, 26 de noviembre de 2025"
+    editor: "Pure DC"
+    tipo: empresa
+    fecha_publicacion: "2025-11-26"
+    fecha_consulta: "2026-12-26"
+    cita: "Aprobación comunicada, presupuesto anunciado del proyecto, previsiones de obra y refrigeración."
+
 fases:
   - nombre: Fase 1 — 30 MW
     estado: en_construccion
@@ -182,4 +229,4 @@ fases:
       - src-pure-madrid
     nota: Pendiente de permisos.
 
-superficie_construida_m2: 18783
+superficie_construida_m2: null

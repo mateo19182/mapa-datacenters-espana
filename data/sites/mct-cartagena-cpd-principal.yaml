@@ -1,0 +1,53 @@
+id: mct-cartagena-cpd-principal
+nombre: "Mancomunidad de los Canales del Taibilla — CPD principal"
+alias: ["CPD MCT principal"]
+tipo: edificio
+operador: "Mancomunidad de los Canales del Taibilla"
+modelo: corporativo
+
+ubicacion:
+  municipio: Cartagena
+  provincia: Murcia
+  ccaa: "Región de Murcia"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-boe-apr, src-boe-nov]
+
+estado: operativo
+estado_detalle: >-
+  Uno de los dos centros de proceso de datos físicos de la Mancomunidad
+  de los Canales del Taibilla, situados en emplazamientos distintos del
+  término municipal de Cartagena. Los anuncios de licitación de abril
+  y noviembre de 2026 publicados en el BOE acreditan el mantenimiento
+  de ambos centros existentes, no dos nombres para la misma instalación.
+estado_fuentes: [src-boe-apr, src-boe-nov]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-boe-apr, src-boe-nov]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-boe-apr
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-11844"
+    titulo: "BOE — Expediente V-03/26-02, servicio de mantenimiento de CPDs"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-04-17"
+    fecha_consulta: "2026-12-26"
+    cita: "Mantenimiento de dos CPDs en Cartagena."
+  - id: src-boe-nov
+    url: "https://www.boe.es/buscar/doc.php?id=BOE-B-2026-39007"
+    titulo: "BOE — Expediente V-09/26-01, servicio de mantenimiento de CPDs"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-11-26"
+    fecha_consulta: "2026-12-26"
+    cita: "Identificación de dos CPDs existentes en Cartagena."

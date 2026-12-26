@@ -24,7 +24,10 @@ estado_detalle: >-
   y el convenio interadministrativo se aprobaron definitivamente el 22 de agosto de 2025 y las
   infraestructuras de agua el 12 de noviembre de 2025, pero a fecha de 4 de mayo de 2026 el promotor
   todavía no había presentado a aprobación definitiva el proyecto de edificación y urbanización
-  interior de la parcela. El proyecto de líneas de 132 kV entre la SE Montetorrero y la parcela CAR
+  interior de la parcela. La resolución INAGA de 10 de julio de 2026 formuló la DIA y otorgó
+  la AAI del centro CAR (exp. 500301/02/2024/12133), anunciada en BOA el 27 de julio. No se
+  dispone de su contenido íntegro. La aprobación definitiva de la reparcelación, la edificación
+  y la urbanización interior no consta acreditada por ese anuncio ambiental. El proyecto de líneas de 132 kV entre la SE Montetorrero y la parcela CAR
   quedó excluido de la aprobación definitiva de noviembre de 2025 por no estar completo el trazado.
   La Orden VFL/1438/2026, de 5 de octubre, publicada el 8 de octubre de 2026, aprueba inicialmente
   la nueva documentación del proyecto de reparcelación del sector Acampo del Marqués y de la
@@ -32,7 +35,7 @@ estado_detalle: >-
   ambos proyectos y su documentación ambiental a información y participación pública durante un mes
   desde el día siguiente a su publicación. Este trámite corresponde a reparcelación y fibra; no
   acredita aprobación definitiva de la edificación ni inicio de obras del campus.
-estado_fuentes: [src-1, src-2, src-boa-20261008017, src-boa-20261008021]
+estado_fuentes: [src-1, src-2, src-boa-20261008017, src-boa-20261008021, src-car-aai-20260727]
 
 potencia: []
 
@@ -90,7 +93,7 @@ agua:
     mayor consumo de los cinco emplazamientos de la ampliación, pese a que CAR es el único que a la
     fecha de verificación no ha presentado a aprobación definitiva su proyecto de edificación. No
     consta sistema de refrigeración ni WUE.
-  fuentes: [src-4, src-5]
+  fuentes: [src-4, src-5, src-car-che-20250618]
 
 inversion_anunciada_eur: null
 enlaces_proyecto:
@@ -107,10 +110,11 @@ incertidumbres:
     fuentes: [src-2, src-3]
   - campo: potencia
     descripcion: >-
-      No se ha localizado ninguna cifra de potencia (TI, conexión a red o instalada) para CAR. Su
-      autorización ambiental integrada (expediente INAGA 500301/02/2024/12133) no constaba resuelta
-      a la fecha de verificación.
-    fuentes: [src-1]
+      No se ha localizado ninguna cifra acreditada de potencia (TI, conexión a red o instalada)
+      para CAR. La AAI de 10 de julio de 2026 consta otorgada (exp. INAGA 500301/02/2024/12133),
+      pero el BOA publica únicamente el anuncio. No se han comprobado las magnitudes de la
+      resolución íntegra, que el anuncio permite recuperar con CSV4W6AZ1C9VMB5SYREG.
+    fuentes: [src-1, src-car-aai-20260727]
 
   - campo: agua
     descripcion: >-
@@ -126,8 +130,11 @@ incertidumbres:
       de volúmenes y caudales" y se reserva "la potestad de ejercer las acciones correctoras
       pertinentes" si se superan los volúmenes solicitados. El suministro depende además de una
       nueva toma en el Canal Imperial de Aragón y de la ampliación de una concesión de Forestalia
-      sobre el río Ebro, ninguna de las dos otorgada a la fecha de verificación.
-    fuentes: [src-5]
+      sobre el río Ebro. El anuncio de la CHE del 18 de junio de 2025 (2024-DT-659) confirma la
+      solicitud de 26,30 l/s de caudal máximo instantáneo y 204.697 m³/año; no acredita el
+      otorgamiento del aprovechamiento. La AAI de 10 de julio de 2026 no sustituye la resolución
+      de la CHE ni permite inferir consumo actual; no se ha consultado su condicionado.
+    fuentes: [src-5, src-car-che-20250618, src-car-aai-20260727]
 
   - campo: superficie_parcela_m2
     descripcion: >-
@@ -135,7 +142,7 @@ incertidumbres:
     fuentes: [src-piga-parcela-2025]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -250,3 +257,19 @@ fuentes:
     fecha_publicacion: "2025-08-25"
     fecha_consulta: "2026-12-25"
     cita: "Superficie de parcela: 1.284.930,49 m²."
+  - id: src-car-aai-20260727
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1459394500707&type=pdf"
+    titulo: "BOA 27 de julio de 2026 — anuncio de la resolución de 10 de julio que otorga la AAI y formula la DIA del centro CAR"
+    editor: "Boletín Oficial de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2026-07-27"
+    fecha_consulta: "2026-12-26"
+    cita: "Otorgamiento de la autorización ambiental integrada del CAR, expediente INAGA 500301/02/2024/12133."
+  - id: src-car-che-20250618
+    url: "https://boe.es/diario_boe/txt.php?id=BOE-B-2025-22920"
+    titulo: "BOE 18 de junio de 2025 — CHE, competencia de proyectos sobre solicitud de aprovechamiento del Canal Imperial, exp. 2024-DT-659"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2025-06-18"
+    fecha_consulta: "2026-12-26"
+    cita: "Solicitud de 26,30 l/s y volumen máximo anual de 204.697 m³ para centro de datos en Zaragoza."

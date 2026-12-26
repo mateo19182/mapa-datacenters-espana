@@ -1,0 +1,78 @@
+id: uca-puerto-real-citi-cpd
+nombre: "Universidad de Cádiz — CPD CITI"
+alias: ["CPD Universidad de Cádiz", "CPD UCA Puerto Real", "CPD CITI"]
+tipo: edificio
+operador: "Universidad de Cádiz — Área de Sistemas de Información"
+modelo: corporativo
+
+ubicacion:
+  municipio: Puerto Real
+  provincia: Cádiz
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pliego, src-puesta]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de proceso de datos de la Universidad de Cádiz, diseñado
+  y construido en 2010 en el Centro Integrado de Tecnologías de la
+  Información (CITI) del campus universitario de Puerto Real. La noticia
+  institucional de 2010 confirma la mudanza y la puesta en marcha del nuevo
+  centro; el reglamento institucional regula el alojamiento de equipos.
+  El pliego de 2025 identifica expresamente el CPD del CITI como lugar de
+  instalación de infraestructura de cálculo, y el servicio informático
+  institucional vigente mantiene el soporte del CPD.
+estado_fuentes: [src-sistemas, src-puesta, src-pliego, src-actual]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-sistemas, src-pliego]
+  - campo: ubicacion
+    descripcion: Campus Puerto Real identificado; no se establece pin de sala técnica.
+    fuentes: [src-pliego]
+
+confianza: alta
+ultima_verificacion: "2026-12-26"
+
+fuentes:
+  - id: src-sistemas
+    url: "https://sistinfo.uca.es/sistemas-centrales/"
+    titulo: "UCA — Sistemas Centrales"
+    editor: "Universidad de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "El Centro de Proceso de Datos de la Universidad de Cádiz se diseñó y construyó en el año 2010."
+  - id: src-puesta
+    url: "https://informatica.uca.es/noticias/nuevo-cpd/"
+    titulo: "UCA — Nuevo CPD"
+    editor: "Universidad de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Traslado y puesta en marcha del nuevo CPD (2010)."
+  - id: src-housing
+    url: "https://sistinfo.uca.es/wp-content/uploads/2019/04/reglamento_alojamiento_cpd.pdf#page=3"
+    titulo: "UCA — Reglamento de alojamiento en el CPD"
+    editor: "Universidad de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Ubicación de infraestructura de servicios institucionales y regulación del alojamiento (p. 3)."
+  - id: src-pliego
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=6ec40615-78d5-44c5-84e3-db80a3778af1&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=6"
+    titulo: "UCA — Pliego de prescripciones técnicas de infraestructura de cálculo, 2025"
+    editor: "Universidad de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Instalación en el CPD del CITI, campus de Puerto Real (p. 6)."
+  - id: src-actual
+    url: "https://informatica.uca.es/"
+    titulo: "UCA — Servicios Informáticos"
+    editor: "Universidad de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-26"
+    cita: "Soporte del Centro de Proceso de Datos (CPD) y servidores centrales."

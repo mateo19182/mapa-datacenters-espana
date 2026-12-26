@@ -23,7 +23,11 @@ estado_detalle: >-
   La ficha oficial declara 1.000 m² de superficie IT, densidades de 4 a 15 kW
   por rack y nivel Tier III Ready (no certificación). Declara energía 100 %
   renovable, sin medición anual publicada.
-estado_fuentes: [src-1]
+  El certificado histórico del operador anterior, Aire Networks, AENOR ENS-2024/0054,
+  categoría ALTA y servicios de colocation/IaaS, identifica este emplazamiento como CPD
+  corporativo (Madrid, Albasanz 65). Su vigencia era de julio de 2024 a julio de 2026;
+  no acredita certificación de Templus ni continuidad tras el cambio de operador.
+estado_fuentes: [src-1, src-aire-ens2024]
 
 potencia:
   - tipo: no_especificado
@@ -47,7 +51,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-26"
 
 fuentes:
   - id: src-1
@@ -64,3 +68,11 @@ fuentes:
     tipo: asociacion
     fecha_consulta: "2026-08-29"
     cita: "Templus DC Madrid MAD03 | C/ Albasanz 65 | 28037 Madrid"
+  - id: src-aire-ens2024
+    url: "https://grupoaire.es/pdf/certificaciones/aire-networks/Certificado_ENS_2024.pdf#page=2"
+    titulo: "AENOR ENS-2024/0054, pp. 1–2: alcance y emplazamientos"
+    editor: "AENOR Confía / Aire Networks"
+    tipo: empresa
+    fecha_publicacion: "2024-07-15"
+    fecha_consulta: "2026-12-26"
+    cita: "Certificación histórica de categoría ALTA para colocation e IaaS, con anexo de CPD corporativo Madrid, Albasanz 65; válida hasta 15 de julio de 2026."
