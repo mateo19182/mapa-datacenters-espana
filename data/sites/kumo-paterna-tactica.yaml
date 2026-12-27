@@ -25,10 +25,13 @@ estado_detalle: >-
   y se inauguró oficialmente el 17/11/2026 con la consellera de Industria, Marián Cano. En el
   acto, la compañía situó la ocupación en el 30 % y la plantilla en 35 personas. El operador
   publica más de 1.000 m² de salas IT en tres áreas; la prensa, 2,4 MW totales y 1 MW para
-  servidores. Uptime Institute registra certificaciones Tier IV de diseño y de instalaciones
-  para el centro de Valencia. La carta de diseño de la fase I limita su alcance a 954 kW IT;
-  esa cifra no se toma como comprobación de la capacidad actualmente construida.
-estado_fuentes: [src-1, src-4, src-centros-actual, src-diseno-valencia, src-uptime-valencia, src-eci-20261117, src-gva-20261117, src-vplaza-20261118]
+  servidores. Uptime Institute publicó la certificación de instalación construida de fase I
+  el 25 de junio de 2026, tras verificación presencial del 29 de mayo. Su alcance es 954 kW
+  de carga TI pico demostrada, que sustituye el redondeo de 1 MW como mejor evidencia de
+  capacidad acreditada; no es demanda medida ni se añade al diseño de 954 kW.
+  AENOR ENS ALTA ENS-2026/0089 cubre colocation y cloud en Corretger 33 desde 25 de junio
+  de 2026 hasta 25 de junio de 2028.
+estado_fuentes: [src-1, src-4, src-centros-actual, src-diseno-valencia, src-uptime-valencia, src-eci-20261117, src-gva-20261117, src-vplaza-20261118, src-construido-valencia, src-ens-valencia]
 fecha_puesta_en_servicio: "2026-06"
 
 potencia:
@@ -40,29 +43,23 @@ potencia:
     fecha_dato: "2026-06-12"
     fuentes: [src-1, src-2, src-3]
   - tipo: it
-    valor_mw: 1
-    ambito: edificio
-    referencia: "Potencia destinada a servidores"
-    estado_asociado: operativo
-    fecha_dato: "2026-06-12"
-    fuentes: [src-1, src-2]
-    nota: "«una potencia de 2,4 MW, de los que 1 MW corresponden a servidores»."
-  - tipo: it
     valor_mw: 0.954
     ambito: fase
-    referencia: "Fase I, límite de carga IT del diseño certificado Tier IV"
-    estado_asociado: anunciado
-    fecha_dato: "2025-12-03"
-    fuentes: [src-diseno-valencia]
+    referencia: "Fase I — carga TI pico demostrada en certificación Tier IV construida"
+    estado_asociado: operativo
+    fecha_dato: "2026-06-25"
+    fuentes: [src-construido-valencia, src-diseno-valencia]
     nota: >-
-      El certificado limita el diseño a 954 kW IT y no acredita el entorno construido.
-      Se conserva como capacidad de diseño, separada del 1 MW publicado por la prensa.
+      La carta de instalación construida fecha la verificación presencial el 29 de mayo
+      de 2026 y limita el alcance a 954 kW TI demostrados. No es demanda consumida, ni
+      se suma al diseño anterior de la misma fase o a la cifra redondeada de 1 MW publicada
+      por la prensa.
 
 fases:
-  - nombre: "Edificio Paterna"
+  - nombre: "Fase I — edificio de Paterna"
     estado: operativo
     fecha_puesta_en_servicio: "2026-06"
-    fuentes: [src-1, src-2]
+    fuentes: [src-1, src-2, src-construido-valencia]
 
 superficie_construida_m2: null
 inversion_anunciada_eur: 52000000
@@ -102,16 +99,17 @@ incertidumbres:
     fuentes: [src-1, src-2, src-4, src-gva-20261117, src-vplaza-20261118]
   - campo: estado
     descripcion: >-
-      El registro de Uptime confirma Tier IV de diseño y de instalaciones para CAMPUS DATA
-      CENTER SEDE Valencia. La vista consultada no publica la fecha de emisión ni la carga IT
-      certificada en obra. Los 954 kW proceden únicamente de la carta de diseño de la fase I.
-    fuentes: [src-uptime-valencia, src-diseno-valencia]
+      La carta de Uptime de 25 de junio de 2026 acredita Tier IV de instalaciones construidas
+      para la fase I, limitada a 954 kW de carga TI pico demostrada. No acredita sostenibilidad
+      operacional ni capacidad de fases adicionales.
+    fuentes: [src-uptime-valencia, src-diseno-valencia, src-construido-valencia]
   - campo: potencia
     descripcion: >-
-      La prensa redondea la carga para servidores a 1 MW. El diseño certificado de la fase I
-      se limita a 954 kW IT. Difieren en fecha, ámbito y respaldo documental; no se suman ni
-      se toma el certificado de diseño como medida de la capacidad actualmente construida.
-    fuentes: [src-1, src-diseno-valencia]
+      La prensa publica 1 MW para servidores y 2,4 MW totales. El diseño de fase I de diciembre
+      de 2025 y la verificación de instalación construida de mayo de 2026 acreditan el mismo
+      alcance TI de 954 kW. Se registra una sola capacidad TI de 0,954 MW, con fase y fecha;
+      las otras expresiones son redondeo o perímetro distinto, no capacidad adicional.
+    fuentes: [src-1, src-diseno-valencia, src-construido-valencia]
   - campo: superficie_construida_m2
     descripcion: >-
       Los 1.000 m² publicados corresponden a salas IT. El complejo también incorpora oficinas,
@@ -125,13 +123,13 @@ incertidumbres:
     fuentes: [src-5, src-certificaciones, src-leed-murcia]
   - campo: ubicacion
     descripcion: >-
-      La carta de certificación de diseño indica Corretger 31; Maps y el contacto del operador
-      indican el 33. El punto corresponde al centro de datos nombrado en Maps, con precisión
-      aproximada, sin identificar una sala ni resolver la numeración del conjunto.
-    fuentes: [src-certificaciones, src-diseno-valencia, src-mapa-valencia]
+      La carta de diseño indica Corretger 31; la de instalación construida y ENS de 2026
+      confirman el número 33 para la instalación. Se mantiene la numeración del conjunto y
+      la precisión aproximada del punto, sin identificar sala.
+    fuentes: [src-certificaciones, src-diseno-valencia, src-mapa-valencia, src-construido-valencia, src-ens-valencia]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-agua-circuito
@@ -264,3 +262,19 @@ fuentes:
     fecha_publicacion: "2026-11-17"
     fecha_consulta: "2026-11-30"
     cita: "el centro actualmente ya opera al 30% de su capacidad. En este sentido, se encuentra todavía en \"fase de arranque\" y cuenta con 35 trabajadores en plantilla."
+  - id: src-construido-valencia
+    url: "https://content.kumonetworks.es/wp-content/uploads/kumo-tier4facility-vlc.pdf"
+    titulo: "Tier IV Certification of Constructed Facility — Campus Data Center Sede Valencia, Fase I"
+    editor: "Uptime Institute (publicado por Kumo)"
+    tipo: empresa
+    fecha_publicacion: "2026-06-25"
+    fecha_consulta: "2026-12-27"
+    cita: "Certificación tras verificación presencial el 29 de mayo de 2026, limitada a carga TI pico demostrada de 954 kW."
+  - id: src-ens-valencia
+    url: "https://content.kumonetworks.es/wp-content/uploads/kumo-ens-vlc.pdf#page=1"
+    titulo: "AENOR ENS-2026/0089, categoría ALTA — Paterna"
+    editor: "AENOR Confía (publicado por Kumo)"
+    tipo: empresa
+    fecha_publicacion: "2026-06-25"
+    fecha_consulta: "2026-12-27"
+    cita: "Carrer del Corretger 33, Paterna; colocation y cloud de misión crítica, categoría ALTA, válida hasta 25 de junio de 2028."

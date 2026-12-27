@@ -1,0 +1,57 @@
+id: unizar-zaragoza-rio-ebro-cpd
+nombre: "Universidad de Zaragoza — nuevo CPD Río Ebro"
+alias: ["CPD Río Ebro Unizar","CPD de respaldo Unizar"]
+tipo: edificio
+operador: "Universidad de Zaragoza"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Zaragoza"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-lotes, src-diciembre]
+
+estado: anunciado
+estado_detalle: >-
+  Proyecto de nuevo CPD institucional del campus Río Ebro, distinto del centro principal del campus Plaza San Francisco. La memoria 2022–2023 identifica el proyecto; la licitación 00023-2026 tiene dos lotes separados para suministro de los centros y la licitación del 21 de diciembre de 2026 incluye equipamiento de ambos. No se ha comprobado el inicio físico de obra ni recepción o puesta en producción de este segundo CPD. No se atribuye al proyecto equipamiento de BIFI u otros centros científicos del campus.
+estado_fuentes: [src-memoria, src-lotes, src-diciembre]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-memoria]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-memoria
+    url: "https://secregen.unizar.es/sites/secregen/files/archivos/MemoriaAcademica2022-2023_portada.pdf#page=305"
+    titulo: "Unizar — Memoria académica 2022–2023, p. 304"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Proyecto de creación de CPD en campus Río Ebro."
+  - id: src-lotes
+    url: "https://licitacion.unizar.es/licitacion/fichaExpte.do?idExpediente=5685&nivel=3"
+    titulo: "Unizar — expediente 00023-2026"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Suministro de los centros de procesos de datos en dos lotes."
+  - id: src-diciembre
+    url: "https://licitacion.unizar.es/licitacion/fichaExpte.do?idExpediente=5941&nivel=3"
+    titulo: "Unizar — expediente 00231-2026, 21 de diciembre de 2026"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Equipamiento para nuevos CPDs Campus Plaza San Francisco y Río Ebro."

@@ -15,25 +15,42 @@ ubicacion:
   municipio: "Cáceres"
   provincia: "Cáceres"
   ccaa: "Extremadura"
-  direccion: "Carretera Nacional 521, km 41,8, 10071 Cáceres"
-  lat: 39.4745175
-  lon: -6.3716761
+  direccion: "Edificio de la Bioincubadora de la Ciudad de la Salud, Carretera Nacional 521, km 41,8, 10071 Cáceres"
+  lat: null
+  lon: null
+  no_derivar: true
   precision: municipio
-  fuentes: [src-mincyt, src-osm]
+  fuentes: [src-mincyt, src-memoria-2021]
 
 estado: operativo
 estado_detalle: >-
   Se incluye en el mapa por su condición de infraestructura de cómputo público, no como centro
-  de datos comercial. La Fundación COMPUTAEX gestiona desde 2009 el Centro de Supercomputación
+  de datos comercial. El CPD actual de la Bioincubadora de la Ciudad de la Salud
+  de Cáceres comenzó a funcionar a mediados de 2021, después de trasladar las
+  infraestructuras de la Fundación desde el anterior CPD del CCMI. El primer
+  Lusitania se alojó temporalmente en CETA-CIEMAT de Trujillo y Lusitania II
+  en un contenedor exterior; no son sedes actuales adicionales. La Fundación COMPUTAEX gestiona desde 2009 el Centro de Supercomputación
   de Extremadura, que aloja el supercomputador LUSITANIA. Desde principios de 2020 opera
   LUSITANIA III, financiado con fondos FEDER gestionados por la Junta de Extremadura. En julio
   de 2026 la fundación amplió la capacidad de almacenamiento con una nueva infraestructura
-  Lustre de alto rendimiento. El 50 % de la máquina se destina a la RES. Es el único nodo de la
-  RES en Extremadura y el único emplazamiento del registro en la provincia de Cáceres que no es
-  un proyecto de centro de datos comercial.
-estado_fuentes: [src-res, src-computaex]
+  Lustre de alto rendimiento. La página de LUSITANIA IV declara 253,44 TB RAW
+  de Lustre; no se suma a la capacidad de otras fases ni se convierte en capacidad neta. El 50 % de LUSITANIA III se destina a la RES.
+estado_fuentes: [src-res, src-computaex, src-memoria-2021, src-memoria-2022]
 
+fecha_puesta_en_servicio: "2021"
 potencia: []
+refrigeracion: >-
+  Las memorias de 2021 y 2022 describen tres unidades CRAH y puertas refrigeradas
+  en 60 m² útiles de sala IT, con 22 racks estándar según el resumen de 2021
+  frente a 23 de capacidad según la descripción detallada. La sala técnica de
+  26,6 m² (27 redondeados), la de grupos de 61 m² y el pasillo expositivo de
+  101 m² son superficies parciales, no superficie construida total.
+  Refrigeración con 300 kW frigoríficos N+1 (200 + 100) y free-cooling, preparada
+  según el resumen de 2021 para 500 kW frigoríficos. El PUE medio ponderado de 1,21
+  es una simulación teórica al 100 % de carga, no medición anual. En 2022 se
+  declaraba un grupo electrógeno con unas 24 horas de autonomía a la carga de
+  entonces, con espacio para dos adicionales. El SAI de 200 kW y transformador
+  de 400 kVA de la memoria son especificaciones de equipos. No se asigna WUE ni consumo de agua.
 
 computo:
   - tipo: cpu_hpc
@@ -56,6 +73,21 @@ computo:
       a la de Mequinenza, Cibeles 4 y Tirant 4: hardware de la generación de MareNostrum 4
       repartido entre nodos de la RES.
 
+  - tipo: gpu
+    modalidad: instalado
+    ambito: particion
+    sistema: "CénitS — clúster de IA"
+    modelo: "NVIDIA Tesla V100 NVLink SXM2"
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-lusitania-actual, src-memoria-2022]
+    nota: >-
+      El inventario sin fecha de corte enumera cuatro servidores AC922 y dos
+      V100 por configuración de nodo, sin total literal; la memoria de 2022
+      repite ese texto, pero su gráfico de topología muestra un AC922 con cuatro
+      V100. No se reconstruye un recuento ni se registra el rendimiento gráfico
+      de 120 TFLOPS sin precisión indicada.
+
 incertidumbres:
   - campo: computo
     descripcion: >-
@@ -67,18 +99,20 @@ incertidumbres:
     fuentes: [src-res, src-computaex]
   - campo: potencia
     descripcion: >-
-      Ni la RES ni COMPUTAEX publican potencia eléctrica, carga TI ni superficie de la sala.
-      Campo de potencia vacío.
-    fuentes: [src-res, src-computaex]
+      En la memoria de 2021 se declaraban 200 kW de consumo IT y 400 kVA totales,
+      con preparación para 400 kW IT y 800 kVA totales. No son una capacidad IT
+      instalada actual, ni medición anual. Las magnitudes térmicas tampoco
+      representan carga eléctrica. Campo potencia vacío.
+    fuentes: [src-memoria-2021, src-memoria-2022]
   - campo: ubicacion
     descripcion: >-
-      La dirección oficial es un punto kilométrico de la N-521, la carretera de Cáceres a
-      Trujillo, que Nominatim no resuelve. Las coordenadas son el centroide del municipio de
-      Cáceres, no la ubicación del edificio.
-    fuentes: [src-osm]
+      La memoria identifica el edificio de la Bioincubadora y el Ministerio la
+      dirección en la N-521. Se elimina el antiguo centroide municipal y no se
+      infiere un punto exacto del edificio.
+    fuentes: [src-mincyt, src-memoria-2021]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-res
@@ -122,3 +156,27 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Cáceres, Extremadura, España — lat 39.4745175, lon -6.3716761"
+  - id: src-memoria-2021
+    url: "https://computaex.es/wp-content/uploads/2024/04/memoria_anual_2021.pdf#page=8"
+    titulo: "Memoria anual 2021, p. 6 y pp. 89–91"
+    editor: "Fundación COMPUTAEX"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-memoria-2022
+    url: "https://computaex.es/wp-content/uploads/2024/04/memoria_computaex_2022.pdf#page=50"
+    titulo: "Memoria anual 2022, pp. 49–52"
+    editor: "Fundación COMPUTAEX"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-lusitania-actual
+    url: "https://computaex.es/lusitania/lusitania-iii/"
+    titulo: "LUSITANIA III — equipamiento"
+    editor: "Fundación COMPUTAEX"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-lusitania-iv
+    url: "https://computaex.es/lusitania/lusitania-iv/"
+    titulo: "LUSITANIA IV — recursos"
+    editor: "Fundación COMPUTAEX"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

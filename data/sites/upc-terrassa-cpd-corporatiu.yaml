@@ -1,0 +1,87 @@
+id: upc-terrassa-cpd-corporatiu
+nombre: "UPC — CPD corporativo del campus de Terrassa"
+alias: ["CPD Campus Terrassa", "SICT UPC Terrassa"]
+tipo: edificio
+operador: "Universitat Politècnica de Catalunya (UPC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Terrassa
+  provincia: Barcelona
+  ccaa: Cataluña
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cpd, src-sict]
+
+estado: operativo
+estado_detalle: >-
+  Nuevo CPD corporativo del campus de Terrassa en servicio desde julio de
+  2025, que sustituye al antiguo CPD del edificio TR10. El servicio
+  informático publica en septiembre de 2026 la integración en el CPD
+  de servidores de docencia de cálculo e IA, con acceso vía Slurm.
+  No se trata del CPD comercial de Nabiax en Terrassa.
+estado_fuentes: [src-cpd, src-sict, src-servei]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Servicio de cálculo e IA docente — nodo GPU"
+    operador_computo: UPC
+    modelo: "NVIDIA GeForce RTX 3060"
+    unidades: 2
+    tipo_unidad: acelerador
+    nodos: 1
+    fecha_dato: "2026-09-16"
+    estado: operativo
+    fuentes: [src-sict, src-servei]
+    nota: >-
+      Dos tarjetas de 12 GB instaladas en un nodo. El SICT también
+      identifica dos nodos CPU de 32 núcleos y 128 GB RAM cada uno;
+      es el servicio piloto docente, no un inventario completo del CPD.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT, acometida, superficie técnica o PUE.
+    fuentes: [src-cpd, src-sict]
+  - campo: ubicacion
+    descripcion: Campus Terrassa identificado; no se ha verificado la ubicación exacta de la sala nueva.
+    fuentes: [src-cpd]
+  - campo: computo
+    descripcion: El recuento corresponde al servicio docente publicado, no a todas las GPU que pueda alojar el CPD.
+    fuentes: [src-sict]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-cpd
+    url: "https://sict.upc.edu/article/nou-cpd-del-campus-terrassa"
+    titulo: "SICT UPC — Nou CPD del Campus Terrassa"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-sict
+    url: "https://sict.upc.edu/article/servidors-calcul-i-ia-docencia"
+    titulo: "SICT UPC — Servidors de càlcul i IA per a la docència"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_publicacion: "2026-09-16"
+    fecha_consulta: "2026-12-27"
+  - id: src-servei
+    url: "https://utgct.upc.edu/ca/servei-de-calcul"
+    titulo: "UPC Campus Terrassa — Servei de càlcul"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-memoria
+    url: "https://www.upc.edu/memoria/ca/memories-de-cursos-anteriors/curs-2024-2025/recursos/estrategia-digital"
+    titulo: "UPC — Memòria 2024–2025, estratègia digital"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

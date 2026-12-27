@@ -17,13 +17,28 @@ ubicacion:
   precision: aproximada
   fuentes: [src-1, src-2]
 
-estado: operativo
-estado_detalle: "Instalación registrada por Baxtel como plenamente operativa."
-estado_fuentes: [src-1]
+estado: desconocido
+estado_detalle: >-
+  Baxtel registra una instalación de Lumen BCN1 como operativa, mientras que DC Atlas la
+  describe en construcción; ambas son fuentes secundarias. Colt Technology Services anunció
+  el cierre de la adquisición del negocio EMEA de Lumen el 2 de noviembre de 2023, y
+  posteriormente comunicó la venta de ocho centros de ese lote a NorthC y Stellanor,
+  ninguno en España. Ninguna de las comunicaciones identifica el activo BCN1. No se acredita
+  un CPD independiente actualmente operativo ni un cambio de operador o cierre de este inmueble.
+estado_fuentes: [src-1, src-3, src-colt2023, src-colt-sale]
 
 potencia: []
 
 incertidumbres:
+  - campo: operador
+    descripcion: >-
+      Lumen es la denominación histórica que emplean los directorios. La venta del negocio
+      EMEA a Colt no documenta específicamente este emplazamiento; no se atribuye titularidad
+      ni operación actual a Colt, Lumen, NorthC o Stellanor por inferencia.
+    fuentes: [src-1, src-3, src-colt2023, src-colt-sale]
+  - campo: estado
+    descripcion: "Los directorios discrepan entre operativo y en construcción. No se ha localizado fuente primaria que acredite el centro físico ni su estado actual."
+    fuentes: [src-1, src-3]
   - campo: ubicacion
     descripcion: >-
       Baxtel indica "Carrer de José Agustín Goytisolo, Barcelona"; la
@@ -42,7 +57,7 @@ incertidumbres:
     fuentes: [src-1, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -74,3 +89,18 @@ fuentes:
       L'Hospitalet de Llobregat Lumen 002 is a wholesale data centre operated by
       Lumen in L'Hospitalet de Llobregat, Spain, in the Barcelona market ... 1.5
       MW under construction
+  - id: src-colt2023
+    url: "https://www.colt.net/es/resources/insights/colt-completa-la-adquisicion-de-lumen-emea-por-valor-de-1-800-millones-de-dolares"
+    titulo: "Colt completa la adquisición de Lumen EMEA"
+    editor: "Colt Technology Services"
+    tipo: empresa
+    fecha_publicacion: "2023-11-02"
+    fecha_consulta: "2026-12-27"
+    cita: "Cierre de la adquisición del negocio EMEA de Lumen, sin identificar el activo BCN1."
+  - id: src-colt-sale
+    url: "https://www.colt.net/es/resources/insights/colt-technology-services-completa-la-venta-de-ocho-centros-de-datos-en-europa"
+    titulo: "Colt completa la venta de ocho centros de datos en Europa"
+    editor: "Colt Technology Services"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Centros vendidos en Ámsterdam, Berlín, Düsseldorf, Fráncfort, Hamburgo, Múnich y Londres; ninguno en España."

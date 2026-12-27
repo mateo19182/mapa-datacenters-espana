@@ -28,10 +28,21 @@ estado_detalle: >-
   Gobierno Vasco aprobó una ayuda de 900.000 euros para poner en marcha un nuevo superordenador,
   Atenea, conectado directamente con el ordenador cuántico. El DIPC licitó en septiembre de 2026 el
   suministro de su infraestructura de refrigeración y comunicaciones, ya en fase de adjudicación.
-  Atenea no consta instalado.
+  Atenea no consta instalado. Una comunicación institucional de diciembre de
+  2026 confirma una unión por fibra entre Hyperion, alojado en el DIPC, y el
+  ordenador cuántico del edificio de Ikerbasque. La instalación de Atenea está
+  prevista para comenzar en 2027 en Ibaeta, junto al sistema cuántico; no se
+  asigna todavía como equipo de este CPD.
 estado_fuentes: [src-scc, src-gv-atenea-20261027, src-licitacion-atenea]
 
 potencia: []
+refrigeracion: >-
+  El expediente CC2026/04, formalizado el 22 de junio de 2026 con presupuesto
+  de licitación de 200.000 euros sin IVA, amplía la refrigeración de Hyperion.
+  El contratista describe dos racks con puertas refrigeradas de al menos
+  60 kW térmicos cada una, renovación de refrigeración perimetral de al menos
+  56 kW frigoríficos y climatización de 10 kW para la sala SAI. El contrato
+  no acredita recepción ni esas potencias constituyen una carga eléctrica IT.
 
 computo:
   - tipo: gpu
@@ -107,7 +118,7 @@ incertidumbres:
     fuentes: [src-scc]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-scc
@@ -178,3 +189,22 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-21"
     cita: "NVIDIA A30 | hyperion-[260-261] | 2 | 24 GB"
+  - id: src-hibridacion-2026
+    url: "https://dipc.ehu.eus/es/actualidad/noticias/hibridacion_ibm_quantum_system_two-_es"
+    titulo: "Euskadi se sitúa en la vanguardia internacional de la supercomputación híbrida"
+    editor: "DIPC"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-hyperion-cc2026-04
+    url: "https://www.contratacion.euskadi.eus/contenidos/anuncio_contratacion/expjaso703373/es_doc/"
+    titulo: "CC2026/04 — Ampliación de la infraestructura de Hyperion"
+    editor: "Portal de contratación de Euskadi"
+    tipo: oficial
+    fecha_publicacion: "2026-04-14"
+    fecha_consulta: "2026-12-27"
+  - id: src-hyperion-ebi
+    url: "https://ebielec.info/ebi-se-adjudica-la-ampliacion-de-los-sistemas-de-refrigeracion-del-supercomputador-hyperion-del-dipc-en-donostia/"
+    titulo: "Adjudicación de la ampliación de sistemas de refrigeración de Hyperion"
+    editor: "EBI Efficient Facilities"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"

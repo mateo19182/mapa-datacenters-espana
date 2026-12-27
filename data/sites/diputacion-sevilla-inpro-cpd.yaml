@@ -1,0 +1,50 @@
+id: diputacion-sevilla-inpro-cpd
+nombre: "Diputación de Sevilla — CPD INPRO"
+alias: ["CPD Diputación Provincial de Sevilla","CPD Provincial INPRO"]
+tipo: edificio
+operador: "Diputación de Sevilla / INPRO"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Sevilla"
+  provincia: "Sevilla"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-inpro, src-visita]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos físico provincial ubicado en la sede de la Diputación en Sevilla, que presta servicios a la corporación y ayuntamientos. Las comunicaciones institucionales de mayo y junio de 2026 confirman una visita al CPD y su permanencia en la sede provincial. Las nuevas oficinas de INPRO inauguradas en 2026 son dependencias complementarias, no un segundo CPD.
+estado_fuentes: [src-inpro, src-visita]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-inpro]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-inpro]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-inpro
+    url: "https://www.dipusevilla.es/comunicacion/noticias/Javier-Fernandez-INPRO-es-una-pieza-angular-y-fundamental-para-la-cohesion-social-territorial-y-digital-de-la-provincia/"
+    titulo: "Diputación — Nuevas dependencias de INPRO, 2026"
+    editor: "Diputación de Sevilla"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "El CPD permanece en la sede de la Diputación."
+  - id: src-visita
+    url: "https://www.dipusevilla.es/comunicacion/noticias/INPRO-y-el-cluster-de-empresas-tecnologicas-OnTech-estudian-lineas-de-colaboracion-para-seguir-impulsando-la-innovacion-y-el-empleo-digital-en-la-provincia/"
+    titulo: "Diputación — visita al CPD de INPRO, 2026"
+    editor: "Diputación de Sevilla"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Visita al Centro de Proceso de Datos de la Diputación."

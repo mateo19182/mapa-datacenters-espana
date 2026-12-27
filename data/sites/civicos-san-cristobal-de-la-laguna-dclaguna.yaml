@@ -21,16 +21,22 @@ estado_detalle: >-
   interconexión y en su perfil de red. La ficha de instalación identifica una
   sede propia de Civicos en La Laguna. El operador ofrece colocación de servidores
   en su red de centros; no publica un desglose eléctrico del emplazamiento.
-estado_fuentes: [src-operador, src-asn, src-fac]
+  El anuncio corporativo de CNI Laguna, sin fecha visible, lo declara operativo como nodo
+  central tras migrar parte de la infraestructura desde Roubaix; aloja virtualización, bases
+  de datos, servicios de copia y aplicaciones sanitarias EMR. Identifica conectividad de
+  Islas Telecom y Banda Ancha. Son datos del lanzamiento, no ocupación o clientes actuales.
+estado_fuentes: [src-operador, src-asn, src-fac, src-cni-laguna, src-legal-civicos]
 potencia: []
 
 incertidumbres:
   - campo: ubicacion
-    descripcion: Punto facilitado por el directorio de interconexión, no verificado como puerta exacta de la instalación.
-    fuentes: [src-fac]
+    descripcion: >-
+      El registro de interconexión y domicilio social del operador coinciden en La Isa 2;
+      no se acredita la puerta exacta de la sala técnica.
+    fuentes: [src-fac, src-legal-civicos]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-operador
@@ -54,3 +60,17 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-12-19"
     cita: "La Isa, 2 […] 28.475976 -16.312445"
+  - id: src-cni-laguna
+    url: "https://civicos.com/todas-las-entradas/novedades/186-cni-laguna-nuevo-centro-de-datos-ya-operativo.html"
+    titulo: "CNI Laguna: nuevo centro de datos ya operativo"
+    editor: "Civicos Networking"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Anuncio de CNI Laguna operativo, migración desde Roubaix, virtualización y servicios de datos, con conexión de Islas Telecom y Banda Ancha."
+  - id: src-legal-civicos
+    url: "https://www.civicos.com/?catid=2&id=57%3Aaviso-legal&view=article"
+    titulo: "Aviso legal de Civicos Networking"
+    editor: "Civicos Networking"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Domicilio social de Civicos Networking S.L. en calle La Isa, 2, San Cristóbal de La Laguna."

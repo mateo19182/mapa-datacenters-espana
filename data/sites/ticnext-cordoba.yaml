@@ -21,8 +21,13 @@ estado_detalle: >-
   TICNEXT anuncia un CPD propio en Córdoba y comercializa alojamiento físico para
   servidores en la ciudad. El directorio de centros de datos identifica el mismo
   operador como Córdoba Datacenter. Se registra un emplazamiento, sin atribuirle
-  una dirección postal o una cifra de potencia sin verificar.
-estado_fuentes: [src-operador, src-housing]
+  una dirección postal o una cifra de potencia sin verificar. La compañía declara haber recibido
+  60.634,43 € de incentivo de IDEA para el proyecto de CPD de proximidad para Industria 4.0,
+  cofinanciado al 80 % con FEDER. La resolución de subvenciones de 14 de octubre de 2021
+  confirma la sociedad beneficiaria Sur Industrial Avances Tecnológicos, S.L. y proyecto
+  1N1900118 en Córdoba. No es inversión total ni prueba
+  de fecha de puesta en servicio.
+estado_fuentes: [src-operador, src-housing, src-cpd, src-boja2021]
 potencia: []
 
 incertidumbres:
@@ -34,7 +39,7 @@ incertidumbres:
     fuentes: [src-directorio, src-housing]
 
 confianza: media
-ultima_verificacion: "2026-12-19"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-operador
@@ -58,3 +63,18 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-12-19"
     cita: "CORDOBA DATACENTER // TICNEXT Av. de la Torrecilla, 16"
+  - id: src-cpd
+    url: "https://ticnext.com/data-center/cpd/"
+    titulo: "CPD en Córdoba — características y financiación"
+    editor: TICNEXT
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Declaración de incentivo IDEA de 60.634,43 € con cofinanciación FEDER para el CPD de proximidad para Industria 4.0."
+  - id: src-boja2021
+    url: "https://www.juntadeandalucia.es/boja/2021/201/BOJA21-201-00006-16352-01_00200119.pdf#page=3"
+    titulo: "BOJA 201/2021 — resolución de 14 de octubre de 2021, anexo, p. 3"
+    editor: "Agencia de Innovación y Desarrollo de Andalucía"
+    tipo: oficial
+    fecha_publicacion: "2021-10-14"
+    fecha_consulta: "2026-12-27"
+    cita: "Sur Industrial Avances Tecnológicos SL, proyecto 1N1900118, incentivo 60.634,43 €, Córdoba."

@@ -35,8 +35,14 @@ estado_detalle: >-
   máxima de 16 kW por rack. Son capacidades de diseño, no ocupación ni potencia
   IT operativa medidas.
   El registro oficial también confirma la certificación Tier IV de documentos de diseño
-  de Kumo/Murcia, además de la certificación de instalación construida.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-kumo-ficha-murcia, src-kumo-centros, src-kio-uptime, src-uptime-es-20261225]
+  de Kumo/Murcia, además de la certificación de instalación construida. La carta revisada
+  de Uptime fechada el 21 de noviembre de 2014, tras verificación presencial el 30 de octubre,
+  limita el alcance construido a 528 kW de carga TI pico demostrada en 2014. Es una capacidad
+  histórica certificada, no dato actual de potencia ni consumo. La carta de diseño de octubre
+  de 2014 tenía el mismo límite. AENOR ENS ALTA ENS-2015/0003, renovado el 25 de noviembre de
+  2025 hasta el 27 de julio de 2027, identifica el centro de Murcia y otro emplazamiento externo
+  de BalaLink en Valencia; este último no es propiedad de Kumo acreditada por el certificado.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-kumo-ficha-murcia, src-kumo-centros, src-kio-uptime, src-uptime-es-20261225, src-construido-murcia, src-diseno-murcia, src-ens-murcia]
 fecha_puesta_en_servicio: "2014"
 
 potencia:
@@ -65,14 +71,16 @@ refrigeracion: >-
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      Tres lecturas que no encajan entre sí. El dato de 193 kW es de noviembre de 2024. En
+      Las lecturas no encajan entre sí. La carta de instalación construida de 2014 acredita
+      528 kW TI pico demostrados en aquel momento, no carga actual. El dato de 193 kW es de
+      noviembre de 2024. En
       mayo de 2026 Murcia Plaza recogía que Spain DC atribuía 1 MW de potencia IT al
       conjunto de la Región de Murcia. Y en junio de 2026 Cinco Días describe este centro
       como el que tiene «la mitad de capacidad» que el de Paterna, al que se atribuyen
       2,4 MW de potencia de edificio y 1 MW de servidores; la mitad de cualquiera de esas
       dos cifras está muy por encima de los 193 kW registrados. No se calcula ningún valor
       derivado: se deja constancia del choque.
-    fuentes: [src-1, src-2, src-4]
+    fuentes: [src-1, src-2, src-4, src-construido-murcia, src-diseno-murcia]
   - campo: potencia
     descripcion: >-
       La ficha técnica del operador presenta dos acometidas de 1,4 MW en su
@@ -90,7 +98,7 @@ incertidumbres:
     fuentes: [src-1, src-kumo-ficha-murcia]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -159,3 +167,27 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "Kumo/Murcia Data Center [...] Tier IV Certification of Design Documents [...] Tier IV Certification of Constructed Facility"
+  - id: src-construido-murcia
+    url: "https://content.kumonetworks.es/wp-content/uploads/kumo-tier4facility-mur.pdf"
+    titulo: "Tier IV Certification of Constructed Facility — Kumo/Murcia Data Center"
+    editor: "Uptime Institute (publicado por Kumo)"
+    tipo: empresa
+    fecha_publicacion: "2014-11-21"
+    fecha_consulta: "2026-12-27"
+    cita: "Verificación presencial el 30 de octubre de 2014, límite de carga TI pico demostrada de 528 kW."
+  - id: src-diseno-murcia
+    url: "https://content.kumonetworks.es/wp-content/uploads/kumo-tier4design-mur.pdf"
+    titulo: "Tier IV Certification of Design Documents — Kumo/Murcia Data Center"
+    editor: "Uptime Institute (publicado por Kumo)"
+    tipo: empresa
+    fecha_publicacion: "2014-10-15"
+    fecha_consulta: "2026-12-27"
+    cita: "Límite de diseño de 528 kW TI; carta de diseño válida hasta el 15 de octubre de 2016, distinta de instalación construida."
+  - id: src-ens-murcia
+    url: "https://content.kumonetworks.es/wp-content/uploads/kumo-ens-mur.pdf#page=1"
+    titulo: "AENOR ENS-2015/0003, categoría ALTA — Murcia y CPD externo"
+    editor: "AENOR Confía (publicado por Kumo)"
+    tipo: empresa
+    fecha_publicacion: "2025-11-25"
+    fecha_consulta: "2026-12-27"
+    cita: "Murcia, Santiago Navarro 8, y CPD externo BalaLink Valencia; servicios cloud de misión crítica. Válida hasta 27 de julio de 2027."

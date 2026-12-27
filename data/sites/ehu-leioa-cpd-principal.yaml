@@ -1,0 +1,53 @@
+id: ehu-leioa-cpd-principal
+nombre: "Universidad del País Vasco — CPD principal Leioa"
+alias: ["CPD UPV/EHU Leioa","CPD Aulario Leioa"]
+tipo: edificio
+operador: "Universidad del País Vasco / Euskal Herriko Unibertsitatea"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Leioa"
+  provincia: "Bizkaia"
+  ccaa: "País Vasco"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ehu, src-contrato]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos físico principal de la universidad en Leioa, identificado por la publicación institucional de febrero de 2021 y documentación pública posterior de mantenimiento de 2025. En 2021 la universidad documentó unos 370 m² de sala y 52 racks, con más de 900 servidores físicos y virtuales en conjunto. La cifra no es un recuento de servidores físicos actuales; la superficie de sala no es superficie construida del edificio. Distinto del CPD comercial Bullhost Leioa.
+estado_fuentes: [src-ehu, src-contrato]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-ehu]
+  - campo: energia
+    descripcion: "La publicación de 2021 declara una demanda eléctrica continua de unos 210 kW, de los que 130 kW correspondían al equipamiento informático. Son consumos históricos, no capacidad instalada TI o de conexión ni consumo anual."
+    fuentes: [src-ehu]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-ehu]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ehu
+    url: "https://www.ehu.eus/es/web/campusa/-/gure-txokoak-donde-reside-el-dato"
+    titulo: "UPV/EHU — Gure txokoak: Donde reside el dato, 25 de febrero de 2021"
+    editor: "Universidad del País Vasco"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "CPD principal en Leioa, unos 370 m² de sala y 52 racks; cifras de demanda eléctrica."
+  - id: src-contrato
+    url: "https://www.euskadi.eus/anuncio_contratacion/mantenimiento-grupo-electrogeno-electra-molins-emd-750-cpd-aulario-leioa/web01-tramite/es/"
+    titulo: "Gobierno Vasco — adquisición de mantenimiento CPD Leioa, adjudicación 14 de febrero de 2025"
+    editor: "Gobierno Vasco / UPV-EHU"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Mantenimiento del CPD Aulario Leioa."

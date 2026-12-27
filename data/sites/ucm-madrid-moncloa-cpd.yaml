@@ -9,16 +9,20 @@ ubicacion:
   municipio: Madrid
   provincia: Madrid
   ccaa: Comunidad de Madrid
-  direccion: "Campus Moncloa, Ciudad Universitaria, avenida Complutense s/n, 28040 Madrid"
+  direccion: "Campus Moncloa, Ciudad Universitaria, avenida Complutense 22, 28040 Madrid"
   lat: null
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: [src-edificio]
+  fuentes: [src-edificio, src-ppt-ucm]
 
 estado: operativo
 estado_detalle: >-
   CPD central de la UCM en el edificio del antiguo Centro Universitario de Cálculo Electrónico.
+  Un pliego técnico institucional identifica la sala de servidores de avenida
+  Complutense 22 y otra distinta en el Rectorado, avenida de Séneca 2. La cifra
+  publicada de más de 600 servidores virtuales corresponde a la infraestructura
+  común de ambas sedes, no a servidores físicos ni a este CPD por separado.
   Los Servicios Informáticos documentan la puesta en producción de Brigit en el curso 2019-2020.
   La Facultad de Ciencias Físicas mantiene en octubre de 2026 la oferta de alojamiento de
   servidores en rack y acceso a Brigit gestionados por el CPD, con posibilidad de incorporar
@@ -38,7 +42,7 @@ incertidumbres:
     descripcion: "La UCM da la dirección del edificio, sin coordenadas verificadas ni detalle de la sala de servidores."
     fuentes: [src-edificio]
 confianza: baja
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-27"
 fuentes:
   - id: src-edificio
     url: "https://www.ucm.es/cultura/centro-proceso-datos/"
@@ -62,3 +66,9 @@ fuentes:
     fecha_publicacion: "2026-10-27"
     fecha_consulta: "2026-12-23"
     cita: "Brigit · Cálculo científico […] Permite incorporar RAM, CPUs, almacenamiento y GPUs"
+  - id: src-ppt-ucm
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=bb6779d1-f181-48f6-b9bf-4f8b09bf8b94&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=4"
+    titulo: "Pliego técnico de mantenimiento de SUSE Manager, contexto, p. 3"
+    editor: "Universidad Complutense de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

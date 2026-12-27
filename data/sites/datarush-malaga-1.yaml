@@ -14,10 +14,11 @@ ubicacion:
   provincia: "Málaga"
   ccaa: "Andalucía"
   direccion: "Calle Ciro Alegría, 83, 29004 Málaga"
-  lat: 36.7647913
-  lon: -4.4422005
+  lat: null
+  lon: null
   precision: municipio
-  fuentes: [src-1, src-2, src-osm]
+  no_derivar: true
+  fuentes: [src-1, src-2, src-datarush-ad2024]
 
 estado: operativo
 estado_detalle: >-
@@ -25,8 +26,10 @@ estado_detalle: >-
   compañía inauguró su segundo centro en la misma ciudad, describía este como en operación
   desde hacía más de diez años y conectado con el nuevo. Es una instalación neutral de
   colocation orientada a alojamiento de servidores, hosting, virtualización y copia de
-  seguridad para pymes.
-estado_fuentes: [src-1, src-2, src-3]
+  seguridad para pymes. En un anuncio propio publicado en octubre de 2024, DataRush identifica
+  DR I en calle Ciro Alegría 83 y DR II en calle Bielorrusia 4, confirmando dos CPD propios
+  con direcciones distintas.
+estado_fuentes: [src-1, src-2, src-3, src-datarush-ad2024]
 
 potencia: []
 
@@ -42,9 +45,10 @@ incertidumbres:
     fuentes: [src-2]
   - campo: ubicacion
     descripcion: >-
-      La calle procede de directorios sectoriales (Baxtel y datacenters.com), no de la compañía.
-      Las coordenadas registradas son el centroide municipal de Málaga.
-    fuentes: [src-2, src-4, src-osm]
+      El anuncio de DataRush de octubre de 2024 confirma la dirección física de DR I, que
+      antes solo constaba en directorios. No se asigna un pin no verificado ni se usa el
+      centroide municipal compartido con DR II.
+    fuentes: [src-2, src-4, src-datarush-ad2024]
   - campo: fecha_puesta_en_servicio
     descripcion: >-
       No consta la fecha exacta. En junio de 2024 la compañía hablaba de «más de una década en
@@ -53,7 +57,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -99,3 +103,11 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Málaga, Málaga-Costa del Sol, Málaga, Andalucía, España — lat 36.7647913, lon -4.4422005"
+  - id: src-datarush-ad2024
+    url: "https://www.vidaeconomica.com/revistas/pdf/numero114_vidaeconomica.pdf#page=17"
+    titulo: "Anuncio de Grupo DataRush — Vida Económica, nº 114, octubre 2024, p. 17"
+    editor: "Grupo DataRush (publicado en Vida Económica)"
+    tipo: empresa
+    fecha_publicacion: "2024-10"
+    fecha_consulta: "2026-12-27"
+    cita: "Dos centros de datos propios en Málaga: DR I, Ciro Alegría 83; DR II, Bielorrusia 4; 29004 Málaga."

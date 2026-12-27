@@ -1,0 +1,50 @@
+id: ua-san-vicente-raspeig-cpd
+nombre: "Universidad de Alicante — CPD institucional"
+alias: ["CPD UA","Centro de Proceso de Datos Universidad de Alicante"]
+tipo: edificio
+operador: "Universidad de Alicante — Servicio de Informática"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Sant Vicent del Raspeig"
+  provincia: "Alicante"
+  ccaa: "Comunitat Valenciana"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ua-energia, src-ua-cartera]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico institucional del campus de Sant Vicent del Raspeig. La universidad identificó en 2023 el centro entre los edificios de consumo energético destacado y la cartera institucional de proyectos de marzo de 2025 incluye actuaciones sobre la sala de servidores. Se distingue de la sala científica propia del IUII, y de los centros de la UMH.
+estado_fuentes: [src-ua-energia, src-ua-cartera]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-ua-energia]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-ua-energia]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ua-energia
+    url: "https://web.ua.es/es/actualidad-universitaria/2023/agosto2023/1-6/la-universidad-de-alicante-reduce-casi-un-50-la-factura-de-la-luz-de-enero-a-junio-respecto-al-mismo-periodo-de-2022.html"
+    titulo: "UA — reducción de la factura eléctrica, 2023"
+    editor: "Universidad de Alicante"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Identifica el edificio Centro de Proceso de Datos (CPD)."
+  - id: src-ua-cartera
+    url: "https://web.ua.es/va/vr-tdigital/documents/cartera-de-projectes/2025/informe-de-seguiment-de-la-cartera-de-projectes-ti-31-marc-2025.pdf#page=8"
+    titulo: "UA — cartera de proyectos TI, marzo de 2025"
+    editor: "Universidad de Alicante"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Sustitución electrónica de Sala de Servidores CPD (p. 8)."

@@ -4,7 +4,7 @@ alias:
   - "EDGNEX Data Centers by DAMAC Madrid"
   - "DAMAC Digital MAD1"
 tipo: edificio
-operador: "Edgnex Data Centers (DAMAC)"
+operador: "DAMAC Digital (antes EDGNEX Data Centers by DAMAC)"
 propietario: "DAMAC Group"
 modelo: mayorista
 
@@ -20,12 +20,13 @@ ubicacion:
 
 estado: anunciado
 estado_detalle: >-
-  DAMAC compró en octubre de 2024 a ActivumSG (ASG Iberia) una parcela de unos 22.000-23.000 m² en
+  DAMAC compró en octubre de 2024 a ActivumSG (ASG Iberia) una parcela de cerca de 23.000 m² en
   Vicálvaro con derechos de suministro eléctrico ya ratificados, para levantar un centro de datos
   con una inversión anunciada de 400 millones de euros y puesta en operación prevista en 2026. No
   se ha localizado ninguna fuente posterior que confirme el inicio de las obras ni la entrada en
-  servicio.
-estado_fuentes: [src-1, src-2, src-3]
+  servicio. El grupo anunció el cambio de marca a DAMAC Digital el 19 de junio de 2025 y
+  reiteró el compromiso de inversión de 400 millones de euros para construir la instalación.
+estado_fuentes: [src-1, src-2, src-3, src-damac-rebrand-20250619]
 
 potencia:
   - tipo: no_especificado
@@ -51,7 +52,7 @@ potencia:
     fecha_dato: "2024-10-15"
     fuentes: [src-3]
 
-superficie_parcela_m2: 22000
+superficie_parcela_m2: null
 inversion_anunciada_eur: 400000000
 
 incertidumbres:
@@ -63,15 +64,16 @@ incertidumbres:
     fuentes: [src-1, src-3]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La nota de DAMAC habla de 22.000 m² y la del vendedor del suelo, de «cerca de 23.000 metros
-      cuadrados». Se registra la primera y se deja constancia de la segunda.
+      La nota de DAMAC describe una instalación de 22.000 m²; el vendedor habla de una parcela
+      de cerca de 23.000 m². No son magnitudes necesariamente equivalentes y no se ha localizado
+      delimitación catastral ni superficie ya construida. Se conservan en texto.
     fuentes: [src-1, src-3]
   - campo: estado
     descripcion: >-
-      La única información localizada es la del anuncio de compra del suelo, de octubre de 2024,
-      que preveía operación en 2026. No hay confirmación pública posterior, así que el estado se
-      mantiene en «anunciado».
-    fuentes: [src-1, src-2, src-3]
+      El anuncio de compra del suelo de octubre de 2024 preveía operación en 2026. La nota
+      corporativa del cambio de marca de junio de 2025 reitera la inversión prevista para construir el
+      centro, sin clarificar inicio de obra ni operación. El estado se mantiene anunciado.
+    fuentes: [src-1, src-2, src-3, src-damac-rebrand-20250619]
   - campo: ubicacion
     descripcion: >-
       Las fuentes sitúan el emplazamiento «en la zona de Vicálvaro», a 15 km del centro de Madrid
@@ -79,7 +81,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -118,3 +120,13 @@ fuentes:
       40 MW antes de la venta. Se acordaron con el suministrador unas «condiciones muy favorables»
       que garantizan 10 MW de suministro de forma inmediata y 30 MW adicionales para el primer
       trimestre de 2026
+  - id: src-damac-rebrand-20250619
+    url: "https://www.damacgroup.com/en/d-hub/press-releases/damac-group-unveils-damac-digital-as-global-expansion-accelerates/"
+    titulo: "DAMAC Group Unveils DAMAC Digital as Global Expansion Accelerates"
+    editor: "DAMAC Group"
+    tipo: empresa
+    fecha_publicacion: "2025-06-19"
+    fecha_consulta: "2026-12-27"
+    cita: >-
+      Nuevo nombre de la división EDGNEX: DAMAC Digital. Reitera el compromiso de inversión
+      de 400 millones de euros para construir un centro de 40 MW en Madrid.

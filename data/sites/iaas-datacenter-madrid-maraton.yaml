@@ -24,8 +24,10 @@ estado_detalle: >-
   metros. En abril de 2023 la compañía describía 2.000 m², tres salas de servidores y 200
   armarios. La cronología corporativa sitúa el inicio de las obras en 2020 y la apertura en
   2023; documenta otro centro en Miguel Yuste inaugurado en 2014, sin confirmar su vigencia.
+  Civicos Networking es cliente alojado en esta instalación, según el anuncio corporativo
+  que cita al director técnico de IaaS. No se cuenta como otro edificio ni operador del inmueble.
   El operador describe acometidas de fibra por fachadas y rutas distintas. La ingeniería corrió a cargo de AEON Ingeniería y la climatización de Cliatec.
-estado_fuentes: [src-1, src-2, src-3, src-5]
+estado_fuentes: [src-1, src-2, src-3, src-5, src-civicos-iaas]
 fecha_puesta_en_servicio: "2023"
 
 potencia:
@@ -54,9 +56,10 @@ refrigeracion: >-
 incertidumbres:
   - campo: operador
     descripcion: >-
-      PeeringDB registra dos entradas en la misma dirección ("IaaS Datacenter Madrid" y
-      "Civicos Networking - IAAS (MADRID)"), sin que quede claro quién explota el inmueble.
-    fuentes: [src-1]
+      PeeringDB registra dos nombres en la misma dirección. La nota del proveedor Civicos y
+      su anfitrión IaaS resuelve que Civicos es cliente de colocación. No se ha acreditado la
+      titularidad jurídica del inmueble.
+    fuentes: [src-1, src-civicos-iaas]
   - campo: potencia
     descripcion: >-
       La única cifra publicada, 1,2 MW, es de abril de 2023 y no está tipificada. No se ha
@@ -77,7 +80,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -116,3 +119,10 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-26"
     cita: "La historia corporativa fecha el anterior centro Miguel Yuste en 2014, inicio de construcción de Maratón en 2020 y apertura en 2023."
+  - id: src-civicos-iaas
+    url: "https://civicos.com/todas-las-entradas/novedades/599-tenemos-presencia-en-madrid-en-iaas%2C-nuevo-centro-de-datos.html"
+    titulo: "Civicos Networking — presencia alojada en IaaS DataCenter"
+    editor: "Civicos Networking"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "La compañía identifica los centros de La Laguna, Arrecife y su infraestructura de red alojada por IaaS Datacenter Madrid."

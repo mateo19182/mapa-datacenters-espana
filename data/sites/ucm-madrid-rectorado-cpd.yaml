@@ -1,0 +1,57 @@
+id: ucm-madrid-rectorado-cpd
+nombre: "Universidad Complutense de Madrid — CPD Rectorado"
+alias: ["CPD Rectorado UCM"]
+tipo: edificio
+operador: "Universidad Complutense de Madrid"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Madrid"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt21, src-ppt23, src-recursos]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos universitario físico del Rectorado en el campus Moncloa, distinto del CPD de Avenida Complutense. Dos pliegos originales de 2021 y 2023 identifican ambas salas técnicas como alojamientos de servidores, y la documentación universitaria de recursos 2025–2026 sigue identificándolos como dos centros. Los más de 600 servidores virtuales de la documentación de 2021 corresponden a ambos centros en conjunto y no constituyen una cifra atribuible a este centro.
+estado_fuentes: [src-ppt21, src-ppt23, src-recursos]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-ppt21]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-ppt21]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ppt21
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=bb6779d1-f181-48f6-b9bf-4f8b09bf8b94&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=4"
+    titulo: "UCM — Pliego de expediente 2021/008122, p. 4"
+    editor: "Universidad Complutense"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Dos centros principales con salas técnicas distintas."
+  - id: src-ppt23
+    url: "https://contrataciondelestado.es/wps/wcm/connect/e661be6d-0e74-499a-a8af-199ad88dd698/DOC202305311417443%2Bppt%2B2023%2B002930%2B20%2B04%2B2023.pdf?MOD=AJPERES#page=4"
+    titulo: "UCM — Pliego 2023/002930, p. 4"
+    editor: "Universidad Complutense"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Identifica ambos centros físicos."
+  - id: src-recursos
+    url: "https://educacion.ucm.es/estudios/2025-26/master-estudiosavanzadosenfilosofia-estudios-recursos"
+    titulo: "UCM — Recursos de estudios 2025–2026"
+    editor: "Universidad Complutense"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Identifica los dos centros principales de la red universitaria."

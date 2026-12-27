@@ -1,0 +1,78 @@
+id: upc-barcelona-vertex-cpd
+nombre: "Universitat Politècnica de Catalunya — CPD Vèrtex"
+alias: ["CPD corporatiu Vèrtex UPC", "CPD Campus Nord Vèrtex"]
+tipo: edificio
+operador: "Universitat Politècnica de Catalunya / UPCnet"
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt24, src-memoria25, src-camins26]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de proceso de datos corporativo de la UPC en el edificio
+  Vèrtex del Campus Nord, distinto del CPD Omega y de los centros de datos
+  del CSUC y BSC. El pliego de 2024 distingue expresamente los dos CPDs
+  corporativos. La memoria TIC de Camins de 2025 documenta dos nuevos
+  servidores instalados en Vèrtex; la de 2026 sigue identificando la sala
+  de servidores en uso. El traslado de equipos del clúster JADE de Vèrtex
+  a Omega en junio-julio de 2024 no significó la clausura del CPD, y no
+  se contabilizan esos equipos ni las GPU de JADE en esta ficha.
+estado_fuentes: [src-ppt24, src-memoria25, src-camins25, src-camins26, src-camins24]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-camins25, src-camins26]
+  - campo: ubicacion
+    descripcion: Se identifica el edificio universitario; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-ppt24]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ppt24
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/300774067/2C0BB9D07BC8E16E634A4A46E1AE4C3E#page=4"
+    titulo: "UPCnet — pliego de sistemas de almacenamiento, p. 4"
+    editor: "UPCnet / Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "CPD Campus Nord Omega i Campus Nord Vèrtex (p. 4)."
+  - id: src-memoria25
+    url: "https://www.upc.edu/memoria/ca/memories-de-cursos-anteriors/curs-2024-2025/recursos/estrategia-digital"
+    titulo: "UPC — Memoria, estrategia digital, curso 2024–2025"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Renovació i migració de les cabines de disc dels CPD dels edificis Omega i Vèrtex."
+  - id: src-camins25
+    url: "https://caminstech.upc.edu/ca/actuacions2025"
+    titulo: "UPC CaminsTECH — memoria de actuaciones TIC 2025"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Dos nuevos servidores instalados en el CPD Vèrtex en marzo de 2025."
+  - id: src-camins26
+    url: "https://caminstech.upc.edu/ca/actuacions2026"
+    titulo: "UPC CaminsTECH — memoria de actuaciones TIC 2026"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Sala de servidors (CPD) de l'edifici Vèrtex; actuaciones durante 2026."
+  - id: src-camins24
+    url: "https://caminstech.upc.edu/ca/actuacions2024"
+    titulo: "UPC CaminsTECH — memoria de actuaciones TIC 2024"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Trasllat d'alguns servidors [...] cap al CPD corporatiu de l'edifici Omega."

@@ -25,6 +25,13 @@ estado_detalle: >-
 estado_fuentes: [src-inventario, src-ubicacion]
 
 potencia: []
+refrigeracion: >-
+  El catálogo técnico institucional, sin fecha de corte, describe refrigeración
+  redundante, varias líneas eléctricas por armario y una autonomía declarada
+  de SAI superior a 30 minutos. Almacenamiento principal Isilon Gen6 de 550 TB
+  en la página del IGTP frente a 450 Tb en el catálogo Bioinformatics Barcelona
+  (no se concilia unidad ni alcance); librería principal de respaldo de 768 TB,
+  separada del almacenamiento activo. No se suman estas cifras.
 
 computo:
   - tipo: gpu
@@ -41,6 +48,13 @@ enlaces_proyecto:
   - "https://www.igtp.cat/es/technology-services/high-performance-computing/equipment/"
 
 incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El operador resume nueve nodos y 160 núcleos CPU, pero las configuraciones
+      detalladas enumeran 16 nodos; el catálogo Bioinformatics Barcelona también
+      describe 16 nodos y 240 núcleos. No se reconstruye el total ni se altera la
+      fila explícita de GPU.
+    fuentes: [src-inventario, src-ubicacion]
   - campo: ubicacion
     descripcion: >-
       No se ha verificado un punto para el anexo. No se asigna a la recepción del edificio Mar
@@ -48,7 +62,7 @@ incertidumbres:
     fuentes: [src-ubicacion]
 
 confianza: media
-ultima_verificacion: "2026-12-21"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-inventario

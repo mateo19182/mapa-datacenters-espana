@@ -92,7 +92,7 @@ conexion_electrica:
     IA propio. La alimentación de urbanización desde Centrovía 132/15 kV no es la potencia de acceso
     del CPD.
 
-superficie_parcela_m2: 1461200
+superficie_parcela_m2: 936900
 inversion_anunciada_eur: 2179843352
 refrigeracion: >-
   Refrigeración líquida recirculada en circuito cerrado, sin torres de evaporación.
@@ -149,6 +149,12 @@ enlaces_proyecto:
   - "https://www.aragon.es/-/microsoft-eia"
 
 incertidumbres:
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      El PIGA de noviembre de 2025 delimita 146,12 ha de sector urbanístico Centrovía Fase 5,
+      pero agrupa los usos productivos del campus en un área central de 93,69 ha. Se registra
+      esta última como ámbito productivo previsto, no como titularidad catastral actual.
+    fuentes: [src-1]
   - campo: inversion_anunciada_eur
     descripcion: >-
       La cifra registrada es la suma de los dos conceptos que el PIGA desglosa para La Muela
@@ -190,7 +196,7 @@ incertidumbres:
       - src-esia-urbanizacion-202607
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -200,7 +206,7 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2025-11-18"
     fecha_consulta: "2026-08-29"
-    cita: "Situado en el término municipal de La Muela. Coincide con el actual sector urbanístico de suelo Urbanizable Fase 5 del polígono Centrovía del Plan General de Ordenación Urbana de La Muela (SUZ PCV-F5) de, aproximadamente, 146,12 ha."
+    cita: "Situado en el término municipal de La Muela. Coincide con el actual sector urbanístico de suelo Urbanizable Fase 5 del polígono Centrovía del Plan General de Ordenación Urbana de La Muela (SUZ PCV-F5) de, aproximadamente, 146,12 ha. La actividad prevista se concentra en un área central de 93,69 ha de usos productivos (p. 9)."
   - id: src-2
     url: "https://www.aragon.es/-/microsoft-eia"
     titulo: "Modificación de la aprobación inicial, a objeto de incluir el Estudio de Impacto Ambiental de cada uno de los emplazamientos del Plan de Interés General «Implantación de la Región Microsoft en Aragón»"
