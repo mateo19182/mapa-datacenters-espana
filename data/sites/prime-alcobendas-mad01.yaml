@@ -33,8 +33,8 @@ potencia:
     edificio: "MAD01-01"
     referencia: "Critical IT Load del edificio MAD01-01"
     estado_asociado: anunciado
-    fecha_dato: "2025-06-25"
-    fuentes: [src-2]
+    fecha_dato: null
+    fuentes: [src-2, src-prime-techsheet]
   - tipo: no_especificado
     valor_mw: 40
     ambito: edificio
@@ -48,10 +48,24 @@ potencia:
       identifica como «Critical IT Load». Es la misma cifra leída dos veces, no capacidad
       adicional.
 
-superficie_construida_m2: 25810
-refrigeracion: "Refrigeración de circuito cerrado por aire y líquido, según la ficha de la compañía."
+superficie_construida_m2: null
+refrigeracion: >-
+  Diseño de refrigeración de circuito cerrado por aire y líquido. La ficha técnica prevé M&E N+1
+  y cuatro salas de datos. El compromiso de electricidad 100 % renovable no equivale a consumo medido.
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La ficha técnica describe 25.810 m² de edificio en desarrollo (26.000 m² redondeados en 2024),
+      no superficie construida acreditada. El terreno se anunció como 7,6 acres adquiridos y la ficha
+      posterior redondea a 8 acres; no consta delimitación catastral.
+    fuentes: [src-1, src-2, src-prime-techsheet]
+  - campo: conectividad
+    descripcion: >-
+      La ficha web anuncia diez operadores de telecomunicaciones en el campus, mientras que la ficha
+      técnica habla de diez en proximidad; no acredita diez operadores instalados. Las certificaciones
+      que enumera la documentación son proyectadas, no concedidas.
+    fuentes: [src-2, src-prime-techsheet]
   - campo: estado
     descripcion: >-
       El anuncio es de mayo de 2024 y la ficha de la compañía sigue marcando el edificio como
@@ -59,15 +73,15 @@ incertidumbres:
     fuentes: [src-1, src-2]
   - campo: potencia
     descripcion: >-
-      Los 40 MW aparecen como «critical power» en 2024 y como «Critical IT Load» en la ficha de
-      producto de 2025. Se registran las dos lecturas de la misma unidad, que no se suman.
+      Los 40 MW aparecen como «critical power» en 2024 y como «Critical IT Load» en las fichas de
+      producto sin fecha de publicación verificable. Se registran las dos lecturas de la misma unidad, que no se suman.
     fuentes: [src-1, src-2]
 
 enlaces_proyecto:
   - "https://primedatacenters.com/locations/madrid/"
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -101,6 +115,16 @@ fuentes:
     cita: >-
       The company has acquired a 7.6-acre site at Calle de la Pedriza 1 in Alcobendas, close to
       Equinix, CyrusOne, and Data4 facilities. The 40MW facility will span 26,000 sqm
+
+  - id: src-prime-techsheet
+    url: "https://primedatacenters.com/wp-content/uploads/2025/10/PDC_Madrid_TechSheets_-MAD01_01.pdf#page=1"
+    titulo: "Madrid Campus MAD01 — MAD01-01, ficha técnica, pp. 1–2"
+    editor: "Prime Data Centers"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: >-
+      Diseño de un edificio de 25.810 m², cuatro salas de datos, 40 MW de carga IT crítica,
+      M&E N+1 y refrigeración por aire y líquido en circuito cerrado; MAD01-01 en desarrollo.
 
 conexion_electrica:
   subestacion: Subestación propia prevista en el emplazamiento

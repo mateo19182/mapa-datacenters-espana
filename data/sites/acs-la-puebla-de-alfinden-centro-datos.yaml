@@ -51,6 +51,7 @@ estado_fuentes:
   - src-cnmc-cft-de-130-26
   - src-boa-20261222-piga
   - src-boa-20261222-info-publica
+  - src-acs-memoria-20261226
 
 potencia:
   - tipo: conexion_red
@@ -69,11 +70,13 @@ potencia:
     referencia: "Potencia TI de los dos edificios de la primera fase (Data Hall de 40 MW IT + Data Hall de 60 MW IT)"
     estado_asociado: en_tramitacion
     fecha_dato: "2025-12-09"
-    fuentes: [src-1, src-7]
+    fuentes: [src-1, src-7, src-acs-memoria-20261226]
     nota: >-
       La memoria describe "2 Centros de Datos (1 edificio Data Hall de 40 MW IT con cuatro
       módulos de 10 MW y otro edificio con Data Hall de 60 MW IT con seis módulos de 10 MW)"
       y añade que los 150 MW de acceso "suponen 100 MW de potencia IT aproximadamente".
+      La memoria revisada de diciembre de 2026 confirma 40 + 60 MW IT, 10 módulos de 10 MW;
+      los 150 MW eléctricos de diseño y el PUE supuesto de 1,5 no son potencia IT adicional ni medición.
   - tipo: conexion_red
     valor_mw: 150
     ambito: campus
@@ -93,11 +96,15 @@ fases:
   - nombre: "Fase 1"
     estado: en_tramitacion
     superficie_m2: 112700
-    fuentes: [src-1]
+    fuentes: [src-1, src-acs-memoria-20261226]
     nota: >-
       Dos edificios de centro de datos (40 MW IT y 60 MW IT), urbanización exterior,
       subestación SET CD Campus, paneles fotovoltaicos, caseta de control de accesos,
       edificio de bombas y tanques de agua contra incendios. Superficie 11,27 ha.
+      La memoria revisada declara 43.394,94 m² sobre rasante de proyecto, incluidos dos edificios
+      (24.944,10 y 18.211,59 m²) y auxiliares (239,26 m²); la suma difiere 0,01 m² por redondeo.
+      No es superficie construida actual. Los planos y el anexo eléctrico no son uniformes en la
+      identificación de módulos por edificio; se conserva el total de campus.
   - nombre: "Fase 2 (reserva)"
     estado: anunciado
     fuentes: [src-1]
@@ -121,23 +128,28 @@ conexion_electrica:
 superficie_parcela_m2: 255505
 inversion_anunciada_eur: 1090106216
 refrigeracion: >-
-  La memoria indica que el diseño "es de última generación y no requiere consumo de agua"
-  para refrigeración.
+  La memoria revisada describe refrigeración líquida de circuito cerrado no evaporativo, dry-coolers
+  con free cooling, previsión de conexión para recuperación de calor y fotovoltaica de 407,5 kWp
+  proyectada en fase 1, no instalada. Afirma consumo de agua nulo en refrigeración, pero el anexo
+  hídrico revisado prevé consumo en condiciones cálidas; no se acredita un consumo real nulo.
 agua:
   circuito: cerrado
   sistema: >-
-    Climatización en circuito cerrado de glicol conectada a los equipos de cubierta. La
-    memoria afirma que la tecnología elegida "no requiere consumo de agua permanente".
+    Circuito cerrado de climatización con equipos de cubierta; el anexo revisado prevé
+    refrigeración con aporte de agua por encima de 29,3 °C y contradice la afirmación de consumo nulo.
   origen: "Red municipal de La Puebla de Alfindén"
-  consumo_m3_dia: 9.31
+  consumo_m3_ano: 8241.65
+  consumo_m3_dia: null
   nota: >-
-    Los 9,31 m³/día son el caudal ordinario, suma de usos industriales, domésticos y riego;
-    no se convierte a consumo anual. Aparte, la memoria prevé un consumo extraordinario solo
-    el primer año de 1.585 m³, correspondiente al llenado de los circuitos de climatización
-    (1.200 m³, en cinco llenados parciales de 240 m³) y de los tanques contra incendios
-    (385 m³). La memoria compara ese caudal ordinario con los 486,86 m³/día que el Plan
-    Parcial de 2008 preveía para esa superficie, un 1,9 %.
-  fuentes: [src-5]
+    Proyecto de diciembre de 2026, escenario ordinario anual: 3.945,6 m³ de refrigeración,
+    1.474,6 doméstico y 2.821,45 de riego (total 8.241,65 m³/año). Escenario alternativo de
+    fugas: 4.536,05 m³/año; contra incendios 740 m³/año de recarga y 370 m³ puntuales, separados.
+    El máximo diario publicado de 12,43 m³ sin incendios no cuadra con el promedio anual
+    implícito de 22,58 m³/día; tampoco cuadra la refrigeración de 0,66 m³/día con el anual.
+    No se estima un caudal diario. Los 9,31 m³/día eran el diseño de 2025, no son el valor actual.
+    La cifra de 40,11 L/s corresponde al conjunto CPD y polígono industrial y no se atribuye
+    a este CPD. Consumos previstos, no observados ni concesión acreditada.
+  fuentes: [src-5, src-acs-agua-20261226, src-acs-memoria-20261226]
 
 empleo:
   - tipo: total
@@ -175,8 +187,10 @@ incertidumbres:
   - campo: inversion_anunciada_eur
     descripcion: >-
       La memoria da 916.055.643,94 € de presupuesto de ejecución material y
-      1.090.106.216,28 € de presupuesto de ejecución por contrata. Se registra el segundo.
-    fuentes: [src-1]
+      1.090.106.216,28 € de presupuesto de ejecución por contrata (memoria 2025); se registra el segundo.
+      El presupuesto revisado de diciembre de 2026 de edificación y urbanización interior asciende
+      a 966.729.424,09 € de PEC, perímetro no equiparable al conjunto anterior.
+    fuentes: [src-1, src-acs-presupuesto-20261226]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas registradas son el centroide municipal de La Puebla de Alfindén
@@ -186,14 +200,19 @@ incertidumbres:
 
   - campo: fases
     descripcion: >-
-      Los datos cuantitativos de la primera fase, inversión y agua proceden de la
-      memoria de 2025. La Orden VFL/1800/2026 describe la nueva implantación y los
-      ajustes técnicos, pero no verifica la actualización de esas cifras; no se ha
-      podido consultar el detalle de los nuevos anexos.
-    fuentes: [src-1, src-5, src-boa-20261222-piga]
+      Los anexos revisados de diciembre de 2026 confirman 100 MW IT de fase 1 y detallan diseño,
+      presupuesto interior y aguas, pero no acreditan ejecución, servicio, concesión de agua ni
+      el permiso de ampliación eléctrica. PUE 1,5 supuesto para dimensionamiento, no medido.
+    fuentes: [src-1, src-5, src-boa-20261222-piga, src-acs-memoria-20261226, src-acs-agua-20261226]
+  - campo: agua
+    descripcion: >-
+      La memoria de edificación afirma consumo nulo en refrigeración; el estudio dotacional incluye
+      consumo de refrigeración de 3.945,6 m³/año y cifras diarias incompatibles con las anuales.
+      Se conserva el escenario anual publicado con alcance y discrepancia explícitos.
+    fuentes: [src-acs-memoria-20261226, src-acs-agua-20261226]
 
 confianza: media
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -282,3 +301,24 @@ fuentes:
     fecha_publicacion: "2026-12-22"
     fecha_consulta: "2026-12-24"
     cita: "El plazo para la presentación de alegaciones es de un mes a contar desde el siguiente al de la publicación de este anuncio"
+  - id: src-acs-memoria-20261226
+    url: https://www.aragon.es/documents/d/guest/tomo-ii-libro-c-1-y-2-memorias-y-anejos
+    titulo: PIGA ACS La Puebla, Tomo II C.1 y C.2, memorias y anejos revisados diciembre 2026, pp. 24, 37–38, 66, 122, 523
+    editor: Gobierno de Aragón / ACS
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: Diseño de 40 y 60 MW IT, 43.394,94 m² sobre rasante, refrigeración líquida y previsión fotovoltaica; PUE 1,5 de dimensionamiento.
+  - id: src-acs-presupuesto-20261226
+    url: https://www.aragon.es/documents/d/guest/tomo-ii-libro-c-4-presupuesto
+    titulo: PIGA ACS La Puebla, Tomo II C.4 presupuesto revisado diciembre 2026
+    editor: Gobierno de Aragón / ACS
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: Presupuesto de ejecución por contrata de edificación y urbanización interior, 966.729.424,09 euros.
+  - id: src-acs-agua-20261226
+    url: https://www.aragon.es/documents/d/guest/tomo-ii-libro-b-2-proyecto-especifico-de-infraestructuras-de-agua#page=62
+    titulo: PIGA ACS La Puebla, Tomo II B.II Anexo 1 estudio hidrológico y dotacional, diciembre 2026, pp. 61–62 PDF
+    editor: Gobierno de Aragón / ACS
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: Escenario normal 8.241,65 m³/año; refrigeración 3.945,6, doméstico 1.474,6 y riego 2.821,45; máximo diario publicado 12,43 m³ sin incendios.

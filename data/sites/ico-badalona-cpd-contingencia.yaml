@@ -1,0 +1,47 @@
+id: ico-badalona-cpd-contingencia
+nombre: "Institut Català d'Oncologia — CPD de contingencia de Badalona"
+alias: ["ICO Badalona — site de contingència"]
+tipo: edificio
+operador: "Institut Català d'Oncologia (ICO)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Badalona
+  provincia: Barcelona
+  ccaa: Cataluña
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ico2025]
+
+estado: operativo
+estado_detalle: >-
+  El expediente firmado CP-2025-15 del Instituto Catalán de Oncología
+  describe una infraestructura existente de contingencia en Badalona,
+  diferenciada de su site productivo de L'Hospitalet. Documenta actuaciones
+  de renovación y migración previstas entre ambos centros; no implica que
+  se haya verificado su ejecución completa.
+estado_fuentes: [src-ico2025]
+
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: El municipio se identifica en el pliego; no se ha verificado edificio ni coordenadas exactas.
+    fuentes: [src-ico2025]
+  - campo: potencia
+    descripcion: No consta potencia IT o de acceso, superficie técnica, sostenibilidad ni inventario de GPU.
+    fuentes: [src-ico2025]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ico2025
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301277310/B8CAB566EFA4F0448B96B4C70652D5B3#page=15"
+    titulo: "ICO — CP-2025-15, infraestructura productiva y CPD de contingencia de Badalona, pp. 5, 15"
+    editor: Institut Català d'Oncologia
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

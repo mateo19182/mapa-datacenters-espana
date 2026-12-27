@@ -34,8 +34,19 @@ estado_fuentes:
   - src-res
   - src-scbi
   - src-hardware-20261014
+  - src-tesis-2015
 
+fecha_puesta_en_servicio: "2007"
 potencia: []
+refrigeracion: >-
+  En 2007 se trasladó la infraestructura al Edificio de Bioinnovación; el
+  operador documenta dos salas CPD, una para HPC y otra para equipamiento de
+  menor carga térmica, dentro del mismo edificio. Una tesis de mayo de 2015
+  describe una configuración histórica de 11 armarios con confinamiento de aire,
+  suelo técnico, cuatro compresores industriales y SAI de 160 kW. El grupo
+  electrógeno de 420 kW respaldaba al edificio completo. El consumo medio de
+  11 kW por armario se refería a los equipos HP de entonces, no se multiplica
+  ni se extrapola a la infraestructura actual. No se publica PUE ni WUE.
 
 computo:
   - tipo: cpu_hpc
@@ -117,7 +128,7 @@ incertidumbres:
       - src-res
 
 confianza: media
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-res
@@ -166,3 +177,10 @@ fuentes:
     fecha_publicacion: 2026-07-10
     fecha_consulta: 2026-10-14
     cita: se han adquirido 16 GPU Nvidia B200
+  - id: src-tesis-2015
+    url: "https://riuma.uma.es/xmlui/bitstream/10630/10410/1/TD_Guerrero_Fernandez.pdf#page=26"
+    titulo: "Plataforma de supercomputación para bioinformática, tesis doctoral, pp. 24–26"
+    editor: "Universidad de Málaga, repositorio RIUMA"
+    tipo: oficial
+    fecha_publicacion: "2015-05"
+    fecha_consulta: "2026-12-27"

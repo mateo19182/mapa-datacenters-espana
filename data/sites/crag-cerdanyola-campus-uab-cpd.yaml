@@ -1,0 +1,86 @@
+id: crag-cerdanyola-campus-uab-cpd
+nombre: "Centre de Recerca en Agrigenòmica (CRAG) — CPD"
+alias: ["CRAG Campus UAB", "Centre de Recerca Agrigenòmica"]
+tipo: edificio
+operador: "Centre de Recerca en Agrigenòmica (CRAG)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Cerdanyola del Vallès
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Edifici CRAG, Campus UAB, C. de la Vall Moronta s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-tarifas, src-servidor, src-visita]
+
+estado: operativo
+estado_detalle: >-
+  CPD propio del consorcio de investigación CRAG (CSIC, IRTA, UAB y UB).
+  Una visita docente institucional a sus instalaciones del campus UAB
+  en 2023 incluye el CPD del centro. El CRAG mantiene un servicio propio
+  de clúster bioinformático con tarifas vigentes desde abril de 2026.
+  El expediente 239/2026 de equipamiento GPU fija el edificio CRAG
+  como lugar de instalación. No es el CPD PIC-UAB, IIIA ni el servicio
+  de computación de otras instituciones del campus.
+estado_fuentes: [src-visita, src-servicio, src-tarifas, src-servidor]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      BCBHub identifica el clúster HPC del CRAG con dos GPU V100/A100,
+      17 nodos y sin fecha de corte. El registro enlaza a su Unidad de
+      Bioinformática y declara no alojarse en un CPD de titularidad CSIC.
+      No identifica su sala física, por lo que este inventario
+      institucional se conserva como contexto sin recuento asignado.
+      El expediente 239/2026 exige un servidor compatible con dos
+      RTX 6000 Pro BSE de 96 GB cada una; compatibilidad y plazo de
+      entrega anterior al 31 de diciembre de 2026 no acreditan entrega
+      ni número de tarjetas instaladas. No se suma ese requisito.
+    fuentes: [src-bcb, src-servicio, src-servidor]
+  - campo: potencia
+    descripcion: No verificada potencia IT, acometida, superficie técnica ni sostenibilidad.
+    fuentes: [src-servidor, src-visita]
+  - campo: ubicacion
+    descripcion: Edificio CRAG acreditado; coordenadas exactas de la sala no verificadas.
+    fuentes: [src-servidor, src-tarifas]
+
+confianza: media
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-visita
+    url: "https://www.proven.cat/intraweb/index.php/activitats/957-visita-crag-dawbi"
+    titulo: "Institut Provençana — Visita al CRAG alumnat DAWBI"
+    editor: Institut Provençana
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-servicio
+    url: "https://www.cragenomica.es/es/core-facility/unidad-de-bioinformatica"
+    titulo: "CRAG — Unidad de Bioinformática"
+    editor: Centre de Recerca en Agrigenòmica
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-tarifas
+    url: "https://www.cragenomica.es/sites/default/files/Tarifes_2026_CRAG.pdf#page=6"
+    titulo: "CRAG Computing Cluster Service — Rates 2026, p. 6"
+    editor: Centre de Recerca en Agrigenòmica
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-bcb
+    url: "https://bcbhub.csic.es/cpds/76549/"
+    titulo: "BCBHub — HPC CRAG"
+    editor: CSIC
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-servidor
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302691397/215824A7B7170D0BFF539AF1E77721A1#page=8"
+    titulo: "CRAG — Expediente 239/2026, cuadro de características, pp. 1, 6, 8"
+    editor: Centre de Recerca en Agrigenòmica
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

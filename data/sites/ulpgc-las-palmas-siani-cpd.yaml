@@ -1,0 +1,57 @@
+id: ulpgc-las-palmas-siani-cpd
+nombre: "Universidad de Las Palmas de Gran Canaria — CPD SIANI"
+alias: ["CPD IUSIANI","Instituto SIANI — CPD"]
+tipo: edificio
+operador: "Instituto Universitario SIANI (ULPGC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Las Palmas de Gran Canaria"
+  provincia: "Las Palmas"
+  ccaa: "Canarias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-gestion, src-docencia]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico dedicado a computación científica del Instituto SIANI en el campus de Tafira, separado del CPD institucional de Servicios Administrativos. La memoria justificativa de 2022 identifica el centro del parque científico universitario y actuaciones de renovación; la convocatoria institucional de mayo de 2024 sigue identificando su gestión. La documentación académica histórica describe el servicio de cálculo intensivo, pero no se dispone de inventario GPU contemporáneo comprobado. No se añade otro CPD por servicios del Cabildo en el mismo entorno sin evidencia de independencia física.
+estado_fuentes: [src-memoria, src-gestion, src-docencia]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-memoria]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-memoria
+    url: "https://www.ulpgc.es/sites/default/files/ArchivosULPGC/vinvestigacion/mem_justif_e_indic_publicidad_para_publicar.pdf#page=5"
+    titulo: "ULPGC — Memoria justificativa IUSIANI-ODS, 2022, p. 5"
+    editor: "Universidad de Las Palmas de Gran Canaria"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "CPD del SIANI en el parque científico-tecnológico de Tafira."
+  - id: src-gestion
+    url: "https://siani.ulpgc.es/wp-content/uploads/2025/02/2024-05-23-Convocatoria-Reunion-Extraordinaria-Comision-Ejecutiva-SIANI-23-05-2024.pdf#page=1"
+    titulo: "SIANI — Comisión Ejecutiva, 23 de mayo de 2024"
+    editor: "Universidad de Las Palmas de Gran Canaria"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Nombramiento de Comisión para la gestión del CPD del SIANI."
+  - id: src-docencia
+    url: "https://escueladoctorado.ulpgc.es/wp-content/uploads/documentos/sgc/informe_anual_edulpgc._cursos_2013.14-2016.17.pdf#page=34"
+    titulo: "ULPGC — Informe escuela de doctorado 2013–2017, p. 33"
+    editor: "Universidad de Las Palmas de Gran Canaria"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Centro de Proceso de Datos del SIANI con clúster de computación de altas prestaciones."

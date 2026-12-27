@@ -31,7 +31,9 @@ estado_detalle: >-
   Xunta de ese día habla de equipos «que se van a adquirir». A 30 de noviembre de 2026 la ficha del
   contrato de FinisTerrae IV no publica recepción, y no se ha localizado confirmación de apertura del
   edificio ni de traslado de FinisTerrae III/Qmio. El proyecto de presupuestos de 2027 señala la
-  puesta en servicio de FinisTerrae IV como objetivo de ese año, no como un hito ya alcanzado.
+  puesta en servicio de FinisTerrae IV y del nuevo edificio como objetivos de ese año, no hitos alcanzados.
+  Prevé también la convivencia transitoria con FinisTerrae III y 11,3 PB de almacenamiento asociado
+  a FinisTerrae IV, además de archivo en cinta robotizada.
 estado_fuentes:
   - src-1
   - src-2
@@ -42,18 +44,18 @@ estado_fuentes:
 
 potencia:
   - tipo: it
-    valor_mw: 3.2
+    valor_mw: 3.16
     ambito: edificio
-    referencia: "Potencia IT máxima para la que está preparado el nuevo edificio"
-    estado_asociado: en_construccion
+    referencia: "Capacidad IT final prevista tras ampliación para la Factoría de IA"
+    estado_asociado: anunciado
     fecha_dato: null
-    fuentes: [ src-3 ]
+    fuentes: [ src-xunta-presupuestos-2026, src-xunta-presupuestos-2027, src-3 ]
     nota: >-
-      Dominion, autora del proyecto y constructora del edificio junto a Copasa, dice que «el nuevo
-      centro está preparado para operar con potencias IT de hasta 3,2 MW». Ni la Xunta ni el CESGA
-      publican la cifra. La página de Dominion no lleva fecha, así que no consta desde cuándo es
-      cierta: `fecha_dato` queda vacío en lugar de repetir la fecha de consulta, que no es lo que
-      ese campo mide.
+      El proyecto de presupuestos 2026 fija la ampliación final en hasta 3,16 MW IT y la fase inicial
+      en aproximadamente 1 MW de consumo eléctrico, no IT. El proyecto de presupuestos 2027 prevé
+      ampliar hasta 3,16 MW de equipamiento computacional para la Factoría. Dominion describe un
+      diseño de hasta 3,2 MW IT, cifra alternativa aproximada del mismo recinto y no sumable. No se
+      acredita la capacidad instalada ni la ejecución de la ampliación.
 
 fases:
   - nombre: "Edificio y equipamiento (FinisTerrae IV + cuántico)"
@@ -79,12 +81,15 @@ computo:
     sistema: "Superordenador de la fábrica de IA 1HealthAI"
     estado: anunciado
     fecha_dato: "2025-10-10"
-    fuentes: [ src-aif ]
+    fuentes: [ src-aif, src-cordis-1health, src-eurohpc-1health, src-xunta-presupuestos-2027 ]
     nota: >-
       La Comisión Europea seleccionó al CESGA en octubre de 2025 para albergar la segunda AI Factory
       de España, con 82 millones de euros de dotación. Ninguna fuente publica todavía arquitectura,
       número de aceleradores ni rendimiento del superordenador que se adquirirá, así que el registro
-      queda sin recuento: consta la existencia del proyecto, no su tamaño.
+      queda sin recuento: consta la existencia del proyecto, no su tamaño. EuroHPC lo ubica en A Sionlla.
+      CORDIS registra el proyecto 101314617 firmado el 15 de junio de 2026, de junio de 2026 a mayo
+      de 2029, con 24 M€ de coste y 12 M€ de aportación de la UE; este alcance del proyecto no se
+      suma a los 82 M€ anunciados ni demuestra la compra del equipo. La Xunta prevé su contratación en 2027.
     modalidad: previsto
   - tipo: gpu
     ambito: sistema
@@ -137,10 +142,10 @@ computo:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      Los 3,2 MW IT proceden de la ficha de proyecto de Dominion, adjudicataria de la obra. La nota
-      de prensa oficial de la Xunta no publica ninguna cifra de potencia, de modo que el dato no
-      está confirmado por el promotor público.
-    fuentes: [ src-1, src-3 ]
+      Los presupuestos de la Xunta distinguen aproximadamente 1 MW de consumo eléctrico inicial y
+      hasta 3,16 MW IT en la ampliación final, frente a los 3,2 MW IT del diseño de Dominion. No se
+      acredita que la ampliación se haya ejecutado ni se suman capacidades de fases solapadas.
+    fuentes: [ src-xunta-presupuestos-2026, src-xunta-presupuestos-2027, src-3 ]
   - campo: superficie_construida_m2
     descripcion: >-
       La Xunta y El Correo Gallego dan 2.700 m² para el edificio principal; Dominion habla de «más
@@ -177,7 +182,7 @@ incertidumbres:
       - src-aif
 
 confianza: alta
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -337,4 +342,27 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: >-
-      cunha arquitectura de 123 nodos e 492 unidades de procesamento gráfico de altas prestacións.
+      Previsión de servicio en 2027; ampliación hasta 3,16 MW para equipamiento computacional;
+      arquitectura de 123 nodos y 492 unidades de procesamiento gráfico, y almacenamiento asociado de
+      11,3 PB y cinta robotizada.
+  - id: src-xunta-presupuestos-2026
+    url: https://orzamentos.xunta.gal/orzamentos/2026/PR/LIBROS/MEMORIA_II_V1_FR04.PDF#page=34
+    titulo: Proxecto de orzamentos 2026, Memoria II, página impresa 382
+    editor: Xunta de Galicia
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: Fase inicial prevista de consumo eléctrico aproximado de 1 MW y fase final de hasta 3,16 MW IT.
+  - id: src-cordis-1health
+    url: https://cordis.europa.eu/project/id/101314617/es
+    titulo: European One-Health AI Factory, ficha del proyecto 101314617
+    editor: Comisión Europea / CORDIS
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: Firma 15 de junio de 2026, comienzo 1 de junio de 2026, final 31 de mayo de 2029; coste 24 M€ y aportación UE 12 M€.
+  - id: src-eurohpc-1health
+    url: https://www.eurohpc-ju.europa.eu/spain-1health-ai_en
+    titulo: Spain 1Health AI
+    editor: EuroHPC JU
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: La factoría se ubicará en un centro de datos del polígono industrial de A Sionlla.

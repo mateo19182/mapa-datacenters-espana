@@ -1,0 +1,50 @@
+id: ulpgc-las-palmas-servicios-administrativos-cpd
+nombre: "Universidad de Las Palmas de Gran Canaria — CPD Servicios Administrativos"
+alias: ["CPD ULPGC Servicios Administrativos"]
+tipo: edificio
+operador: "Universidad de Las Palmas de Gran Canaria"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Las Palmas de Gran Canaria"
+  provincia: "Las Palmas"
+  ccaa: "Canarias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-inventario]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos físico de la universidad en el edificio de Servicios Administrativos. La memoria del Servicio de Informática de 2017 confirma su puesta en producción y el cierre definitivo de la anterior instalación de La Granja. El inventario público de instalaciones consultado en 2026 identifica el CPD en el edificio de Servicios Administrativos. No se añade el antiguo CPD cerrado ni se confunde con el centro de investigación del SIANI en Tafira.
+estado_fuentes: [src-memoria, src-inventario]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-memoria]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-memoria
+    url: "https://si.ulpgc.es/sites/default/files/documentos/servicio_informatica/planes_memorias_carta-de-servcios/memoriasi2017.pdf#page=10"
+    titulo: "ULPGC — Memoria Servicio de Informática 2017, p. 10"
+    editor: "Universidad de Las Palmas de Gran Canaria"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Puesta en producción del nuevo CPD y cierre definitivo de La Granja."
+  - id: src-inventario
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=7eaf86e2-8310-4c2f-b938-080f31bf83eb&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=33"
+    titulo: "ULPGC — Inventario de instalaciones, p. 33"
+    editor: "Universidad de Las Palmas de Gran Canaria"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Identifica sala CPD, edificio Servicios Administrativos."

@@ -666,6 +666,53 @@
       fecha_consulta: "2026-12-15"
       cita: Since 2022, a total of 11.8 GW of access capacity for demand has already been granted on the transmission grid alone, though none of it is yet in service. [...] The published figures show that the transmission grid still has capacity for new demand at 25% of its nodes.
 
+- id: ree-cpd-solicitudes-curso-2026-10-31
+  tema: red
+  serie: ree-cpd-solicitudes-curso
+  etiqueta: Acceso de CPD en curso
+  valor: 16368.33
+  unidad: MW de acceso
+  ambito: España
+  perimetro: Solicitudes de acceso de centros de datos (DI), exclusivamente red de transporte; pendientes de resolución, no potencia IT.
+  fecha_dato: 2026-10-31
+  nota: >-
+    Por comunidad autónoma, en MW; orden en curso / con permisos pendientes de servicio / puesta en servicio:
+    Andalucía: 2025,57 / 6,00 / 0,00; Aragón: 3227,20 / 2852,66 / 0,00; Asturias: 600,00 / 0,00 / 0,00; Baleares: 0,00 / 0,00 / 0,00; Canarias: 0,00 / 0,00 / 0,80; Castilla-La Mancha: 861,80 / 879,13 / 0,00; Castilla y León: 1050,96 / 377,48 / 0,00; Cataluña: 754,50 / 112,50 / 0,00; Comunidad Valenciana: 549,95 / 1,00 / 0,00; Extremadura: 4791,00 / 526,00 / 0,00; Galicia: 516,00 / 0,00 / 0,00; La Rioja: 0,00 / 2,00 / 0,00; Madrid: 1324,59 / 1887,71 / 0,00; Murcia: 462,00 / 1,00 / 0,00; Navarra: 29,76 / 0,00 / 0,00; País Vasco: 175,00 / 126,50 / 0,00. Cantabria, Ceuta y Melilla: sin gráfico CPD publicado, no implica cero capacidad local.
+  fuentes: &ree-cpd-20261031
+    - id: ree-solicitudes-cpd-2026-10-31
+      url: https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-el-estado-de-las-solicitudes
+      titulo: Estado de las solicitudes de acceso y conexión de demanda, gráfico de centros de datos
+      editor: Red Eléctrica
+      tipo: oficial
+      fecha_consulta: "2026-12-27"
+      cita: >-
+        Centros de datos, ámbito nacional y comunidades autónomas, datos actualizados a 31 de octubre de 2026;
+        valores del gráfico antes del redondeo visual: en curso 16.368,33 MW, con permisos 6.771,98 MW,
+        puesta en servicio 0,80 MW. Las categorías publicadas por comunidad suman exactamente el total nacional.
+
+- id: ree-cpd-permisos-pendientes-2026-10-31
+  tema: red
+  serie: ree-cpd-permisos-pendientes
+  etiqueta: Acceso de CPD con permisos pendientes de servicio
+  valor: 6771.98
+  unidad: MW de acceso
+  ambito: España
+  perimetro: Red de transporte, centros de datos (DI); categoría Con permisos, excluye puesta en servicio.
+  fecha_dato: 2026-10-31
+  nota: Total concedido incluidas las puestas en servicio 6.772,78 MW; no acredita obra, actividad IT ni acceso en distribución.
+  fuentes: *ree-cpd-20261031
+
+- id: ree-cpd-puesta-servicio-2026-10-31
+  tema: red
+  serie: ree-cpd-puesta-servicio
+  etiqueta: Acceso de CPD en puesta en servicio
+  valor: 0.8
+  unidad: MW de acceso
+  ambito: España
+  perimetro: Red de transporte, centros de datos (DI); categoría Puesta en servicio, no potencia IT ni censo de CPD operativos.
+  fecha_dato: 2026-10-31
+  fuentes: *ree-cpd-20261031
+
 - id: nudos-con-capacidad
   tema: red
   etiqueta: Nudos de transporte con capacidad para nueva demanda

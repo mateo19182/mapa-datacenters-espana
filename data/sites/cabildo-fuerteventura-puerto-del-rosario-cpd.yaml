@@ -1,0 +1,64 @@
+id: cabildo-fuerteventura-puerto-del-rosario-cpd
+nombre: "Cabildo de Fuerteventura — CPD insular Smart Island"
+alias: ["CPD Parque Tecnológico de Fuerteventura","Centro Insular de Procesamiento de Datos","Fuerteventura Open i-Sland CPD"]
+tipo: edificio
+operador: "Cabildo Insular de Fuerteventura"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Puerto del Rosario"
+  provincia: "Las Palmas"
+  ccaa: "Canarias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cabildo21, src-cabildo25, src-red, src-municipio]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico compartido por administraciones locales del proyecto Smart Island del Cabildo, ubicado en el Parque Tecnológico de Fuerteventura. En diciembre de 2021 se encontraba en fase final de puesta en marcha; la comunicación del Cabildo de 2025 acredita las actuaciones ejecutadas y el servicio de alojamiento de servidores de las administraciones locales. El proyecto fue ejecutado con apoyo de Red.es y Telefónica como adjudicataria, no prueba de propiedad de Telefónica ni de comercialización de colocation.
+estado_fuentes: [src-cabildo21, src-cabildo25, src-red, src-municipio]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-cabildo21]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-cabildo21]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-cabildo21
+    url: "https://www.cabildofuer.es/cabildo/fuerteventura-pone-en-marcha-su-centro-de-procesamiento-de-datos-para-modernizar-la-isla-y-atraer-iniciativas-empresariales/"
+    titulo: "Cabildo — CPD de Fuerteventura, 23 de diciembre de 2021"
+    editor: "Cabildo Insular de Fuerteventura"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Ubica el CPD en Parque Tecnológico de Fuerteventura."
+  - id: src-cabildo25
+    url: "https://www.cabildofuer.es/cabildo/fuerteventura-una-isla-inteligente-gracias-a-los-proyectos-de-smart-island/"
+    titulo: "Cabildo — actuaciones Smart Island ejecutadas, 2025"
+    editor: "Cabildo Insular de Fuerteventura"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "CPD aloja los servidores de todas las administraciones locales."
+  - id: src-red
+    url: "https://www.red.es/sites/redes/files/media/documents/fuerteventura5.pdf#page=11"
+    titulo: "Red.es — Dossier Fuerteventura Open i-Sland, p. 11"
+    editor: "Red.es"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Adecuación del CPD del Parque Tecnológico."
+  - id: src-municipio
+    url: "https://www.cabildofuer.es/cabildo/wp-content/uploads/2026/11/bienestar_guia_recursos_ftv_2026.pdf#page=26"
+    titulo: "Cabildo — guía de recursos 2026, p. 26"
+    editor: "Cabildo Insular de Fuerteventura"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Parque Tecnológico, Puerto del Rosario."

@@ -1,0 +1,85 @@
+id: ua-san-vicente-raspeig-iuii-cpd
+nombre: "Universidad de Alicante — CPD IUII"
+alias: ["IUII Sala de Proceso de Datos","IUII plataforma DGX"]
+tipo: edificio
+operador: "Instituto Universitario de Investigación Informática (Universidad de Alicante)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Sant Vicent del Raspeig"
+  provincia: "Alicante"
+  ccaa: "Comunitat Valenciana"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-iuii, src-dgx, src-plataforma]
+
+estado: operativo
+estado_detalle: >-
+  Sala física dedicada a servidores de cálculo para investigación del IUII, identificada como Sala de Proceso de Datos en la descripción institucional de sus instalaciones. La plataforma de computación DGX del Instituto opera dos servidores NVIDIA DGX A100, cada uno con ocho GPU NVIDIA A100 de 40 GB según la documentación del propio servicio. No se confunde con el CPD central de la Universidad de Alicante ni con la UMH.
+estado_fuentes: [src-iuii, src-dgx, src-plataforma]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Plataforma IUII — dos NVIDIA DGX A100"
+    operador_computo: "Instituto Universitario de Investigación Informática (UA)"
+    modelo: "NVIDIA A100 de 40 GB"
+    unidades: 16
+    nodos: 2
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-iuii, src-dgx, src-licitacion-2024]
+    nota: >-
+      Dos servidores NVIDIA DGX A100; la fuente primaria publica expresamente
+      ocho GPU por servidor de 40 GB cada una: 2 × 8 = 16 GPU en el sistema descrito.
+      La licitación de 2024 identifica los dos servidores como infraestructura del IUII.
+      No se infiere fecha de instalación ni nombres de equipos.
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, superficie técnica o PUE/WUE verificables."
+    fuentes: [src-iuii]
+  - campo: computo
+    descripcion: "Recuento agrupado calculado directamente de dos servidores con ocho GPU cada uno; no es un censo de todo el CPD ni fecha actual de instalación."
+    fuentes: [src-iuii, src-dgx]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-iuii]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-iuii
+    url: "https://web.ua.es/es/iuii/el-instituto.html"
+    titulo: "UA — Instituto Universitario de Investigación Informática, instalaciones"
+    editor: "Universidad de Alicante"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Sala de proceso de datos para servidores de cálculo y dos servidores NVIDIA DGX A100."
+  - id: src-dgx
+    url: "https://web.ua.es/es/plataforma-dgx/hardware.html"
+    titulo: "UA — plataforma de computación DGX, hardware"
+    editor: "Universidad de Alicante"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Cada servidor tiene 8 GPU NVIDIA A100 de 40 GB."
+  - id: src-plataforma
+    url: "https://web.ua.es/es/plataforma-dgx/plataforma-de-computacion-dgx.html"
+    titulo: "UA — plataforma de computación DGX"
+    editor: "Universidad de Alicante"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Plataforma destinada al procesamiento de investigación."
+  - id: src-licitacion-2024
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=E4II1Q%2B2EiNNhVZjIR5OtCHdAqXadCCOaNZZcgt3QHtJPWnFiS5GyjchpNOjtWtYC5suu076uV1RnMZ6L%2BscW2KHBagLBg43sNx2DX5XybTDdQD9RyhUmzT4jZ2In4zL&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "Universidad de Alicante — expediente SE0252024, p. 3"
+    editor: "Universidad de Alicante / Plataforma de Contratación del Sector Público"
+    tipo: oficial
+    fecha_consulta: 2026-12-27
+    cita: "Identificación de los dos servidores físicos DGX de IUII."

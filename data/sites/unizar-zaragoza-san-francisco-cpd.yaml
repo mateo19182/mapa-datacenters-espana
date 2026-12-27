@@ -1,0 +1,64 @@
+id: unizar-zaragoza-san-francisco-cpd
+nombre: "Universidad de Zaragoza — CPD Plaza San Francisco"
+alias: ["CPD principal Unizar","CPD Matemáticas"]
+tipo: edificio
+operador: "Universidad de Zaragoza"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Zaragoza"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-obras, src-lotes, src-diciembre]
+
+estado: operativo
+estado_detalle: >-
+  CPD principal institucional en el campus Plaza San Francisco. La memoria universitaria 2022–2023 identifica el centro existente y el proyecto para reformarlo o sustituirlo. Se licitaron obras en 2023 y suministro de centros de datos en 2026; el 21 de diciembre de 2026 se publicó la licitación de equipamiento para los CPDs del campus San Francisco y Río Ebro. Se mantiene una ficha para el centro principal existente y su renovación del mismo campus, sin sumar la nueva sala ni acreditar que la nueva instalación haya entrado en servicio.
+estado_fuentes: [src-memoria, src-obras, src-lotes, src-diciembre]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI de capacidad, potencia de conexión, inventario GPU o PUE/WUE por emplazamiento verificables."
+    fuentes: [src-memoria]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna pin exacto a la sala técnica.
+    fuentes: [src-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-memoria
+    url: "https://secregen.unizar.es/sites/secregen/files/archivos/MemoriaAcademica2022-2023_portada.pdf#page=305"
+    titulo: "Unizar — Memoria académica 2022–2023, p. 304"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "CPD principal existente en campus Plaza San Francisco y reforma prevista."
+  - id: src-obras
+    url: "https://licitacion.unizar.es/licitacion/descargaAdjuntoPub?idAdjunto=59033#page=1"
+    titulo: "Unizar — expediente de reforma CPD, 26 de mayo de 2023"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Adjudicación de la reforma para instalación del CPD."
+  - id: src-lotes
+    url: "https://licitacion.unizar.es/licitacion/fichaExpte.do?idExpediente=5685&nivel=3"
+    titulo: "Unizar — expediente 00023-2026"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Suministro de CPD principal y CPD de respaldo en dos lotes."
+  - id: src-diciembre
+    url: "https://licitacion.unizar.es/licitacion/fichaExpte.do?idExpediente=5941&nivel=3"
+    titulo: "Unizar — expediente 00231-2026, 21 de diciembre de 2026"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "Equipamiento para nuevos CPDs Campus Plaza San Francisco y Río Ebro."

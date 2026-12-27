@@ -3,6 +3,7 @@ nombre: "nLighten Madrid (MAD1) — Calle Lezama"
 alias:
   - "nLighten Madrid MAD1"
   - "Madrid MA1"
+  - "EXA Madrid (operador anterior)"
 tipo: edificio
 operador: "nLighten"
 propietario: "nLighten"
@@ -19,8 +20,15 @@ ubicacion:
   fuentes: [src-2]
 
 estado: operativo
-estado_detalle: "Centro de datos edge en el norte de Madrid, próximo a la M-607."
-estado_fuentes: [src-1]
+estado_detalle: >-
+  Centro de datos edge en el norte de Madrid, próximo a la M-607, incluido en la adquisición
+  de siete centros de EXA Infrastructure por nLighten anunciada en junio de 2024. El operador
+  confirmó el 9 de septiembre de 2025 que el centro madrileño llevaba operativo más de un año;
+  esto acredita servicio anterior a septiembre de 2024, no la fecha original de apertura.
+  La ficha vigente declara 3.300 m² dedicados a colocation, sin acreditar superficie construida.
+  Un acuerdo de compra y suministro con Shell España iniciado el 1 de abril de 2025 integra
+  suministro solar y eólico local; no equivale a porcentaje de energía renovable medido.
+estado_fuentes: [src-1, src-exa-20240605, src-live-20250909, src-ppa-20250414]
 
 potencia:
   - tipo: no_especificado
@@ -46,12 +54,15 @@ potencia:
       cifra de la hoja de datos antigua del operador. Se conserva sin confirmar
       etapa y no entra en el total operativo.
 
-superficie_construida_m2: 3300
+superficie_construida_m2: null
 refrigeracion: "PUE de diseño 1,29; densidad estándar 2-7 kW por armario (hasta 15 kW) y alta densidad bajo petición."
 enlaces_proyecto:
   - "https://www.nlighten.com/en/edge-location/madrid/"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: "La ficha vigente califica 3.300 m² como espacio dedicado a colocation; no acredita superficie construida total."
+    fuentes: [src-1, src-4]
   - campo: potencia
     descripcion: >-
       nLighten publica 1.500 kW como capacidad final del emplazamiento; el directorio OCOLO
@@ -64,7 +75,7 @@ incertidumbres:
     fuentes: [src-1, src-3, src-4, src-5]
 
 confianza: media
-ultima_verificacion: "2026-10-14"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-1
@@ -104,3 +115,27 @@ fuentes:
     fecha_publicacion: "2025-01"
     fecha_consulta: "2026-08-31"
     cita: "3,300 m 2,000 kW ... M-607 motorway and just 15 minutes by car from Madrid Airport."
+  - id: src-exa-20240605
+    url: "https://www.nlighten.com/es/comunicados-de-prensa/nlighten-refuerza-su-presencia-en-europa-con-la-adquisicion-estrategica-de-siete-centros-de-datos-edge-de-exa-infrastructure/"
+    titulo: "Adquisición de siete centros edge de EXA Infrastructure"
+    editor: nLighten
+    tipo: empresa
+    fecha_publicacion: "2024-06-05"
+    fecha_consulta: "2026-12-27"
+    cita: "Operación de siete centros edge de EXA, incluido Madrid."
+  - id: src-live-20250909
+    url: "https://www.nlighten.com/en/blog/nlighten-strengthens-its-presence-in-spain-edge-infrastructure-powering-faster-closer-and-more-resilient-digital-services/"
+    titulo: "nLighten fortalece su presencia en España"
+    editor: nLighten
+    tipo: empresa
+    fecha_publicacion: "2025-09-09"
+    fecha_consulta: "2026-12-27"
+    cita: "El operador indica más de un año en servicio en Madrid y confirma calle Lezama 4."
+  - id: src-ppa-20250414
+    url: "https://www.nlighten.com/es/comunicados-de-prensa/nlighten-and-shell-spain-partner-to-advance-renewable-power-integration-in-data-centers/"
+    titulo: "Acuerdo nLighten–Shell España de suministro renovable"
+    editor: nLighten
+    tipo: empresa
+    fecha_publicacion: "2025-04-14"
+    fecha_consulta: "2026-12-27"
+    cita: "PPA y suministro iniciado 1 de abril de 2025 para el centro de Madrid, con generación solar y eólica de España."

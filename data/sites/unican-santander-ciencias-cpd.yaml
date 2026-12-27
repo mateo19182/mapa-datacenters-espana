@@ -1,5 +1,6 @@
 id: unican-santander-ciencias-cpd
-nombre: "Universidad de Cantabria — CPD de la Facultad de Ciencias"
+nombre: "Universidad de Cantabria — CPD de la Facultad de Ciencias (3Mares)"
+alias: ["3Mares Data Center", "Calderón HPC"]
 tipo: edificio
 operador: "Universidad de Cantabria (Servicio de Informática)"
 modelo: corporativo
@@ -17,8 +18,8 @@ estado: operativo
 estado_detalle: >-
   Centro de proceso de datos instalado en 2011, según el operador, compartido por el área ATC y el Servicio de Informática.
   El operador identifica dos centros de proceso de datos en edificios distintos; esta ficha
-  registra uno de ellos. El CPD Juan Jordá del IFCA/Altamira es otro emplazamiento.
-estado_fuentes: [src-uc-cpd, src-uc-infra]
+  registra uno de ellos. El CPD Juan Jordá del IFCA/Altamira es otro emplazamiento. El grupo ATC identifica su infraestructura como 3Mares y el manual técnico sitúa el CPD en la Facultad de Ciencias, con puesta en marcha en julio de 2010 (la ficha corporativa fecha su construcción en 2011).
+estado_fuentes: [src-uc-cpd, src-uc-infra, src-atc, src-manual]
 fecha_puesta_en_servicio: "2011"
 potencia: []
 refrigeracion: >-
@@ -27,15 +28,33 @@ refrigeracion: >-
   in-row y distribución superior de instalaciones, sin suelo técnico. Aloja
   cálculo científico del Servicio y del grupo ATC, y un nodo de la red UNICAN.
   Conectado por fibra al CPD principal de Filología, con replicación de datos críticos.
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Calderón — nodo GPU"
+    operador_computo: "Universidad de Cantabria (ATC)"
+    modelo: "NVIDIA Quadro RTX 4000"
+    unidades: 2
+    tipo_unidad: acelerador
+    nodos: 1
+    fecha_dato: null
+    estado: operativo
+    fuentes: [src-atc, src-manual, src-uc-cpd]
+    nota: >-
+      El inventario del grupo ATC identifica el nodo activo cegpu0 y sus dos
+      tarjetas, e indica que sus sistemas activos están instalados en el CPD
+      3Mares. No existe fecha de corte del inventario. No se suman antiguas
+      Tesla C1060 mencionadas en documentación histórica.
 incertidumbres:
   - campo: ubicacion
     descripcion: Se conserva la identificación institucional del edificio, sin coordenadas ni superficie deducidas.
     fuentes: [src-uc-cpd, src-uc-infra]
   - campo: potencia
-    descripcion: No consta potencia IT, eléctrica de acceso, PUE, WUE ni inventario GPU publicado atribuible al centro. Los aproximadamente 70 m² son sala técnica y no superficie total construida.
+    descripcion: No consta potencia IT, eléctrica de acceso actual, PUE ni WUE. El manual antiguo describe una acometida máxima de 320 kW y refrigeración de 184 kW, no potencia IT ni consumo medido. No se conoce inventario GPU completo del CPD. Los aproximadamente 70 m² son sala técnica y no superficie total construida.
     fuentes: [src-uc-cpd]
-confianza: media
-ultima_verificacion: "2026-12-26"
+confianza: alta
+ultima_verificacion: "2026-12-27"
 fuentes:
   - id: src-uc-cpd
     url: "https://sdei.unican.es/informacion/infraestructuras/centros-de-proceso-de-datos/"
@@ -49,3 +68,16 @@ fuentes:
     editor: Universidad de Cantabria
     tipo: oficial
     fecha_consulta: "2026-12-25"
+  - id: src-atc
+    url: "https://www.ce.unican.es/resource/computing/"
+    titulo: "Universidad de Cantabria ATC — Computing Resources"
+    editor: Universidad de Cantabria
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+    cita: "GPU cards: 2x Nvidia Quatro RTX 4000 GPUs"
+  - id: src-manual
+    url: "https://www.ce.unican.es/man/cluster/ultimo.pdf#page=4"
+    titulo: "ATC — Manual de usuario de Calderón, pp. 4–6"
+    editor: Universidad de Cantabria
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

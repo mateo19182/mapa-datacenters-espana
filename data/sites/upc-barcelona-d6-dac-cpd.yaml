@@ -1,0 +1,117 @@
+id: upc-barcelona-d6-dac-cpd
+nombre: "UPC — CPD D6 del Departament d'Arquitectura de Computadors"
+alias: ["CPD D6", "DAC UPC", "Clúster Boada"]
+tipo: edificio
+operador: "Universitat Politècnica de Catalunya (UPC)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Edificio D6, Campus Nord"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-dac, src-fib-en]
+
+estado: operativo
+estado_detalle: >-
+  CPD del Departamento de Arquitectura de Computadores de la UPC, edificio D6
+  de Campus Nord, identificado por los servicios TIC del DAC. La Facultad
+  de Informática identifica expresamente el alojamiento del clúster docente
+  Boada en este CPD. Es otro edificio respecto a Omega, Vèrtex y los sistemas
+  MareNostrum, que no se agregan.
+estado_fuentes: [src-dac, src-fib-en, src-fib-ca, src-proyectos]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Boada — nodo boada-9"
+    operador_computo: UPC FIB
+    modelo: "NVIDIA GeForce GTX 1080 Ti"
+    unidades: 1
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: null
+    fuentes: [src-fib-ca, src-fib-en]
+    nota: Inventario de nodo docente, sin fecha de corte de la tabla.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Boada — nodo boada-10"
+    operador_computo: UPC FIB
+    modelo: "NVIDIA GeForce RTX 3080"
+    unidades: 4
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: null
+    fuentes: [src-fib-ca, src-fib-en]
+    nota: Cuatro tarjetas RTX 3080 del nodo; distintas de su tarjeta RTX 4090.
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Boada — nodo boada-10"
+    operador_computo: UPC FIB
+    modelo: "NVIDIA GeForce RTX 4090"
+    unidades: 1
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: null
+    fuentes: [src-fib-ca, src-fib-en, src-proyectos]
+    nota: Una tarjeta RTX 4090; la documentación TIC de 2025 corrobora la ampliación.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Inventario de los nodos GPU identificados de Boada; no recuento completo
+      de todo el CPD. El DAC publicó en 2020 un nodo SERT con ocho RTX 2080 Ti,
+      pero no se ha verificado su permanencia en servicio ni se suma al
+      inventario actual del CPD.
+    fuentes: [src-fib-ca, src-sert]
+  - campo: ubicacion
+    descripcion: Edificio D6 identificado; coordenadas exactas de la sala no verificadas.
+    fuentes: [src-dac, src-fib-en]
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT, acometida, superficie técnica o PUE.
+    fuentes: [src-proyectos]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-dac
+    url: "https://www.ac.upc.edu/ca/nosaltres/serveis-tic/blog/blog"
+    titulo: "UPC DAC — Notícies dels serveis TIC"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-fib-en
+    url: "https://www.fib.upc.edu/en/fib/rooms/teaching-laboratories"
+    titulo: "UPC FIB — Teaching laboratories"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-fib-ca
+    url: "https://www.fib.upc.edu/ca/la-fib/espais/laboratoris-docents"
+    titulo: "UPC FIB — Laboratoris docents, clúster Boada"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-proyectos
+    url: "https://utgcntic.upc.edu/ca/estructura/unitat-serveis-tic/UTIC-projectes-finalitzats"
+    titulo: "UPC UTIC — Projectes finalitzats"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-sert
+    url: "https://www.ac.upc.edu/ca/nosaltres/serveis-tic/blog/nou-node-amb-gpus-al-cluster-sert"
+    titulo: "UPC DAC — Nou node amb GPUs al clúster SERT"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-27"

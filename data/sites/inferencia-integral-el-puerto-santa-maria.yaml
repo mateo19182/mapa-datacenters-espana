@@ -17,9 +17,28 @@ ubicacion:
   fuentes: ["src-operador","src-ubicacion"]
 
 estado: operativo
-estado_detalle: "El operador presenta un CPD propio para datos y cargas de IA, con servidores de IA que usan GPUs NVIDIA. No publica modelo ni recuento. El directorio sitúa Cyberneticos CPD en la misma nave y enlaza Inferencia como subficha: se cuenta un emplazamiento físico, sin deducir una transferencia de titularidad."
-estado_fuentes: ["src-operador"]
+estado_detalle: "Inferencia Integral, S.L. presenta un CPD propio para datos y cargas de IA, con servidores de IA que usan GPUs NVIDIA. No publica modelo ni recuento. El servicio comercial de inferencia del operador declara ejecución de Qwen 3.8 27B FP8 en servidores propios de este CPD. Los documentos corporativos indican ENS Medio e ISO 27001 en curso, no certificados obtenidos. La atribución comercial Tier III no acredita certificación de Uptime Institute. El directorio sitúa Cyberneticos CPD en la misma nave y enlaza Inferencia como subficha: se cuenta un emplazamiento físico, sin deducir una transferencia de titularidad."
+estado_fuentes: ["src-operador", "src-llm", "src-nosotros", "src-legal"]
+
 potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    operador_computo: "Inferencia Integral"
+    modelo: "NVIDIA (modelo no publicado)"
+    unidades: null
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-operador, src-llm]
+    nota: "El operador documenta servidores propios para IA con GPUs NVIDIA en este CPD y servicio de inferencia local. No se publica cantidad ni modelo de GPU; el modelo de software Qwen no identifica el hardware."
+
+refrigeracion: >-
+  El operador declara un sistema fotovoltaico propio de 40 paneles de 550 W (22 kWp),
+  almacenamiento de 40 kWh y respaldo eléctrico. Los equipos UPS de 20 y 30 kW son
+  capacidades de respaldo, no carga TI ni potencia del edificio; no se suman. No se aporta
+  medición anual de consumo, generación o fracción renovable.
 
 incertidumbres:
   - campo: potencia
@@ -33,7 +52,7 @@ incertidumbres:
     fuentes: ["src-directorio","src-operador"]
 
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: "src-operador"
@@ -57,3 +76,24 @@ fuentes:
     tipo: "otro"
     fecha_consulta: "2026-12-23"
     cita: "This profile is a sublisting to the facility listing Cyberneticos CPD."
+  - id: src-llm
+    url: "https://inferencia.es/llm-api"
+    titulo: "Inferencia Integral — servicio LLM API en servidores propios"
+    editor: "Inferencia Integral"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Servicio Qwen 3.8 27B FP8 ejecutado en el CPD propio de El Puerto de Santa María."
+  - id: src-nosotros
+    url: "https://inferencia.es/nosotros"
+    titulo: "Inferencia Integral — seguridad y gobierno"
+    editor: "Inferencia Integral"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "ENS Medio e ISO 27001 en curso."
+  - id: src-legal
+    url: "https://inferencia.es/legal"
+    titulo: "Inferencia Integral — aviso legal"
+    editor: "Inferencia Integral"
+    tipo: empresa
+    fecha_consulta: "2026-12-27"
+    cita: "Inferencia Integral SL; declara un CPD verde Tier III, sin identificar certificador."

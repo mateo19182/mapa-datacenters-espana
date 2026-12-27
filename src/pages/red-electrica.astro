@@ -63,7 +63,7 @@ const ind = (id) => I.get(id)
 const cifrasRed = [
   { etiqueta: 'Interconexión', valor: valorIndicador(ind('interconexion-espana')), detalle: 'Objetivo europeo: 15 % en 2030', refs: ref(ind('interconexion-espana')) },
   { etiqueta: 'Intercambio con Francia', valor: `${numero(ind('interconexion-francia').valor)} MW`, detalle: '5.000 MW con el cable de Bizkaia, construido al 60 %', refs: ref(ind('interconexion-francia')) },
-  { etiqueta: 'Demanda con permiso desde 2022', valor: `${numero(ind('demanda-otorgada-transporte').valor / 1000, 1)} GW`, detalle: 'Red de transporte; ninguna en servicio', refs: ref(ind('demanda-otorgada-transporte')) },
+  { etiqueta: 'Demanda con permiso desde 2022', valor: `${numero(ind('demanda-otorgada-transporte').valor / 1000, 1)} GW`, detalle: 'Febrero de 2026; todos los consumos, ninguna en servicio entonces', refs: ref(ind('demanda-otorgada-transporte')) },
   { etiqueta: 'Nudos con capacidad para nueva demanda', valor: valorIndicador(ind('nudos-con-capacidad')), detalle: `Febrero de 2026; ${numero(ind('renuncias-rdl-7').valor)} MW devueltos después`, refs: [...ref(ind('nudos-con-capacidad')), ...ref(ind('renuncias-rdl-7'))] },
   { etiqueta: 'Horas con precio negativo', valor: `${numero(ind('horas-negativas-2026').valor)} h`, detalle: 'Enero a noviembre de 2026, OMIE', refs: ref(ind('horas-negativas-2026')) },
 ]
@@ -73,6 +73,9 @@ const planesD = indicadores.filter((i) => i.serie === 'planes-distribucion')
 const planesDistribucion = barras('planes-distribucion', (i) => String(i.fecha_dato))
 const limiteD = ind('limite-distribucion')
 const limiteT = ind('limite-transporte')
+const cpdCurso = ind('ree-cpd-solicitudes-curso-2026-10-31')
+const cpdPermisos = ind('ree-cpd-permisos-pendientes-2026-10-31')
+const cpdServicio = ind('ree-cpd-puesta-servicio-2026-10-31')
 const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
 ---
 
@@ -95,6 +98,13 @@ const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
       <dl class="cifras">
         {cifrasRed.map((c) => <div class="cifra"><dt>{c.etiqueta}</dt><dd>{c.valor}<Ref n={c.refs} /><small>{c.detalle}</small></dd></div>)}
       </dl>
+      <p class="pequeno"><strong>Solicitudes de centros de datos, a 31 de octubre de 2026.</strong>{' '}
+        {numero(cpdCurso.valor, 2)} MW en curso, {numero(cpdPermisos.valor, 2)} MW con permisos pendientes de servicio
+        y {numero(cpdServicio.valor, 2)} MW en puesta en servicio<Ref n={[...ref(cpdCurso), ...ref(cpdPermisos), ...ref(cpdServicio)]} />.
+        Son MW de acceso de la red de transporte, no de distribución ni MW IT; no se suman a las capacidades documentadas del mapa.
+        El total con permiso, incluida la puesta en servicio, es {numero(cpdPermisos.valor + cpdServicio.valor, 2)} MW.
+      </p>
+      <details class="pequeno"><summary>Desglose de solicitudes de CPD por comunidad autónoma</summary><p>{cpdCurso.nota}</p></details>
       <div class="inversion">
         <div>
           <h3>Inversión de Red Eléctrica en transporte</h3>

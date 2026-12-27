@@ -37,6 +37,15 @@ estado_detalle: >-
 estado_fuentes: [src-res, src-bifi, src-boe-u27, src-nanbiosis-u27, src-i3a-hermes]
 
 potencia: []
+refrigeracion: >-
+  El pliego técnico de enero de 2024 describe dos sistemas en el CPD del BIFI:
+  refrigeración por aire con pasillos fríos y calientes para equipos anteriores
+  y refrigeración por agua mediante equipos InRow para Agustina, que se había
+  instalado en el segundo semestre de 2023. La ampliación de refrigeración para
+  la nueva máquina GPU se proyectaba compatible con Agustina; un circuito de
+  reserva de al menos 50 kW térmicos era un requisito del suministro y no
+  capacidad eléctrica ni constancia de recepción. No se publica WUE ni consumo
+  de agua. No se atribuye el sistema a HERMES cuyo recinto exacto no consta.
 
 computo:
   - tipo: cpu_hpc
@@ -125,9 +134,10 @@ incertidumbres:
     fuentes: [src-bifi, src-boe-u27, src-nanbiosis-u27]
   - campo: potencia
     descripcion: >-
-      Ni la RES ni el BIFI publican potencia eléctrica, carga TI ni superficie del Laboratorio
-      de Supercomputación. Campo de potencia vacío.
-    fuentes: [src-res, src-bifi]
+      La memoria de BIFI de 2023 declara un máximo de consumo de 57 kW para
+      Agustina, no para el CPD completo. No consta carga IT de toda la sala ni
+      potencia de conexión. Campo potencia vacío.
+    fuentes: [src-res, src-bifi, src-bifi-memoria-2023]
   - campo: computo
     descripcion: >-
       La página de equipamiento del propio BIFI sigue describiendo como nodo aragonés de la RES
@@ -137,7 +147,7 @@ incertidumbres:
     fuentes: [src-res, src-bifi]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-27"
 
 fuentes:
   - id: src-res
@@ -224,3 +234,16 @@ fuentes:
     fecha_publicacion: "2025-01-30"
     fecha_consulta: "2026-12-25"
     cita: "está disponible en la cola del clúster el nodo equipado con 4 GPUs A100 SXM4"
+  - id: src-bifi-memoria-2023
+    url: "https://bifi.es/wp-content/uploads/2024/07/mem_bifi_2023_def_20240321_-web-1.pdf#page=54"
+    titulo: "Memoria BIFI 2023, equipamiento incorporado, p. 45"
+    editor: "BIFI, Universidad de Zaragoza"
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-bifi-ppt-2024
+    url: "https://licitacion.unizar.es/licitacion/descargaAdjuntoPub?idAdjunto=65509#page=14"
+    titulo: "Pliego de suministro 00007-2024, apartado 4.3 refrigeración, p. 14"
+    editor: "Universidad de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2024-01-31"
+    fecha_consulta: "2026-12-27"

@@ -1,0 +1,96 @@
+id: ico-hospitalet-duran-reynals-cpd
+nombre: "Institut Català d'Oncologia — CPD de producción de L'Hospitalet"
+alias: ["ICO Hospitalet", "Hospital Duran i Reynals — CPD ICO"]
+tipo: edificio
+operador: "Institut Català d'Oncologia (ICO)"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: L'Hospitalet de Llobregat
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Hospital Duran i Reynals, Gran Via de L'Hospitalet 199"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-idibell, src-ico2025]
+
+estado: operativo
+estado_detalle: >-
+  CPD de producción del Instituto Catalán de Oncología. El pliego ICO
+  de 2022 confirma una plataforma clínica centralizada ya desplegada
+  en el CPD de L'Hospitalet. El expediente CP-2025-15 identifica la
+  infraestructura de producción y un emplazamiento distinto de
+  contingencia en Badalona. La documentación IDIBELL identifica la
+  instalación prevista de nodos GPU en el CPD gestionado por el ICO
+  y el Hospital Duran i Reynals como dirección de suministro.
+estado_fuentes: [src-ico2022, src-ico2025, src-idibell]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El pliego IDIBELL PCP-2349 de 2023 especifica dos nodos con
+      requisitos mínimos de dos A40 de 48 GB y tres L40 de 48 GB por
+      nodo; la instalación prevista es en el CPD del ICO, aunque un
+      apartado menciona los CPD del IDIBELL y del ICO conjuntamente.
+      No consta acta de recepción ni inventario instalado por sala.
+      Las ranuras libres no son tarjetas adquiridas. El expediente
+      PCP-2453 de 2024 adjudicó una ampliación del HPC de IDIBELL con
+      mínimos de dos A40 por servidor de cálculo, sin ubicación de la
+      sala ni recepción verificadas; no se suma al recuento del ICO.
+    fuentes: [src-idibell, src-idibell24, src-idibell24-adj]
+  - campo: ubicacion
+    descripcion: >-
+      Documentación de Duran i Reynals de 2025 menciona también un
+      CPD del HUB en el hospital; no permite identificar si las
+      dependencias son distintas o compartidas. No se crea un
+      emplazamiento adicional IDIBELL/HUB sin evidencia física independiente.
+    fuentes: [src-hospital, src-idibell]
+  - campo: potencia
+    descripcion: No se ha verificado potencia IT, acometida, superficie técnica o indicadores de sostenibilidad.
+    fuentes: [src-ico2025]
+
+confianza: alta
+ultima_verificacion: "2026-12-27"
+
+fuentes:
+  - id: src-ico2022
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document-antic/108814366/ead6a801c48da3af50ad0d7e5570b41e#page=2"
+    titulo: "ICO — NSP-2022-13, plataforma Suncheck, p. 2"
+    editor: Institut Català d'Oncologia
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-ico2025
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301277310/B8CAB566EFA4F0448B96B4C70652D5B3#page=15"
+    titulo: "ICO — CP-2025-15, infraestructura productiva y de contingencia, pp. 5, 15"
+    editor: Institut Català d'Oncologia
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-idibell
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/1310277/E12D62AA514C8E769AB1605AC94621B4#page=5"
+    titulo: "IDIBELL — PCP-2349, nodos de computación para la IA, pp. 5–8"
+    editor: Institut d'Investigació Biomèdica de Bellvitge
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-idibell24
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/300798370/4F74557CF168F42B95F49250F4B946FB#page=5"
+    titulo: "IDIBELL — PCP-2453, requisitos de la ampliación HPC de IA generativa, p. 5"
+    editor: Institut d'Investigació Biomèdica de Bellvitge
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-idibell24-adj
+    url: "https://contractaciopublica.cat/ca/detall-publicacio/ed2bd9ca-904c-4359-85fc-2416f03869f7/300300638"
+    titulo: "IDIBELL — PCP-2453, adjudicación de la ampliación HPC"
+    editor: Institut d'Investigació Biomèdica de Bellvitge
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
+  - id: src-hospital
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301957293/C48342FC56338C3BFD2FCFAF3CBEBA2B#page=4"
+    titulo: "ICO — pliego de servicios del Hospital Duran i Reynals, p. 4"
+    editor: Institut Català d'Oncologia
+    tipo: oficial
+    fecha_consulta: "2026-12-27"
