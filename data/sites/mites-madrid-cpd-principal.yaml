@@ -1,0 +1,56 @@
+id: mites-madrid-cpd-principal
+nombre: "Ministerio de Trabajo y Economía Social — CPD principal"
+tipo: edificio
+operador: "Ministerio de Trabajo y Economía Social (MITES)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pcap25, src-ppt26]
+
+estado: operativo
+estado_detalle: >-
+  Uno de los dos CPD físicos del Ministerio indicados separadamente en el PCAP de 2025 y el PPT de 2026. La formalización publicada el 28 de diciembre de 2026 corresponde al servicio de centros existentes, no a la construcción de un tercer centro. Las entidades usuarias no constituyen nuevos emplazamientos.
+estado_fuentes: [src-pcap25, src-ppt26, src-boe26]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: No se acredita potencia TI o de red, inventario GPU, PUE o WUE por centro.
+    fuentes: [src-ppt26]
+  - campo: ubicacion
+    descripcion: Se conserva únicamente el municipio sin pin exacto.
+    fuentes: [src-pcap25, src-ppt26]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-pcap25
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=e12YV7xPrUyCRX6oARuGrH8S0ZP5KQq7613nqz%2BcuLvC06pAnRd3VYZWt%2BpRSkwsym7QbZtidgy4SOXDBwC3Uq1PZlN%2B8JsmEksMsNuq8fyB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=5"
+    titulo: "MITES — PCAP de servicio de CPD, 2025, p. 5"
+    editor: "Plataforma de Contratación del Sector Público"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Identificación de dos CPD diferenciados y plazo del servicio de 36 meses."
+  - id: src-ppt26
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=kY95RYXlT9H3OlNRHd%2FI%2F78yl383cAKtbGC6%2FK9CXEWjPJk8suA%2BDs87vDI0lsjhSDifjsvq5yPu4mBjBV1FAdQ8dEWuKMkkOCZrd%2BMvyxwZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "MITES — PPT expediente 10000499/2026, p. 2"
+    editor: "Plataforma de Contratación del Sector Público"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "El pliego distingue dos emplazamientos físicos."
+  - id: src-boe26
+    url: "https://www.boe.es/buscar/doc.php?id=BOE-B-2026-42720"
+    titulo: "BOE-B-2026-42720 — Formalización expediente 10000499/2026"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Formalización del contrato de servicio de los CPD existentes."

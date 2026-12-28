@@ -20,18 +20,27 @@ estado_detalle: >-
   Centro de datos comercial de Atlantis Technology, del Grupo Binter. Un
   comunicado corporativo de marzo de 2017 describe su infraestructura de
   alojamiento de equipamiento y un certificado público de mayo de 2026
-  identifica el CPD y los servicios gestionados de datacenter.
-estado_fuentes: [src-binter-2017, src-ens-2026]
+  identifica el CPD y los servicios gestionados de datacenter. La ficha comercial vigente
+  describe el emplazamiento próximo al aeropuerto de Los Rodeos, con servicios de
+  alojamiento físico y servidores virtuales. Declara instalaciones según la categoría
+  Tier III de TIA-942, no certificación Uptime acreditada. La alimentación ininterrumpida
+  modular se anuncia con capacidad de 150 kW, que no representa potencia TI ni la acometida.
+  El domicilio corporativo de La Laguna en el Edificio Binter coincide con el certificado
+  ENS histórico de 2024, sin acreditarse la ubicación exacta de la sala.
+estado_fuentes: [src-binter-2017, src-ens-2026, src-atlantis-tecnica, src-atlantis-ens2024]
 potencia: []
 incertidumbres:
   - campo: ubicacion
-    descripcion: "Se conserva la identificación municipal de la instalación sin asignar coordenadas."
-    fuentes: [src-ens-2026]
+    descripcion: >-
+      La ficha comercial sitúa el CPD próximo a Los Rodeos; el domicilio de Atlantis en
+      Camino San Lázaro 174, Edificio Binter, aparece en el certificado ENS 2024 y en su
+      contacto. No identifica expresamente la sala de computación; se mantiene municipio sin pin.
+    fuentes: [src-ens-2026, src-atlantis-tecnica, src-atlantis-ens2024, src-atlantis-contacto]
   - campo: potencia
-    descripcion: "No consta potencia eléctrica, carga IT ni inventario GPU publicado."
-    fuentes: [src-binter-2017]
+    descripcion: "No consta capacidad eléctrica total, carga TI ni inventario GPU publicado. Los 150 kW son capacidad de un SAI modular, no MW del CPD."
+    fuentes: [src-binter-2017, src-atlantis-tecnica]
 confianza: baja
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-28"
 fuentes:
   - id: src-binter-2017
     url: "https://www.bintercanarias.com/es/corporativo/noticias/5101/atlantis-technology-gana-un-concurso-pblico-para-prestar-servicios-al-banco-de-cabo-verde"
@@ -49,3 +58,25 @@ fuentes:
     fecha_publicacion: "2026-05-05"
     fecha_consulta: "2026-12-24"
     cita: "servicios gestionados de datacenter"
+  - id: src-atlantis-tecnica
+    url: "https://www.atlantistecnologia.com/data-center/"
+    titulo: "Atlantis Technology — características del Data Center"
+    editor: "Atlantis Technology"
+    tipo: empresa
+    fecha_consulta: "2026-12-28"
+    cita: "Infraestructura de alojamiento cercana a Los Rodeos, categorización TIER III TIA-942 y SAI modular de 150 kW."
+  - id: src-atlantis-ens2024
+    url: "https://www.atlantistecnologia.com/wp-content/uploads/2024/05/ENS_ALTA_2024.pdf#page=1"
+    titulo: "Applus ENS-0583/24 categoría ALTA — Grupo Binter Sistemas y Atlantis"
+    editor: "Applus+ (publicado por Atlantis)"
+    tipo: empresa
+    fecha_publicacion: "2024-04-30"
+    fecha_consulta: "2026-12-28"
+    cita: "Alcance histórico de servicios gestionados de datacenter y otros servicios de TI; incluye direcciones Tenerife y Telde, sin probar dos CPD."
+  - id: src-atlantis-contacto
+    url: "https://www.atlantistecnologia.com/contacto/"
+    titulo: "Atlantis Technology — sedes"
+    editor: "Atlantis Technology"
+    tipo: empresa
+    fecha_consulta: "2026-12-28"
+    cita: "Sede de Tenerife, Camino San Lázaro 174, Edificio Binter, La Laguna."

@@ -1,0 +1,42 @@
+id: sas-huelva-juan-ramon-jimenez-cpd
+nombre: "Servicio Andaluz de Salud — CPD Hospital Juan Ramón Jiménez"
+tipo: edificio
+operador: "Servicio Andaluz de Salud (SAS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Huelva
+  provincia: Huelva
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sas26]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico del Hospital Universitario Juan Ramón Jiménez, en Huelva. La comunicación institucional de 2026 identifica expresamente este centro de datos en funcionamiento y actuaciones de renovación. No se confunde con el CPD provincial ubicado en el Hospital Infanta Elena: compartir servicios tecnológicos no equivale a ser el mismo emplazamiento.
+estado_fuentes: [src-sas26]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-sas26]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección de sala ni pin exacto.
+    fuentes: [src-sas26]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-sas26
+    url: "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ayudadigital/novedades/noticia/nueva-infraestructura-tecnologica-de-los-centros-sanitarios-de-huelva"
+    titulo: "SAS — Nueva infraestructura tecnológica de los centros sanitarios de Huelva, 2026"
+    editor: "Servicio Andaluz de Salud"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Centro de procesamiento de datos (CPD) del Hospital Universitario Juan Ramón Jiménez."

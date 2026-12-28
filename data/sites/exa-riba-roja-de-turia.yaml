@@ -19,18 +19,28 @@ ubicacion:
 
 estado: operativo
 estado_detalle: >-
-  Instalación de colocation del operador de infraestructura paneuropea EXA Infrastructure
+  Instalación de colocation atribuida al operador de infraestructura paneuropea EXA Infrastructure
   (antes Interoute/GTT), listada como operativa en el directorio del Observatorio Español
-  de Data Centers.
-estado_fuentes: [src-1]
+  de Data Centers. La página actual del operador ofrece servicios en estaciones de
+  amarre, puntos de presencia y emplazamientos de amplificación, además de alojamiento
+  de equipos; no identifica el tipo ni confirma un CPD dedicado en Riba-roja. Se mantiene
+  el estado recogido por el directorio, sin inferir cierre ni naturaleza de amplificador.
+estado_fuentes: [src-1, src-pdb-directo, src-exa-colocation]
 
 incertidumbres:
+  - campo: naturaleza
+    descripcion: >-
+      PeeringDB y directorios acreditan una instalación de red y colocation listada,
+      pero no aportan confirmación específica del operador sobre una sala dedicada a CPD.
+      La oferta general de colocation también incluye instalaciones de telecomunicaciones.
+      La naturaleza física queda no acreditada, no necesariamente inexistente.
+    fuentes: [src-1, src-pdb-directo, src-exa-colocation]
   - campo: potencia
     descripcion: >-
       No consta potencia, superficie ni número de racks en las fuentes consultadas. No se
-      ha podido acceder a la ficha de la instalación en la web del operador ni a los
-      directorios comerciales (bloqueo de acceso automatizado).
-    fuentes: [src-1, src-pdb]
+      ha localizado una ficha específica en el catálogo actual del operador; los datos
+      globales de su red no son atribuibles a este emplazamiento.
+    fuentes: [src-1, src-pdb, src-exa-colocation]
   - campo: ubicacion
     descripcion: >-
       PeeringDB registra la instalación como «EXA Edge DC Valencia» con dirección
@@ -42,9 +52,23 @@ incertidumbres:
     fuentes: [src-1, src-pdb, src-2]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
+  - id: src-exa-colocation
+    url: "https://www.exainfra.net/capability-pages/colocation"
+    titulo: "EXA Infrastructure — Colocation (catálogo de servicios)"
+    editor: "EXA Infrastructure"
+    tipo: empresa
+    fecha_consulta: "2026-12-28"
+    cita: "Space at cable landing stations, amplifier sites and PoPs on the network, designed around the equipment that runs it."
+  - id: src-pdb-directo
+    url: "https://www.peeringdb.com/fac/11968"
+    titulo: "EXA Edge DC Valencia — PeeringDB facility 11968"
+    editor: "PeeringDB"
+    tipo: asociacion
+    fecha_consulta: "2026-12-28"
+    cita: "EXA Edge DC Valencia | EXA Infrastructure | Ribarroja de Turia | 46190"
   - id: src-1
     url: "https://observatorioedc.com/directorio/"
     titulo: "Data Centers — Directorio, Observatorio Español de Data Centers"

@@ -71,12 +71,20 @@ incertidumbres:
   - campo: computo
     descripcion: Inventario de JADE identificado por nodo; no hay recuento total del CPD ni de RDLab.
     fuentes: [src-camins26, src-rdlab]
+  - campo: computo
+    descripcion: >-
+      El PPT de la FIB SU270000SO2025092, lote 1, identifica Omega
+      como destino del servidor docente de GPU y exige tres NVIDIA
+      L40S de 48 GB en un nodo. No se ha verificado acta de recepción,
+      inventario en servicio ni configuración final entregada. No
+      se suma esta configuración a JADE, RDLab ni al CPD D6.
+    fuentes: [src-fib-gpu-ppt, src-fib-gpu-pcap]
   - campo: ubicacion
     descripcion: Edificio Omega identificado, sin coordenadas verificadas de la sala.
     fuentes: [src-licitacion, src-rdlab]
 
 confianza: alta
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-upc
@@ -134,3 +142,15 @@ fuentes:
     editor: Universitat Politècnica de Catalunya
     tipo: oficial
     fecha_consulta: "2026-12-27"
+  - id: src-fib-gpu-ppt
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301807825/9C530DA74AE4E249CDD97306427F35B5#page=1"
+    titulo: "UPC FIB — SU270000SO2025092, PPT lote 1, §§1.1 y 2.1"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+  - id: src-fib-gpu-pcap
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/301809519/09F18BCC1BC33B0094E67E574067087D#page=1"
+    titulo: "UPC FIB — SU270000SO2025092, PCAP publicado 26 Nov 2025"
+    editor: Universitat Politècnica de Catalunya
+    tipo: oficial
+    fecha_consulta: "2026-12-28"

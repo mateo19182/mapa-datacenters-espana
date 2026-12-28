@@ -11,12 +11,11 @@ ubicacion:
   municipio: "Huesca"
   provincia: "Huesca"
   ccaa: "Aragón"
-  direccion: "Ámbito adyacente por el sur a la Plataforma Logístico-Industrial de Huesca (PLHUS), a unos 7,8 km al suroeste del centro de Huesca"
+  direccion: "Ámbito adyacente por el sur a la Plataforma Logístico-Industrial de Huesca (PLHUS), a unos 5 km al suroeste del centro de Huesca, según la Orden de diciembre de 2026"
   precision: desconocida
-  # La fuente sitúa el ámbito a unos 7,8 km al suroeste de Huesca: el centroide
-  # municipal lo colocaría donde la fuente dice que NO está.
+  # El punto municipal no corresponde a la posición del ámbito industrial.
   no_derivar: true
-  fuentes: [src-1]
+  fuentes: [src-1, src-boa-20261203-piga]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -50,7 +49,7 @@ fases:
       La Orden escribe «uno (2)» para Huesca en la fase 3. Con 30 edificios en total y 14 y 12 en los
       otros campus, Huesca sumaría 4 si la cifra correcta es 1 y 5 si es 2; no se resuelve la errata.
 
-superficie_parcela_m2: 469300
+superficie_parcela_m2: 414040.46
 inversion_anunciada_eur: 843713567.42
 enlaces_proyecto:
   - "https://www.aragon.es/-/aws-consolidacion"
@@ -101,8 +100,8 @@ incertidumbres:
       por emplazamiento. Las únicas cifras que da son del conjunto de la inversión de AWS:
       33.700 millones de euros en la Región de AWS en España durante 2026-2035, una media
       anual de 29.900 empleos a tiempo completo en España de los que unos 13.400 estarían en
-      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se registran
-      en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
+      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se atribuyen esas cifras regionales
+      a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
     fuentes: [src-2]
   - campo: ubicacion
@@ -114,8 +113,10 @@ incertidumbres:
   - campo: superficie_parcela_m2
     descripcion: >-
       La Orden da 466.170,98 m² ordenados (20.434,36 m² ya urbanos) más 3.116,52 m² de reserva viaria,
-      469.287,50 m² en total. La ficha registra 469.300 m². No se sustituye la cifra.
-    fuentes: [src-boa-20261203-piga]
+      469.287,50 m² en total. La memoria de agosto, tabla 1 (p. 14 PDF), delimita 414.040,46 m² de parcela privada
+      con edificación y urbanización privada. Se registra esta última, no el ámbito bruto.
+      No acredita adquisición definitiva.
+    fuentes: [src-boa-20261203-piga, src-memoria-parcela]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Inversión del PIGA atribuida a Huesca en el informe de sostenibilidad económica, sin IVA. El
@@ -123,7 +124,7 @@ incertidumbres:
     fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-19
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -188,3 +189,13 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "Huesca: 68.436,00 m³/año"
+  - id: src-memoria-parcela
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa#page=14"
+    titulo: "PIGA Consolidación Región AWS, Tomo I.1 Memoria justificativa, tabla 1, p. 14 PDF"
+    editor: "Gobierno de Aragón / Amazon Data Services Spain"
+    tipo: oficial
+    fecha_publicacion: "2026-08"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Tabla 1, Huesca3: 414.040,46 m² de parcela privada, con edificación y urbanización privada,
+      diferenciados del ámbito total del PIGA. Superficie prevista, no titularidad inscrita.

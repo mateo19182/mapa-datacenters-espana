@@ -22,7 +22,12 @@ estado_detalle: >-
   El CiTIUS aloja su infraestructura de investigación en un CPD de 22 m² y ocho armarios
   de 48U en el sótano de su propio edificio. El inventario institucional documenta un
   clúster HPC de 16 nodos y un conjunto separado de servidores para cómputo con GPU.
-  No es el CPD del CESGA ni el del CITIC de la Universidade da Coruña.
+  No es el CPD del CESGA ni el del CITIC de la Universidade da Coruña. El
+  convenio de infraestructuras científicas publicado en 2014 describía un CPD
+  previsto de 62 m² con SAI, respaldo, comunicaciones y climatización adaptada;
+  esa cifra de proyecto no sustituye los 22 m² de sala que publica el operador.
+  El inventario sin fecha de corte indica almacenamiento distribuido BeeGFS de
+  más de 200 TB y red de fibra de doble 25 Gb, no capacidad adicional de cómputo.
 estado_fuentes: [src-inventario, src-contacto]
 
 potencia: []
@@ -100,6 +105,11 @@ enlaces_proyecto:
   - "https://citius.gal/en/citius/our-spaces/it-infrastructures/"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      Los 62 m² de la documentación de planificación de 2014 y los 22 m² de
+      sala técnica del inventario actual no son un total construido comparable.
+    fuentes: [src-boe-2014, src-inventario]
   - campo: computo
     descripcion: >-
       El inventario institucional no indica fecha de corte. Se conservan las configuraciones
@@ -113,7 +123,7 @@ incertidumbres:
     fuentes: [src-contacto]
 
 confianza: media
-ultima_verificacion: "2026-12-21"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-inventario
@@ -130,3 +140,10 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-21"
     cita: "Rúa de Jenaro de la Fuente Domínguez s/n, Campus Vida [...] Coordenadas: 42.87348, -8.55779"
+  - id: src-boe-2014
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10394"
+    titulo: "Acuerdo de infraestructuras científicas cofinanciadas FEDER, apartado CiTIUS — CPD"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2014-10-09"
+    fecha_consulta: "2026-12-28"

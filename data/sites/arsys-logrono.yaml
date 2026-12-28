@@ -24,8 +24,10 @@ estado_detalle: >-
   diseño de cuatro salas y 6 MW sin tipificar. La visita de DCD del 15 de octubre de 2026 describe
   tres salas en uso y la cuarta pendiente de desarrollo. Los 6 MW no se atribuyen a capacidad
   entregada ni a carga IT. El centro aloja la nube privada del Gobierno de La Rioja. El 12 de
-  noviembre de 2026 Arsys anunció que la certificación Tier III de Uptime Institute pasa de la
-  categoría «Design» a «Facility» en todas las salas técnicas desplegadas.
+  noviembre de 2026 Arsys anunció la ampliación a «Facility» en todas las salas desplegadas.
+  El registro del certificador identifica el alcance Tier III de diseño como salas 1–4 y el
+  de instalación construida como salas 1–2 y 4. No se resuelve la correspondencia de esta
+  numeración con la visita de octubre, ni se afirma certificación construida de las cuatro salas.
 estado_fuentes:
   - src-aslan
   - src-arsys
@@ -33,6 +35,7 @@ estado_fuentes:
   - src-innovacion-20261017
   - src-visita-dcd-20261015
   - src-arsys-tier-20261112
+  - src-uptime-salas
 
 potencia:
   - {
@@ -58,19 +61,22 @@ fases:
     fecha_puesta_en_servicio: "2019-04"
     superficie_m2: 250
     fuentes: [src-aslan, src-arsys]
-  - nombre: Tercera sala técnica
+  - nombre: Tercera sala en uso según visita de octubre de 2026
     estado: operativo
     fuentes:
       - src-visita-dcd-20261015
-    nota: La visita publicada el 15 de octubre de 2026 describe la sala 3 en uso, sin fechar su puesta
-      en servicio.
-  - nombre: Cuarta sala técnica
+    nota: >-
+      La visita publicada el 15 de octubre de 2026 describe tres salas en uso, sin fechar la
+      puesta en servicio de la tercera. No se identifica como sala número 3 del certificado.
+  - nombre: Cuarta sala pendiente según visita de octubre de 2026
     estado: anunciado
     fuentes:
       - src-innovacion-20261017
       - src-visita-dcd-20261015
-    nota: Espacio reservado pendiente de desarrollo. El diseño histórico de cuatro salas contemplaba
-      unos 20.000 servidores; no es un inventario operativo.
+    nota: >-
+      Espacio reservado pendiente de desarrollo según visita de octubre. La denominación ordinal
+      no se equipara a la sala número 4 del certificado de Uptime. El diseño histórico de cuatro
+      salas contemplaba unos 20.000 servidores, no es un inventario operativo.
 superficie_construida_m2: 6000
 
 refrigeracion: >-
@@ -115,16 +121,20 @@ incertidumbres:
     descripcion: >-
       Las fuentes históricas describen un diseño modular de cuatro salas y aproximadamente 20.000
       servidores. La visita publicada en octubre de 2026 identifica tres salas en uso y la cuarta
-      reservada, sin fecha de activación de la tercera ni MW operativos desglosados. No se deduce
+      reservada, sin fecha de activación de la tercera ni MW operativos desglosados.
+      La lista de Uptime Institute identifica diseño de las salas 1–4, e instalación construida
+      de las salas 1–2 y 4. No consta cómo se relacionan estos nombres con el orden descrito
+      durante la visita; se evita asignar la certificación a una sala por deducción. No se deduce
       capacidad eléctrica a partir de la ocupación ni del número de servidores.
     fuentes:
       - src-aslan
       - src-dcm
       - src-innovacion-20261017
       - src-visita-dcd-20261015
+      - src-uptime-salas
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-aslan
@@ -206,3 +216,10 @@ fuentes:
       categoría 'Facility' en todas las salas técnicas desplegadas de su principal centro de datos,
       tras haber superado el proceso de auditoría de la entidad especializada Uptime Institute. Estas
       instalaciones contaban previamente con la conformidad Tier III en la categoría 'Design'
+  - id: src-uptime-salas
+    url: "https://uptimeinstitute.com/uptime-institute-awards/list"
+    titulo: "Uptime Institute Awards — Arsys Logroño Data Center Portalada, alcance de salas"
+    editor: "Uptime Institute"
+    tipo: empresa
+    fecha_consulta: "2026-12-28"
+    cita: "Salas 1-4: Tier III Design Documents. Salas 1–2 and 4: Tier III Constructed Facility."

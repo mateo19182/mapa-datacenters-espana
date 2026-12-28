@@ -12,11 +12,12 @@ ubicacion:
   municipio: "San Mateo de Gállego"
   provincia: "Zaragoza"
   ccaa: "Aragón"
-  direccion: "Nuevo sector urbanístico «El Boyal», coincidente en parte con el sector urbanizable «El Saboyal», a 1,2 km al sureste del casco urbano"
-  lat: 41.831366
-  lon: -0.766154
+  direccion: "Nuevo sector urbanístico «El Boyal», coincidente en parte con el sector urbanizable «El Saboyal», localización descrita de forma distinta en marzo y diciembre de 2026"
+  lat: null
+  lon: null
   precision: municipio
-  fuentes: [src-1, src-2]
+  no_derivar: true
+  fuentes: [src-1, src-2, src-boa-20261203-piga]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -62,7 +63,7 @@ conexion_electrica:
     Villamayor de Gállego": una ocupa 4,9 ha y la otra 6,4 ha. No consta tensión ni potencia
     de acceso.
 
-superficie_parcela_m2: 2941300
+superficie_parcela_m2: 2182799.65
 inversion_anunciada_eur: 2656502660.96
 enlaces_proyecto:
   - "https://www.aragon.es/-/aws-consolidacion"
@@ -99,9 +100,10 @@ incertidumbres:
     fuentes: [src-anuncio-ambiental-20261203, src-memoria-energia]
   - campo: ubicacion
     descripcion: >-
-      Las coordenadas registradas son el centroide municipal de San Mateo de Gállego
-      (Wikidata); el ámbito real se sitúa a 1,2 km al sureste del casco urbano.
-    fuentes: [src-2]
+      El Acuerdo de marzo sitúa el ámbito a 1,2 km al sureste del casco urbano; la Orden de
+      diciembre lo describe a unos 2,5 km al oeste. No se fija un punto sin contrastar la
+      delimitación cartográfica.
+    fuentes: [src-1, src-2, src-boa-20261203-piga]
   - campo: potencia
     descripcion: >-
       El Acuerdo no publica ninguna cifra de potencia por emplazamiento. Solo consta un
@@ -114,16 +116,18 @@ incertidumbres:
       por emplazamiento. Las únicas cifras que da son del conjunto de la inversión de AWS:
       33.700 millones de euros en la Región de AWS en España durante 2026-2035, una media
       anual de 29.900 empleos a tiempo completo en España de los que unos 13.400 estarían en
-      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se registran
-      en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
+      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se atribuyen esas cifras regionales
+      a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
     fuentes: [src-3]
   - campo: superficie_parcela_m2
     descripcion: >-
       La Orden de aprobación inicial da para el nuevo sector «El Boyal» un ámbito transformado de
-      2.950.591,98 m², una superficie ordenada de 2.441.760,56 m² y 440.000 m² edificables. La ficha
-      registra 2.941.300 m² del Acuerdo de marzo (294,13 ha). No se sustituye la cifra.
-    fuentes: [src-boa-20261203-piga]
+      2.950.591,98 m², una superficie ordenada de 2.441.760,56 m² y 440.000 m² edificables. La memoria
+      de agosto, tabla 1 (p. 14 PDF), identifica 2.182.799,65 m² de parcela privada con edificación y
+      urbanización privada; se registra esta última, no los 2.941.300 m² del ámbito del Acuerdo de marzo
+      ni superficie ordenada o edificabilidad. No acredita adquisición definitiva.
+    fuentes: [src-boa-20261203-piga, src-memoria-parcela]
   - campo: inversion_anunciada_eur
     descripcion: >-
       La cifra es la inversión del PIGA atribuida a San Mateo de Gállego en el informe de
@@ -138,7 +142,7 @@ incertidumbres:
     fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-19
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -209,3 +213,13 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "San Mateo de Gállego: 431.835,41 m³/año"
+  - id: src-memoria-parcela
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa#page=14"
+    titulo: "PIGA Consolidación Región AWS, Tomo I.1 Memoria justificativa, tabla 1, p. 14 PDF"
+    editor: "Gobierno de Aragón / Amazon Data Services Spain"
+    tipo: oficial
+    fecha_publicacion: "2026-08"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Tabla 1, San Mateo de Gállego: 2.182.799,65 m² de parcela privada, con edificación y urbanización privada,
+      diferenciados del ámbito total del PIGA. Superficie prevista, no titularidad inscrita.

@@ -32,9 +32,10 @@ estado_detalle: >-
   septiembre de 2025 el consejero de Ciencia, Industria y Empleo declaró que quedaba
   un único trámite en la CUOTA y que la licitación de las obras podría hacerse antes
   de final de 2025. El 11 de febrero de 2026 Sekuens aún situó el proyecto en supervisión
-  y anunció su intención de iniciar obras en 2026. No se ha localizado confirmación
-  posterior de obras iniciadas ni de puesta en servicio.
-estado_fuentes: [src-1, src-3, src-4, src-jgpa-20260211]
+  y anunció su intención de iniciar obras en 2026. El 18 de diciembre de 2026 la agencia confirmó que sigue trabajando en la definición
+  del proyecto integral y prevé licitar las obras en 2027, aplazando la previsión de 2026.
+  No se ha localizado confirmación de obras iniciadas ni de puesta en servicio.
+estado_fuentes: [src-1, src-3, src-4, src-jgpa-20260211, src-sekuens-20261218]
 
 potencia:
   - tipo: no_especificado
@@ -98,7 +99,7 @@ computo:
     tipo_unidad: nodo
     estado: anunciado
     fecha_dato: "2026-07-03"
-    fuentes: [src-asturcon]
+    fuentes: [src-asturcon, src-asturias-res-20260703]
     nota: >-
       El cómputo todavía no está aquí: Asturcón se instala primero en el centro de proceso de
       datos del Principado por razones de capacidad técnica, y el objetivo declarado es
@@ -118,9 +119,15 @@ incertidumbres:
     descripcion: >-
       El estado anterior en construcción procedía de la previsión de obras para 2025,
       no de un inicio acreditado. La comparecencia de febrero de 2026 aún hablaba de
-      supervisión e intención de obras. Las búsquedas posteriores no han localizado
-      confirmación de inicio, terminación o apertura; esa ausencia no prueba que no existan.
-    fuentes: [src-1, src-4, src-jgpa-20260211]
+      supervisión e intención de obras. La comunicación de Sekuens del 18 de diciembre actualiza la previsión de licitación a 2027,
+      mientras se define el proyecto integral. No acredita obra, terminación ni apertura.
+    fuentes: [src-1, src-4, src-jgpa-20260211, src-sekuens-20261218]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      Los 72 millones anunciados en diciembre de 2026 corresponden al conjunto de ocho polos
+      tecnológicos asturianos, no al CPD de San Jorge. El presupuesto de 3 millones del proyecto
+      es la previsión histórica del Fondo de Transición Justa, no inversión ejecutada.
+    fuentes: [src-1, src-sekuens-20261218]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas corresponden al pin identificado del pozo San Jorge, no a una
@@ -128,7 +135,7 @@ incertidumbres:
     fuentes: [src-pin-pozo]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-jgpa-20260211
@@ -204,3 +211,23 @@ fuentes:
       procesamiento de datos del Principado, desde la Consejería de Ciencia, la idea es
       trasladarlo posteriormene al centro de datos del pozo San Jorge, en Aller. [...] Asturias
       reutilizará dos módulos de una versión anterior del proyecto catalán MareNostrum.
+  - id: src-sekuens-20261218
+    url: "https://www.idepa.es/detalle-noticia/-/asset_publisher/ffsyxGQomDym/content/sekuens-impulsa-ocho-polos-tecnologicos-con-72-millones-de-euros-para-extender-la-innovacion-y-generar-nuevas-oportunidades"
+    titulo: "SEKUENS impulsa ocho polos tecnológicos con 72 millones de euros"
+    editor: "Agencia Sekuens"
+    tipo: oficial
+    fecha_publicacion: "2026-12-18"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      El CPD del pozo San Jorge sigue en definición de proyecto integral; la agencia prevé licitar
+      las obras en 2027. La inversión anunciada de 72 millones corresponde a los ocho polos.
+  - id: src-asturias-res-20260703
+    url: "https://ciencia.asturias.es/-/el-principado-y-la-universidad-de-oviedo-impulsan-la-entrada-de-asturias-en-el-mapa-nacional-de-la-supercomputaci%C3%B3n"
+    titulo: "El Principado y la Universidad de Oviedo impulsan la entrada de Asturias en el mapa nacional de la supercomputación"
+    editor: "Gobierno del Principado de Asturias"
+    tipo: oficial
+    fecha_publicacion: "2026-07-03"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Asturias recibirá dos armarios con servidores del MareNostrum 4. Se instalarán inicialmente
+      en el CPD autonómico, con traslado posterior previsto al pozo San Jorge; convenio pendiente.

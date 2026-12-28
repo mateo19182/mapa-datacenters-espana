@@ -1,0 +1,50 @@
+id: uned-ponferrada-intecca-cpd
+nombre: "UNED — CPD INTECCA Ponferrada"
+alias: ["CPD Centro Tecnológico INTECCA","CPD UNED Ponferrada"]
+tipo: edificio
+operador: "UNED / INTECCA"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Ponferrada"
+  provincia: "León"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-visita, src-memoria]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico del Centro Tecnológico INTECCA de la UNED en Ponferrada. La memoria institucional para la declaración de medio propio identifica el centro de proceso de datos como infraestructura de la universidad en esta localidad. La noticia propia de 25 de febrero de 2026 documenta una visita al CPD y confirma su funcionamiento. Es distinto de los centros de datos de la UNED de Las Rozas y Madrid.
+estado_fuentes: [src-visita, src-memoria]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-visita]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección ni coordenadas de la instalación.
+    fuentes: [src-visita, src-memoria]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-visita
+    url: "https://comunicacion.intecca.uned.es/?p=33758"
+    titulo: "INTECCA — Visita al CPD, 25 de febrero de 2026"
+    editor: "UNED / INTECCA"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Visita al Centro de Proceso de Datos (CPD) del Centro Tecnológico INTECCA."
+  - id: src-memoria
+    url: "https://www.intecca.uned.es/inteccainfo/wp-content/uploads/2022/03/anexo-8.pdf#page=35"
+    titulo: "UNED — Memoria acreditativa de medio propio, p. 35"
+    editor: "UNED / INTECCA"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Disponibilidad del CPD que la UNED tiene en Ponferrada."

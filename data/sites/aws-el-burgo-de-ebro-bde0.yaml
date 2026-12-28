@@ -72,7 +72,7 @@ fases:
     estado: operativo
     fuentes: [ src-1, src-2 ]
 
-superficie_parcela_m2: 153282
+superficie_parcela_m2: 152627
 
 agua:
   circuito: hibrido
@@ -142,15 +142,20 @@ incertidumbres:
     fuentes: [ src-5 ]
 
   - campo: superficie_parcela_m2
-    descripcion: "Superficie del emplazamiento declarada en la AAI de 2020; no se acredita la superficie construida actual."
-    fuentes: [src-aai-superficie-2020]
+    descripcion: >-
+      La AAI de 2020 describe 153.282 m² de parcela. La memoria justificativa de agosto de 2026
+      del PIGA de consolidación, tabla 1, identifica 152.627,00 m² de parcela privada con edificación
+      y urbanización privada para el emplazamiento inicial PIGA 1, denominado El Burgo de Ebro 1.
+      Se utiliza esa cifra de alcance privado más reciente, conservando explícitamente la
+      diferencia de los dos documentos; no acredita cambio de titularidad o superficie construida actual.
+    fuentes: [src-aai-superficie-2020, src-memoria-parcela-202608]
 
   - campo: conexion_electrica
     descripcion: "La fase adicional Cierzo se proyecta en BDE0 (El Espartal II), no en el nuevo BDE de El Espartal III. Se han localizado autorizaciones de la línea y del centro de seccionamiento, pero no de la SET Cierzo (AT2023/149) ni de puesta en servicio ni potencia de acceso concedida."
     fuentes: [src-cierzo-piga-2024, src-cierzo-linea-2025, src-cierzo-cs-2026]
 
 confianza: alta
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -338,3 +343,13 @@ fuentes:
     fecha_publicacion: "2026-05-07"
     fecha_consulta: "2026-12-25"
     cita: "Autorización administrativa previa y de construcción del centro de seccionamiento."
+  - id: src-memoria-parcela-202608
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa#page=14"
+    titulo: "PIGA Consolidación Región AWS, Tomo I.1 Memoria justificativa, tabla 1, p. 14 PDF"
+    editor: "Gobierno de Aragón / Amazon Data Services Spain"
+    tipo: oficial
+    fecha_publicacion: "2026-08"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Tabla 1, PIGA 1, El Burgo de Ebro 1: 152.627,00 m² de parcela privada, con edificación
+      y urbanización privada, para el emplazamiento inicial, distinto de la expansión PIGA 2.

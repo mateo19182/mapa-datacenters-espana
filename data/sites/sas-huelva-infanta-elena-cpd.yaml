@@ -1,0 +1,49 @@
+id: sas-huelva-infanta-elena-cpd
+nombre: "Servicio Andaluz de Salud — CPD Hospital Infanta Elena"
+tipo: edificio
+operador: "Servicio Andaluz de Salud (SAS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Huelva
+  provincia: Huelva
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sas26, src-sas19]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de referencia provincial en el Hospital Infanta Elena de Huelva. Las comunicaciones institucionales de 2019, 2021 y febrero de 2026 acreditan visitas al centro y continuidad de su funcionamiento. No se cuenta una ficha por cada hospital o administración que utiliza sus servicios.
+estado_fuentes: [src-sas26, src-sas19]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-sas26]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección de sala ni pin exacto.
+    fuentes: [src-sas26]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-sas26
+    url: "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ayudadigital/novedades/noticia/el-centro-de-datos-del-hospital-infanta-elena-gestiona-la-historia-clinica-de"
+    titulo: "SAS — Centro de datos del Hospital Infanta Elena, 16 de febrero de 2026"
+    editor: "Servicio Andaluz de Salud"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Visita técnica al Centro de Proceso de Datos de referencia provincial."
+  - id: src-sas19
+    url: "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-centro-de-proceso-de-datos-informaticos-del-hospital-infanta-elena-gestiona-y-protege-miles-de"
+    titulo: "SAS — Centro de proceso de datos del Hospital Infanta Elena, 2019"
+    editor: "Servicio Andaluz de Salud"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "CPD de referencia provincial ubicado en el Hospital Infanta Elena."

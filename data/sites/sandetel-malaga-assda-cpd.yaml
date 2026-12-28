@@ -1,0 +1,44 @@
+id: sandetel-malaga-assda-cpd
+nombre: "Junta de Andalucía — CPD ASSDA Málaga"
+alias: ["CPD ASSDA Málaga"]
+tipo: edificio
+operador: "Junta de Andalucía / SANDETEL"
+modelo: corporativo
+
+ubicacion:
+  municipio: Málaga
+  provincia: Málaga
+  ccaa: Andalucía
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt25]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico de la Agencia de Servicios Sociales y Dependencia de Andalucía, gestionado por SANDETEL en Málaga. El pliego público de 30 de mayo de 2025 identifica expresamente este centro por separado del CPD homónimo de Sevilla y del resto de centros de datos corporativos de la Junta. No se cuenta una ficha por cada servicio alojado ni se equipara a centros de colocation próximos.
+estado_fuentes: [src-ppt25]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-ppt25]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección ni coordenadas de la instalación.
+    fuentes: [src-ppt25]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-ppt25
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/315008#page=2"
+    titulo: "SANDETEL — Pliego EXPT25-00085, 30 de mayo de 2025, p. 2"
+    editor: "Junta de Andalucía / SANDETEL"
+    tipo: oficial
+    fecha_publicacion: "2025-05-30"
+    fecha_consulta: "2026-12-28"
+    cita: "Identifica CPD ASSDA Málaga como CPD físico gestionado por SANDETEL."

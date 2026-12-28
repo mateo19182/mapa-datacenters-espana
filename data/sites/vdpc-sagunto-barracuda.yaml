@@ -17,7 +17,7 @@ ubicacion:
   lon: null
   no_derivar: true
   precision: municipio
-  fuentes: [src-1, src-2, src-cnmc-04526]
+  fuentes: [src-1, src-2, src-cnmc-04526, src-apv-basico]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -34,10 +34,14 @@ estado_detalle: >-
   la Autoridad Portuaria otorgó esa concesión el 05/10/2026 (BOE de 12/11/2026): unos 2.991
   metros lineales de trazado del cable, 377 en tierra y 2.614 en aguas exteriores, por treinta
   años. La concesión ampara el cable y su enlace terrestre, no el edificio del data center,
-  cuya parcela y licencias no constan. La CNMC resolvió el 16/07/2026 el conflicto de acceso:
+  cuyo emplazamiento de proyecto se identifica en la memoria de canalización de junio de 2025, sin autorización de edificación acreditada. La CNMC resolvió el 16/07/2026 el conflicto de acceso:
   anuló la suspensión de la solicitud de 10 MW de consumo y ordenó a I-DE evaluarla de nuevo.
-  No es un permiso de acceso ni acredita inicio de obras.
-estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119, src-boe-20261112, src-cnmc-04526]
+  No es un permiso de acceso ni acredita inicio de obras. El promotor prevé cuatro salas de
+  computación con capacidad para más de 400 racks, una instalación fotovoltaica de cubierta de
+  250 kWp y suministro sostenible al 100 % como objetivo. No se acredita ejecución, producción
+  fotovoltaica anual ni consumo real del CPD, y la inversión anunciada de 100 millones de euros
+  abarca el conjunto de cable submarino, estación de aterraje y centro de datos.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-5, src-costas-20260119, src-boe-20261112, src-cnmc-04526, src-apv-basico]
 fecha_puesta_en_servicio: "2028"
 
 potencia:
@@ -75,7 +79,6 @@ conexion_electrica:
     condicionada a capacidad suficiente. No consta permiso concedido. No son MW TI.
   fuentes: [src-cnmc-04526]
 
-inversion_anunciada_eur: 100000000
 refrigeracion: null
 enlaces_proyecto:
   - "https://www.valenciaport.com/concursoautorizacion/solicitud-de-otorgamiento-de-concesion-administrativa-formulada-por-valencia-digital-port-connect-s-l/"
@@ -84,10 +87,13 @@ incertidumbres:
   - campo: ubicacion
     descripcion: >-
       La CNMC identifica la dirección de la instalación de consumo en avenida Puerto 14,
-      bajo, polígono Ingruinsa. No se ha comprobado el edificio o parcela catastral exactos;
-      se mantiene sin coordenadas. El BOE sitúa la concesión del cable junto al Muelle Norte I,
+      bajo, polígono Ingruinsa. El proyecto básico de canalización publicado por la Autoridad Portuaria, de junio de 2025,
+      identifica la parcela 8432309YJ3983S0001TT del polígono Ingruinsa como punto de partida
+      previsto en el CPD (memoria, apartados 1.1 y 1.3, pp. impresas 5 y 7). Ello identifica
+      el emplazamiento proyectado, no acredita licencia ni ejecución del edificio; se mantiene
+      sin coordenadas. El BOE sitúa la concesión del cable junto al Muelle Norte I,
       que no identifica por sí sola el edificio del CPD.
-    fuentes: [src-1, src-2, src-4, src-cnmc-04526]
+    fuentes: [src-1, src-2, src-4, src-cnmc-04526, src-apv-basico]
   - campo: potencia
     descripcion: >-
       «10 MW pico» sigue siendo una expresión ambigua. La CNMC documenta 10 MW de acceso
@@ -115,9 +121,16 @@ incertidumbres:
     fuentes: [src-1, src-3, src-6]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
+  - id: src-apv-basico
+    url: "https://www.valenciaport.com/wp-content/uploads/DPP-COMPLETO-v2_Censurado.pdf"
+    titulo: "Proyecto básico de canalización subterránea desde Data Center hasta pozo de playa-BMH, memoria §§1.1 y 1.3 (pp. impresas 5 y 7)"
+    editor: "Autoridad Portuaria de Valencia / adypau Ingenieros"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "La canalización subterránea a ejecutar parte del Data Center ubicado en la parcela con ref. catastral 8432309YJ3983S0001TT del P.I. Ingruinsa"
   - id: src-boe-20261112
     url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-36976"
     titulo: "Anuncio de la Autoridad Portuaria de Valencia de otorgamiento de concesión administrativa a Valencia Digital Port Connect S.L. en el puerto de Sagunto"
