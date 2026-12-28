@@ -15,7 +15,10 @@ const descargas = [
   ['/datos/sitios-lista.json', 'sitios-lista.json', 'Inventario plano, incluidos los emplazamientos sin coordenadas.'],
   ['/datos/capacidad.json', 'capacidad.json', 'Capacidad de acceso para demanda por nudo de la red de transporte.'],
   [`/datos/${procedenciaCapacidad.archivo_original_ree}`, procedenciaCapacidad.archivo_original_ree, `CSV original de REE, conservado sin modificar sus bytes. Edición del ${fechaLegible(procedenciaCapacidad.fecha_publicacion_dato)}.`],
-  ['/datos/actuaciones.json', 'actuaciones.json', 'Actuaciones de red planificadas.'],
+  ['/datos/actuaciones.json', 'actuaciones.json', 'Actuaciones de red planificadas y seleccionadas por el registro.'],
+  ['/datos/grid-access-cnmc.json', 'grid-access-cnmc.json', 'Barras de acceso de demanda publicadas por CNMC; distribución y disponibilidad de transporte diferenciadas, período y fuente.'],
+  ['/datos/grid-planning-h2030.json', 'grid-planning-h2030.json', 'Catálogo documental de fichas H2030 y asociaciones a nudos existentes; previsiones, no ejecución confirmada.'],
+  ['/datos/grid-live-ree.json', 'grid-live-ree.json', 'Instantánea de respaldo de demanda, generación, intercambios REE y mercado diario OMIE; consulta y marcas de medida separadas.'],
   ['/datos/red.json', 'red.json', 'Subestaciones, nudos y actuaciones de red registradas.'],
   ['/datos/red.geojson', 'red.geojson', 'Los mismos nudos en formato geoespacial.'],
   ['/datos/lineas.geojson', 'lineas.geojson', 'Trazado de la red de 220/400 kV derivado de OpenStreetMap (ODbL).'],
@@ -61,7 +64,7 @@ const avisos = parte.filter((l) => l.includes('aviso:')).length
 
     <p class="pequeno">{numero(resumen.total_emplazamientos)} emplazamientos · {numero(resumen.fuentes_distintas)} referencias · {numero(resumen.nodos_red)} nudos de red · {numero(resumen.activos_renovables)} activos renovables y BESS · {numero(resumen.normas)} normas.</p>
     <h2>Licencia y atribución</h2>
-    <p>Datos originales bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, citando este registro. La red y las centrales derivadas de OpenStreetMap conservan su licencia <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>. Las citas pertenecen a sus editores; la cartografía base procede de OpenStreetMap y CARTO.</p>
+    <p>Datos originales bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, citando este registro. La red y las centrales derivadas de OpenStreetMap conservan su licencia <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>. Las citas pertenecen a sus editores; la cartografía base procede de OpenStreetMap y CARTO. La licencia del registro no se atribuye a los datos oficiales de terceros: CNMC, MITECO, REE y OMIE conservan su atribución y condiciones de origen. En particular, los metadatos de las capas ArcGIS de CNMC no declaran una licencia específica. <a href="/red-electrica/">Consultar fuentes y alcance de las capas eléctricas</a>.</p>
     <details class="documentacion"><summary>Repositorio y correcciones</summary>
       <ul class="enlaces-repo">
         <li><a href={REPOSITORIO} rel="noopener">Código, datos e historial</a></li>

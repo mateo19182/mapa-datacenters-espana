@@ -5,6 +5,7 @@ import resumen from '../data/resumen.json'
 import { ETAPAS_CAPACIDAD } from '../lib/capacidad.js'
 import { NATURALEZA_FILTRO_ETIQUETA, GPU_FILTRO_ETIQUETA } from '../lib/naturaleza-instalacion.js'
 import UltimosCambios from '../components/UltimosCambios.astro'
+import GridContext from '../components/GridContext.astro'
 import { ESTADO_ETIQUETA, ORDEN_ESTADOS, MODELO_ETIQUETA, numero } from '../lib/etiquetas.js'
 import indicadores from '../data/indicadores.json'
 import { indice, serie, rango, fechaDato } from '../lib/contexto.js'
@@ -39,7 +40,7 @@ const franja = [
   <div class="franja-estado">
     <h1>Mapa de centros de datos</h1>
     <ul class="franja-cifras">{franja.map((c) => <li><strong>{c.valor}</strong> {c.texto}</li>)}</ul>
-    <a href="/estado">Estado del sector</a>
+    <a href="/red-electrica/">Red eléctrica</a><a href="/estado">Estado del sector</a>
   </div>
   <div class="barra-exploracion">
     <label class="buscar-mapa" for="filtro-texto"><span class="solo-lectores">Buscar emplazamientos</span><input id="filtro-texto" type="search" placeholder="Nombre, operador, municipio, GPU…" autocomplete="off" /></label>
@@ -53,7 +54,7 @@ const franja = [
       <label for="filtro-naturaleza"><span>Instalación</span><select id="filtro-naturaleza" data-filtro="naturaleza"><option value="">Todas</option>{Object.entries(NATURALEZA_FILTRO_ETIQUETA).map(([v, e]) => <option value={v}>{e}</option>)}</select></label>
       <label for="filtro-gpu"><span>Evidencia de GPU</span><select id="filtro-gpu" data-filtro="gpu"><option value="">Cualquiera</option>{Object.entries(GPU_FILTRO_ETIQUETA).map(([v, e]) => <option value={v}>{e}</option>)}</select></label>
     </div>
-    <div class="vistas-mapa"><button id="alternar-panel" type="button" aria-expanded="false" aria-controls="panel-filtros">Lista y filtros</button><a href="/proyectos" id="ver-listado" data-ver-listado>Tabla</a><a class="novedades-movil" href="/actualizaciones">Cambios</a></div>
+    <div class="vistas-mapa"><button id="alternar-panel" type="button" aria-expanded="false" aria-controls="panel-filtros">Lista y filtros</button><button id="ir-capas-red" type="button" aria-controls="capas-electricas">Capas de red</button><a href="/proyectos" id="ver-listado" data-ver-listado>Tabla</a><a class="novedades-movil" href="/actualizaciones">Cambios</a></div>
   </div>
   <div class="disposicion">
     <aside id="panel-filtros" class="panel" aria-label="Resultados y filtros del mapa">
@@ -76,12 +77,20 @@ const franja = [
         <div class="grupo"><label class="etiqueta-campo" for="filtro-modelo">Modelo</label><select id="filtro-modelo" data-filtro="modelo"><option value="">Todos</option>{modelosPresentes.map((m) => <option value={m}>{MODELO_ETIQUETA[m]}</option>)}</select></div>
         <div class="grupo"><label class="etiqueta-campo" for="filtro-confianza">Confianza</label><select id="filtro-confianza" data-filtro="confianza"><option value="">Cualquiera</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></div>
         <div class="grupo"><label class="etiqueta-campo" for="filtro-minimo">Mínimo de <span id="etiqueta-minimo-metrica">MW IT</span> · <span id="valor-minimo">sin mínimo</span></label><input id="filtro-minimo" type="range" min="0" max="200" step="any" value="0" /><label class="casilla pequeno"><input id="filtro-solo-con-metrica" type="checkbox" />Solo con potencia publicada</label></div>
-        <fieldset class="grupo">
+        <fieldset class="grupo" id="capas-electricas">
           <legend class="etiqueta-campo">Capas eléctricas</legend>
           <label class="casilla"><input type="checkbox" data-capa="lineas" /><span class="casilla-texto">Transporte 220/400 kV</span></label>
           <label class="casilla"><input type="checkbox" data-capa="subestaciones" /><span class="casilla-texto">Subestaciones y nudos · {resumen.nodos_red}</span></label>
           <label class="casilla"><input type="checkbox" data-capa="renovables" /><span class="casilla-texto">Renovables y BESS vinculados · {resumen.activos_renovables}</span></label>
           <label class="casilla"><input type="checkbox" data-capa="centrales" /><span class="casilla-texto">Centrales de generación · {numero(resumen.centrales_generacion)}</span></label>
+          <div class="grupo-grid">
+            <p class="etiqueta-campo">Capacidad y planificación oficial</p>
+            <label class="casilla"><input type="checkbox" data-capa="acceso" /><span class="casilla-texto">REE · acceso de transporte (última edición)</span></label><p class="ayuda estado-capa" data-grid-layer-status="acceso" role="status">La vigencia y los criterios se indican al activar.</p>
+            <label class="casilla"><input type="checkbox" data-capa="cnmc" /><span class="casilla-texto">CNMC · acceso de distribución</span></label><p class="ayuda estado-capa" data-grid-layer-status="cnmc" role="status">Barras con coordenadas de la fuente; no MW IT.</p>
+            <label class="casilla"><input type="checkbox" data-capa="plan" /><span class="casilla-texto">H2030 · actuaciones vinculadas</span></label><p class="ayuda estado-capa" data-grid-layer-status="plan" role="status">Solo subestaciones documentadas, no trazados futuros.</p>
+            <label class="casilla"><input type="checkbox" data-capa="vivo" /><span class="casilla-texto">Contexto eléctrico nacional</span></label><p class="ayuda">Series medidas por REE y precio mayorista. Sin flujos por línea.</p>
+            <p class="ayuda"><a href="/red-electrica/">Explorar datos y fuentes oficiales</a>. Los márgenes de los nudos no se suman.</p>
+          </div>
           <p class="ayuda">Red y centrales de OpenStreetMap. Potencia instalada en {numero(resumen.centrales_con_potencia)} centrales. {resumen.generacion_dia ? `Generación medida del ${resumen.generacion_dia}.` : 'Sin generación medida.'} <a href="/metodologia#capas">Origen de las capas</a>.</p>
         </fieldset>
       </details>
@@ -92,6 +101,7 @@ const franja = [
       <p id="cargando-mapa" class="cargando-mapa" role="status" hidden>Cargando cartografía…</p>
       <div id="mapa" role="region" aria-label="Mapa interactivo de centros de datos"></div>
       <aside id="panel-detalle" class="detalle-flotante" hidden></aside>
+      <div class="contexto-red-mapa"><GridContext compacto /></div>
       <details class="novedades-mapa" open><summary>Últimos cambios</summary><UltimosCambios compacto mostrarTitulo={false} /></details>
       <div class="leyenda" aria-label="Leyenda del mapa">
         <div class="leyenda-naturaleza" aria-label="Tipo de instalación">
@@ -111,7 +121,7 @@ const franja = [
         <details class="leyenda-estados-movil"><summary>Color: estado · tamaño: MW</summary><div>
           {estadosPresentes.map((e) => <span class={`leyenda-item estado-${e}`}><span class="punto"></span>{ESTADO_ETIQUETA[e]}</span>)}
         </div></details>
-        <span id="leyenda-capas" class="leyenda-capas" hidden></span>
+        <details id="leyenda-capas-wrap" class="leyenda-capas-wrap" hidden><summary>Leyenda de red <span data-grid-legend-warning></span></summary><span id="leyenda-capas" class="leyenda-capas"></span></details>
       </div>
     </div>
   </div>
@@ -127,7 +137,8 @@ const franja = [
   .franja-estado h1 { font-size: .95rem; margin: 0; }
   .franja-cifras { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; list-style: none; padding: 0; margin: 0; color: var(--tinta-2); }
   .franja-cifras strong { color: var(--tinta); font-variant-numeric: tabular-nums; font-weight: 600; }
-  .franja-estado > a { margin-left: auto; white-space: nowrap; }
+  .franja-estado > a:first-of-type { margin-left: auto; }
+  .franja-estado > a { white-space: nowrap; }
   @media (max-width: 760px) {
     .franja-estado { padding: .35rem 1rem; }
     .franja-cifras li:not(:first-child) { display: none; }
@@ -348,7 +359,9 @@ const franja = [
   .figura-gpu { display: inline-flex; align-items: center; justify-content: center; width: .82rem; height: .82rem; line-height: 1; border-radius: .12rem; font-size: .73rem; font-weight: bold; border: 1.5px solid var(--tinta); }
   .figura-gpu-recuento { background: var(--tinta); color: var(--papel); }
   .leyenda-sin-dato { color: var(--tinta-3); font-size: .7rem; }
-  .leyenda-capas[hidden] { display: none; }
+  .leyenda-capas-wrap[hidden], .leyenda-capas[hidden] { display:none; }
+  .leyenda-capas-wrap { flex-basis:100%; min-width:0; }
+  .leyenda-capas-wrap > summary { display:none; }
   .leyenda-capas {
     display: flex;
     flex-basis: 100%;
@@ -602,6 +615,20 @@ const franja = [
   .panel-cabecera { position: static; padding: .7rem 1rem; }
   .panel-cabecera #fuera-mapa { font-size: .72rem; }
   #limpiar-filtros { font-size: .74rem; }
+  .grupo-grid { margin-top:.8rem; border-top:1px solid var(--borde); padding-top:.7rem; }
+  .estado-capa { margin:0 0 .45rem 1.4rem; overflow-wrap:anywhere; }
+  .contexto-red-mapa { position:absolute; z-index:3; top:.75rem; left:.75rem; width:min(19rem,calc(100% - 5rem)); }
+  .contexto-red-mapa:has([data-grid-live][hidden]) { display:none; }
+  .zona-mapa:has(.detalle-flotante:not([hidden])) .contexto-red-mapa { display:none; }
+  .zona-mapa:has([data-grid-compact]:not([hidden])) .novedades-mapa { display:none; }
+  .leyenda :global(.grid-legend-icon) { display:inline-block; background:var(--papel); border:2px solid #008b82; width:.65rem; height:.65rem; flex:none; }
+  .leyenda :global(.grid-legend-acceso) { border-radius:50%; }
+  .leyenda :global(.grid-legend-plan) { background:#6752ae; border-color:#6752ae; transform:rotate(45deg); }
+  .leyenda :global(.grid-legend-zero) { border-color:#8b9098; background:#8b9098; }
+  .leyenda :global(.grid-legend-unknown) { border-color:#818a93; background:transparent; }
+  .leyenda :global(.grid-legend-mixed) { border-color:#b17f24; background:#b17f24; }
+  .leyenda :global(.grid-legend-negative) { border-color:#ad6548; background:#ad6548; }
+  #ir-capas-red { white-space:nowrap; padding:.3rem .5rem; font-size:.75rem; }
   .novedades-mapa { position: absolute; z-index: 3; top: .75rem; right: 3.4rem; width: min(20rem, calc(100% - 5rem)); background: color-mix(in srgb, var(--papel) 96%, transparent); padding: 0 .85rem; border: 1px solid var(--borde); box-shadow: 0 2px 6px rgb(0 0 0 / .04); border-radius: var(--radio); }
   .novedades-mapa > summary { font-family: var(--serif); font-weight: 600; font-size: .95rem; margin: 0 !important; }
   .novedades-mapa[open] { padding-bottom: .55rem; }
@@ -618,6 +645,9 @@ const franja = [
     .estados-rapidos button { white-space: nowrap; flex: none; }
     .vistas-mapa { gap: .5rem; margin-left: 0; }
     .vistas-mapa #ver-listado { display: none; }
+    #ir-capas-red { font-size:.69rem; }
+    .contexto-red-mapa { top:.55rem; left:.55rem; width:min(17rem,calc(100% - 3.8rem)); }
+    .novedades-movil { display:none !important; }
     .tabla-movil { display: inline; }
     .novedades-movil { display: inline; font-size: .72rem; }
     #alternar-panel { display: block; font-size: .72rem; padding: .4rem .5rem; }
@@ -627,6 +657,8 @@ const franja = [
     .novedades-mapa { display: none; }
     .leyenda { bottom: 3.7rem; max-width: calc(100% - 1.5rem); font-size: .67rem; padding: .35rem .5rem; gap: .1rem .5rem; }
     .leyenda-estados { display: none; }
+    .leyenda-capas-wrap > summary { display:list-item; list-style-position:inside; font-size:.65rem; cursor:pointer; color:var(--tinta-3); margin:.1rem 0 !important; }
+    .leyenda-capas-wrap[open] .leyenda-capas { max-height:6rem; overflow:auto; }
     .leyenda-estados-movil { display: block; flex-basis: 100%; font-size: .64rem; }
     .leyenda-estados-movil > summary { cursor: pointer; margin: .1rem 0 !important; color: var(--tinta-3); }
     .leyenda-estados-movil > div { max-height: 6rem; overflow: auto; margin: .25rem 0; }

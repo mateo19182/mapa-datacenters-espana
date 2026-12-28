@@ -9,6 +9,8 @@ Baleares, Canarias, Ceuta y Melilla. Cada ficha conserva sus fuentes y fecha de 
 - [Datos](https://datacenters.m19182.dev/datos): descargas, licencias y validación.
 - [Investigación programada](docs/INVESTIGACION-PROGRAMADA.md): tareas semanales y mensuales.
 
+**Capas eléctricas oficiales:** consulta [alcance, fuentes, actualización y límites](docs/CAPAS-RED.md).
+
 ## Desarrollo
 
 ```bash

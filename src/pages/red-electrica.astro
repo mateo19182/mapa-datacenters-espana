@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import GridContext from '../components/GridContext.astro'
 import red from '../data/red.json'
 import capacidad from '../data/capacidad.json'
 import procedenciaCapacidad from '../data/capacidad-procedencia.json'
@@ -90,6 +91,7 @@ const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
     {procedenciaCapacidad.vigencia?.estado === 'sin_vigencia' && (
       <p class="nota">Sin vigencia desde el {fechaLegible(procedenciaCapacidad.vigencia.desde)}. Red Eléctrica recalcula las capacidades con la planificación H2030 y suspende la admisión de solicitudes y permisos; prevé reanudarla el {fechaLegible(procedenciaCapacidad.vigencia.reanudacion_prevista)}. Las cifras son las de la última edición publicada.</p>
     )}
+    <p class="pequeno"><a href="/?capas=acceso,cnmc,plan">Abrir capas de acceso y planificación en el mapa</a> · <a href="#electricidad-ahora">Electricidad ahora</a> · <a href="#cnmc-acceso">Distribución CNMC</a> · <a href="#plan-h2030">Plan H2030</a></p>
     <p class="nota pequeno">MW de acceso, no MW IT. Los márgenes de distintos nudos <Termino id="zona-capacidad">no se suman</Termino>.</p>
     <p class="pequeno silencio">Todos los territorios del CSV; {subestacionesSituadas.length} subestaciones situadas en el mapa. Los nudos sin coordenadas se consultan en la tabla.</p>
 
@@ -120,7 +122,9 @@ const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
       <FuentesContexto lista={listaRed} titulo="Fuentes del estado de la red" plegable />
     </section>
 
-    <h2 id="nudos">Consultar nudos</h2>
+    <GridContext />
+
+    <h2 id="nudos">Consultar nudos de transporte (REE)</h2>
     <details class="ayuda-criterios"><summary>Cómo interpretar la tabla</summary><p class="pequeno silencio">CEP CH: electrónica de potencia con cumplimiento de huecos de tensión. CEP SH: sin cumplimiento. No CEP: consumo sin electrónica de potencia. El orden inicial usa el mayor valor publicado; consulta el criterio aplicable al diseño del consumo.</p><p class="pequeno silencio">Otorgada: permiso concedido. En curso: solicitud pendiente. No acreditan una instalación construida. Un dato no publicado se distingue de cero.</p></details>
     <ExploradorEnergia id="explorador-nudos" nombre="nudos" filtros={filtros} ordenes={ordenes} busqueda="Nudo o comunidad…">
       <div class="tabla-envoltorio">

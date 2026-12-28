@@ -365,6 +365,92 @@ try {
     await prueba.screenshot({ path: join(artefactos, 'mapa-clasificacion-movil.png') })
     await contextoMapa.close()
   })
+  await comprobar('Capas oficiales: carga a demanda, filtros y estado compartido sin alterar el inventario', async () => {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 } })
+    const vista = await ctx.newPage()
+    const solicitudes = []
+    const errores = []
+    vista.on('request', req => solicitudes.push(new URL(req.url()).pathname))
+    vista.on('pageerror', err => errores.push(err.message))
+    await vista.route('https://basemaps.cartocdn.com/**', ruta => ruta.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 8, glyphs: `${origen}/glifos-prueba/{fontstack}/{range}.pbf`, sources: {}, layers: [{ id: 'fondo-prueba', type: 'background', paint: { 'background-color': '#faf8f3' } }] }) }))
+    await vista.route('**/api/grid-live-ree', ruta => ruta.fulfill({status:503, contentType:'application/json', body:'{"status":"unavailable"}'}))
+    await vista.goto(origen + '/', { waitUntil: 'networkidle' })
+    await vista.waitForFunction(() => document.getElementById('cargando-mapa')?.hidden && document.querySelector('.fila-sitio'))
+    assert(!solicitudes.some(path => ['/datos/grid-access-cnmc.json','/datos/grid-planning-h2030.json','/api/grid-live-ree'].includes(path)), 'Las capas optativas no se descargan por defecto')
+    const antes = await vista.locator('.fila-sitio').count()
+    await vista.locator('#filtros-avanzados').evaluate(el => {el.open = true})
+    for (const capa of ['acceso','cnmc','plan']) {
+      await vista.locator(`[data-capa="${capa}"]`).check()
+      await vista.waitForFunction(c => {const e=document.querySelector(`[data-grid-layer-status="${c}"]`);return e?.textContent && !e.textContent.includes('Cargando') && /nudos|barras situadas|subestaciones/.test(e.textContent)}, capa)
+    }
+    assert.match(await vista.locator('[data-grid-layer-status="cnmc"]').innerText(), /sin datos publicados/)
+    assert.match(await vista.locator('[data-grid-layer-status="plan"]').innerText(), /No se dibujan trazados futuros/)
+    assert.equal(await vista.locator('.fila-sitio').count(), antes)
+    await vista.locator('[data-capa="vivo"]').check()
+    const url = new URL(vista.url()); const capas = url.searchParams.get('capas')?.split(',') ?? []
+    for (const capa of ['acceso','cnmc','plan','vivo']) assert(capas.includes(capa),capa)
+    await vista.reload({waitUntil:'networkidle'})
+    for (const capa of ['acceso','cnmc','plan','vivo']) assert.equal(await vista.locator(`[data-capa="${capa}"]`).isChecked(), true,capa)
+    await vista.screenshot({path:join(artefactos,'mapa-capas-red-escritorio.png')})
+    await vista.setViewportSize({width:390,height:844})
+    assert.equal(await vista.evaluate(() => document.documentElement.scrollWidth > innerWidth),false)
+    await vista.screenshot({path:join(artefactos,'mapa-capas-red-movil.png')})
+    assert.deepEqual(errores,[])
+    await ctx.close()
+  })
+  await comprobar('Red eléctrica: acceso CNMC, catálogo H2030 y respaldo del servicio en vivo', async () => {
+    const ctx = await navegador.newContext({viewport:{width:1440,height:900}})
+    const vista = await ctx.newPage()
+    const errores=[];vista.on('pageerror',e=>errores.push(e.message))
+    await vista.route('**/api/grid-live-ree',ruta=>ruta.fulfill({status:503,contentType:'application/json',body:'{"status":"unavailable"}'}))
+    await vista.goto(origen+'/red-electrica/#cnmc-acceso',{waitUntil:'networkidle'})
+    const cnmc=vista.locator('#cnmc-acceso');await cnmc.scrollIntoViewIfNeeded()
+    await vista.waitForFunction(()=>document.querySelector('#cnmc-acceso [data-grid-status]')?.dataset.status==='reported')
+    assert.equal(await cnmc.locator('tbody tr').count(),20)
+    await cnmc.locator('[data-grid-network]').selectOption('transmission')
+    assert.match(await cnmc.locator('[data-grid-meta]').innerText(), /no significa 0 MW/)
+    await cnmc.locator('[data-grid-network]').selectOption('distribution')
+    await cnmc.locator('[data-grid-band]').selectOption('positive')
+    assert.equal(await cnmc.locator('tbody tr').count(),20)
+    await cnmc.locator('[data-grid-next]').click()
+    assert.match(await cnmc.locator('[data-grid-page]').innerText(), /Página 2/)
+    const plan=vista.locator('#plan-h2030');await plan.scrollIntoViewIfNeeded()
+    await vista.waitForFunction(()=>document.querySelector('#plan-h2030 [data-grid-status]')?.dataset.status==='reported')
+    await plan.locator('[data-grid-stage]').selectOption('aprobada')
+    assert.equal(await plan.locator('tbody tr').count(),20)
+    assert.match(await plan.locator('[data-grid-meta]').innerText(), /Años previstos no son fechas de entrada en servicio/)
+    const live=vista.locator('#electricidad-ahora');await live.scrollIntoViewIfNeeded()
+    await vista.waitForFunction(()=>document.querySelector('#electricidad-ahora [data-grid-status]')?.dataset.status)
+    assert.match(await live.innerText(), /Demanda real|No disponible/)
+    assert.match(await live.innerText(), /REE|Red Eléctrica/)
+    await vista.screenshot({path:join(artefactos,'red-contexto-escritorio.png')})
+    await vista.setViewportSize({width:390,height:844})
+    assert.equal(await vista.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    await vista.screenshot({path:join(artefactos,'red-contexto-movil.png')})
+    assert.deepEqual(errores,[])
+    await ctx.close()
+  })
+  await comprobar('Contexto en vivo: una medición fresca y un precio negativo conservan unidades y signo', async () => {
+    const ctx = await navegador.newContext({viewport:{width:1440,height:900}})
+    const vista = await ctx.newPage()
+    const now = new Date(Date.now()-1000).toISOString()
+    const end = new Date(Date.now()+10*60_000).toISOString()
+    const series = {timestamp:now, retrievedAt:now, status:'fresh', source:'https://www.ree.es/es/datos'}
+    const fixture = {schemaVersion:1,scope:'national',status:'fresh',retrievedAt:now,
+      demand:{...series,actualMW:12345,scheduledMW:null,forecastMW:null},
+      generation:{...series,technologies:[{id:'eol',label:'Eólica',mw:4000,renewable:true}]},
+      exchanges:{...series,importsMW:500,exportsMW:1000,netImportsMW:-500,series:[]},
+      price:{...series,spainEurMWh:-12.5,portugalEurMWh:0,endTimestamp:end,source:'https://www.omie.es/'}}
+    await vista.route('**/api/grid-live-ree',ruta=>ruta.fulfill({contentType:'application/json',body:JSON.stringify(fixture)}))
+    await vista.goto(origen+'/red-electrica/#electricidad-ahora',{waitUntil:'networkidle'})
+    const live=vista.locator('#electricidad-ahora');await live.scrollIntoViewIfNeeded()
+    await vista.waitForFunction(()=>document.querySelector('#electricidad-ahora [data-grid-status]')?.dataset.status==='fresh')
+    const metrics=await live.locator('.grid-metric').allTextContents()
+    assert(metrics.some(t=>t.includes('12.345 MW') || t.includes('12345 MW')))
+    assert(metrics.some(t=>t.includes('-12,5') && t.includes('€/MWh')))
+    assert(metrics.some(t=>t.includes('500 MW exportación'))) // magnitud positiva con dirección explícita
+    await ctx.close()
+  })
   await comprobar('Mapa sin WebGL: búsqueda, lista, foco y enlaces compartidos siguen disponibles', async () => {
     await pagina.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext
