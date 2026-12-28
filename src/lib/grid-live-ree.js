@@ -5,8 +5,8 @@ export const OMIE_SOURCE = 'https://www.omie.es/es/market-results/daily/daily-ma
 const REDATA = 'https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?';
 export const REDATA_SOURCE = 'https://www.ree.es/es/datos/apidatos';
 const OMIE = 'https://www.omie.es/es/file-download?parents=marginalpdbc&filename=marginalpdbc_';
-const formatter = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+const formatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Madrid', calendar:'gregory', numberingSystem:'latn', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 export const GRID_FRESH_MS = 20 * 60_000;
@@ -14,7 +14,10 @@ const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const maxBytes = 512 * 1024;
 const iso = ms => new Date(ms).toISOString();
-const localMinute = ms => formatter.format(new Date(ms)).replace(',', '');
+export function localMinute(ms,format=formatter) {
+  const values=Object.fromEntries(format.formatToParts(new Date(ms)).map(part=>[part.type,part.value]));
+  return `${values.year}-${values.month}-${values.day} ${values.hour}:${values.minute}`;
+}
 export const madridDay = ms => localMinute(ms).slice(0, 10);
 
 // Visiona wall-clock time has no offset. Skip repeated autumn DST hour rather
@@ -143,29 +146,48 @@ const upstream = {
   price:day => OMIE+day.replaceAll('-','')+'.1',
 };
 // Explicitly fixed HTTPS URLs, no caller-supplied path, redirects or credentials.
+const sourceErrors=new Set(['redirect','http','timeout','network','oversized','invalid']);
+function sourceError(code) {const error=new Error(code);error.gridCode=code;return error;}
+function cancelBody(response) { // Do not wait on a remote redirect/error body.
+  if(response.body) void response.body.cancel().catch(()=>{});
+}
 export async function fetchGridText(kind, day, fetcher = fetch) {
-  if (!Object.hasOwn(upstream,kind) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error('Invalid upstream request');
-  const signal = AbortSignal.timeout(8000);
-  const response = await fetcher(upstream[kind](day), {
-    signal, redirect:'error', headers:{Accept:kind==='price'?'text/plain,application/octet-stream':'application/json'},
-  });
-  if (!response.ok || response.status === 204 || !response.body) throw new Error('Upstream unavailable');
-  const announced = Number(response.headers.get('content-length'));
-  if (announced > maxBytes) throw new Error('Oversized upstream response');
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let total=0, text='';
+  if (!Object.hasOwn(upstream,kind) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw sourceError('invalid');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
   try {
-    for (;;) {
-      const {value,done} = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      if (total > maxBytes) { await reader.cancel(); throw new Error('Oversized upstream response'); }
-      text += decoder.decode(value,{stream:true});
+    // Older Cloudflare Pages compatibility dates reject redirect:"error"
+    // before contacting an origin. Manual is widely supported; reject all
+    // redirects, including opaque browser-style redirects, without following.
+    const response = await fetcher(upstream[kind](day), {
+      signal:controller.signal, redirect:'manual', headers:{Accept:kind==='price'?'text/plain,application/octet-stream':'application/json'},
+    });
+    if (response.type==='opaqueredirect' || (response.status>=300 && response.status<400)) {
+      cancelBody(response);throw sourceError('redirect');
     }
-    text += decoder.decode();
-  } finally { reader.releaseLock(); }
-  return text;
+    if (!response.ok || response.status===204 || !response.body) {
+      cancelBody(response);throw sourceError('http');
+    }
+    const announced = Number(response.headers.get('content-length'));
+    if (announced > maxBytes) {cancelBody(response);throw sourceError('oversized');}
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let total=0, text='';
+    try {
+      for (;;) {
+        const {value,done} = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > maxBytes) {void reader.cancel().catch(()=>{});throw sourceError('oversized');}
+        text += decoder.decode(value,{stream:true});
+      }
+      text += decoder.decode();
+    } finally { reader.releaseLock(); }
+    return text;
+  } catch(error) {
+    if(sourceErrors.has(error?.gridCode)) throw error;
+    throw sourceError(controller.signal.aborted?'timeout':'network');
+  } finally { clearTimeout(timer); }
 }
 
 export function gridFreshness(snapshot, now = Date.now()) {
@@ -197,11 +219,16 @@ export async function loadGridSnapshot({now=Date.now(),read=fetchGridText,previo
     })),
   ]);
   const [g,d,p]=settled.map(r=>r.status==='fulfilled'?r.value:null);
+  const sourceHealth=Object.fromEntries(['generation','demand','price'].map((key,i)=>{
+    const state=settled[i];
+    const code=state.status==='fulfilled'?'ok':state.reason?.gridCode;
+    return [key,code==='ok'||sourceErrors.has(code)?code:'invalid'];
+  }));
   // One snapshot's demand is co-timed with generation; if REData is newer,
   // use the most recent actual reading. Never use a peninsular instant reading.
   let demand=g?.demand ?? null;
   if (d && (!demand || compareTime(d,demand)>0)) demand=d;
-  const result={schemaVersion:1,scope:'national',retrievedAt:iso(now),source:REE_SOURCE,
+  const result={schemaVersion:1,scope:'national',retrievedAt:iso(now),source:REE_SOURCE,sourceHealth,
     demand,generation:g?.generation??null,exchanges:g?.exchanges??null,price:p??null,
     methodology:'REE publica potencia nacional en MW (telemedida y con estimaciones según serie). OMIE publica el precio marginal español/portugués en €/MWh por cuarto de hora. Horarios Europe/Madrid convertidos a UTC; no son medidas por línea ni por CPD.',
   };
