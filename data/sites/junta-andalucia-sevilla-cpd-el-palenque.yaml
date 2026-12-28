@@ -27,24 +27,17 @@ estado_detalle: >-
   centros de datos andaluces con obras en marcha. El pliego técnico del equipamiento crítico
   (Sandetel, expediente 24-00025) lo diseña para certificación Tier III del Uptime Institute. DCD
   publicó el 7 de septiembre de 2026 un avance del 33% y una previsión de servicio en junio 2027.
-  Esa crónica añade capacidades de diseño de 2,24 MW IT iniciales y 3,35 MW IT ampliables; no
-  confirma una entrega y no se ha recuperado el documento primario que las detalla.
-estado_fuentes: [ src-1, src-2, src-3, src-5, src-6, src-dcd-20260907 ]
+  Los anuncios oficiales EXPT24-00024 de adjudicación (4 de agosto de 2025) y
+  modificación (resolución de 4 de marzo de 2026) confirman el diseño de 2,24 MW IT
+  iniciales y 3,35 MW IT a capacidad final. La adjudicación a la UTE de Acciona
+  Construcción e Innovaciones Técnicas y Recursos Constructivos fue formalizada el
+  1 de septiembre de 2025. El contrato de obras pasó de 19.203.181,96 a
+  20.127.147,49 euros sin IVA tras la modificación; no es la inversión total del CPD.
+  Las duraciones contractuales de 24 y 18 meses, respectivamente, no acreditan
+  una fecha de puesta en servicio ni una entrega.
+estado_fuentes: [ src-1, src-2, src-3, src-5, src-6, src-dcd-20260907, src-obra-adj-2025, src-obra-mod-2026 ]
 
 potencia:
-  - tipo: it
-    valor_mw: 0.85
-    ambito: edificio
-    referencia: "Carga máxima de salida de los sistemas de SAI destinados a cargas IT"
-    estado_asociado: en_construccion
-    fecha_dato: "2024-05-24"
-    fuentes: [src-4]
-    nota: El pliego de prescripciones técnicas de Sandetel dimensiona los SAI de cargas IT para
-      garantizar 850 kW de salida (935 kW con el coeficiente de seguridad del 10%), repartidos en
-      cuatro sistemas de dos SAI modulares de 500 kW en paralelo. Es la única cifra de potencia
-      publicada del edificio y se refiere a la carga IT, no al suministro contratado. Es un
-      requisito de un contrato de equipamiento crítico, no una medición de la capacidad final del
-      edificio. La crónica deseptiembre 2026 publica un diseño inicial más amplio.
   - tipo: generacion_asociada
     valor_mw: 1.75
     ambito: edificio
@@ -58,33 +51,31 @@ potencia:
   - tipo: it
     valor_mw: 2.24
     ambito: edificio
-    referencia: Diseño inicial del CPD según crónica de avance de obras
+    referencia: Diseño inicial del CPD en expediente EXPT24-00024
     estado_asociado: en_construccion
-    fecha_dato: 2026-09-07
-    fuentes:
-      - src-dcd-20260907
-    nota: Lectura de prensa especializada, con 416 racks previstos. No se ha recuperado la fuente
-      técnica primaria que concilie este diseño con los 850 kW mínimos del contrato de equipamiento
-      crítico. No es capacidad entregada.
+    fecha_dato: 2026-03-04
+    fuentes: [src-obra-adj-2025, src-obra-mod-2026, src-dcd-20260907]
+    nota: >-
+      Diseño de obra con 416 racks previstos y sala de 1.280 m², confirmado por
+      la modificación de marzo de 2026. El requisito de 850 kW de salida SAI IT
+      de otro contrato no es una segunda capacidad de centro de datos. No es capacidad entregada.
   - tipo: it
     valor_mw: 3.35
     ambito: edificio
-    referencia: Ampliación máxima de diseño según crónica de avance de obras
+    referencia: Potencia mínima IT a capacidad final, expediente EXPT24-00024
     estado_asociado: anunciado
-    fecha_dato: 2026-09-07
-    fuentes:
-      - src-dcd-20260907
+    fecha_dato: 2026-03-04
+    fuentes: [src-obra-adj-2025, src-obra-mod-2026, src-dcd-20260907]
     nota: Objetivo ampliable de 624 racks, del mismo edificio y no capacidad adicional a los 2,24 MW
       iniciales.
 
 fases:
   - nombre: "Módulo CPD"
     estado: en_construccion
-    superficie_m2: 1900
-    fuentes: [src-1, src-3]
+    fuentes: [src-1, src-3, src-obra-adj-2025, src-obra-mod-2026]
   - nombre: "Módulo de Operaciones"
     estado: en_construccion
-    fuentes: [src-1, src-3]
+    fuentes: [src-1, src-3, src-obra-adj-2025, src-obra-mod-2026]
 
 conexion_electrica:
   titular_red: "Endesa Distribución Eléctrica"
@@ -96,11 +87,12 @@ conexion_electrica:
   fuentes: [src-reserva-potencia-20261023]
 
 superficie_parcela_m2: 5150
-superficie_construida_m2: 6240
 inversion_anunciada_eur: 34100000
 refrigeracion: >-
   Refrigeración por gas mediante expansión directa, en lugar del sistema tradicional basado en agua.
-  Autoconsumo con plataforma fotovoltaica de más de 20.000 m².
+  Autoconsumo previsto con plataforma fotovoltaica de más de 20.000 m², no
+  superficie del CPD ni generación medida. La descripción de la plataforma
+  no acredita autoconsumo operativo.
 
 agua:
   circuito: sin_agua
@@ -111,7 +103,7 @@ agua:
   nota: >-
     La Junta lo presenta como «una medida pionera» justificada por «el contexto de sequía
     estructural de la región». No se publica ningún consumo de agua residual (servicios sanitarios u
-    otros usos), por lo que el circuito se registra como sin_agua solo en cuanto a refrigeración.
+    otros usos), por lo que el circuito se registra como sin_agua solo en cuanto al diseño de refrigeración, no medición anual.
   fuentes: [src-1, src-4, src-5]
 
 enlaces_proyecto: []
@@ -127,18 +119,21 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3, src-5, src-junta-20261124]
   - campo: superficie_construida_m2
     descripcion: >-
-      Sevilla TechPark da 5.150 m² de superficie con 6.240 m² de edificabilidad. La nota de la Junta
-      y Data Center Market desglosan 1.900 m² de sala de equipos más 2.084 m² de infraestructura en
-      el módulo CPD, más un módulo de operaciones de tres plantas para unos 140 puestos. Las cifras
-      no son directamente conciliables.
-    fuentes: [src-1, src-2, src-3]
+      Sevilla TechPark da 5.150 m² de superficie con 6.240 m² de edificabilidad,
+      no superficie construida observada. El expediente de obra describe sala IT de
+      1.280 m² y edificio de operaciones de 2.040 m² (1.460 oficinas y 580 almacenes
+      e infraestructuras), con unas 120 plazas de trabajo. La nota de la Junta y
+      Data Center Market describen 1.900 m² de equipos y 2.084 m² de infraestructura
+      y unas 140 plazas; no se suman ni se concilian esos alcances de proyecto.
+    fuentes: [src-1, src-2, src-3, src-obra-adj-2025, src-obra-mod-2026]
   - campo: potencia
     descripcion: >-
-      Ninguna nota de prensa de la Junta publica potencia. Los 850 kW de carga IT proceden del
-      pliego técnico del equipamiento crítico, que es un requisito mínimo de licitación y puede
-      diferir de lo finalmente instalado; el mismo pliego contiene una incoherencia interna en los
-      SAI de cargas mecánicas («350 kW (+10% de coeficiente de seguridad 650 kW aprox.)»). No consta
-      la potencia contratada en el punto de suministro.
+      El pliego del equipamiento crítico (24 de mayo de 2024) requiere SAI para
+      cargas IT con salida de 850 kW (935 kW con margen de seguridad), no carga
+      IT instalada ni capacidad final del edificio. También contiene una
+      incoherencia interna en el dimensionamiento de los SAI mecánicos. No se
+      registra esa salida SAI como MW IT del centro. No consta potencia
+      contratada en el punto de suministro.
     fuentes: [src-4]
   - campo: empleo
     descripcion: >-
@@ -153,17 +148,16 @@ incertidumbres:
       y en agosto de 2026 seguía en construcción, sin nota de inauguración ni de puesta en servicio.
     fuentes: [src-1, src-5, src-6]
   - campo: potencia
-    descripcion: DCD publica 2,24 MW IT iniciales y 3,35 MW IT ampliables en septiembre 2026; el
-      contrato de equipamiento crítico exigía 850 kW de carga SAIIT. Son documentos con alcance y
-      fecha distintos, no una suma. Falta el proyecto de ejecución o su modificación que permita
-      conciliarlos. Los 1,75 MW por grupo del pliego son potencia eléctrica de generación de
-      respaldo, no potencia térmica ni carga IT.
-    fuentes:
-      - src-4
-      - src-dcd-20260907
+    descripcion: >-
+      Los anuncios oficiales de obra confirman 2,24 MW IT iniciales y mínimo
+      3,35 MW IT a plena capacidad. La salida SAI de otro expediente refleja un
+      requisito de equipamiento crítico diferente, no una capacidad adicional.
+      Los 1,75 MW por grupo son potencia eléctrica de generación de respaldo,
+      no carga IT ni potencia contratada. Falta acreditación de puesta en servicio.
+    fuentes: [src-4, src-obra-adj-2025, src-obra-mod-2026, src-dcd-20260907]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -258,3 +252,24 @@ fuentes:
     fecha_consulta: "2026-10-17"
     cita: La infraestructura contará inicialmente con espacio para hasta 416 racks y una potencia IT de
       2,24 MW.
+  - id: src-obra-adj-2025
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/anuncio/654365#page=1"
+    titulo: "EXPT24-00024 — Anuncio de adjudicación de obras, pp. 1–3"
+    editor: "Junta de Andalucía / Sandetel"
+    tipo: oficial
+    fecha_publicacion: "2025-08-04"
+    fecha_consulta: "2026-12-28"
+  - id: src-obra-mod-2026
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/anuncio/799221#page=1"
+    titulo: "EXPT24-00024 — Anuncio de modificación del contrato, pp. 1–3"
+    editor: "Junta de Andalucía / Sandetel"
+    tipo: oficial
+    fecha_publicacion: "2026-03-09"
+    fecha_consulta: "2026-12-28"
+  - id: src-parque-2024
+    url: "https://sevillatechpark.es/abierto-el-plazo-de-presentacion-de-proyectos-para-la-construccion-del-centro-de-proceso-de-datos-de-la-junta-en-el-pct-cartuja/"
+    titulo: "Licitación de obra del nuevo CPD de la Junta"
+    editor: "Sevilla TechPark"
+    tipo: oficial
+    fecha_publicacion: "2024-07-29"
+    fecha_consulta: "2026-12-28"

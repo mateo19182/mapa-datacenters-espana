@@ -9,32 +9,34 @@ ubicacion:
   municipio: Paterna
   provincia: Valencia
   ccaa: "Comunidad Valenciana"
-  direccion: "Parque Tecnológico de Paterna"
+  direccion: "EDICOM Business Center, calle Charles Robert Darwin 8, Parque Tecnológico de Paterna"
   lat: null
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: [src-uptime, src-edicom-contacto]
+  fuentes: [src-uptime, src-edicom-contacto, src-edicom-business2019]
 
 estado: operativo
 estado_detalle: >-
   El listado oficial de Uptime Institute identifica EDICOM Business Center en
   Paterna. EDICOM documenta infraestructura propia para sus servicios y
   el centro empresarial de Paterna. El reconocimiento de Uptime se conserva
-  como certificación de diseño, no de instalaciones construidas ni nivel de
-  operación actual. No se asignan las cifras de la plataforma global a
+  como certificación Tier II de documentos de diseño, no de instalaciones construidas ni
+  nivel de operación actual. La noticia corporativa de febrero de 2019 identifica
+  el mismo edificio EDICOM Business Center en Charles Robert Darwin 8, corroborando
+  su ubicación sin identificar la sala de servidores. No se asignan las cifras de la plataforma global a
   este único edificio.
-estado_fuentes: [src-uptime, src-edicom-plataforma, src-valencia-plaza]
+estado_fuentes: [src-uptime, src-edicom-plataforma, src-valencia-plaza, src-edicom-business2019]
 potencia: []
 incertidumbres:
   - campo: ubicacion
-    descripcion: "Las fuentes permiten identificar el complejo empresarial; no se localiza físicamente la sala técnica."
-    fuentes: [src-uptime, src-edicom-contacto]
+    descripcion: "La noticia del operador de 2019 identifica el edificio nombrado por Uptime, no la sala técnica. Se conserva precisión municipal sin pin."
+    fuentes: [src-uptime, src-edicom-contacto, src-edicom-business2019]
   - campo: potencia
     descripcion: "No consta potencia eléctrica, carga IT ni inventario de GPU atribuible a este centro."
     fuentes: [src-edicom-plataforma]
 confianza: baja
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-28"
 fuentes:
   - id: src-uptime
     url: "https://uptimeinstitute.com/uptime-institute-awards/country/id/ES"
@@ -62,3 +64,11 @@ fuentes:
     tipo: prensa_general
     fecha_consulta: "2026-12-24"
     cita: "Paterna como principal foco al reunir cinco instalaciones operativas […] además del centro corporativo propio de Edicom"
+  - id: src-edicom-business2019
+    url: "https://careers.edicomgroup.com/news/students-and-graduates-of-the-upv-to-visit-edicom/"
+    titulo: "Students and graduates of the UPV to visit EDICOM"
+    editor: "EDICOM"
+    tipo: empresa
+    fecha_publicacion: "2019-02-08"
+    fecha_consulta: "2026-12-28"
+    cita: "EDICOM Business Center, calle Charles Robert Darwin 8, Parque Tecnológico de Paterna."

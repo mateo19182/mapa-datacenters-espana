@@ -1,0 +1,60 @@
+id: diputacion-cadiz-epicsa-cpd
+nombre: "Diputación de Cádiz — CPD EPICSA"
+alias: ["CPD provincial EPICSA","Nube provincial de Cádiz"]
+tipo: edificio
+operador: "Empresa Provincial de Información de Cádiz (EPICSA)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cádiz"
+  provincia: "Cádiz"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-presentacion, src-prtr, src-ppt]
+
+estado: operativo
+estado_detalle: >-
+  CPD físico provincial gestionado por EPICSA en Cádiz. El proyecto de renovación y adecuación se puso en producción en noviembre de 2024, según el seguimiento PRTR y la presentación institucional de 11 de febrero de 2025. Sustituye una instalación anterior de 2007, que no se cuenta como otro CPD. La inversión publicada es de 580.000 euros; en febrero de 2025 se declaraban 500 TB de almacenamiento, más de 80 servidores y otros 200 virtualizados. No se convierte el recuento en un total de servidores físicos.
+estado_fuentes: [src-presentacion, src-prtr, src-ppt]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-presentacion]
+  - campo: energia
+    descripcion: "La Diputación publicó 50.434 kWh en agosto de 2024 (anterior CPD) y 25.773 kWh en noviembre de 2024 (nuevo CPD), interpretando la expresión original «kilowatios/hora» como energía mensual; no son series anuales comparables ni potencia TI. También publicó 16.353 kg CO2 en octubre y 10.566 kg en noviembre de 2024, sin aclarar metodología. No se calculan PUE ni WUE a partir de dichos datos."
+    fuentes: [src-presentacion]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección ni coordenadas de la instalación.
+    fuentes: [src-presentacion, src-prtr, src-ppt]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-presentacion
+    url: "https://dipucadiz.es/epicsa/noticias/Almudena-Martinez-presenta-el-Centro-que-da-soporte-a-la-gran-nube-provincial-de-datos"
+    titulo: "Diputación — Presentación nuevo CPD EPICSA, 11 de febrero de 2025"
+    editor: "Diputación de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Puesta en funcionamiento noviembre de 2024, inversión y cifras de energía y almacenamiento."
+  - id: src-prtr
+    url: "https://www.dipucadiz.es/prtr/proyectos//"
+    titulo: "Diputación — Seguimiento de proyectos PRTR"
+    editor: "Diputación de Cádiz"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "En noviembre de 2024 se puso en producción el nuevo CPD provincial."
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=9cd6d00d-404a-460e-a7b5-7a7d551388d7&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=2"
+    titulo: "EPICSA — Pliego expediente 2023/CCC_07/000001, p. 2"
+    editor: "Diputación de Cádiz / EPICSA"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Renovación de la infraestructura física del CPD provincial en dependencias de EPICSA."

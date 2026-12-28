@@ -15,15 +15,18 @@ ubicacion:
   ccaa: "La Rioja"
   direccion: Antiguo Recinto Ferial de Albelda de Iregua, parcela de 13.000 m² con 5.000 m² previstos
     para el Centro del Dato
-  lat: 42.3560509
-  lon: -2.4736796
+  lat: null
+  lon: null
+  no_derivar: true
   precision: municipio
-  fuentes: [ src-eldiario, src-osm, src-larioja-20260127 ]
+  fuentes: [ src-larioja-20250402, src-larioja-20260127 ]
 
 estado: en_tramitacion
 estado_detalle: >-
   Anunciado el 2 de abril de 2025 por el Gobierno de La Rioja. Financiado con
-  14,5 millones de euros de fondos europeos MRR-Next Generation. Se ubica en el
+  14,5 millones de euros de fondos europeos MRR-Next Generation para el
+  programa de datos, Corpus Oral, incubadora e infraestructura asociada, no como
+  inversión exclusiva del edificio CPD. La construcción se anunció en paralelo. Se ubica en el
   antiguo recinto ferial de Albelda de Iregua, sede del parque científico-tecnológico
   TECHRIOJA y del Centro Nacional de las Industrias del Español. La licitación se
   preveía para finales del primer semestre de 2025 y la ejecución para junio de 2026.
@@ -35,18 +38,30 @@ estado_detalle: >-
   Telefónica Soluciones, por 2.541.000 euros, el contrato de suministros y servicios
   para la incubadora de proyectos de IA y tecnologías del lenguaje, cuyo Centro del
   Dato se sitúa en Albelda. No se ha localizado confirmación de que la parte
-  constructiva del centro de datos se haya licitado ni ejecutado.
-estado_fuentes: [ src-eldiario, src-ep, src-larioja-20260127 ]
+  constructiva del centro de datos se haya licitado ni ejecutado. El presidente
+  del Gobierno riojano describió el 1 de septiembre de 2026 la habilitación de
+  la parcela para el CPD; el nuevo edificio empresarial sobre 2.000 m² de
+  parcela anunciado en el mismo discurso es otra actuación de TECHRIOJA.
+  No se acredita la apertura física del CPD.
+estado_fuentes: [ src-eldiario, src-ep, src-larioja-20260127, src-larioja-20250402, src-parlamento-20260901 ]
 
 potencia: []
 
 fases: []
 
-superficie_construida_m2: 5000
 superficie_parcela_m2: 13000
-inversion_anunciada_eur: 14500000
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La parcela cedida tiene 13.000 m²; de ella se prevé utilizar 5.000 m²
+      para el centro y espacio de datos. No es superficie construida verificada.
+    fuentes: [src-larioja-20250402, src-larioja-20260127]
+  - campo: ubicacion
+    descripcion: >-
+      Se conserva el municipio y la descripción del Recinto Ferial, sin deducir
+      un pin de la parcela a partir del centroide municipal.
+    fuentes: [src-larioja-20250402]
   - campo: potencia
     descripcion: "No consta ninguna cifra de potencia eléctrica ni de carga TI."
     fuentes: [src-eldiario]
@@ -59,11 +74,10 @@ incertidumbres:
     fuentes: [ src-eldiario, src-ep, src-larioja-20260127 ]
   - campo: inversion_anunciada_eur
     descripcion: >-
-      Se manejan cifras distintas: 14,5 millones (elDiario.es, abril de 2025), 14
-      millones (comparecencia parlamentaria de mayo de 2026, y la oposición eleva a
-      21 millones el importe de fondos europeos en riesgo). No se sustituye el valor
-      registrado.
-    fuentes: [src-eldiario, src-ep]
+      Los 14,5 millones de euros de la nota oficial comprenden el programa digital
+      de datos, Corpus Oral, incubadora y asistencia, no el coste exclusivo del
+      inmueble. Se mantiene la cifra como contexto, no como inversión del CPD.
+    fuentes: [src-larioja-20250402, src-larioja-20260127]
   - campo: fecha_puesta_en_servicio
     descripcion: La ficha oficial contiene una cabecera genérica errónea «01 Agosto 2017». El bloque de
       la noticia y la hemeroteca oficial coinciden en 27/01/2026. Junio 2026 es una previsión de
@@ -71,7 +85,7 @@ incertidumbres:
     fuentes: [ src-larioja-20260127 ]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-eldiario
@@ -116,3 +130,17 @@ fuentes:
     fecha_publicacion: 2026-01-27
     fecha_consulta: "2026-10-17"
     cita: El importe del contrato, financiado a través de fondos europeos, asciende a 2.541.000 euros
+  - id: src-larioja-20250402
+    url: "https://www.larioja.org/innovacion/en/noticias/historico-noticias/noticia-innovacion/capellan-anuncia-inminente-licitacion-proyecto-desarrollar"
+    titulo: "Capellán anuncia la licitación del proyecto del centro de datos de Industrias del Español"
+    editor: "Gobierno de La Rioja"
+    tipo: oficial
+    fecha_publicacion: "2025-04-02"
+    fecha_consulta: "2026-12-28"
+  - id: src-parlamento-20260901
+    url: "https://www.parlamento-larioja.org/recursos-de-informacion/publicaciones-oficiales/diarios-de-sesiones/dspr-11-66/at_download/file#page=19"
+    titulo: "Diario de Sesiones 66, debate de la región, p. 7219"
+    editor: "Parlamento de La Rioja"
+    tipo: oficial
+    fecha_publicacion: "2026-09-01"
+    fecha_consulta: "2026-12-28"

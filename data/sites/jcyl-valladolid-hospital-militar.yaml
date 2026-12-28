@@ -36,6 +36,27 @@ estado_fuentes: [src-dcm, src-esmartcity, src-elespanol, src-jcyl2022]
 
 potencia: []
 
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Plataforma corporativa de ejecución de LLM — dos servidores de producción"
+    operador_computo: Junta de Castilla y León
+    modelo: "NVIDIA H200 NVL 141 GB"
+    unidades: 4
+    tipo_unidad: acelerador
+    nodos: 2
+    estado: operativo
+    fecha_dato: "2026-08-20"
+    fuentes: [src-jcyl-ia-ampliacion, src-jcyl-ia-memoria, src-jcyl-ia-adj]
+    nota: >-
+      El documento firmado de ampliación D2026/014265, pp. 24 y 30,
+      acredita dos servidores en producción en el CPD principal, cada uno
+      con dos unidades H200 NVL de 141 GB (2 × 2 = 4). La fecha es la
+      de la declaración documental, no de instalación. El tercero de
+      los tres servidores adquiridos en 2025 queda fuera de este recuento.
+      La ampliación solicitada de cuatro tarjetas adicionales no se suma.
+
 fases: []
 
 superficie_construida_m2: 750
@@ -94,15 +115,27 @@ incertidumbres:
     fuentes: [src-esmartcity, src-elespanol]
   - campo: estado
     descripcion: >-
-      La fuente más reciente localizada sobre esta instalación es de febrero de
-      2023. En septiembre de 2024 la Junta licitó y anunció una remodelación de un
-      millón de euros, pero referida al CPD de respaldo, que puede no ser este
-      inmueble. No se ha localizado ninguna fuente de 2025 o 2026 que documente la
-      situación y la capacidad actuales.
-    fuentes: [src-elespanol]
+      El documento firmado D2026/014265 de agosto de 2026 acredita dos
+      servidores de IA en producción en el CPD principal. Las fuentes
+      de 2025 y 2026 no publican su capacidad eléctrica actual. La
+      remodelación anunciada en septiembre de 2024 para el CPD de
+      respaldo no se atribuye a este inmueble.
+    fuentes: [src-jcyl-ia-memoria, src-jcyl-ia-ampliacion, src-elespanol]
+  - campo: computo
+    descripcion: >-
+      El expediente D2025/006143 fue adjudicado a Esprinet el 25 de junio
+      de 2025 por 234.500 euros sin impuestos para tres servidores con GPU
+      destinados al edificio de Paseo de Zorrilla 1. La documentación de
+      agosto de 2026 confirma dos de ellos en producción y sus cuatro H200
+      NVL, pero no identifica el hardware o estado del tercero.
+      D2026/014265 prevé cuatro H200 NVL adicionales para esos dos servidores,
+      sin acta de recepción o puesta en marcha verificada. Las ranuras libres
+      no equivalen a GPU instaladas. No se suma la ampliación ni se deduce
+      la potencia del centro de las especificaciones del equipo.
+    fuentes: [src-jcyl-ia-memoria, src-jcyl-ia-adj, src-jcyl-ia-ampliacion]
 
 confianza: baja
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-dcm
@@ -172,3 +205,23 @@ fuentes:
     fecha_publicacion: "2022-08-09"
     fecha_consulta: "2026-12-27"
     cita: "Pliego firmado en 2022 confirma el CPD principal en el antiguo Hospital Militar, Paseo de Zorrilla 1, y responsabilidad del Servicio de Informática Corporativa."
+  - id: src-jcyl-ia-memoria
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=S6gQv6B%2FeBibbIjpgHSqMtSw74h0QOlx4fzVXHKj9uFDcJV6%2FiOSZujD3OX7O747hNwX%2BmfGl1IAfk5oooPO9lTKDDGYB47sS2aEKS9TBZLfdyQgZAdTm3EfcUAC7CJ6&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8"
+    titulo: "JCyL — D2025/006143, informe propuesta firmado, §13 lugar de entrega"
+    editor: Junta de Castilla y León
+    tipo: oficial
+    fecha_publicacion: "2025-04-21"
+    fecha_consulta: "2026-12-28"
+  - id: src-jcyl-ia-adj
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8CVvsZkzVMm%2BofqX9twK6p9B6gfUVpcij1soXyxk1O3a3eTUzT3TJGhK1lHRiBeQ9t%2FKMAGYePX79gM6UlvONvsaacuEsZ1T25lgwWOvzDM%2F%2Fq7NB2iMZvNyf0xrJmjt&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "JCyL — D2025/006143, anuncio de adjudicación de tres servidores para IA, p. 2"
+    editor: Junta de Castilla y León
+    tipo: oficial
+    fecha_publicacion: "2025-06-25"
+    fecha_consulta: "2026-12-28"
+  - id: src-jcyl-ia-ampliacion
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Kv2kkJdxwtnVMMx4xQygaGRJhibFsYA3mhbQs%2Fs3rfS%2BLvWPlNFLO5AOsZBgsYbMrlpYG%2FYTVi%2Bz%2BiUgI3Z%2Fjak8E9Bqflo%2FqdWJ4YE%2B%2F6eB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=24"
+    titulo: "JCyL — D2026/014265, documento de invitación firmado, pp. 11, 24 y 30"
+    editor: Junta de Castilla y León
+    tipo: oficial
+    fecha_consulta: "2026-12-28"

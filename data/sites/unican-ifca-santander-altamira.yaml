@@ -102,6 +102,20 @@ incertidumbres:
       No se suman ni se atribuye una cantidad a Altamira fuera del inventario
       wngpu publicado.
     fuentes: [src-ifca-bcb, src-ifca-csic-servicio, src-hpc, src-ifca-dl-20210604]
+  - campo: computo
+    descripcion: >-
+      Dos adquisiciones distintas para el IFCA fueron formalizadas en 2026.
+      El expediente 34558/26 (AR7/IPCC-CORDEX, adjudicación 9 de febrero)
+      prevé un nodo de cuatro GPU Hopper idénticas con 140 GB HBM3e por GPU
+      como mínimo, con destino explícito al CPD del IFCA; el expediente
+      34544/26 (ENGRAMMER, adjudicación 7 de febrero) prevé un nodo de
+      cuatro GPU PCIe con un mínimo de 140 GB por tarjeta. Son requisitos
+      de suministro, no actas de recepción ni SKU adjudicados. No se
+      ha verificado qué adquisición corresponde al nodo H200 NVL ya
+      recogido en wngpu, ni si la otra se ha instalado o pertenece a otro
+      perímetro. No se añaden GPU al inventario instalado ni se cuentan
+      las ocho ranuras del chasis como tarjetas.
+    fuentes: [src-ifca-34558-boe, src-ifca-34558-ppt, src-ifca-34544-boe, src-ifca-34544-ppt]
   - campo: computo.fecha_dato
     descripcion: >-
       El manual técnico del IFCA no indica fecha de corte del inventario de la partición wngpu. Se conserva la fecha de consulta en la fuente, no como fecha del dato.
@@ -120,6 +134,13 @@ incertidumbres:
       Las configuraciones de GPU ofrecidas en máquinas virtuales del catálogo cloud no
       son un recuento de tarjetas físicas.
     fuentes: [src-ifca-dl-20210604, src-hpc, src-ifca-cloud-flavors]
+  - campo: refrigeracion
+    descripcion: >-
+      La memoria justificativa de ENGRAMMER describe aprovechamiento de
+      aire exterior y un PUE cercano a uno para el CPD de destino, sin
+      periodo ni método de medición publicados. Se conserva como
+      descripción cualitativa, no PUE anual medido ni prueba de WUE cero.
+    fuentes: [src-ifca-34544-memoria]
   - campo: nombre
     descripcion: >-
       No confundir con el «Campus Tecnológico de Datos Altamira» de Piélagos y
@@ -128,7 +149,7 @@ incertidumbres:
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -213,3 +234,36 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-26"
     cita: "más de 100 V100 y T4"
+
+  - id: src-ifca-34558-boe
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-7674"
+    titulo: "BOE-B-2026-7674 — formalización del suministro de nodo IA IFCA, expediente 34558/26"
+    editor: Agencia Estatal BOE
+    tipo: oficial
+    fecha_publicacion: "2026-03-13"
+    fecha_consulta: "2026-12-28"
+  - id: src-ifca-34558-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Al8GmMibr%2F%2FTgLsElCdO9%2FBpTbluUkCoPkTbB%2BkyehD%2BxiPttD3mzvBj%2BOExVPp6oA4uj6JUil2nPtRj9acACV65XL0Y4X7Tn2kaUM82erQ%2F%2Fq7NB2iMZvNyf0xrJmjt&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "CSIC — PPT firmado 34558/26, OTE 254/25, pp. 1–2"
+    editor: Consejo Superior de Investigaciones Científicas
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+  - id: src-ifca-34544-boe
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-5945"
+    titulo: "BOE-B-2026-5945 — formalización del suministro de nodo IA IFCA, expediente 34544/26"
+    editor: Agencia Estatal BOE
+    tipo: oficial
+    fecha_publicacion: "2026-02-27"
+    fecha_consulta: "2026-12-28"
+  - id: src-ifca-34544-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ieTs4Us0XjZDyn%2F7q1OgA%2B2a4o95H5FCow2wL1tu%2FuYTMoNXqLA4NUXcaGnbOpK7Fd%2BkwDYNLgUlgQ8KpnYk8XMKYOK9w0El0uYvuU1GH57VTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "CSIC — PPT firmado 34544/26, OTE 267/25 (ENGRAMMER), p. 1"
+    editor: Consejo Superior de Investigaciones Científicas
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+  - id: src-ifca-34544-memoria
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=wh6o%2Bxsp877PAGtfNmRImGWIlooqCkBxu0sdDRSMclebQZbmq%2F9mmac7lKKWFixTDXP9TwHAl4EETqfiG3QHBGBt1LJgXi2Gzkz%2BB1%2BPS4eCx2e6p7hqtlp2aFupgHMr&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "CSIC — memoria justificativa ENGRAMMER, p. 2"
+    editor: Consejo Superior de Investigaciones Científicas
+    tipo: oficial
+    fecha_consulta: "2026-12-28"

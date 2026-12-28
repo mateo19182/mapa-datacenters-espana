@@ -2,9 +2,11 @@ id: plexval-paterna-ciudad-de-sevilla
 nombre: "Plexval — Paterna (Fuente del Jarro)"
 alias:
   - "Plexval Datacenter"
+  - "Plexval Valencia Datos"
+  - "Axarnet Valencia (Plexval)"
 tipo: edificio
-operador: "Plexval"
-propietario: "Axarnet Comunicaciones S.L."
+operador: "Axarnet Comunicaciones S.L."
+propietario: "Desconocido"
 modelo: colocation
 
 ubicacion:
@@ -21,17 +23,33 @@ estado: operativo
 estado_detalle: >-
   Instalación de colocation registrada como facility activa en PeeringDB bajo la
   organización Axarnet Comunicaciones S.L. y listada como operativa en el directorio del
-  Observatorio Español de Data Centers.
-estado_fuentes: [src-1, src-2]
+  Observatorio Español de Data Centers. La sociedad histórica Plexval Valencia Datos, S.L.
+  fue absorbida por Infortelecom Hosting en junio de 2017; esta última acordó absorber
+  su filial Axarnet en noviembre de 2019 y adoptó la denominación Axarnet Comunicaciones
+  en noviembre de 2020. La cadena mercantil corrobora la identidad del operador listado,
+  pero no confirma por sí sola la continuidad del inmueble, el modo de explotación ni
+  su titularidad jurídica. La política de seguridad de Axarnet identifica otro CPD, OASIX
+  en Louis Pasteur 6 (actual ficha Templus), sin prueba de traslado desde Plexval.
+estado_fuentes: [src-1, src-2, src-borme2017, src-borme2019, src-borme2020, src-axarnet-sgsi]
 
 incertidumbres:
+  - campo: operador
+    descripcion: >-
+      En PeeringDB la organización es Axarnet; Plexval es la denominación histórica. La
+      documentación mercantil no acredita titularidad del edificio ni un cambio de operador
+      físico en una fecha concreta. El CPD OASIX de la política SGSI es una dirección distinta;
+      no se registra como una segunda instalación Plexval ni se da por hecho un traslado.
+    fuentes: [src-1, src-borme2017, src-borme2019, src-borme2020, src-axarnet-sgsi]
+  - campo: estado
+    descripcion: "El estado operativo procede de directorios; no se ha localizado confirmación primaria reciente de la continuidad del emplazamiento concreto de Ciudad de Sevilla 76."
+    fuentes: [src-1, src-2, src-axarnet-sgsi]
   - campo: potencia
     descripcion: >-
       No consta potencia, superficie ni número de racks en las fuentes consultadas.
     fuentes: [src-1, src-2]
 
 confianza: baja
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -48,3 +66,34 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-29"
     cita: "Plexval | Paterna | Comunidad Valenciana | COLOCATION | Operativo"
+  - id: src-borme2017
+    url: "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2017-113-46"
+    titulo: "BORME 16 junio 2017, actos 251446 y 251451"
+    editor: "Registro Mercantil / BOE"
+    tipo: oficial
+    fecha_publicacion: "2017-06-16"
+    fecha_consulta: "2026-12-28"
+    cita: "Absorción de Plexval Valencia Datos por Infortelecom Hosting y extinción de la absorbida, inscripción 9 de junio."
+  - id: src-borme2019
+    url: "https://www.boe.es/borme/dias/2019/11/13/pdfs/BORME-C-2019-8260.pdf"
+    titulo: "BORME anuncio 8260, acuerdo de fusión por absorción"
+    editor: "Infortelecom Hosting / BOE"
+    tipo: oficial
+    fecha_publicacion: "2019-11-13"
+    fecha_consulta: "2026-12-28"
+    cita: "Acuerdo de absorción de la filial íntegramente participada Axarnet Comunicaciones por Infortelecom Hosting."
+  - id: src-borme2020
+    url: "https://www.boe.es/borme/dias/2020/11/20/pdfs/BORME-A-2020-224-46.pdf#page=5"
+    titulo: "BORME 20 noviembre 2020, acto 406311"
+    editor: "Registro Mercantil / BOE"
+    tipo: oficial
+    fecha_publicacion: "2020-11-20"
+    fecha_consulta: "2026-12-28"
+    cita: "Infortelecom Hosting adopta la denominación Axarnet Comunicaciones SL."
+  - id: src-axarnet-sgsi
+    url: "https://www.hostinet.com/informacion-legal/seguridad-informacion/"
+    titulo: "Política de Seguridad de la Información de Axarnet"
+    editor: "Axarnet (Hostinet)"
+    tipo: empresa
+    fecha_consulta: "2026-12-28"
+    cita: "El alcance SGSI identifica el centro OASIX Valencia, Carrer de Louis Pasteur 6, dirección distinta a Plexval."

@@ -30,6 +30,16 @@ estado_fuentes: [src-junta-operacion, src-junta-almacenamiento, src-sandetel-cal
 potencia: []
 
 incertidumbres:
+  - campo: computo
+    descripcion: >-
+      El PPT del Consejo de Transparencia y Protección de Datos de
+      Andalucía (CONTR 2026 332559, 30 de septiembre de 2026) documenta
+      que el propio Consejo aloja sus sistemas en Zoco y prevé un
+      servidor especializado para IA local con dos GPU NVIDIA de
+      al menos 48 GB GDDR6 cada una. No especifica el SKU, ni se ha
+      verificado la recepción o el inventario instalado; no se añade
+      ninguna GPU al inventario operativo del centro.
+    fuentes: [src-ctpda-ppt, src-ctpda-memoria]
   - campo: potencia
     descripcion: Los pliegos de infraestructura no acreditan una cifra comparable de potencia de TI u operativa.
     fuentes: [src-junta-operacion, src-junta-almacenamiento]
@@ -38,7 +48,7 @@ incertidumbres:
     fuentes: [src-junta-operacion]
 
 confianza: alta
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-junta-operacion
@@ -61,3 +71,16 @@ fuentes:
     editor: SANDETEL / Junta de Andalucía
     tipo: oficial
     fecha_consulta: "2026-12-25"
+  - id: src-ctpda-ppt
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/432814#page=3"
+    titulo: "CTPDA — CONTR 2026 332559, PPT firmado, pp. 3 y 6"
+    editor: Consejo de Transparencia y Protección de Datos de Andalucía
+    tipo: oficial
+    fecha_publicacion: "2026-09-30"
+    fecha_consulta: "2026-12-28"
+  - id: src-ctpda-memoria
+    url: "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec_documentacion/rest/descargar/documento/432816"
+    titulo: "CTPDA — memoria justificativa, servidor especializado de IA, CONTR 2026 332559"
+    editor: Consejo de Transparencia y Protección de Datos de Andalucía
+    tipo: oficial
+    fecha_consulta: "2026-12-28"

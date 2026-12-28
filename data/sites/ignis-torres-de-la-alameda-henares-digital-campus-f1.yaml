@@ -1,0 +1,155 @@
+id: ignis-torres-de-la-alameda-henares-digital-campus-f1
+nombre: "IGNIS — Henares Digital Campus Fase 1 (Torres de la Alameda)"
+alias:
+  - "Henares Digital Campus Fase 1"
+  - "DC1 Torres de la Alameda"
+  - "DC2 Torres de la Alameda"
+tipo: campus
+operador: "IGNIS"
+propietario: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Torres de la Alameda"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  direccion: "Ámbito de la alternativa 1, al sur del polígono Los Vallejos y oeste del núcleo de Torres de la Alameda"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pei1, src-die1]
+
+estado: en_tramitacion
+estado_detalle: >-
+  IGNIS Data Tria, S.L.U. figura como promotora del PEI, no titular del inmueble acreditada.
+  El expediente SIA 26/010 del PEI Henares Digital Campus Fase 1 está en consultas de evaluación
+  ambiental estratégica ordinaria, no en aprobación inicial ni información pública general.
+  El borrador de enero de 2026 prevé dos edificios de datos en Torres de la Alameda, DC1 y DC2,
+  con redes y dos subestaciones interiores; la infraestructura exterior alcanza Loeches.
+  La Aceleradora Urbanística tomó razón del proyecto de especial interés en su sesión de
+  10 de septiembre de 2026. La ubicación de la fase 2 es un campus distinto en Loeches.
+  El DIE plantea permisos en 2025-2027, construcción en 2028-2030 y operación progresiva desde
+  2030, condicionados a las autorizaciones y aprobación del PEI. No acreditan obras actuales.
+estado_fuentes: [src-consulta1, src-pei1, src-die1, src-aceleradora]
+
+potencia:
+  - tipo: no_especificado
+    valor_mw: 260
+    ambito: campus
+    referencia: "Potencia total de diseño de los dos edificios de la Fase 1: 130 MW por edificio"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-01"
+    fuentes: [src-pei1, src-die1]
+    nota: "Suma de dos magnitudes expresamente identificadas como potencia total, no IT ni potencia instalada. No incluye una posible ampliación."
+
+superficie_parcela_m2: 466200
+superficie_construida_m2: null
+
+refrigeracion: >-
+  El proyecto contempla refrigeración de proceso en circuito cerrado, minimizando el uso de agua.
+  El DIE indica que no se prevé consumo significativo de refrigeración, sin cuantificarlo.
+agua:
+  circuito: cerrado
+  sistema: "Refrigeración de proceso en circuito cerrado"
+  origen: "Red municipal de Torres de la Alameda / Canal de Isabel II, en proyecto"
+  nota: "No se publican consumo total anual, WUE ni autorización de suministro o vertido."
+  fuentes: [src-die1]
+
+conexion_electrica:
+  subestacion: "Proyecto de SET Torres de la Alameda I y II 220/30 kV"
+  tension_kv: 220
+  mw_solicitados: null
+  mw_concedidos: null
+  nota: >-
+    El borrador describe aproximadamente 484 MW de demanda concedida al conjunto del Henares Digital
+    Campus (fases 1 y 2) por asociación con fotovoltaicas de TotalEnergies en autoconsumo. La otra
+    memoria distingue 223,66 MW de DATA TESSERA y 260 MW de DATA TRIA. No se asigna esta cifra común
+    a cada campus ni se acredita energización. Las líneas e instalaciones descritas son proyectos.
+  fuentes: [src-pei1, src-die2]
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      Dos edificios de 130 MW de potencia total según el resumen de enero; un tercer edificio de
+      112 MW se menciona como posibilidad condicionada a la ampliación de permisos de acceso. No se
+      suma. Los 483,66 MW de acceso publicados en las memorias son del conjunto de las dos fases,
+      no IT ni autorización de los edificios.
+    fuentes: [src-pei1, src-die2]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La tabla 2.1 del DIE delimita 46,62 hectáreas de complejo CPD, con las dos subestaciones internas
+      incluidas, separado de terrenos exteriores de conexión. Es superficie de proyecto, no titularidad
+      catastral. Se describe una ocupación en planta aproximada de 45.716 m², no superficie ya construida.
+    fuentes: [src-die1]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      El borrador de fase 1 (p. 29 PDF) y el de fase 2 (p. 36 PDF) publican exactamente el mismo
+      presupuesto preliminar de ejecución material, 1.334.115.384 euros para el complejo de CPD.
+      No consta si es una cifra común o reutilizada; se conserva en texto sin duplicar la inversión
+      del conjunto. Ambos indican un plazo estimativo de 25 meses para el complejo.
+    fuentes: [src-die1, src-die2]
+  - campo: ubicacion
+    descripcion: >-
+      El DIE selecciona preliminarmente la alternativa 1, pero las alternativas urbanísticas se
+      definirán después del documento de alcance. Se registra únicamente el municipio del recinto,
+      no coordenadas de la alternativa ni emplazamiento de redes exteriores.
+    fuentes: [src-die1]
+  - campo: operador
+    descripcion: >-
+      El instrumento identifica a IGNIS Data Tria, S.L.U. como promotora. No identifica propietario
+      definitivo del suelo, operador de explotación ni cliente. Las denominaciones Data Tessera I y
+      Data Tria I se reutilizan para edificios de ambas fases, que están en municipios diferentes.
+    fuentes: [src-pei1, src-die2]
+
+enlaces_proyecto:
+  - "https://www.comunidad.madrid/transparencia/sia-26010-plan-especial-infraestructuras-henares-digital-campus-varios-municipios"
+confianza: media
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-consulta1
+    url: "https://www.comunidad.madrid/transparencia/sia-26010-plan-especial-infraestructuras-henares-digital-campus-varios-municipios"
+    titulo: "SIA 26/010 — PEI Henares Digital Campus Fase 1, consulta ambiental"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Trámite de consultas en evaluación ambiental estratégica; no información pública general."
+  - id: src-pei1
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/4_resumen_ejecutivo_4.pdf#page=7"
+    titulo: "PEI Henares Digital Campus Fase 1, borrador, resumen ejecutivo, pp. 6–7"
+    editor: "IGNIS Data Tria / Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-01"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      DC1 y DC2 Torres de la Alameda de 130 MW totales cada uno; posible ampliación de 112 MW,
+      condicionada. Demanda conjunta de las dos fases de aproximadamente 484 MW.
+  - id: src-die1
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/2_documento_inicial_estrategico_3.pdf"
+    titulo: "PEI Henares Digital Campus Fase 1, ordenación y DIE, pp. 29, 41–42, 63–65 y 93–94 PDF"
+    editor: "IGNIS Data Tria / Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-01"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Tabla 2.1, 46,62 ha de recinto CPD; alternativa 1 seleccionada preliminarmente, calendario
+      de permisos 2025-2027, construcción 2028-2030, operación desde 2030; presupuesto PEM
+      preliminar de 1.334.115.384 euros; refrigeración cerrada.
+  - id: src-die2
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/2_doc_ordenacion_y_doc_inicial_estrategico.pdf"
+    titulo: "PEI Henares Digital Campus Fase 2, ordenación y DIE, pp. 9, 36, 42 y 48 PDF"
+    editor: "IGNIS Data Tria / Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-04"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Recintos edificados distintos en Torres de la Alameda y Loeches, demanda conjunta 223,66 MW
+      de DATA TESSERA más 260 MW de DATA TRIA. Presupuesto preliminar idéntico al de fase 1.
+  - id: src-aceleradora
+    url: "https://www.comunidad.madrid/urbanismo/aceleradora-urbanistica"
+    titulo: "Aceleradora Urbanística, séptima sesión ordinaria, 10 septiembre 2026"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Toma de razón del Henares Digital Campus y de sus dos instrumentos PEI de especial relevancia."

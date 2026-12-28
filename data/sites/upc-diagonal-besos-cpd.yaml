@@ -1,0 +1,64 @@
+id: upc-diagonal-besos-cpd
+nombre: "Universitat Politècnica de Catalunya — CPD Campus Diagonal-Besòs"
+alias: ["CPD UPC Besòs", "CPD Campus Diagonal Besòs"]
+tipo: edificio
+operador: "Universitat Politècnica de Catalunya"
+modelo: corporativo
+
+ubicacion:
+  municipio: null
+  provincia: Barcelona
+  ccaa: Cataluña
+  lat: null
+  lon: null
+  precision: desconocida
+  no_derivar: true
+  fuentes: [src-upc15, src-upc25, src-gencat]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de procesamiento de datos del Campus Diagonal-Besòs
+  de la UPC, distinto de los CPDs del Campus Nord (Omega y Vèrtex)
+  y de Terrassa. La memoria universitaria 2015–2016 confirma el
+  acabado de las obras del CPD y espacios anexos. La memoria de
+  estrategia digital del curso 2024–2025 identifica el centro como
+  instalación existente y objeto de actualización. No se confunde
+  con centros comerciales ni estaciones de cable situados en el
+  entorno del Besòs.
+estado_fuentes: [src-upc15, src-upc25]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento verificables.
+    fuentes: [src-upc15, src-upc25]
+  - campo: ubicacion
+    descripcion: Campus acreditado; las referencias institucionales abarcan Barcelona y Sant Adrià de Besòs. Sin acreditación del municipio exacto del CPD, se conserva provincia y no se deriva un pin.
+    fuentes: [src-gencat]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-upc15
+    url: "https://www.upc.edu/historicsmemoria/2015-2016/Memoria%20UPC%202015_2016.pdf#page=15"
+    titulo: "UPC — Memoria del curso 2015–2016, p. 15"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Acabament de les obres del centre de processament de dades (CPD) i d'espais annexos."
+  - id: src-upc25
+    url: "https://www.upc.edu/memoria/ca/memories-de-cursos-anteriors/curs-2024-2025/recursos/estrategia-digital"
+    titulo: "UPC — Memoria del curso 2024–2025, estrategia digital"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Actuaciones de actualización en el CPD del Campus Diagonal-Besòs."
+  - id: src-gencat
+    url: "https://universitats.gencat.cat/es/detalls/oferta/4580-Ingenieria-Interdisciplinaria-e-Innovadora-docencia-en-ingles"
+    titulo: "Generalitat — Campus Diagonal Besòs, localización universitaria"
+    editor: "Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "El campus tiene referencias tanto en Sant Adrià de Besòs como Barcelona."

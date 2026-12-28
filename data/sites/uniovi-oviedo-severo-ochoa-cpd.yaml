@@ -8,20 +8,23 @@ ubicacion:
   municipio: Oviedo
   provincia: Asturias
   ccaa: "Asturias"
-  direccion: "Edificio Severo Ochoa, campus de El Cristo"
+  direccion: "Edificio Severo Ochoa, campus de El Cristo, calle Doctor Fernando Bonguera s/n, 33006 Oviedo"
   lat: null
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: [src-uniovi-presupuesto, src-uniovi-campus]
+  fuentes: [src-uniovi-presupuesto, src-uniovi-campus, src-uniovi-pa2024]
 estado: operativo
 estado_detalle: >-
   La documentación presupuestaria de la Universidad de Oviedo identifica el centro de
-  proceso de datos del Servicio de Informática en el edificio Severo Ochoa y la Cuenta
-  General 2024 registra gasto destinado a renovar la climatización de este CPD.
+  proceso de datos del Servicio de Informática en el edificio Severo Ochoa. La licitación
+  de renovación de climatización de 6 de junio de 2024 identifica su dirección en el campus
+  de El Cristo, presupuesto de 241.967,25 € sin IVA (292.780,37 € con IVA), valor estimado
+  282.634,01 €. No es el coste final del CPD ni confirma por sí sola la recepción de las obras.
+  La Cuenta General 2024 registra gasto destinado a renovar la climatización del CPD.
   Es un centro institucional; no se presume la culminación de los antiguos planes de
   consolidación procedentes de Mieres.
-estado_fuentes: [src-uniovi-presupuesto, src-uniovi-cuentas]
+estado_fuentes: [src-uniovi-presupuesto, src-uniovi-cuentas, src-uniovi-pa2024]
 potencia: []
 incertidumbres:
   - campo: ubicacion
@@ -31,7 +34,7 @@ incertidumbres:
     descripcion: No constan potencia IT, de acceso ni recuento GPU atribuible.
     fuentes: [src-uniovi-cuentas]
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-28"
 fuentes:
   - id: src-uniovi-cuentas
     url: "https://transparencia.uniovi.es/documents/1055918/5587557/Cuenta%2BGeneral%2B2024%2BTOMO%2BI.pdf/3e6ef246-d67c-f11d-be86-94bc554c4e27?t=1762328218854#page=76"
@@ -51,3 +54,11 @@ fuentes:
     editor: Universidad de Oviedo
     tipo: oficial
     fecha_consulta: "2026-12-25"
+  - id: src-uniovi-pa2024
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=03bab9b4-4d90-4ac8-8dbc-d545c34844af&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=4"
+    titulo: "Licitación PA-S 2024/000054, renovación de climatización del CPD, pp. 1 y 4"
+    editor: "Rectorado de la Universidad de Oviedo"
+    tipo: oficial
+    fecha_publicacion: "2024-06-06"
+    fecha_consulta: "2026-12-28"
+    cita: "CPD del edificio Severo Ochoa, Campus El Cristo, C/ Doctor Fernando Bonguera s/n. Presupuesto sin impuestos 241.967,25 €."

@@ -2,7 +2,7 @@ id: aws-la-puebla-de-hijar-la-llanada
 nombre: "AWS Consolidación Región Aragón — La Puebla de Híjar y Azaila"
 alias:
   - "Campus AWS Teruel"
-  - "Sector La Llanaza"
+  - "Sector La Llanaza (Acuerdo de marzo)"
   - "La Llanada / Los Bolares"
 tipo: campus
 operador: "Amazon Web Services"
@@ -13,11 +13,11 @@ ubicacion:
   municipio: "La Puebla de Híjar"
   provincia: "Teruel"
   ccaa: "Aragón"
-  direccion: "Zonas «La Llanada» y «Los Bolares», entre la N-232 y el trazado previsto de la autovía A-68, a 2,3 km al noroeste del casco urbano; una parte menor en el término municipal de Azaila"
+  direccion: "Zonas «La Llanada» y «Los Bolares», entre la N-232 y el trazado previsto de la autovía A-68, a 2,3 km al noroeste del casco urbano según el Acuerdo de marzo; sector productivo en La Puebla de Híjar"
   lat: 41.213239
   lon: -0.445625
   precision: municipio
-  fuentes: [src-1, src-3]
+  fuentes: [src-1, src-3, src-boa-20261203-piga]
 
 estado: en_tramitacion
 estado_detalle: Campus del "Plan para la consolidación de la Región AWS en Aragón", declarado
@@ -54,7 +54,7 @@ fases:
       una de las fases 1, 2 y 3, en un periodo indicativo de 10 años sujeto a infraestructuras y
       demanda.
 
-superficie_parcela_m2: 3285900
+superficie_parcela_m2: 1960486.06
 inversion_anunciada_eur: 2275421679.37
 enlaces_proyecto:
   - "https://www.aragon.es/-/aws-consolidacion"
@@ -99,9 +99,10 @@ incertidumbres:
     fuentes: [src-1, src-2]
   - campo: ubicacion
     descripcion: >-
-      El ámbito afecta a dos términos municipales (La Puebla de Híjar y Azaila). Las
-      coordenadas registradas son el centroide municipal de La Puebla de Híjar.
-    fuentes: [src-1, src-3]
+      El ámbito territorial afecta a La Puebla de Híjar y Azaila, pero la Orden de diciembre
+      sitúa íntegramente el sector urbanístico productivo en La Puebla de Híjar. Las coordenadas
+      registradas son el centroide municipal, no el emplazamiento exacto.
+    fuentes: [src-1, src-3, src-boa-20261203-piga]
   - campo: potencia
     descripcion: >-
       La prensa publicó 100 MW sin tipificar. La memoria del PIGA describe dos conexiones
@@ -114,16 +115,18 @@ incertidumbres:
       por emplazamiento. Las únicas cifras que da son del conjunto de la inversión de AWS:
       33.700 millones de euros en la Región de AWS en España durante 2026-2035, una media
       anual de 29.900 empleos a tiempo completo en España de los que unos 13.400 estarían en
-      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se registran
-      en «empleo» ni en «inversion_anunciada_eur» porque atribuirlas a este emplazamiento
+      Aragón, y 6.700 empleos anuales directos en España (4.200 en Aragón). No se atribuyen esas cifras regionales
+      a este emplazamiento
       —uno de los once de AWS en Aragón— multiplicaría la misma cifra por cada ficha.
     fuentes: [src-4]
   - campo: superficie_parcela_m2
     descripcion: >-
       La Orden da un ámbito total de 3.323.656,49 m² y un sector «La Llanada», solo en La Puebla de
       Híjar, de 2.264.718,65 m² (área sur de 1.576.606,62 m² y norte de 688.112,03 m²), con 370.000 m²
-      edificables. La ficha registra 3.285.900 m² del Acuerdo de marzo. No se sustituye la cifra.
-    fuentes: [src-boa-20261203-piga]
+      edificables. La memoria de agosto, tabla 1 (p. 14 PDF), identifica 1.960.486,06 m² de parcela privada
+      con edificación y urbanización privada; se registra esta última, no los 3.285.900 m² del ámbito
+      del Acuerdo de marzo ni el sector bruto. No acredita adquisición definitiva.
+    fuentes: [src-boa-20261203-piga, src-memoria-parcela]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Inversión del PIGA atribuida a La Puebla de Híjar en el informe de sostenibilidad económica, sin
@@ -136,7 +139,7 @@ incertidumbres:
     fuentes: [src-boa-20261203-piga]
 
 confianza: media
-ultima_verificacion: 2026-12-19
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-1
@@ -224,3 +227,13 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-19"
     cita: "La Puebla de Híjar: 410.204,00 m³/año"
+  - id: src-memoria-parcela
+    url: "https://www.aragon.es/documents/d/guest/i-1-memoria-justificativa#page=14"
+    titulo: "PIGA Consolidación Región AWS, Tomo I.1 Memoria justificativa, tabla 1, p. 14 PDF"
+    editor: "Gobierno de Aragón / Amazon Data Services Spain"
+    tipo: oficial
+    fecha_publicacion: "2026-08"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Tabla 1, La Puebla de Híjar: 1.960.486,06 m² de parcela privada, con edificación y urbanización privada,
+      diferenciados del ámbito total del PIGA. Superficie prevista, no titularidad inscrita.

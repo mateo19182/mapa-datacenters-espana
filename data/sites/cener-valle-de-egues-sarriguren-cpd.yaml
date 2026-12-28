@@ -24,7 +24,13 @@ estado_detalle: >-
   H200 NVL de 141 GB o superior y puntúa una segunda como mejora; el acta de valoración indica cero
   puntos por mejoras. La instalación corresponde al equipo de sistemas de CENER.
   No consta acta de recepción o puesta en marcha del nuevo servidor ni inventario GPU actual.
-  El estado se refiere al CPD existente, no al suministro nuevo.
+  El estado se refiere al CPD existente, no al suministro nuevo. La página de
+  recursos de energía eólica de CENER documenta ORTZ, un clúster de 520 núcleos
+  x86-64 y 1.253 GB de RAM; el inventario no tiene fecha de corte ni representa
+  todos los equipos del CPD. Un trabajo académico de la UPNA de 2020 analizó
+  mediciones eléctricas intermitentes de 2015–2016 y extrapoló el consumo
+  anual. No se ha recuperado el informe íntegro para comprobar las cifras,
+  por lo que no se registra consumo anual, PUE ni ahorros de ese estudio.
 estado_fuentes: [src-pliego, src-adjudicacion, src-valoracion]
 potencia: []
 
@@ -51,7 +57,7 @@ incertidumbres:
     descripcion: "La dirección de entrega está confirmada; no consta coordenada de la sala técnica."
     fuentes: [src-pliego]
 confianza: baja
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-28"
 
 fuentes:
   - id: src-pliego
@@ -85,3 +91,16 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-23"
     cita: "SARRIGUREN — Ayuntamiento Valle de Egüés"
+  - id: src-cener-ortz
+    url: "https://www.cener.com/areas-de-investigacion/energia-eolica/infraestructuras-y-recursos-tecnicos/"
+    titulo: "Infraestructuras y recursos técnicos de energía eólica — clúster ORTZ"
+    editor: "Fundación CENER"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+  - id: src-upna-tfm-2020
+    url: "https://academica-e.unavarra.es/entities/publication/057ede24-1941-44b8-b1fb-59839af82971"
+    titulo: "Análisis de la eficiencia energética y propuestas de mejora para CPD de CENER — resumen del TFM de Ibai Retegi Zamorano"
+    editor: "Universidad Pública de Navarra"
+    tipo: oficial
+    fecha_publicacion: "2020"
+    fecha_consulta: "2026-12-28"

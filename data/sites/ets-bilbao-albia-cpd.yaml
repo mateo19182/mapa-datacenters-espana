@@ -1,0 +1,63 @@
+id: ets-bilbao-albia-cpd
+nombre: "Euskal Trenbide Sarea — CPD Albia"
+alias: ["CPD ETS Albia"]
+tipo: edificio
+operador: "Euskal Trenbide Sarea (ETS)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Bilbao
+  provincia: Bizkaia
+  ccaa: "País Vasco"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-ets]
+
+estado: operativo
+estado_detalle: >-
+  Uno de los dos centros de proceso de datos físicos de Euskal Trenbide
+  Sarea (ETS) en Bilbao. El contrato de mantenimiento P20023596,
+  adjudicado en 2023 y con vigencia prevista hasta 2027, identifica
+  expresamente ambos CPDs en emplazamientos distintos. No son dos
+  denominaciones para un mismo centro ni un proyecto de construcción
+  anunciado en 2026. La documentación posterior y la ficha del
+  contratante corroboran su existencia.
+estado_fuentes: [src-ppt, src-contrato, src-ets]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-ppt]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección de sala ni coordenadas.
+    fuentes: [src-ets]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-ppt
+    url: "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14292921&R01HNoPortal=true#page=4"
+    titulo: "ETS — Expediente P20023596, pliego de mantenimiento de CPDs, sección 3, p. 4"
+    editor: "Euskal Trenbide Sarea / Gobierno Vasco"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Identificación de dos CPDs físicos en Bilbao."
+  - id: src-contrato
+    url: "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso351820/es_doc/index.html"
+    titulo: "ETS — Expediente P20023596"
+    editor: "Gobierno Vasco"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Contrato de mantenimiento de los CPDs de ETS."
+  - id: src-ets
+    url: "https://www.ets-rfv.euskadi.eus/contenidos/informacion/ets_sostenible/es_def/adjuntos/2020-Declaracion-ambiental-Anexo-VII-ETS-Castellano-fdo-AENOR.pdf#page=3"
+    titulo: "ETS — Declaración ambiental de 2020, p. 3"
+    editor: "Euskal Trenbide Sarea"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Dos emplazamientos institucionales distintos en Bilbao."

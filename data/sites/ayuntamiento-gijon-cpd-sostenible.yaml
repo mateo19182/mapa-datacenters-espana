@@ -1,0 +1,65 @@
+id: ayuntamiento-gijon-cpd-sostenible
+nombre: "Ayuntamiento de Gijón/Xixón — CPD municipal"
+alias: ["CPD municipal Gijón", "Centro de procesos de datos sostenible (PRTR)"]
+tipo: edificio
+operador: "Ayuntamiento de Gijón/Xixón"
+modelo: corporativo
+
+ubicacion:
+  municipio: Gijón
+  provincia: Asturias
+  ccaa: Asturias
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-prtr, src-acta24, src-acta25]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de proceso de datos municipal, desarrollado en el
+  proyecto PRTR de modernización de infraestructura tecnológica.
+  El acta municipal de abril de 2024 declara el nuevo CPD construido
+  e instalado y el acta de 22 de octubre de 2025 confirma que ya
+  funciona, con traslado progresivo de equipos anteriores. No
+  se contabiliza por separado la antigua instalación municipal
+  ni se confunde con los centros científicos de Gijón.
+estado_fuentes: [src-prtr, src-acta24, src-acta25]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados.
+    fuentes: [src-prtr]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección ni coordenadas de la instalación.
+    fuentes: [src-acta25]
+
+confianza: alta
+ultima_verificacion: "2026-12-28"
+
+fuentes:
+  - id: src-prtr
+    url: "https://drupal.gijon.es/es/centro-de-procesos-de-datos-sostenible-prtr"
+    titulo: "Ayuntamiento de Gijón — Centro de procesos de datos sostenible (PRTR)"
+    editor: "Ayuntamiento de Gijón"
+    tipo: oficial
+    fecha_consulta: "2026-12-28"
+    cita: "Construcción de un nuevo Centro de Proceso de Datos."
+  - id: src-acta24
+    url: "https://documentos.gijon.es/doc/Actas/Comisiones%20de%20Pleno/Hacienda%2C%20Econom%C3%ADa%2C%20Empleo%20y%20Personal/2024/20240418%20Acta%20del%2018%20de%20abril%20de%202024.pdf#page=8"
+    titulo: "Ayuntamiento — Acta Comisión de Hacienda, 18 de abril de 2024, p. 8"
+    editor: "Ayuntamiento de Gijón"
+    tipo: oficial
+    fecha_publicacion: "2024-04-18"
+    fecha_consulta: "2026-12-28"
+    cita: "Un nuevo CPD, que ya está construido e instalado."
+  - id: src-acta25
+    url: "https://documentos.gijon.es/doc/Actas/Comisiones%20de%20Pleno/Hacienda%2C%20Econom%C3%ADa%2C%20Empleo%20y%20Personal/2025/20251022%20Acta%20del%2022%20de%20octubre%20de%202025.pdf#page=11"
+    titulo: "Ayuntamiento — Acta Comisión de Hacienda, 22 de octubre de 2025, p. 11"
+    editor: "Ayuntamiento de Gijón"
+    tipo: oficial
+    fecha_publicacion: "2025-10-22"
+    fecha_consulta: "2026-12-28"
+    cita: "El CPD ya funciona."

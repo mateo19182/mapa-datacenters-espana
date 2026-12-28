@@ -116,7 +116,7 @@ conexion_electrica:
     - src-dv
     - src-ec
     - src-aai-202604
-superficie_construida_m2: 49543
+superficie_construida_m2: null
 
 refrigeracion: >-
   Circuitos sellados y sistema de vertido cero según la promotora, con patios
@@ -155,6 +155,9 @@ empleo:
       construcción.
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: La información publicada durante la tramitación prevé 49.543 m² de edificios y elementos constructivos asociados en las dos fases; es superficie de diseño, no obra ejecutada. Se deja sin dato la superficie construida efectiva.
+    fuentes: [src-dv, src-aai-202604]
   - campo: superficie_parcela_m2
     descripcion: La AAI distingue 238,71 ha de parcelas catastrales actuales, 117,83 ha para la parcela
       a segregar y 239.118,35 m² de superficies del complejo, tabla 7. Se registra la parcela de
@@ -191,7 +194,7 @@ incertidumbres:
       - src-osm
       - src-aai-202604
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-28
 fuentes:
   - id: src-jcyl
     url: "https://medioambiente.jcyl.es/web/jcyl/MedioAmbiente/es/Plantilla100Detalle/1284745686027/Texto%20Generico/1285665196913/Texto"

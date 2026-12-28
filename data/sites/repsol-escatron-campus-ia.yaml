@@ -3,6 +3,8 @@ nombre: "Centro de datos de Escatrón — autoconsumo de 402 MW de Repsol"
 alias:
   - "Macrocentro de datos de Repsol en Escatrón"
   - "Campus digital de Escatrón"
+  - "CPD Escatrón"
+  - "DEA Proceso de Datos Hosting y actividades relacionadas, portales web"
 tipo: campus
 operador: null
 propietario: "Repsol (titular del suelo, de la central de ciclo combinado y del acceso de autoconsumo)"
@@ -14,23 +16,26 @@ ubicacion:
   provincia: "Zaragoza"
   ccaa: "Aragón"
   direccion: "Terrenos colindantes a la central de ciclo combinado de Repsol en Escatrón"
-  lat: 41.2870705
-  lon: -0.3249532
+  lat: null
+  lon: null
   precision: municipio
-  fuentes: [src-2, src-3, src-osm]
+  no_derivar: true
+  fuentes: [src-2, src-3, src-bopz-20261031]
 
 estado: anunciado
 estado_detalle: >-
-  Repsol registró en diciembre de 2024 la solicitud para desarrollar el proyecto en los
-  terrenos colindantes a su central de ciclo combinado de Escatrón, adquirida en 2018. En
-  febrero de 2025 Red Eléctrica le otorgó 402 MW de autoconsumo. Repsol ha declarado que no
-  será el promotor del centro de datos, sino el socio energético: la instalación la
-  desarrollaría un tercero todavía no identificado públicamente. En octubre de 2025 Repsol y
-  Forestalia anunciaron la hibridación de la central con quince parques eólicos para dar
-  soporte al futuro centro, y en julio de 2026 Repsol comprometió 11,8 millones de euros en la
-  infraestructura eléctrica que conectará esos parques con el campus. No hay proyecto
-  constructivo, promotor ni calendario publicados.
-estado_fuentes: [src-1, src-2, src-3, src-4]
+  El Consejo Provincial de Urbanismo de Zaragoza documenta que Repsol solicitó acceso
+  al nudo Escatrón 400 el 7 de noviembre de 2024 y que REE concedió acceso y conexión
+  en autoconsumo al CPD Escatrón el 16 de abril de 2025. La prensa había divulgado
+  en febrero de 2025 una autorización de 402 MW; el permiso reseñado en el acuerdo
+  oficial no cuantifica la potencia. Repsol confirmó 402 MW en octubre de 2025 y
+  declaró que el desarrollo del centro correspondería a un tercero. En octubre de
+  2025 Repsol y Forestalia anunciaron la hibridación de la central; en julio de 2026
+  se anunció inversión de 11,8 millones de euros en infraestructura eléctrica.
+  El acuerdo urbanístico del 8 de octubre de 2026 sobre instalaciones eléctricas
+  auxiliares es un acto de trámite, no licencia ni ejecución de obras del CPD.
+  No hay promotor final del CPD, proyecto constructivo del edificio ni calendario publicados.
+estado_fuentes: [src-1, src-2, src-3, src-4, src-bopz-20261031]
 
 potencia:
   - tipo: conexion_red
@@ -38,12 +43,14 @@ potencia:
     ambito: campus
     referencia: "Autoconsumo de energía renovable otorgado por Red Eléctrica de España"
     estado_asociado: anunciado
-    fecha_dato: "2025-02-20"
-    fuentes: [src-1, src-2, src-3]
+    fecha_dato: "2025-10-16"
+    fuentes: [src-1, src-2, src-3, src-bopz-20261031]
     nota: >-
-      Es la potencia concedida en el punto de conexión bajo régimen de autoconsumo, no la carga
-      TI del centro. Las primeras informaciones de enero de 2025 hablaban de «algo más de 400
-      MW»; 402 MW es la cifra que da la propia Repsol tras la autorización.
+      Potencia de acceso en autoconsumo, no carga IT. Repsol confirma 402 MW el
+      16 de octubre de 2025; la resolución urbanística publicada el 31 de octubre
+      de 2026 confirma la existencia de permiso de acceso de 16 de abril de 2025
+      sin cuantificar MW. La fecha de la noticia de febrero no se trata como fecha
+      de concesión formal.
   - tipo: generacion_asociada
     valor_mw: 818
     ambito: campus
@@ -64,16 +71,19 @@ potencia:
       capacidad del centro de datos.
 
 conexion_electrica:
-  subestacion: "Subestación de la central de ciclo combinado de Escatrón"
-  tension_kv: null
+  subestacion: "Nudo Escatrón 400 (REE), futura SE CPD Escatrón conectada a SET CCC Escatrón"
+  tension_kv: 400
   titular_red: "Red Eléctrica de España"
   mw_solicitados: 402
   mw_concedidos: 402
-  fuentes: [src-1, src-2, src-4]
+  fuentes: [src-1, src-2, src-3, src-4, src-bopz-20261031]
   nota: >-
-    Repsol prevé duplicar la subestación de la que dispone la central para acoger la
-    hibridación con las renovables que abastecerán al centro tecnológico, con una inversión de
-    11,8 millones de euros anunciada en julio de 2026.
+    La cifra solicitada y concedida de 402 MW procede de las noticias y del comunicado
+    de Repsol, no se cuantifica en el acuerdo público. El documento refiere solicitud
+    de 7 de noviembre de 2024 y permiso de 16 de abril de 2025, en régimen de
+    autoconsumo. La nueva SE CPD Escatrón y ampliaciones eléctricas siguen siendo
+    proyectos documentados; el informe urbanístico no acredita energización ni obra
+    del edificio CPD.
 
 inversion_anunciada_eur: null
 enlaces_proyecto: []
@@ -90,16 +100,25 @@ incertidumbres:
       La única cifra publicada, 402 MW, es potencia de acceso en autoconsumo. No consta ninguna
       cifra de carga TI ni de superficie de sala técnica.
     fuentes: [src-1, src-2]
+  - campo: potencia
+    descripcion: >-
+      Repsol publicó 818 MW de ciclo combinado y 805 MW de parques eólicos en 2025.
+      El acuerdo urbanístico de 2026 cita 804,36 MW instalados del ciclo combinado,
+      1.538,36 MW de generación tras la hibridación (15 módulos eólicos y almacenamiento),
+      y 732 MW de evacuación de la hibridación. Son ámbitos y fuentes distintos;
+      no se suman ni se utilizan como potencia de demanda o capacidad IT del CPD.
+    fuentes: [src-1, src-bopz-20261031]
   - campo: ubicacion
     descripcion: >-
       En Escatrón hay dos proyectos de centro de datos distintos junto a dos centrales de ciclo
       combinado distintas: este, junto al ciclo combinado de 818 MW de Repsol, y el de
       DayOne/IGNIS, junto a la planta «Peaker» de 285 MW (ficha «dayone-escatron-peaker»). No
-      son el mismo emplazamiento y sus potencias no se suman.
+      son el mismo emplazamiento y sus potencias no se suman. No se conoce punto
+      exacto del edificio; se elimina la coordenada municipal de referencia.
     fuentes: [src-1, src-5]
 
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-28
 
 fuentes:
   - id: src-1
@@ -169,3 +188,14 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Escatrón, Ribera Baja del Ebro, Zaragoza, Aragón, 50790, España — lat 41.2870705, lon -0.3249532"
+  - id: src-bopz-20261031
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1472896470101&type=pdf#page=118"
+    titulo: "BOPZ 252, acuerdos del Consejo Provincial de Urbanismo de Zaragoza de 8 de octubre de 2026, antecedentes II del expediente eléctrico Escatrón (PDF p. 118; impresa p. 119)"
+    editor: "Consejo Provincial de Urbanismo de Zaragoza / Boletín Oficial de la Provincia de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2026-10-31"
+    fecha_consulta: "2026-12-28"
+    cita: >-
+      Reseña la petición de 7 de noviembre de 2024, el permiso de acceso de 16 de abril
+      de 2025 para el CPD en autoconsumo, la futura subestación de 400 kV y las
+      magnitudes de generación asociadas; no cuantifica la demanda del CPD.
