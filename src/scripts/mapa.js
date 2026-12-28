@@ -5,6 +5,8 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { coincideBusqueda } from '../lib/busqueda.js'
 import { nombreProyecto } from '../lib/nombres.js'
+import { crearCapasElectricas } from './grid-map.js'
+import { accessStatus, ACCESS_SOURCE, GRID_URL, fetchGrid } from '../lib/grid-presentation.js'
 import { NATURALEZA_ETIQUETA, GPU_EVIDENCIA_ETIQUETA, GPU_FILTRO_ETIQUETA, resumenGpu } from '../lib/naturaleza-instalacion.js'
 
 // Vite publica el worker de MapLibre 6 como recurso del mismo origen.
@@ -106,7 +108,7 @@ const estado = {
   gpu: '',
   minimo: 0,
   soloConMetrica: false,
-  capas: { lineas: false, subestaciones: false, renovables: false, centrales: false },
+  capas: { lineas: false, subestaciones: false, renovables: false, centrales: false, acceso: false, cnmc: false, plan: false, vivo: false },
 }
 
 const GRUPOS_ESTADO = {
@@ -129,6 +131,8 @@ const detalleRenovables = new Map()
 const detalleCentrales = new Map()
 let metadatosCentrales = null
 let metadatosGeneracion = null
+let procedenciaNudos = null
+let gridElectricas
 
 // --- expresiones de estilo ---------------------------------------------------
 
@@ -440,6 +444,12 @@ async function cargarCapa(nombre) {
   if (cargadas.has(nombre)) return
   cargadas.add(nombre)
 
+  if (['acceso','cnmc','plan'].includes(nombre)) {
+    gridElectricas ??= crearCapasElectricas({getMap:()=>mapa,openPanel:panelHtml,handlers:conManejadores,remove:quitarSiEsta,isDark:oscuro})
+    await gridElectricas.load(nombre)
+    return
+  }
+
   if (nombre === 'lineas') {
     const datos = await (await fetch('/datos/lineas.geojson')).json()
     quitarSiEsta(['lineas-trazado'], ['lineas'])
@@ -460,10 +470,12 @@ async function cargarCapa(nombre) {
   }
 
   if (nombre === 'subestaciones') {
-    const [datos, completo] = await Promise.all([
+    const [datos, completo, meta] = await Promise.all([
       fetch('/datos/red.geojson').then((r) => r.json()),
       fetch('/datos/red.json').then((r) => r.json()),
+      fetchGrid(GRID_URL.access).catch(()=>null),
     ])
+    procedenciaNudos = meta
     for (const n of completo) detalleRed.set(n.id, n)
     quitarSiEsta(['subestaciones-simbolo'], ['subestaciones'])
     mapa.addSource('subestaciones', { type: 'geojson', data: datos })
@@ -599,12 +611,11 @@ function abrirSubestacion(id) {
   // los tres en lugar de elegir uno.
   const filaNudo = (u) => {
     const d = u.disponible_criterio_general_demanda_mw ?? {}
-    const valores = [d.cep_ch, d.cep_sh, d.no_cep].filter((v) => v != null)
     return `<tr>
-      <td>${u.nudo}</td>
+      <td>${escapeHtml(u.nudo)}</td>
       <td class="num">${mw(u.otorgada_demanda_rdt_mw) ?? '—'}</td>
       <td class="num">${mw(u.solicitada_en_curso_demanda_rdt_mw) ?? '—'}</td>
-      <td class="num">${valores.length ? valores.map((v) => mw(v)).join(' / ') : '<span class="silencio">no publicada</span>'}</td>
+      <td class="num">${mw(d.cep_ch) ?? '—'}</td><td class="num">${mw(d.cep_sh) ?? '—'}</td><td class="num">${mw(d.no_cep) ?? '—'}</td>
     </tr>`
   }
 
@@ -619,12 +630,12 @@ function abrirSubestacion(id) {
     </dl>
     ${
       nudos.length
-        ? `<p class="pequeno silencio">Capacidad de acceso para <strong>demanda</strong> (no generación), según Red Eléctrica.</p>
+        ? `<p class="pequeno silencio">Capacidad de acceso para <strong>demanda</strong> (no generación), según Red Eléctrica. ${escapeHtml(accessStatus(procedenciaNudos).text)}</p>
            <div class="tabla-mini"><table>
-             <thead><tr><th>Nudo</th><th class="num">Otorgada</th><th class="num">En curso</th><th class="num">Disponible</th></tr></thead>
+             <thead><tr><th>Nudo</th><th class="num">Otorgada</th><th class="num">En curso</th><th class="num">CEP CH</th><th class="num">CEP SH</th><th class="num">No CEP</th></tr></thead>
              <tbody>${nudos.map(filaNudo).join('')}</tbody>
            </table></div>
-           <p class="pequeno silencio">«Disponible» se publica con tres criterios (con hueco, sin hueco y sin condicionar); se muestran los tres separados por barras.</p>`
+           <p class="pequeno silencio">Se mantienen separados los tres criterios y los valores nulos. MW de acceso, no MW IT; no se suman márgenes. <a href="${ACCESS_SOURCE}" target="_blank" rel="noopener noreferrer">Fuente REE y vigencia</a>.</p>`
         : '<p class="pequeno silencio">Sin datos de capacidad de acceso registrados para esta subestación.</p>'
     }
   `)
@@ -705,23 +716,36 @@ function abrirCentral(id) {
 
 function alternarCapa(nombre, activa) {
   estado.capas[nombre] = activa
+  if (nombre === 'vivo') {
+    const panel = $('[data-grid-compact]'); if (panel) panel.hidden = !activa
+    guardarEnUrl(); actualizarLeyenda(); return
+  }
   if (!capasListas) { guardarEnUrl(); return }
   const capas = {
     lineas: ['lineas-trazado'],
     subestaciones: ['subestaciones-simbolo'],
     renovables: ['renovables-circulo'],
     centrales: ['centrales-circulo'],
-  }[nombre]
+    acceso: ['grid-acceso-point'], cnmc: ['grid-cnmc-point'], plan: ['grid-plan-point'],
+  }[nombre] ?? []
 
   const aplicarVisibilidad = () => {
     for (const c of capas) {
-      if (mapa.getLayer(c)) mapa.setLayoutProperty(c, 'visibility', activa ? 'visible' : 'none')
+      if (mapa.getLayer(c)) mapa.setLayoutProperty(c, 'visibility', estado.capas[nombre] ? 'visible' : 'none')
     }
     actualizarLeyenda()
   }
 
   if (activa && !cargadas.has(nombre)) {
-    cargarCapa(nombre).then(aplicarVisibilidad)
+    cargarCapa(nombre).then(aplicarVisibilidad).catch((err) => {
+      cargadas.delete(nombre)
+      console.warn('Capa no disponible', nombre, err)
+      estado.capas[nombre] = false
+      const control = $(`[data-capa="${nombre}"]`); if (control) control.checked = false
+      gridElectricas?.setStatus(nombre,'Fuente no disponible. Activa de nuevo para reintentar.')
+      actualizarLeyenda(); guardarEnUrl()
+      avisarEnMapa({titulo:'Capa no disponible',texto:'No se han cargado los datos de esta capa. Puedes consultar los <a href="/red-electrica/">datos eléctricos y fuentes</a>.',accion:{texto:'Reintentar',hacer:()=>{if(control)control.checked=true;alternarCapa(nombre,true)}}})
+    })
   } else {
     aplicarVisibilidad()
   }
@@ -974,7 +998,7 @@ async function montarVista(opciones = {}) {
   if (capasListas && mapa?.getLayer('sitios-circulo')) mapa.setPaintProperty('sitios-circulo', 'circle-opacity', ['case', ['==', ['get', campoCapacidad(estado.metrica, estado.etapa)], null], 0.1, ['==', ['get', 'coordenada_derivada'], true], 0.28, 0.55])
   pintarLista()
   guardarEnUrl()
-  $$('[data-capa]').forEach((control) => { control.disabled = true })
+  $$('[data-capa]').forEach((control) => { if(control.dataset.capa!=='vivo')control.disabled = true })
 
   if (await esperarEstilo()) {
     conRotulos = true
@@ -1158,8 +1182,24 @@ function actualizarLeyenda() {
       )
     }
   }
+  if (estado.capas.acceso) {
+    const sinVigencia = gridElectricas?.status.get('acceso')?.includes('Sin vigencia')
+    piezas.push(`<span class="leyenda-item"><span class="grid-legend-icon grid-legend-acceso"></span>REE · ${sinVigencia ? 'edición sin vigencia' : 'última edición / vigencia en ficha'}</span>`)
+  }
+  if (estado.capas.cnmc) piezas.push('<span class="leyenda-item"><span class="grid-legend-icon"></span>CNMC · distribución</span>')
+  if (estado.capas.acceso || estado.capas.cnmc) piezas.push('<span class="leyenda-item"><span class="grid-legend-icon"></span>Margen &gt; 0</span><span class="leyenda-item"><span class="grid-legend-icon grid-legend-zero"></span>0 publicado</span><span class="leyenda-item"><span class="grid-legend-icon grid-legend-negative"></span>Valor negativo</span><span class="leyenda-item"><span class="grid-legend-icon grid-legend-unknown"></span>Sin dato</span>')
+  if (estado.capas.cnmc) piezas.push('<span class="leyenda-item"><span class="grid-legend-icon grid-legend-mixed"></span>Barras coincidentes · margen mixto</span>')
+  if (estado.capas.plan) piezas.push('<span class="leyenda-item"><span class="grid-legend-icon grid-legend-plan"></span>H2030 · subestación vinculada, no trazado</span>')
   extra.innerHTML = piezas.join('')
   extra.hidden = piezas.length === 0
+  const cont = $('#leyenda-capas-wrap')
+  if(cont){
+    cont.hidden = piezas.length===0
+    const movil = window.matchMedia('(max-width: 900px)')
+    if(!movil.matches)cont.open=true
+    const warning=$('[data-grid-legend-warning]',cont)
+    if(warning)warning.textContent=estado.capas.acceso&&gridElectricas?.status.get('acceso')?.includes('Sin vigencia')?'· REE sin vigencia':''
+  }
 }
 
 function conectarControles() {
@@ -1172,7 +1212,13 @@ function conectarControles() {
     alternarPanel?.setAttribute('aria-expanded', String(movil.matches && panel.classList.contains('abierto')))
     if (alternarPanel) alternarPanel.textContent = panel.classList.contains('abierto') ? 'Ver mapa' : 'Lista y filtros'
   }
-  movil.addEventListener('change', sincronizarPanel)
+  $('#ir-capas-red')?.addEventListener('click',()=>{
+    if(movil.matches)panel?.classList.add('abierto')
+    sincronizarPanel()
+    const d=$('#filtros-avanzados');if(d)d.open=true
+    $('#capas-electricas')?.scrollIntoView({block:'start'});$('#capas-electricas input')?.focus({preventScroll:true})
+  })
+  movil.addEventListener('change',()=>{sincronizarPanel();const legend=$('#leyenda-capas-wrap');if(legend)legend.open=!movil.matches;actualizarLeyenda()})
   sincronizarPanel()
   alternarPanel?.addEventListener('click', () => {
     panel?.classList.toggle('abierto')
@@ -1260,7 +1306,7 @@ function conectarControles() {
 
   $$('[data-capa]').forEach((el) => {
     // Sin lienzo no hay dónde dibujarlas: la casilla se desactiva en vez de fallar.
-    if (!mapa) {
+    if (!mapa && el.dataset.capa !== 'vivo') {
       el.checked = false
       el.disabled = true
       el.closest('.casilla')?.classList.add('inerte')
@@ -1268,6 +1314,7 @@ function conectarControles() {
     }
     el.checked = estado.capas[el.dataset.capa] ?? false
     el.addEventListener('change', () => alternarCapa(el.dataset.capa, el.checked))
+    if (el.dataset.capa==='vivo' && el.checked) alternarCapa('vivo',true)
   })
 
   const limpiar = $('#limpiar-filtros')

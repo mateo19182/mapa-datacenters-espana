@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "scope": "national",
+  "retrievedAt": "2026-12-28T09:33:42.994Z",
+  "source": "https://www.ree.es/es/operacion/sistema-electrico/demanda-y-produccion-en-tiempo-real",
+  "demand": {
+    "timestamp": "2026-12-28T09:25:00.000Z",
+    "source": "https://www.ree.es/es/operacion/sistema-electrico/demanda-y-produccion-en-tiempo-real",
+    "scope": "national",
+    "retrievedAt": "2026-12-28T09:33:42.994Z",
+    "actualMW": 35671,
+    "scheduledMW": null,
+    "forecastMW": null,
+    "status": "fresh"
+  },
+  "generation": {
+    "timestamp": "2026-12-28T09:25:00.000Z",
+    "source": "https://www.ree.es/es/operacion/sistema-electrico/demanda-y-produccion-en-tiempo-real",
+    "scope": "national",
+    "retrievedAt": "2026-12-28T09:33:42.994Z",
+    "technologies": [
+      {
+        "id": "eol",
+        "label": "Eólica",
+        "mw": 9460,
+        "renewable": true
+      },
+      {
+        "id": "nuc",
+        "label": "Nuclear",
+        "mw": 6795,
+        "renewable": false
+      },
+      {
+        "id": "car",
+        "label": "Carbón",
+        "mw": 0,
+        "renewable": false
+      },
+      {
+        "id": "cc",
+        "label": "Ciclo combinado",
+        "mw": 2064,
+        "renewable": false
+      },
+      {
+        "id": "gnhd",
+        "label": "Hidráulica",
+        "mw": 1178,
+        "renewable": true
+      },
+      {
+        "id": "turb",
+        "label": "Turbinación de bombeo",
+        "mw": 1,
+        "renewable": null
+      },
+      {
+        "id": "solFot",
+        "label": "Solar fotovoltaica",
+        "mw": 18360,
+        "renewable": true
+      },
+      {
+        "id": "solTer",
+        "label": "Solar térmica",
+        "mw": 23,
+        "renewable": true
+      },
+      {
+        "id": "bio",
+        "label": "Biocombustible",
+        "mw": 446,
+        "renewable": true
+      },
+      {
+        "id": "cogenResto",
+        "label": "Cogeneración y residuos",
+        "mw": 1157,
+        "renewable": null
+      },
+      {
+        "id": "bat",
+        "label": "Descarga de baterías",
+        "mw": 5,
+        "renewable": null
+      },
+      {
+        "id": "vap",
+        "label": "Turbina de vapor",
+        "mw": 444,
+        "renewable": false
+      },
+      {
+        "id": "die",
+        "label": "Motores diésel",
+        "mw": 268,
+        "renewable": false
+      },
+      {
+        "id": "gas",
+        "label": "Turbina de gas",
+        "mw": 65,
+        "renewable": false
+      },
+      {
+        "id": "genAux",
+        "label": "Generación auxiliar",
+        "mw": 0,
+        "renewable": false
+      }
+    ],
+    "pumpingConsumptionMW": 2381,
+    "batteryConsumptionMW": 12,
+    "note": "Tecnologías publicadas por REE; no sumar almacenamiento a generación primaria. La serie fotovoltaica puede incorporar estimaciones. No se publica un mix por centro.",
+    "status": "fresh"
+  },
+  "exchanges": {
+    "timestamp": "2026-12-28T09:25:00.000Z",
+    "source": "https://www.ree.es/es/operacion/sistema-electrico/demanda-y-produccion-en-tiempo-real",
+    "scope": "international",
+    "retrievedAt": "2026-12-28T09:33:42.994Z",
+    "importsMW": 1459,
+    "exportsMW": 3528,
+    "netImportsMW": -2069,
+    "series": [
+      {
+        "country": "Francia",
+        "importsMW": 1401,
+        "exportsMW": 0,
+        "netImportsMW": 1401
+      },
+      {
+        "country": "Portugal",
+        "importsMW": 0,
+        "exportsMW": 2879,
+        "netImportsMW": -2879
+      },
+      {
+        "country": "Marruecos",
+        "importsMW": 0,
+        "exportsMW": 649,
+        "netImportsMW": -649
+      },
+      {
+        "country": "Andorra",
+        "importsMW": 58,
+        "exportsMW": 0,
+        "netImportsMW": 58
+      }
+    ],
+    "note": "Importación/exportación agregada con Francia, Portugal, Marruecos y Andorra; no identifica flujos físicos por línea. Exportación mostrada como magnitud positiva.",
+    "status": "fresh"
+  },
+  "price": {
+    "spainEurMWh": 45.72,
+    "portugalEurMWh": 45.72,
+    "timestamp": "2026-12-28T09:30:00.000Z",
+    "endTimestamp": "2026-12-28T09:45:00.000Z",
+    "period": 43,
+    "source": "https://www.omie.es/es/market-results/daily/daily-market/day-ahead-price",
+    "scope": "spain-portugal-market",
+    "retrievedAt": "2026-12-28T09:33:42.994Z",
+    "note": "Precio marginal de casación del mercado diario, no precio final de suministro ni PVPC.",
+    "status": "fresh"
+  },
+  "methodology": "REE publica potencia nacional en MW (telemedida y con estimaciones según serie). OMIE publica el precio marginal español/portugués en €/MWh por cuarto de hora. Horarios Europe/Madrid convertidos a UTC; no son medidas por línea ni por CPD.",
+  "status": "fresh"
+}

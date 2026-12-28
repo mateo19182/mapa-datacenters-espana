@@ -17,6 +17,8 @@ import { informeFuentes } from './source-report.mjs'
 import { informeSeguimiento, fusionarHistorial } from './source-review.mjs'
 import { createHash } from 'node:crypto'
 import { cargarContexto, conciliarRegistro } from './contexto.mjs'
+import { exportarCapasGrid } from './export-grid-context.mjs'
+import { buildH2030 } from './h2030.mjs'
 
 // src/data alimenta las páginas en tiempo de build; public/datos se sirve tal
 // cual al navegador (mapa) y es además la descarga de datos abiertos.
@@ -616,6 +618,10 @@ if (existsSync(contorno)) copyFileSync(contorno, join(PUBLICO, 'contorno.geojson
 // La tabla de la carrera de clústeres de IA se genera en analisis/clusters-ia.
 const clustersIa = join(RAIZ, 'analisis/clusters-ia/data/clusters.csv')
 if (existsSync(clustersIa)) copyFileSync(clustersIa, join(PUBLICO, 'clusters-ia.csv'))
+
+// Capas opcionales oficiales: instantáneas independientes de los totales CPD.
+exportarCapasGrid(RAIZ, PUBLICO)
+escribir('grid-planning-h2030.json', buildH2030({ root: RAIZ, red, sitios, actuaciones }))
 
 // La propia base SQLite se publica como descarga.
 copyFileSync(join(RAIZ, 'build/datacenters.db'), join(PUBLICO, 'datacenters.db'))
