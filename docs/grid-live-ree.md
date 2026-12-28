@@ -4,7 +4,7 @@ La web estática de Astro sigue siendo estática. Una única Cloudflare Pages
 Function de solo lectura, `GET /api/grid-live-ree`, atiende el panel opcional y
 no interviene en las rutas del resto de la web. No exige token, no admite una
 URL de origen indicada por el visitante y no envía datos del visitante a REE u
-OMIE. El código consulta exclusivamente tres URLs HTTPS fijas, sin redirecciones.
+OMIE. El código consulta exclusivamente tres URLs HTTPS fijas, sin seguir redirecciones (modo manual y rechazo de todo 3xx, compatible con las fechas de compatibilidad anteriores de Workers).
 
 ## Fuentes y alcance
 
@@ -67,7 +67,7 @@ usa índices correlativos y se prueba para días de 92, 96 y 100 periodos.
 Estados: `fresh` (REE hasta 20 min desde el dato; OMIE durante su periodo),
 `partial` (alguna serie no disponible o caducada), `stale` (última
 información disponible, no actual), `unavailable` (sin lectura disponible).
-Una ausencia nunca se sustituye por cero. Si el origen falla, se conserva
+`sourceHealth` indica el resultado de la última consulta mediante códigos públicos fijos: ok, redirect, http, timeout, network, oversized o invalid. No incluye excepciones, URLs dinámicas ni datos del visitante. Una ausencia nunca se sustituye por cero. Si el origen falla, se conserva
 el último dato anterior, recalculando sus estados. No se presenta como
 actual el dato antiguo ni el de una hora futura.
 

@@ -4,8 +4,7 @@ const TTL_MS=120_000;
 const PRICE_TTL_MS=60*60_000;
 // Fixed cache keys, same origin. No arbitrary request URL, user data or secrets.
 const CACHE_ORIGIN='https://datacenters.m19182.dev';
-const SNAPSHOT_KEY=CACHE_ORIGIN+'/api/grid-live-ree/_cache/v1';
-let inFlight=null;
+const SNAPSHOT_KEY=CACHE_ORIGIN+'/api/grid-live-ree/_cache/v2';
 
 function output(snapshot) {
   return Response.json(snapshot,{
@@ -53,16 +52,12 @@ export async function serveGridLive(request,env,cache=globalThis.caches?.default
     // Quarter-hour price expiry triggers re-selection via the cached daily file.
     if (Math.floor(now/900_000)===Math.floor(Date.parse(previous.retrievedAt)/900_000) || fresh.price?.status==='fresh') return output(fresh);
   }
-  if(!inFlight) {
-    inFlight=(async()=>{
-      const snapshot=await loadGridSnapshot({now,read:(kind,day)=>readSource(cache,kind,day),
-        previous:previous??await priorAsset(env)});
-      // Cache last known data for bounded stale fallback; freshness is always
-      // recomputed from measurement or clearing-period timestamp.
-      await save(cache,SNAPSHOT_KEY,Response.json(snapshot,{headers:{'Cache-Control':'public, max-age=86400'}}));
-      return snapshot;
-    })().finally(()=>{inFlight=null;});
-  }
-  return output(gridFreshness(await inFlight,Date.now()));
+  const snapshot=await loadGridSnapshot({now,read:(kind,day)=>readSource(cache,kind,day),
+    previous:previous??await priorAsset(env)});
+  // Cache last known data for bounded stale fallback; freshness is always
+  // recomputed from measurement or clearing-period timestamp. Never share
+  // an in-flight I/O promise between two Workers request contexts.
+  await save(cache,SNAPSHOT_KEY,Response.json(snapshot,{headers:{'Cache-Control':'public, max-age=86400'}}));
+  return output(gridFreshness(snapshot,Date.now()));
 }
 export const onRequest = ({request,env}) => serveGridLive(request,env);

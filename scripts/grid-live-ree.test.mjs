@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchGridText, gridFreshness, loadGridSnapshot, madridDay, madridTimestamp, parseGeneration, parseOmie, parseRedataDemand, parseVisiona } from '../src/lib/grid-live-ree.js';
+import { fetchGridText, gridFreshness, loadGridSnapshot, localMinute, madridDay, madridTimestamp, parseGeneration, parseOmie, parseRedataDemand, parseVisiona } from '../src/lib/grid-live-ree.js';
 import { serveGridLive } from '../functions/api/grid-live-ree.js';
 
 const now=Date.parse('2026-12-28T09:32:00Z');
@@ -51,6 +51,14 @@ test('OMIE file is PT then ES, accepts legitimate negative prices, no partial sh
   assert.throws(()=>parseOmie(market().replace('2026;12;28;3;','2026;12;29;3;'),day,now));
   assert.throws(()=>parseOmie('<html>error</html>',day,now));
 });
+test('explicit local timestamp ignores punctuation and locale ordering',()=>{
+  const mocked={formatToParts:()=>[
+    {type:'day',value:'28'},{type:'literal',value:'/'},{type:'month',value:'12'},
+    {type:'literal',value:'/'},{type:'year',value:'2026'},{type:'literal',value:', at '},
+    {type:'hour',value:'10'},{type:'literal',value:'.'},{type:'minute',value:'25'},
+  ]};
+  assert.equal(localMinute(now,mocked),'2026-12-28 10:25');
+});
 test('market DST: 92/100 sequential quarter periods; ambiguous REE wall time skipped',()=>{
   assert.equal(madridTimestamp('2026-03-29 02:15'),null);
   assert.equal(madridTimestamp('2026-10-25 02:15'),null);
@@ -64,12 +72,14 @@ test('market DST: 92/100 sequential quarter periods; ambiguous REE wall time ski
 test('snapshot partial/stale/offline and no false freshness after cached data',async()=>{
   const fresh=await loadGridSnapshot({now,read});
   assert.equal(fresh.status,'fresh');
+  assert.deepEqual(fresh.sourceHealth,{generation:'ok',demand:'ok',price:'ok'});
   assert.equal(fresh.demand.actualMW,35671);
   assert.equal(gridFreshness(fresh,now+15*60_000).price.status,'stale');
   const offline=async()=>{throw Error('offline')};
   assert.equal((await loadGridSnapshot({now,read:offline})).status,'unavailable');
   const old=await loadGridSnapshot({now:now+60*60_000,read:offline,previous:fresh});
   assert.equal(old.status,'stale');
+  assert.deepEqual(old.sourceHealth,{generation:'invalid',demand:'invalid',price:'invalid'});
   assert.equal(old.demand.retrievedAt,fresh.demand.retrievedAt);
   const partial=await loadGridSnapshot({now,read:async kind=>kind==='generation'?Promise.reject(Error('offline')):read(kind)});
   assert.equal(partial.status,'partial');assert.equal(partial.demand.actualMW,35672);
@@ -79,8 +89,16 @@ test('fixed source URLs, request size/time limit and unsupported input',async()=
   let url,opts;
   const fetcher=async(u,o)=>{url=u;opts=o;return new Response('ok');};
   assert.equal(await fetchGridText('generation',day,fetcher),'ok');
+  // Simulate older Cloudflare compatibility dates, where redirect:error
+  // rejects before sending a request. Manual still rejects all redirects.
+  let attempts=0;
+  await assert.rejects(fetchGridText('price',day,async(u,o)=>{
+    attempts++;assert.equal(o.redirect,'manual');
+    return Response.redirect('https://untrusted.invalid',302);
+  }),/redirect/);
+  assert.equal(attempts,1);
   assert.match(url,/^https:\/\/demanda\.ree\.es\/.*curva=NACIONALAU$/);
-  assert.equal(opts.redirect,'error');assert(opts.signal instanceof AbortSignal);
+  assert.equal(opts.redirect,'manual');assert(opts.signal instanceof AbortSignal);
   await assert.rejects(fetchGridText('https://untrusted.invalid',day,fetcher));
   await assert.rejects(fetchGridText('price','2026-12-28&x=y',fetcher));
   await assert.rejects(fetchGridText('price',day,async()=>new Response('x'.repeat(513*1024))));
