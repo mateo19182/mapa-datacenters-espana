@@ -1,0 +1,65 @@
+id: fundacion-uva-valladolid-delibes-cpd
+nombre: "Fundación Universidad de Valladolid — CPD Parque Científico"
+alias: ["CPD Fundación UVa","CPD PCUVa"]
+tipo: edificio
+operador: "Fundación Universidad de Valladolid"
+modelo: colocation
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-cuentas, src-ens, src-convenio]
+
+estado: operativo
+estado_detalle: "Centro de proceso de datos físico gestionado por la Fundación UVa en el Edificio I+D del campus Miguel Delibes. La memoria de actividades de 2025, p. 45, declara continuidad de servicio y disponibilidad del 100% mantenida desde 2016, cifra declarada por el operador, no auditoría independiente. Las cuentas anuales 2025, pp. 66–67, registran un CPD de 200 m² de perímetro no tipificado y servicios alojados de 24 empresas y 27 grupos/laboratorios de investigación. Housing y servicios a terceros, distinto del CPD municipal y del CPD de la Junta; la nube privada municipal alojada en el Parque Científico es un servicio cliente, no otro emplazamiento. ISO 27001:2022 declarada y certificación ENS categoría media de sus servicios fechada el 27 de febrero de 2026; la referencia a parámetros de Tier III no es una certificación independiente Uptime."
+estado_fuentes: [src-memoria, src-cuentas, src-ens, src-convenio]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-memoria, src-cuentas, src-ens, src-convenio]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-memoria, src-cuentas, src-ens, src-convenio]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-memoria
+    url: "https://fundacion.uva.es/wp-content/uploads/2026/11/Memoria-de-Actividades-Fundacion-Universidad-de-Valladolid-2025.pdf#page=45"
+    titulo: "Fundación UVa — Memoria de Actividades 2025, p. 45"
+    editor: "Fundación Universidad de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2026-11"
+    fecha_consulta: "2026-12-29"
+    cita: "CPD en Edificio I+D del Campus Miguel Delibes; continuidad de servicios en 2025."
+  - id: src-cuentas
+    url: "https://fundacion.uva.es/wp-content/uploads/2026/11/Cuentas-anuales-2025-Fundacion-Universidad-de-Valladolid.pdf#page=66"
+    titulo: "Fundación UVa — cuentas anuales 2025, pp. 66–67"
+    editor: "Fundación Universidad de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2026-11"
+    fecha_consulta: "2026-12-29"
+    cita: "CPD de 200 m² y servicios de 24 empresas y 27 grupos/laboratorios."
+  - id: src-ens
+    url: "https://fundacion.uva.es/noticias/cpd-uva-certificacion-ens/"
+    titulo: "Fundación UVa — certificación ENS del CPD"
+    editor: "Fundación Universidad de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Certificación de servicios ENS categoría media recibida de NQA el 27/02/2026."
+  - id: src-convenio
+    url: "https://www.valladolid.es/es/ayuntamiento/organizacion-administrativa/areas/agencia-innovacion/utilidad/noticias/junta-gobierno-aprueba-convenio-ayuntamiento-fundacion-univ"
+    titulo: "Ayuntamiento — convenio Fundación UVa"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "El Ayuntamiento utiliza la nube privada alojada en CPD del Parque Científico."

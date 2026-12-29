@@ -145,8 +145,11 @@ incertidumbres:
       Orkoien está descrita por la prensa navarra, pero no se ha localizado ni la
       solicitud ni la resolución en fuente primaria, ni consta la potencia de acceso
       solicitada o concedida. La propia fuente advierte de que la inclusión depende de
-      la planificación eléctrica 2025-2030.
-    fuentes: [src-ndn]
+      la planificación eléctrica 2025-2030. La planificación H2030 publicada recoge una
+      fila de Orcoyen 220 kV (grupo RdP_GEN_ALM, p. 188, una unidad Conv., motivo G_A,
+      PES declarada por el plan); no es la nueva posición de demanda individual del campus
+      ni prueba su solicitud o concesión.
+    fuentes: [src-ndn, src-h2030-orcoyen]
   - campo: estado
     descripcion: >-
       La aprobación del planeamiento se esperaba entre finales de 2025 y principios de
@@ -161,7 +164,7 @@ incertidumbres:
       - src-sener
       - src-osm
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-29
 
 fuentes:
   - id: src-sener
@@ -221,3 +224,10 @@ fuentes:
       project will be developed in phases from 2027 through to 2029 and offer 300MW at
       full build-out [...] Further details, including an intended end user, are yet to
       be shared.
+  - id: src-h2030-orcoyen
+    url: "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/planificacion/Planificacionelectricidadygas/h2030/Planificacion_H2030.pdf#page=188"
+    titulo: "Planificación H2030: grupo RdP_GEN_ALM, Orcoyen 220 kV, p. 188"
+    editor: "MITECO"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Orcoyen 220 kV — Conv., 1, G_A, PES."

@@ -1,0 +1,50 @@
+id: bonarea-guissona-la-closa-cpd
+nombre: "bonÀrea — La Closa (CPD Neptú)"
+alias: ["Neptú","bonÀrea CPD Guissona"]
+tipo: edificio
+operador: "bonÀrea Agrupa"
+modelo: corporativo
+ubicacion:
+  municipio: "Guissona"
+  provincia: "Lleida"
+  ccaa: "Cataluña"
+  direccion: null
+  lat: null
+  lon: null
+  no_derivar: true
+  precision: municipio
+  fuentes: [src-abast-caso, src-rittal, src-participante]
+estado: operativo
+estado_detalle: >-
+  Nuevo CPD corporativo Neptú del complejo agroalimentario La Closa. El caso técnico del integrador documenta seis armarios en sala TI, uno destinado a comunicaciones, además de un espacio técnico separado. El responsable participante del proyecto describe la sustitución del antiguo CPD y la continuidad de los servicios durante la migración. No se contabiliza el antiguo CPD reemplazado ni se crean otras ubicaciones a partir del recuento corporativo.
+estado_fuentes: [src-abast-caso, src-rittal, src-participante]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      El PUE inferior a 1,5 procede del resultado de diseño declarado por el contratista, sin serie de mediciones ni período. Los 12 kW de los equipos de climatización son térmicos, no potencia TI. Los 220.000 m² describen todo el complejo alimentario, no el CPD; sin potencia o superficie del CPD publicadas.
+    fuentes: [src-abast-caso, src-rittal, src-participante]
+confianza: media
+ultima_verificacion: "2026-12-29"
+fuentes:
+  - id: src-abast-caso
+    url: "https://www.abast.es/wp-content/uploads/2026/01/Folleto_caso_de_exito_bonArea_1.pdf#page=1"
+    titulo: "Caso de éxito bonÀrea, CPD Neptú, pp. 1–2"
+    editor: "ABAST"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Sala IT, equipada con 6 racks"
+  - id: src-rittal
+    url: "https://www.rittal.com/es-es/Soluciones/Referencias/bonarea"
+    titulo: "bonÀrea: referencia técnica La Closa"
+    editor: "Rittal"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "nuevo centro de datos"
+  - id: src-participante
+    url: "https://es.linkedin.com/posts/jordinogueradalmases_qui-mhavia-de-dir-que-en-algun-moment-activity-7422167818328162306-sqiN"
+    titulo: "Relato del participante en la construcción del nuevo CPD"
+    editor: "Jordi Noguera Dalmases, bonÀrea IT"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "substituir el primer CPD"

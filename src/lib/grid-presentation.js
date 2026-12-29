@@ -26,7 +26,7 @@ export function safeSource(value, fallback = '#') {
 export function accessStatus(meta) {
   const time = meta?.fecha_publicacion_dato ? `Edición ${fechaEs(meta.fecha_publicacion_dato)}` : 'Edición no publicada'
   const v = meta?.vigencia
-  if (v?.estado === 'sin_vigencia') return { severity:'historic', text: `${time} · Sin vigencia desde ${fechaEs(v.desde)}${v.reanudacion_prevista ? `. Reanudación prevista: ${fechaEs(v.reanudacion_prevista)}` : ''}.` }
+  if (v?.estado === 'sin_vigencia') return { severity:'historic', text: `${time} · Sin vigencia desde ${fechaEs(v.desde)}${v.reanudacion_prevista ? `. Reanudación del análisis prevista: ${fechaEs(v.reanudacion_prevista)}` : ''}.` }
   return { severity: meta?.fecha_publicacion_dato ? 'reported' : 'unknown', text: `${time}. Comprueba la vigencia en REE.` }
 }
 export function capacityBand(value) {

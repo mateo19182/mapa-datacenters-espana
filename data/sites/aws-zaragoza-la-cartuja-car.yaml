@@ -3,6 +3,7 @@ nombre: "AWS Ampliación Región Aragón — Zaragoza La Cartuja (CAR)"
 alias:
   - "CAR"
   - "Zaragoza-La Cartuja"
+  - "ZAZ102"
 tipo: campus
 operador: "Amazon Web Services"
 propietario: "Amazon Data Services Spain, S.L."
@@ -13,10 +14,11 @@ ubicacion:
   provincia: "Zaragoza"
   ccaa: "Aragón"
   direccion: "Paraje «Acampo del Marqués», entorno de La Cartuja Baja"
-  lat: 41.65
-  lon: -0.883333
+  lat: null
+  lon: null
   precision: municipio
-  fuentes: [src-1, src-3]
+  no_derivar: true
+  fuentes: [src-1, src-2, src-boa-20261008017, src-boa-20240920]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -103,11 +105,12 @@ enlaces_proyecto:
 incertidumbres:
   - campo: ubicacion
     descripcion: >-
-      Las fuentes oficiales sitúan el emplazamiento en el paraje "Acampo del Marqués" del término
-      municipal de Zaragoza (referido como "Zaragoza-La Cartuja"), pero no publican coordenadas. Las
-      coordenadas registradas son el centroide municipal de Zaragoza y no corresponden al
-      emplazamiento real.
-    fuentes: [src-2, src-3]
+      Las fuentes oficiales sitúan el recinto en Acampo del Marqués (Zaragoza-La Cartuja),
+      denominado ZAZ102 en la Orden VFL/1438/2026, no un campus adicional ni otro centro de datos.
+      La Orden PEJ/1072/2024 había ampliado el ámbito territorial de influencia de 145,6 a
+      148,1 ha, no la parcela lucrativa actual. Se elimina el antiguo punto Wikidata que era
+      centroide del municipio; no se ha contrastado un punto físico de las edificaciones.
+    fuentes: [src-2, src-3, src-boa-20261008017, src-boa-20240920]
   - campo: potencia
     descripcion: >-
       No se ha localizado ninguna cifra acreditada de potencia (TI, conexión a red o instalada)
@@ -142,7 +145,7 @@ incertidumbres:
     fuentes: [src-piga-parcela-2025]
 
 confianza: media
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-1
@@ -273,3 +276,11 @@ fuentes:
     fecha_publicacion: "2025-06-18"
     fecha_consulta: "2026-12-26"
     cita: "Solicitud de 26,30 l/s y volumen máximo anual de 204.697 m³ para centro de datos en Zaragoza."
+  - id: src-boa-20240920
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007943775"
+    titulo: "Orden PEJ/1072/2024 — reajuste de ámbito de Expansión Región AWS Aragón, ZAZ102 Zaragoza"
+    editor: "Gobierno de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2024-09-20"
+    fecha_consulta: "2026-12-29"
+    cita: "El ámbito territorial de influencia del emplazamiento Zaragoza (ZAZ102) pasa de 145,6 a 148,1 ha, sin adicionar parcelas."

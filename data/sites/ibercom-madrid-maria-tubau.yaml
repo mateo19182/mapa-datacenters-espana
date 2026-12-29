@@ -2,6 +2,7 @@ id: ibercom-madrid-maria-tubau
 nombre: "Ibercom Madrid — Calle María Tubau"
 alias:
   - "Ibercom Madrid"
+  - "Ibercom Telecom Madrid (denominación histórica)"
 tipo: edificio
 operador: "Ibercom"
 propietario: "Desconocido"
@@ -22,8 +23,8 @@ estado_detalle: >-
   Instalación registrada en PeeringDB y directorios de colocation en María Tubau 8.
   Ibercom documentó su IDC de Madrid en el folleto corporativo de 2012, y el BORME sitúa
   el domicilio de Ibercom Telecom en esa calle. La cuarta planta procede del directorio.
-  Estas referencias históricas no confirman la actividad ni el operador actual del centro.
-estado_fuentes: [src-1, src-2, src-borme-2007, src-folleto-2012]
+  El BORME de 26 de diciembre de 2014 publicó el cambio de denominación de Ibercom Telecom SA a Xtra Telecom SA y su absorción de varias sociedades. Las cuentas auditadas de MásMóvil Ibercom de 2025, anexo I, identifican el domicilio de Senior Telecomunicaciones y Servicios Avanzados SL en la misma calle (82% participación de grupo), sin acreditar que explote el CPD; el sucesor legal Xtra Telecom figura con domicilio distinto. Arsenet, proveedor de servicios, publica su segundo CPD alojado en Ibercom en esta dirección, pero sin fecha de vigencia. Se mantiene operador histórico y estado desconocido; ninguna referencia identifica al operador actual ni demuestra continuidad, cierre o transferencia de la instalación.
+estado_fuentes: [src-1, src-2, src-borme-2007, src-folleto-2012, src-borme-2014, src-arsenet, src-ccaa2025]
 
 potencia: []
 
@@ -39,7 +40,7 @@ incertidumbres:
       Los directorios atribuyen la instalación a Ibercom. No se ha localizado documentación
       actual del grupo que confirme quién explota este emplazamiento. El domicilio societario
       histórico no se toma como prueba de actividad del CPD.
-    fuentes: [src-1, src-2, src-borme-2007]
+    fuentes: [src-1, src-2, src-borme-2007, src-borme-2014, src-arsenet, src-ccaa2025]
   - campo: potencia
     descripcion: >-
       Sin potencia publicada. El folleto de 2012 describe 510 m² de IDC dentro de 1.250 m²
@@ -53,7 +54,7 @@ incertidumbres:
     fuentes: [src-1, src-2, src-3]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-1
@@ -94,3 +95,25 @@ fuentes:
     fecha_publicacion: "2012-03"
     fecha_consulta: "2026-10-17"
     cita: "1.250 m² de instalaciones en el norte de Madrid [...] 510 m² de IDC"
+  - id: src-borme-2014
+    url: "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2014-246-28"
+    titulo: "BORME — acto 528081, Ibercom Telecom SA"
+    editor: "Boletín Oficial del Registro Mercantil"
+    tipo: oficial
+    fecha_publicacion: "2014-12-26"
+    fecha_consulta: "2026-12-29"
+    cita: "Cambio de denominación social a Xtra Telecom SA; fusión por absorción de otras sociedades."
+  - id: src-arsenet
+    url: "https://www.arsenet.com/arsenet/contacto-arsenet/"
+    titulo: "Arsenet — centros de datos utilizados"
+    editor: "Arsenet"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Identifica Ibercom Madrid como segundo CPD utilizado en su oferta; sin fecha de vigencia."
+  - id: src-ccaa2025
+    url: "https://webapp.api.es.six-group.com/marf-public/v1/publications/23775/file/14564/CCAA%2BM%C3%81SM%C3%93VIL%2BIBERCOM%2BS.A.%2B2025%2BVF%2Bfirmada_INFORME.pdf#page=54"
+    titulo: "MásMóvil Ibercom SA — cuentas anuales 2025 firmadas, anexo I, página PDF 54"
+    editor: "MásMóvil Ibercom / MARF"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Domicilio de Senior Telecomunicaciones en María Tubau 8 y participación de grupo del 82%; no atribución del CPD."

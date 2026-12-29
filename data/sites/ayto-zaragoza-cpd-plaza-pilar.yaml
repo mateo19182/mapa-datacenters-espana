@@ -1,0 +1,51 @@
+id: ayto-zaragoza-cpd-plaza-pilar
+nombre: "Ayuntamiento de Zaragoza — CPD Plaza del Pilar"
+alias: ["CPD Casa Consistorial"]
+tipo: edificio
+operador: "Ayuntamiento de Zaragoza"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Zaragoza"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-dos, src-acta]
+
+estado: operativo
+estado_detalle: "Centro de procesamiento de datos corporativo municipal identificado por el pliego de 2020, pp. 3 y 13, como instalación independiente del CPD del antiguo Seminario. Ambos alojan sistemas municipales. El acta de la Comisión de Economía de septiembre de 2024 corrobora la renovación de equipamiento de los dos centros. No se suma la renovación como otro centro ni se publican detalles técnicos de seguridad."
+estado_fuentes: [src-dos, src-acta]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-dos, src-acta]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-dos, src-acta]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-dos
+    url: "https://www.zaragoza.es/contenidos/contratos/2020/0482925-20/PPT.pdf#page=3"
+    titulo: "Ayuntamiento de Zaragoza — expediente 0482925-20, PPT pp. 3 y 13"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2020"
+    fecha_consulta: "2026-12-29"
+    cita: "El Ayuntamiento dispone de dos centros corporativos en edificios diferentes."
+  - id: src-acta
+    url: "https://www.zaragoza.es/cont/paginas/gestionmunicipal/tablon/economia17092024.pdf#page=17"
+    titulo: "Ayuntamiento de Zaragoza — Comisión de Economía, 17 septiembre 2024, p. 17"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2024-09-17"
+    fecha_consulta: "2026-12-29"
+    cita: "Renovación del equipamiento de los CPDs de Plaza del Pilar y Seminario."

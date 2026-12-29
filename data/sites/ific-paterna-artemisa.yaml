@@ -22,8 +22,9 @@ estado_detalle: >-
   El IFIC presta un servicio de cálculo científico por lotes con ARTEMISA en su centro
   de datos. La convocatoria del 8 de septiembre de 2026 describe 46 aceleradores de
   cómputo por lotes: 23 V100, 19 A100 y 4 H100. No incluye los equipos de pruebas y
-  no constituye un inventario físico actual. Es un centro de investigación, no comercial.
-estado_fuentes: [src-ific-convocatoria, src-ific-manual]
+  no constituye un inventario físico actual. La web actual del servicio reitera el mismo desglose
+  de 46 GPU de cómputo por lotes, sin fechar su captura. Es un centro de investigación, no comercial.
+estado_fuentes: [src-ific-convocatoria, src-ific-manual, src-artemisa-portada]
 
 potencia: []
 
@@ -33,18 +34,22 @@ enlaces_proyecto:
 incertidumbres:
   - campo: computo
     descripcion: >-
-      El manual sin fecha de corte da un desglose distinto de V100 en nodos de trabajo
-      (26), además de interfaces de prueba separadas. No se agregan ambas fuentes. La UV
+      El manual sin fecha de corte enumera 26 V100 en nodos de trabajo (22 de una GPU
+      y un nodo de cuatro GPU), además de interfaces de prueba separadas. La presentación
+      oficial de 17/09/2025, página 9, detalla esa misma configuración histórica con
+      19 A100 y 4 H100 y dos interfaces de prueba que no forman parte del servicio por lotes.
+      El resumen de aquella jornada anuncia 47 GPU, cifra que tampoco concuerda con el desglose.
+      No se agregan estas lecturas a la convocatoria de septiembre de 2026. La UV
       comunicó en noviembre de 2026 que ARTEMISA le cedió un nodo de dos H100; no identifica
       si era uno de los dos nodos de la convocatoria ni dónde se aloja físicamente tras la cesión.
       No se resta ni se suma al cómputo instalado, ni se atribuye a Tirant.
-    fuentes: [src-ific-convocatoria, src-ific-manual, src-uv-cesion]
+    fuentes: [src-ific-convocatoria, src-ific-manual, src-uv-cesion, src-artemisa-portada, src-jornadas-2025, src-resumen-2025]
   - campo: ubicacion
     descripcion: El punto corresponde al recinto del IFIC en el Parc Científic, no a la sala técnica.
     fuentes: [src-ific-mapa, src-ific-manual]
 
 confianza: media
-ultima_verificacion: "2026-12-20"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-ific-mapa
@@ -77,3 +82,23 @@ fuentes:
     fecha_publicacion: "2026-11-23"
     fecha_consulta: "2026-12-20"
     cita: "El equipo, dotado de dos procesadores gráficos NVIDIA H100, ha sido cedido"
+  - id: src-artemisa-portada
+    url: "https://artemisa.ific.uv.es/web/"
+    titulo: "ARTEMISA — Servicio de cálculo científico"
+    editor: "IFIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-jornadas-2025
+    url: "https://indico.ific.uv.es/event/8166/contributions/28362/attachments/13794/19877/Artemisa_JornadasTecnologicas_2025_SalineroDelgado.pdf#page=9"
+    titulo: "Ecosistema ARTEMISA — Jornadas tecnológicas IFIC, 17/09/2025, p. 9"
+    editor: "IFIC"
+    tipo: oficial
+    fecha_publicacion: "2025-09-17"
+    fecha_consulta: "2026-12-29"
+  - id: src-resumen-2025
+    url: "https://indico.ific.uv.es/event/8166/sessions/5036/"
+    titulo: "Jornadas tecnológicas IFIC — Informática y procesado de datos, resumen ARTEMISA"
+    editor: "IFIC"
+    tipo: oficial
+    fecha_publicacion: "2025-09-17"
+    fecha_consulta: "2026-12-29"

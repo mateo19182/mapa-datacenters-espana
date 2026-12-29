@@ -40,8 +40,7 @@ perímetros, fechas y estados son distintos; no se suman entre sí ni a los MW d
   supera el 10 % y fija cuatro años, desde el 22 de marzo de 2026, para formalizar el contrato.
 - **Los centros de datos tienen requisitos propios.** Desde 10 MW de potencia de acceso, el
   permiso exige compromisos de renovables, correlación horaria y eficiencia
-  ([RD 1032/2026](/normativa/rd-1032-2026)). Las solicitudes pendientes tienen hasta el 22 de
-  febrero de 2027 para acreditarlos y los permisos sin conexión, hasta el 22 de mayo.
+  ([RD 1032/2026](/normativa/rd-1032-2026)). Las DT3–4 prevén tres meses desde la entrada en vigor (22/11/2026), previo requerimiento y audiencia, y la DT5 seis meses para permisos otorgados sin conexión y salvo art. 5; la DT2.4 puede suspender plazos si se solicita oportunamente el informe ministerial. No son fechas de caducidad individual.
 - **Nueva tipología de demanda.** Desde el 1 de enero de 2027, el
   [RD 1064/2026](/normativa/rd-1064-2026) clasifica los centros de datos peninsulares como tipo I
   (20 a 50 MW de importación) o tipo II (desde 50 MW), con requisitos como soportar huecos de

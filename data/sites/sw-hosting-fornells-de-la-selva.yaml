@@ -1,0 +1,74 @@
+id: sw-hosting-fornells-de-la-selva
+nombre: "SW Hosting (ServeisWeb) — Fornells de la Selva"
+alias: ["SW Hosting Data Center Girona", "ServeisWeb Fornells", "SWPanel"]
+tipo: edificio
+operador: "SW Hosting & Communications Technologies, S.L.U."
+modelo: colocation
+ubicacion:
+  municipio: "Fornells de la Selva"
+  provincia: "Girona"
+  ccaa: "Cataluña"
+  direccion: "Carrer de Ponent 13-15, 17458 Fornells de la Selva"
+  lat: null
+  lon: null
+  no_derivar: true
+  precision: municipio
+  fuentes: [src-sgs, src-swpanel]
+estado: operativo
+estado_detalle: >-
+  Centro físico propio operado por SW Hosting, con alojamiento de equipos por U y rack
+  completo, cloud y servidores dedicados. La descripción de 17/03/2025 documenta dos
+  salas de CPD con superficie técnica total de 450 m², no superficie construida del
+  edificio; acometida eléctrica independiente y alta disponibilidad declarada. La empresa
+  confirma visitas en sus instalaciones de Girona en el evento del 27/11/2026.
+  SWPanel identifica el CPD anfitrión en Fornells de la Selva.
+estado_fuentes: [src-sw-20250317, src-evento-20261127, src-swpanel, src-sgs]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      No se publica potencia TI ni de acceso contrastada en las fuentes primarias.
+      Los 450 m² corresponden a ambas salas, no al edificio completo.
+    fuentes: [src-sw-20250317]
+  - campo: certificacion
+    descripcion: >-
+      Se describe comercialmente como Tier III+; no consta certificado Uptime que
+      acredite ese término. SGS certificó ISO/IEC 27001:2022 para la operación del IDC
+      en Fornells, documento ES20/208290, vigente del 09/12/2024 al 12/12/2026;
+      la vigencia de una renovación posterior no se ha contrastado.
+    fuentes: [src-sw-20250317, src-sgs]
+  - campo: ubicacion
+    descripcion: "La certificación identifica la dirección del IDC. Sin coordenadas publicadas contrastadas."
+    fuentes: [src-sgs, src-swpanel]
+confianza: media
+ultima_verificacion: "2026-12-29"
+fuentes:
+  - id: src-sw-20250317
+    url: "https://www.swhosting.com/es/blog/descubre-el-data-center-de-sw-hosting-tecnologia-seguridad-y-alto-rendimiento"
+    titulo: "Descubre el Data Center de SW Hosting: Tecnología, Seguridad y Alto Rendimiento"
+    editor: "SW Hosting"
+    tipo: empresa
+    fecha_publicacion: "2025-03-17"
+    fecha_consulta: "2026-12-29"
+    cita: "dos salas de Centro de Procesamiento de Datos (CPD) con una superficie total de 450m²"
+  - id: src-evento-20261127
+    url: "https://www.swhosting.com/es/eventos/presentacion-oficial-swpanel-2027"
+    titulo: "Presentación Oficial de SWPanel 2027, evento finalizado"
+    editor: "SW Hosting"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "vie. 27 nov. 2026 · SW Hosting - Data Center Girona"
+  - id: src-swpanel
+    url: "https://www.swpanel.com/es/made-in-girona"
+    titulo: "Made in Girona: historia de SWPanel"
+    editor: "SWPanel"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "SWPanel funciona en el Data Center de SW Hosting, en Fornells de la Selva"
+  - id: src-sgs
+    url: "https://www.swhosting.com/ca/documento/4/descargar#page=1"
+    titulo: "Certificado ES20/208290, ISO/IEC 27001:2022 (SGSI de explotación IDC), vigencia 2024–2026"
+    editor: "SGS International Certification Services Ibérica"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Ponent, 13-15, 17458 Fornells de la Selva, Girona"

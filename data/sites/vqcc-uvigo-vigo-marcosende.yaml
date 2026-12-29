@@ -32,9 +32,10 @@ estado_detalle: >-
   modelo de gobernanza conjunta, cofinanciado por el PERTE Chip y la Consellería de Ciencia. En
   marzo de 2026 el Consorcio de la Zona Franca de Vigo y la UVigo crearon además una cátedra de
   Computación de Óptica Cuántica dotada con 240.000 euros anuales para consolidar ese
-  laboratorio. A 31 de agosto de 2026 el procesador no existe: el objetivo declarado es
-  desarrollarlo en un plazo de tres a cinco años.
-estado_fuentes: [src-vqcc, src-uvigo, src-boe, src-atlanttic]
+  laboratorio. El 16 de octubre de 2026 el centro documentó una visita al Quantum Optical
+  Computing Lab, lo que confirma el espacio experimental, no un procesador terminado ni en servicio.
+  El objetivo anunciado era desarrollarlo en tres a cinco años.
+estado_fuentes: [src-vqcc, src-uvigo, src-boe, src-atlanttic, src-vqcc-visita-20261016]
 
 potencia: []
 
@@ -50,7 +51,7 @@ computo:
     fecha_dato: "2026-01-15"
     fuentes: [src-vqcc, src-uvigo]
     nota: >-
-      Sin recuento: el procesador está por desarrollar, no instalado, y ninguna fuente publica
+      Sin recuento: no se acredita un procesador terminado o instalado, y ninguna fuente publica
       un número de cúbits objetivo. El laboratorio se decantó por tecnología fotónica frente a
       superconductores, iones atrapados o átomos neutros, entre otras razones porque el resto de
       laboratorios experimentales del VQCC también son fotónicos. Duración inicial de cuatro
@@ -65,11 +66,10 @@ incertidumbres:
     fuentes: [src-vqcc]
   - campo: computo
     descripcion: >-
-      El registro documenta un laboratorio en construcción, no una máquina en servicio. La nota
-      de la propia UVigo de enero de 2026 dice que el VQCC «acollerá proximamente» el
-      laboratorio, y el objetivo del procesador se sitúa a tres o cinco años vista. Si el
-      procesador llega a existir, el recuento de cúbits se registrará entonces.
-    fuentes: [src-vqcc, src-uvigo]
+      El registro documenta un laboratorio experimental visitado en octubre, no una máquina
+      en servicio. No se acredita un procesador terminado ni el recuento de cúbits, y
+      el objetivo anunciado se situaba a tres o cinco años vista.
+    fuentes: [src-vqcc, src-uvigo, src-vqcc-visita-20261016]
   - campo: ubicacion
     descripcion: >-
       Las coordenadas son las de la Estrada de Marcosende, dirección de contacto publicada por
@@ -81,7 +81,7 @@ incertidumbres:
     fuentes: [src-vqcc-contacto, src-osm]
 
 confianza: media
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-vqcc
@@ -151,3 +151,11 @@ fuentes:
     cita: >-
       Estrada de Marcosende, Marcosende, Zamáns, Vigo, Pontevedra, Galicia, 36310, España — lat
       42.1639694, lon -8.6883003
+  - id: src-vqcc-visita-20261016
+    url: "https://vqcc.uvigo.es/the-vqcc-welcomes-the-2026-2027-masters-in-quantum-information-science-and-technologies/"
+    titulo: "The VQCC welcomes the 2026–2027 Master’s in Quantum Information Science and Technologies"
+    editor: "VQCC / Universidade de Vigo"
+    tipo: oficial
+    fecha_publicacion: "2026-10-16"
+    fecha_consulta: "2026-12-29"
+    cita: "Visita del alumnado al Quantum Optical Computing Lab."

@@ -1,0 +1,62 @@
+id: jcyl-valladolid-cpd-respaldo
+nombre: "Junta de Castilla y León — CPD corporativo de respaldo"
+alias: ["CPDR Junta de Castilla y León"]
+tipo: edificio
+operador: "Junta de Castilla y León"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pliego, src-somacyl]
+
+estado: operativo
+estado_detalle: >-
+  Centro de proceso de datos corporativo de respaldo de la Junta de Castilla y León,
+  cuya puesta en marcha en 1997 y distinción física del CPD principal del antiguo Hospital Militar
+  están documentadas en el pliego oficial A2023/005849 firmado el 4 de julio de 2023
+  (páginas PDF 1 y 8). El expediente CO/2025/21 de Somacyl publicado el 28 de marzo de
+  2025 contrata reformas del centro existente, con presupuesto de licitación de 1.466.371,71 euros
+  (no inversión final). No se acredita la recepción de las obras ni se computa un nuevo emplazamiento por la reforma.
+  Sin detalle de instalaciones de seguridad ni ubicación exacta.
+estado_fuentes: [src-pliego, src-somacyl]
+fecha_puesta_en_servicio: "1997"
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia TI, conexión ni recuento GPU verificable por emplazamiento."
+    fuentes: [src-pliego, src-somacyl]
+  - campo: estado
+    descripcion: "No verificada la recepción ni la puesta en uso de las mejoras del contrato CO/2025/21."
+    fuentes: [src-somacyl]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto."
+    fuentes: [src-pliego]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-pliego
+    url: "https://contrataciondelestado.es/wps/wcm/connect/3e5c2325-bfc4-4d83-9567-5db5c819ae68/DOC20230922145120Pliego%2Bprescripciones%2Btecnicas%2B-%2BPPT%2Bv003.pdf?MOD=AJPERES#page=1"
+    titulo: "JCyL — expediente A2023/005849, PPT firmado, pp. PDF 1 y 8"
+    editor: "Junta de Castilla y León"
+    tipo: oficial
+    fecha_publicacion: "2023-07-04"
+    fecha_consulta: "2026-12-29"
+    cita: "CPDR puesto en marcha en 1997, distinto del CPD principal."
+  - id: src-somacyl
+    url: "https://somacyl.es/contratacion-obras-reforma-centro-proceso-datos-respaldo/"
+    titulo: "Somacyl — contratación de obras de reforma del CPDR, CO/2025/21"
+    editor: "Somacyl"
+    tipo: oficial
+    fecha_publicacion: "2025-03-28"
+    fecha_consulta: "2026-12-29"
+    cita: "Reforma del centro existente, presupuesto de 1.466.371,71 euros."

@@ -1,0 +1,100 @@
+id: bonarea-epila-cpd-campus
+nombre: "bonÀrea — CPD corporativos del centro alimentario de Épila"
+alias:
+  - "bonÀrea Agrupa Épila"
+  - "Corporación Alimentaria Guissona Épila"
+tipo: campus
+operador: "bonÀrea Agrupa"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: "Épila"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  direccion: "Centro alimentario bonÀrea, polígono El Sabinar"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-abast, src-boa-202510]
+
+estado: desconocido
+estado_detalle: >-
+  El contratista ABAST confirma en diciembre de 2025 que había ejecutado dos CPD
+  en el centro alimentario de Épila antes del nuevo proyecto Neptú de Guissona.
+  Una publicación de un participante en la implantación de Neptú corrobora que
+  bonÀrea dispone de dos CPD en Épila. La presencia física de ambos queda
+  documentada, aunque no hay fecha ni acta individual de puesta en servicio ni
+  inventario de sus edificios. Se registra un solo emplazamiento corporativo
+  para no duplicar el recinto. La memoria de sostenibilidad de 2023 confirma
+  funcionamiento parcial de instalaciones agroalimentarias, no del CPD.
+estado_fuentes: [src-abast, src-abast-caso, src-memoria-2023, src-participante]
+
+potencia: []
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      ABAST distingue dos CPD en el mismo centro alimentario, no identifica
+      edificios ni salas individualmente. El polígono industrial El Sabinar está
+      confirmado para el complejo agroalimentario por INAGA; no se asigna
+      coordenada de una nave, de la sede ni del centroide. No se confunde con
+      proyectos comerciales de otros promotores en Épila ni con Guissona.
+    fuentes: [src-abast, src-boa-202510]
+  - campo: potencia
+    descripcion: >-
+      No se publican MW IT, potencia de acceso, GPU, tamaño de sala ni racks
+      de los CPD de Épila. El proyecto de Guissona tiene cifras propias y no se
+      transfieren a Épila. Los consumos de la fábrica, inversión y fotovoltaica
+      del complejo agroalimentario tampoco son potencia ni CAPEX de CPD.
+    fuentes: [src-abast-caso, src-memoria-2023]
+  - campo: estado
+    descripcion: >-
+      Las instalaciones se describen como ejecutadas y disponibles por las fuentes,
+      sin acta individual ni confirmación explícita de servicio contemporáneo de
+      cada sala. No se supone ausencia de operación.
+    fuentes: [src-abast, src-participante]
+
+confianza: media
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-abast
+    url: "https://www.abast.es/noticias/bonarea-refuerza-la-resiliencia-de-sus-sistemas-tic-con-un-nuevo-centro-de-datos-disenado-por-abast/"
+    titulo: "bonÀrea refuerza la resiliencia de sus sistemas TIC con un nuevo centro de datos, 23 diciembre 2025"
+    editor: "ABAST (contratista)"
+    tipo: empresa
+    fecha_publicacion: "2025-12-23"
+    fecha_consulta: "2026-12-29"
+    cita: "Colaboración previa con ejecución de dos CPD en el centro de Épila."
+  - id: src-abast-caso
+    url: "https://www.abast.es/wp-content/uploads/2025/12/Folleto_caso_de_exito_bonArea_3.pdf#page=1"
+    titulo: "Caso de éxito bonÀrea — nuevo CPD de alta eficiencia en Guissona, antecedente Épila"
+    editor: "ABAST"
+    tipo: empresa
+    fecha_publicacion: "2025-12"
+    fecha_consulta: "2026-12-29"
+    cita: "Dos CPD construidos previamente en el centro alimentario de Épila; Neptú es el proyecto de Guissona."
+  - id: src-boa-202510
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1415668210909#page=1"
+    titulo: "BOA, INAGA — resolución de 1 agosto 2025 sobre modificación aislada NNSS de Épila"
+    editor: "Gobierno de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2025-10-16"
+    fecha_consulta: "2026-12-29"
+    cita: "Ubica la instalación agroalimentaria bonÀrea en el polígono El Sabinar."
+  - id: src-memoria-2023
+    url: "https://www.bonarea.com/sostenible/content/pdf/memoria_sostenibilidad_2023.pdf#page=4"
+    titulo: "Memoria de sostenibilidad 2023 de bonÀrea, p. 4"
+    editor: "bonÀrea Corporación"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "En 2023 entraron en funcionamiento algunas instalaciones del centro alimentario de Épila, sin identificar CPD."
+  - id: src-participante
+    url: "https://es.linkedin.com/posts/jordinogueradalmases_qui-mhavia-de-dir-que-en-algun-moment-activity-7422167818328162306-sqiN"
+    titulo: "Publicación de participante de bonÀrea IT sobre la implantación de Neptú"
+    editor: "Jordi Noguera Dalmases, bonÀrea Agrupa"
+    tipo: otro
+    fecha_consulta: "2026-12-29"
+    cita: "Manifiesta que el grupo dispone de dos CPD en Épila y tres en Guissona."

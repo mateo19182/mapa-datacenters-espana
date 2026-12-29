@@ -11,28 +11,28 @@ ubicacion:
   municipio: "Santiago de Compostela"
   provincia: "A Coruña"
   ccaa: "Galicia"
-  direccion: "Rúa Domingo Fontán, Santiago de Compostela"
+  direccion: "Rúa Domingo Fontán, 9, Santiago de Compostela"
   lat: null
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: ["src-amtega-20240415","src-cixtec-2005","src-xunta-convenio-2025"]
+  fuentes: ["src-amtega-20240415","src-cixtec-2005","src-xunta-convenio-2025","src-xunta-convenio-firmado"]
 
 estado: operativo
-estado_detalle: "Emplazamiento de proceso de datos identificado de forma separada por Amtega en abril de 2024, con plataformas distribuidas de respaldo de la administración autonómica. Las cuentas públicas de 2005 documentan equipos redundantes en las ubicaciones de Domingo Fontán y San Caetano. Un convenio de 2025 incluye a Amtega en la mejora de eficiencia energética del edificio de la rúa Domingo Fontán 9; esta documentación es coherente con la ubicación, sin constituir prueba de la sala concreta del CPD."
-estado_fuentes: ["src-amtega-20240415","src-cixtec-2005"]
+estado_detalle: "Emplazamiento de proceso de datos identificado de forma separada por Amtega en abril de 2024, con plataformas distribuidas de respaldo de la administración autonómica. Las cuentas públicas de 2005 documentan equipos redundantes en las ubicaciones de Domingo Fontán y San Caetano. El convenio firmado el 18 de diciembre de 2025 confirma expresamente que el edificio de la rúa Domingo Fontán 9 alberga el Centro de Proceso de Datos de la Consellería de Facenda. La mejora energética se refiere al edificio administrativo completo, no a inversión exclusiva del CPD."
+estado_fuentes: ["src-amtega-20240415","src-cixtec-2005","src-xunta-convenio-firmado"]
 potencia: []
 
 incertidumbres:
   - campo: ubicacion
-    descripcion: "Las fuentes identifican la calle, y el convenio de 2025 menciona el número 9 de un edificio con participación de Amtega. No explicita la sala del CPD ni se asigna pin exacto a partir del convenio."
-    fuentes: ["src-amtega-20240415","src-xunta-convenio-2025"]
+    descripcion: "La cláusula quinta del convenio firmado identifica el edificio administrativo de Domingo Fontán 9 y su CPD, sin identificar sala ni coordenadas; se mantiene precisión municipal, no se deriva pin."
+    fuentes: ["src-amtega-20240415","src-xunta-convenio-2025","src-xunta-convenio-firmado"]
   - campo: potencia
     descripcion: "Sin datos comparables de potencia o recuento de GPU en las fuentes consultadas."
     fuentes: ["src-amtega-20240415"]
 
 confianza: media
-ultima_verificacion: "2026-12-23"
+ultima_verificacion: "2026-12-29"
 fuentes:
   - id: src-amtega-20240415
     url: "https://amtega.xunta.gal/gl/nova/xunta-amplia-capacidade-dos-sistemas-de-respaldo-da-informacion-da-administracion"
@@ -58,3 +58,10 @@ fuentes:
     fecha_publicacion: null
     fecha_consulta: "2026-12-23"
     cita: "MELLORA DA EFICIENCIA ENERXÉTICA DO EDIFICIO SITUADO NA RÚA DOMINGO FONTÁN, NÚMERO 9, EN SANTIAGO DE COMPOSTELA"
+  - id: src-xunta-convenio-firmado
+    url: "https://convenios.xunta.gal/consultaconvenios/documento/1f27ef74-33b0-421f-8623-f514b71b739e"
+    titulo: "Convenio firmado para mejora energética del edificio de Domingo Fontán 9, cláusula quinta"
+    editor: "Xunta de Galicia"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Na actualidade o seu uso é administrativo, no que se localiza, ademais, o Centro de Proceso de Datos da Consellería de Facenda."

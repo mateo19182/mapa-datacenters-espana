@@ -1,0 +1,52 @@
+id: ayuntamiento-santurtzi-cpd
+nombre: "Ayuntamiento de Santurtzi — CPD municipal"
+alias: ["CPD municipal de Santurtzi"]
+tipo: edificio
+operador: "Ayuntamiento de Santurtzi"
+modelo: corporativo
+
+ubicacion:
+  municipio: Santurtzi
+  provincia: Bizkaia
+  ccaa: País Vasco
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt2026]
+
+estado: operativo
+estado_detalle: >-
+  El pliego municipal de mantenimiento de infraestructuras físicas 39/2026-08369,
+  firmado el 4 de noviembre de 2026 (expediente actualizado el 28 de diciembre), describe un
+  CPD existente que sustenta servicios municipales. La licitación de mantenimiento
+  no prueba una ampliación ni una nueva puesta en servicio.
+estado_fuentes: [src-ppt2026, src-exp2026]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No se acredita potencia IT o de acceso, superficie técnica ni inventario de GPU."
+    fuentes: [src-ppt2026]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna ubicación exacta de la sala."
+    fuentes: [src-ppt2026]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-ppt2026
+    url: "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14304492&R01HNoPortal=true#page=2"
+    titulo: "Ayuntamiento de Santurtzi — PPT 39/2026-08369, mantenimiento integral, p. 2"
+    editor: "Ayuntamiento de Santurtzi"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "El Ayuntamiento de Santurtzi dispone de un Centro de Proceso de Datos que soporta servicios municipales."
+  - id: src-exp2026
+    url: "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso770244/es_doc/index.html"
+    titulo: "Contratación pública Euskadi — expediente 39/2026-08369"
+    editor: "Ayuntamiento de Santurtzi"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"

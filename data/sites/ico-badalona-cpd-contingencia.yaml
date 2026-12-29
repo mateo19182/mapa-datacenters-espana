@@ -1,8 +1,8 @@
 id: ico-badalona-cpd-contingencia
-nombre: "Institut Català d'Oncologia — CPD de contingencia de Badalona"
-alias: ["ICO Badalona — site de contingència"]
+nombre: "Hospital Universitari Germans Trias i Pujol — CPD de Badalona"
+alias: ["ICO Badalona — site de contingència", "CPD HUGTiP", "Institut Català d'Oncologia — CPD de contingencia de Badalona"]
 tipo: edificio
-operador: "Institut Català d'Oncologia (ICO)"
+operador: "Institut Català de la Salut (ICS)"
 propietario: null
 modelo: corporativo
 
@@ -14,29 +14,35 @@ ubicacion:
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: [src-ico2025]
+  fuentes: [src-ico2025, src-ico-oracle, src-hugtip-ppt]
 
 estado: operativo
 estado_detalle: >-
-  El expediente firmado CP-2025-15 del Instituto Catalán de Oncología
-  describe una infraestructura existente de contingencia en Badalona,
-  diferenciada de su site productivo de L'Hospitalet. Documenta actuaciones
-  de renovación y migración previstas entre ambos centros; no implica que
-  se haya verificado su ejecución completa.
-estado_fuentes: [src-ico2025]
+  CPD físico del Hospital Universitari Germans Trias i Pujol (ICS), documentado
+  en el PPT CSE/AH03/1101486695/27/PS de mantenimiento de infraestructura
+  informática existente para 2027, actualizado el 28 de diciembre de 2026.
+  El ICO describe una infraestructura de contingencia en Badalona en CP-2025-15;
+  el pliego ICO NSP-2025-11, p. 2, localiza sus servidores en el CPD del hospital
+  Germans Trias i Pujol. Se conserva el identificador original y se registra
+  un solo emplazamiento anfitrión, no un CPD adicional por el servicio de ICO.
+  El CPD de investigación del IGTP en el anexo Muntanya es otro edificio.
+estado_fuentes: [src-ico2025, src-ico-oracle, src-hugtip-ppt]
 
 potencia: []
 
 incertidumbres:
   - campo: ubicacion
-    descripcion: El municipio se identifica en el pliego; no se ha verificado edificio ni coordenadas exactas.
-    fuentes: [src-ico2025]
+    descripcion: >-
+      El pliego NSP-2025-11 del ICO y el PPT del ICS sitúan el CPD en el Hospital Germans
+      Trias i Pujol, Badalona. No consta una instalación física independiente de contingencia
+      del ICO ni se ubica una sala concreta. Se mantiene una sola ficha y no se fija coordenada.
+    fuentes: [src-ico2025, src-ico-oracle, src-hugtip-ppt]
   - campo: potencia
     descripcion: No consta potencia IT o de acceso, superficie técnica, sostenibilidad ni inventario de GPU.
     fuentes: [src-ico2025]
 
 confianza: alta
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-ico2025
@@ -45,3 +51,19 @@ fuentes:
     editor: Institut Català d'Oncologia
     tipo: oficial
     fecha_consulta: "2026-12-27"
+
+  - id: src-ico-oracle
+    url: "https://contractaciopublica.cat/ca/detall-publicacio/6933bb2b-bfb7-4833-a5ba-aa438fd374ca/300635790"
+    titulo: "ICO — NSP-2025-11, documento 2 PLEC TECNIC ORACLE_2025 11.pdf, p. 2"
+    editor: "Institut Català d'Oncologia"
+    tipo: oficial
+    fecha_publicacion: "2025-12-03"
+    fecha_consulta: "2026-12-29"
+    cita: "el CPD de l’Hospital Germans Tries i Pujol"
+  - id: src-hugtip-ppt
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302772143/7A325AF2D241C258F698DF630FF7B203#page=2"
+    titulo: "ICS — CSE/AH03/1101486695/27/PS, PPT mantenimiento CPD de HUGTiP, p. 2"
+    editor: "Institut Català de la Salut"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "infraestructures de centre de procés de dades (CPD) de l’Hospital Universitari Germans Trias i Pujol (HUGTiP)"

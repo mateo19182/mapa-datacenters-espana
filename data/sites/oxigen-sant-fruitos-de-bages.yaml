@@ -39,11 +39,11 @@ potencia:
 incertidumbres:
   - campo: nombre
     descripcion: >-
-      El directorio del Observatorio EDC identifica este emplazamiento como «Oxigen ODC2 — Sant
-      Fruitós de Bages, 8 MW». Las fuentes de la propia compañía y la prensa sitúan ODC2 en el
-      distrito 22@ de Barcelona y describen el de Sant Fruitós como el tercer centro del operador,
-      con 10 MW. No se adopta aquí el código ODC2 ni la cifra de 8 MW.
-    fuentes: [src-1, src-2]
+      El directorio del Observatorio EDC situaba históricamente ODC2 en Sant Fruitós de Bages,
+      con 8 MW. En la consulta de diciembre de 2026 ya identifica ODC2 en Barcelona. Las fuentes
+      de la propia compañía y la prensa describen Sant Fruitós como el tercer centro del operador,
+      con 10 MW sin tipificar. No se adopta aquí el código ODC2 ni la cifra histórica de 8 MW.
+    fuentes: [src-1, src-2, src-observatorio-actual]
   - campo: estado
     descripcion: >-
       El anuncio de febrero hablaba de completar la puesta en producción en el primer semestre.
@@ -55,8 +55,15 @@ incertidumbres:
     descripcion: "No consta dirección ni parcela; solo el municipio."
     fuentes: [src-1, src-2]
 
+  - campo: sostenibilidad
+    descripcion: >-
+      La plataforma de Oxigen declara energía 100 % renovable y WUE 0 sin medición anual ni
+      desglose por inmueble; su página de sostenibilidad presenta criterios de diseño.
+      No se asignan estos valores como consumo o WUE medidos del emplazamiento.
+    fuentes: [src-plataforma-oxigen, src-sostenibilidad-oxigen]
+
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-oneconomia-20260407
@@ -100,3 +107,24 @@ fuentes:
       producción un centro de datos de 10 MW adquirido a Banc Sabadell ... La puesta en
       producción, que se completará en el primer semestre, permite a la compañía de Sant Cugat del
       Vallès consolidar su oferta para clientes corporativos e institucionales
+  - id: src-observatorio-actual
+    url: "https://observatorioedc.com/datacenter/oxigen-data-center/"
+    titulo: "Ficha ODC2 Barcelona — directorio consultado en diciembre"
+    editor: "Observatorio Español de Data Centers"
+    tipo: otro
+    fecha_consulta: "2026-12-29"
+    cita: "ODC2 · 1,5 MW Capacidad IT · Avinguda Diagonal, 177, 08018 Barcelona"
+  - id: src-plataforma-oxigen
+    url: "https://oxigendc.com/plataforma/"
+    titulo: "Plataforma de centros de datos para infraestructuras críticas"
+    editor: "Oxigen Data Center"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Energía 100% renovable, WUE 0"
+  - id: src-sostenibilidad-oxigen
+    url: "https://oxigendc.com/sostenibilidad/"
+    titulo: "Plataforma de centros de datos eficientes — criterios de diseño"
+    editor: "Oxigen Data Center"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "CRITERIOS DE DISEÑO"

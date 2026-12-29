@@ -1,0 +1,50 @@
+id: jccm-toledo-cpd-corporativo
+nombre: "Junta de Comunidades de Castilla-La Mancha — CPD Toledo"
+alias: ["CPD JCCM"]
+tipo: edificio
+operador: "Junta de Comunidades de Castilla-La Mancha"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Toledo"
+  provincia: "Toledo"
+  ccaa: "Castilla-La Mancha"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-consejo, src-ppt]
+
+estado: operativo
+estado_detalle: "Centro de proceso de datos corporativo de la Administración autonómica en Toledo. El Consejo de Gobierno de agosto de 2017 identifica el inmueble de CPD y el pliego oficial del expediente 2023/006343 documenta su mantenimiento integral como infraestructura física. No se identifica con un proyecto comercial de centro de datos en el mismo municipio ni se supone que una licitación de mantenimiento sea una nueva instalación."
+estado_fuentes: [src-consejo, src-ppt]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-consejo, src-ppt]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto."
+    fuentes: [src-consejo, src-ppt]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-consejo
+    url: "https://www.castillalamancha.es/gobierno/acuerdosdegobierno/2017-08-24"
+    titulo: "JCCM — acuerdos del Consejo de Gobierno 24 agosto 2017"
+    editor: "Junta de Comunidades de Castilla-La Mancha"
+    tipo: oficial
+    fecha_publicacion: "2017-08-24"
+    fecha_consulta: "2026-12-29"
+    cita: "Identificación del edificio administrativo y CPD de la Junta."
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?amp%3BDocumentIdParam=450191aa-89c0-4bac-b7b9-9b0ae1511c4a&amp%3Bcmpntname=GetDocumentsById&amp%3Bsource=library&srv=cmpnt#page=59"
+    titulo: "JCCM — expediente 2023/006343, PPT mantenimiento instalaciones físicas, p. 59"
+    editor: "Junta de Comunidades de Castilla-La Mancha"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Mantenimiento de las instalaciones físicas del CPD de la JCCM en Toledo."

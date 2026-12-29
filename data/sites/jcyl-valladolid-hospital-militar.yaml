@@ -31,8 +31,10 @@ estado_detalle: >-
   petabytes de capacidad inicial y un coste de mantenimiento de 1,5 millones de
   euros al año. El documento oficial de contratación firmado el 9 de agosto de 2022 confirma
   que es el CPD principal, ubicado en Paseo de Zorrilla 1 y dependiente del Servicio de
-  Informática Corporativa de la Junta.
-estado_fuentes: [src-dcm, src-esmartcity, src-elespanol, src-jcyl2022]
+  Informática Corporativa de la Junta. El pliego oficial A2023/005849 de 4 de julio de 2023
+  identifica explícitamente el CPDR de respaldo en otro emplazamiento, registrado en
+  jcyl-valladolid-cpd-respaldo; no se atribuyen al Hospital Militar su reforma ni su capacidad.
+estado_fuentes: [src-dcm, src-esmartcity, src-elespanol, src-jcyl2022, src-cpdr]
 
 potencia: []
 
@@ -119,8 +121,8 @@ incertidumbres:
       servidores de IA en producción en el CPD principal. Las fuentes
       de 2025 y 2026 no publican su capacidad eléctrica actual. La
       remodelación anunciada en septiembre de 2024 para el CPD de
-      respaldo no se atribuye a este inmueble.
-    fuentes: [src-jcyl-ia-memoria, src-jcyl-ia-ampliacion, src-elespanol]
+      respaldo corresponde a otro centro, confirmado por el pliego A2023/005849.
+    fuentes: [src-jcyl-ia-memoria, src-jcyl-ia-ampliacion, src-elespanol, src-cpdr]
   - campo: computo
     descripcion: >-
       El expediente D2025/006143 fue adjudicado a Esprinet el 25 de junio
@@ -135,7 +137,7 @@ incertidumbres:
     fuentes: [src-jcyl-ia-memoria, src-jcyl-ia-adj, src-jcyl-ia-ampliacion]
 
 confianza: baja
-ultima_verificacion: "2026-12-28"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-dcm
@@ -225,3 +227,11 @@ fuentes:
     editor: Junta de Castilla y León
     tipo: oficial
     fecha_consulta: "2026-12-28"
+  - id: src-cpdr
+    url: "https://contrataciondelestado.es/wps/wcm/connect/3e5c2325-bfc4-4d83-9567-5db5c819ae68/DOC20230922145120Pliego%2Bprescripciones%2Btecnicas%2B-%2BPPT%2Bv003.pdf?MOD=AJPERES#page=8"
+    titulo: "JCyL — A2023/005849, PPT firmado, p. PDF 8"
+    editor: "Junta de Castilla y León"
+    tipo: oficial
+    fecha_publicacion: "2023-07-04"
+    fecha_consulta: "2026-12-29"
+    cita: "Identificación de dos CPDs físicos distintos, principal y de respaldo."

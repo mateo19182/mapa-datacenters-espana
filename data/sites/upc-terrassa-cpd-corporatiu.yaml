@@ -14,7 +14,8 @@ ubicacion:
   lon: null
   precision: municipio
   no_derivar: true
-  fuentes: [src-cpd, src-sict]
+  direccion: "Edifici GAIA (TR14), campus de Terrassa"
+  fuentes: [src-cpd, src-sict, src-ppt2026]
 
 estado: operativo
 estado_detalle: >-
@@ -50,14 +51,16 @@ incertidumbres:
     descripcion: No se ha verificado potencia IT, acometida, superficie técnica o PUE.
     fuentes: [src-cpd, src-sict]
   - campo: ubicacion
-    descripcion: Campus Terrassa identificado; no se ha verificado la ubicación exacta de la sala nueva.
-    fuentes: [src-cpd]
+    descripcion: >-
+      El PPT LIC-2026-52, p. 3, identifica el edificio GAIA (TR14). No se asigna
+      una coordenada de la sala ni se infiere potencia del equipamiento de mantenimiento.
+    fuentes: [src-cpd, src-ppt2026]
   - campo: computo
     descripcion: El recuento corresponde al servicio docente publicado, no a todas las GPU que pueda alojar el CPD.
     fuentes: [src-sict]
 
 confianza: alta
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-cpd
@@ -85,3 +88,11 @@ fuentes:
     editor: Universitat Politècnica de Catalunya
     tipo: oficial
     fecha_consulta: "2026-12-27"
+
+  - id: src-ppt2026
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302956572/8EDFF1573249FB346D53DB44936C9318#page=3"
+    titulo: "UPCnet Tech — LIC-2026-52, PPT mantenimiento instalaciones CPD Terrassa, p. 3"
+    editor: "UPCnet Tech, S.L."
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Adreça del CPD de Terrassa: Edifici GAIA (TR14)"

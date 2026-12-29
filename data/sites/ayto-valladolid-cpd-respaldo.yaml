@@ -1,0 +1,66 @@
+id: ayto-valladolid-cpd-respaldo
+nombre: "Ayuntamiento de Valladolid — CPD de respaldo"
+alias: ["CPD municipal de contingencia"]
+tipo: edificio
+operador: "Ayuntamiento de Valladolid"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-dos, src-2025, src-prorroga, src-adjudicacion]
+
+estado: operativo
+estado_detalle: "Segundo CPD corporativo municipal, físicamente distinto del principal según el pliego oficial. El lote 2 del expediente PR-SE 59/2021 adjudicó su acondicionamiento en 2022; el Ayuntamiento anunció la modernización realizada el 14 de noviembre de 2025 y acordó actuación sobre prórroga de contrato del lote 2 el 1 de junio de 2026. Es un centro existente, no una nueva ubicación por cada reforma. Se omiten detalles técnicos de seguridad y emplazamiento exacto."
+estado_fuentes: [src-dos, src-2025, src-prorroga, src-adjudicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-dos, src-2025, src-prorroga, src-adjudicacion]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-dos, src-2025, src-prorroga, src-adjudicacion]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-dos
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d8a0a355-61b0-4dca-86d2-b76978571e8e&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=3"
+    titulo: "Ayuntamiento de Valladolid — Pliego de prescripciones técnicas, p. 3"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Dos CPDs corporativos existentes, principal y de respaldo, en edificios diferentes."
+  - id: src-2025
+    url: "https://www.valladolid.es/en/actualidad/noticias/ayuntamiento-valladolid-premiado-modernizacion-mejora-infra"
+    titulo: "Ayuntamiento de Valladolid — premio por modernización TIC"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2025-11-14"
+    fecha_consulta: "2026-12-29"
+    cita: "Proyecto de acondicionamiento del centro de respaldo municipal realizado con tecnología Edge Data Center."
+  - id: src-prorroga
+    url: "https://www.valladolid.es/valladolid-client/cm/transparencia/tkContent?idContent=1244801&locale=en"
+    titulo: "Ayuntamiento de Valladolid — acuerdos Junta de Gobierno 1 junio 2026"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2026-06-01"
+    fecha_consulta: "2026-12-29"
+    cita: "Actuación relativa al lote 2 de prórroga del contrato del CPD de respaldo."
+  - id: src-adjudicacion
+    url: "https://valladolid.es/es/ayuntamiento/corporacion-municipal/organos-gobierno/junta-gobierno-local/listado-acuerdos-junta-gobierno-local/acuerdos-adoptados-junta-gobierno-ayuntamiento-vallad-ed2ce"
+    titulo: "Ayuntamiento de Valladolid — acuerdos Junta de Gobierno 8 junio 2022"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2022-06-08"
+    fecha_consulta: "2026-12-29"
+    cita: "Adjudicación del proyecto que incluye acondicionamiento del CPD de respaldo."

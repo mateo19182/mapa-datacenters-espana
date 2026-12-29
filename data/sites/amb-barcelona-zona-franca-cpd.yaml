@@ -1,0 +1,77 @@
+id: amb-barcelona-zona-franca-cpd
+nombre: "Àrea Metropolitana de Barcelona — CPD de la sede principal"
+alias: ["AMB CPD A y B"]
+tipo: campus
+operador: "Àrea Metropolitana de Barcelona (AMB)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Sede principal AMB, Carrer 62, 16–18, Zona Franca"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sede, src-ppt]
+
+estado: operativo
+estado_detalle: >-
+  El pliego técnico del expediente 900392/2026, firmado el 23 de febrero de 2026,
+  acredita dos CPD activos dentro de la sede principal de la AMB, con servidores
+  de virtualización. Se registra un solo emplazamiento de sede, ya que el documento
+  no demuestra dos ubicaciones físicas independientes. El expediente prevé ampliar
+  las estaciones gráficas virtuales en ambos CPD con 16 tarjetas NVIDIA L2 de 24 GB
+  (ocho para cada CPD). La adjudicación a IAAS365 por 57.920 euros sin IVA consta
+  en resolución firmada el 31 de mayo y 1 de junio de 2026, sin recepción acreditada.
+estado_fuentes: [src-ppt, src-adjudicacion]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    operador_computo: "Àrea Metropolitana de Barcelona"
+    modelo: "GPU (modelo no publicado)"
+    unidades: null
+    tipo_unidad: acelerador
+    estado: operativo
+    fuentes: [src-ppt]
+    nota: "En febrero de 2026, cuatro servidores de estaciones gráficas virtuales ya disponían de GPU. Son cuatro hosts, no cuatro tarjetas; no se publica cantidad ni modelo instalado."
+
+incertidumbres:
+  - campo: computo
+    descripcion: "Las 16 tarjetas L2 son objeto de adjudicación, no instalación demostrada. No se asignan a un inventario instalado ni se suman con el número de hosts."
+    fuentes: [src-ppt, src-adjudicacion]
+  - campo: ubicacion
+    descripcion: "Dos CPD en la misma sede. No se desdoblan por ausencia de evidencia de ubicación independiente; sin coordenadas de las salas."
+    fuentes: [src-sede, src-ppt]
+  - campo: potencia
+    descripcion: "No consta potencia TI, acometida ni superficie."
+    fuentes: [src-ppt]
+
+confianza: media
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302172058/C6F286FB7EC331CCE61362F3B19853CC#page=1"
+    titulo: "AMB — Pliego técnico 900392/2026, antecedentes y ampliación gráfica"
+    editor: Àrea Metropolitana de Barcelona
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-sede
+    url: "https://www.amb.cat/web/amb/seu-electronica/perfil-contractant/procediment/ae/detall/-/perfilcontractant/neteja-dels-edificis-seu-de-l-area-metropolitana-de-barcelona-i-el-manteniment/5639581/11696"
+    titulo: "AMB — Edificios de la sede institucional, expediente 258/16"
+    editor: Àrea Metropolitana de Barcelona
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-adjudicacion
+    url: "https://contractaciopublica.cat/ca/detall-publicacio/676483f0-208f-4579-976e-3efbaa927f0a/300794573"
+    titulo: "AMB — Adjudicación expediente 900392/26, decreto 2026/1664"
+    editor: Àrea Metropolitana de Barcelona
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Resolución firmada, consultada en copia del expediente: IAAS365, 57.920 EUR sin IVA."
