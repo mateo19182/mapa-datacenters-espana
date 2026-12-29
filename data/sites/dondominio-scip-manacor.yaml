@@ -1,0 +1,69 @@
+id: dondominio-scip-manacor
+nombre: "DonDominio / Soluciones Corporativas IP — Manacor"
+alias: ["SCIP CPD Manacor", "DonDominio Data Center", "ConectaBalear SCIP"]
+tipo: edificio
+operador: "Soluciones Corporativas IP, S.L. (DonDominio)"
+modelo: corporativo
+ubicacion:
+  municipio: "Manacor"
+  provincia: "Illes Balears"
+  ccaa: "Baleares"
+  direccion: "Carrer dels Menestrals 14, 07500 Manacor (dirección corporativa y CPD declarados)"
+  lat: null
+  lon: null
+  no_derivar: true
+  precision: municipio
+  fuentes: [src-dondominio, src-firmasimple, src-asn]
+estado: operativo
+estado_detalle: >-
+  DonDominio declara la creación de su CPD propio en 2014 y traslado a nuevas instalaciones
+  con nuevo centro propio en 2019. La documentación de un cliente (firmaSimple) identifica
+  explícitamente alojamiento de su servicio en el centro propio de Manacor.
+  El registro del operador SCIP reproducido por el directorio de redes identifica el CPD
+  de Manacor en Menestrals 14. Es distinto de los alojamientos o puntos de presencia
+  de SCIP en Palma, Madrid y Valencia; no se crean fichas por cada PoP.
+estado_fuentes: [src-dondominio, src-firmasimple, src-asn]
+fecha_puesta_en_servicio: "2019"
+potencia: []
+incertidumbres:
+  - campo: superficie
+    descripcion: >-
+      La empresa indica 1.600 m² de la nueva oficina de 2019, que contiene un nuevo CPD.
+      No es superficie construida o técnica específica del CPD, y no se atribuye como tal.
+    fuentes: [src-dondominio]
+  - campo: potencia
+    descripcion: >-
+      No se publican MW TI, MW de acceso, recuento de racks ni consumo energético para Manacor.
+      Los indicadores de energía renovable y nodos de la red comercial son colectivos,
+      no medidos en este CPD.
+    fuentes: [src-dondominio]
+  - campo: ubicacion
+    descripcion: >-
+      El operador publica Menestrals 14 y el registro AS57910 identifica allí su CPD.
+      Sin coordenadas contrastadas. No se presupone que el CPD previo de 2014
+      siga operativo tras el traslado de 2019.
+    fuentes: [src-dondominio, src-asn]
+confianza: media
+ultima_verificacion: "2026-12-29"
+fuentes:
+  - id: src-dondominio
+    url: "https://www.dondominio.com/es/nosotros/"
+    titulo: "Sobre DonDominio: empresa, infraestructura y tecnología web — historia"
+    editor: "DonDominio"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "2019 · Nos mudamos a una nueva oficina de 1600 m² con nuevo centro de datos propio"
+  - id: src-firmasimple
+    url: "https://www.firmasimple.es/subencargados.php"
+    titulo: "Subencargados del tratamiento: proveedor de alojamiento DonDominio"
+    editor: "firmaSimple"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "España (centro de datos propio en Manacor, Baleares)"
+  - id: src-asn
+    url: "https://bgp.he.net/AS57910"
+    titulo: "AS57910 — registro de red de Soluciones Corporativas IP (copia del objeto RIPE)"
+    editor: "Hurricane Electric BGP Toolkit"
+    tipo: otro
+    fecha_consulta: "2026-12-29"
+    cita: "SCIP CPD: C/ Menestrals, 14 (Manacor)"

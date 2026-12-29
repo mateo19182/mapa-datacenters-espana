@@ -48,7 +48,10 @@ estado_detalle: >-
   de 17 de noviembre abre información pública de la autorización previa y la declaración de utilidad
   pública de las infraestructuras eléctricas de consumo de competencia autonómica (expediente
   27-26906-2025), con relación de bienes afectados. El 27 de noviembre la empresa mantenía el objetivo
-  de obtener ese año la licencia de la primera fase. El anuncio de octubre no permite dar por
+  de obtener ese año la licencia de la primera fase. El 22 de diciembre de 2026 el Consejo Rector
+  de Casa 47 aprobó adjudicar a Data Riocaya seis parcelas industriales de 113.019 m² por
+  16.975.453,80 euros sin impuestos indirectos mediante concurso abierto. Es adjudicación
+  de suelo, no escritura, permiso del edificio ni ejecución de obras. El anuncio de octubre no permite dar por
   concedida esa licencia de primera fase ni acredita un inicio material de las obras. No consta
   energización ni apertura. La ficha corporativa actual de IREN presenta el campus como desarrollo
   planificado para 2028 en adelante, con 300 MW de capacidad sin tipificar. Es calendario y capacidad
@@ -68,7 +71,8 @@ estado_fuentes:
     src-hoy-20261127,
     src-doe-aai-20260611,
     src-iren-q1fy27,
-    src-iren-badajoz
+    src-iren-badajoz,
+    src-casa47-20261222
   ]
 
 potencia:
@@ -221,10 +225,13 @@ incertidumbres:
       La declaración PREMIA recogida por prensa cifraba la ocupación en 222.735 m².
       El anuncio original de información pública del DOE de 11/06/2026 establece la superficie
       catastral de las cinco parcelas en 222.734 m²; se adopta esa cifra. La compraventa de
-      noviembre suma 198.605 m² en cuatro parcelas, un perímetro diferente. La ficha corporativa
-      actual habla de 75 acres sin aclarar el perímetro. No se concatenan esas superficies
-      ni se sustituye el ámbito del expediente ambiental por el comercial.
-    fuentes: [src-dcm, src-hibridos, src-parcelas-20261114, src-doe-aai-20260611, src-iren-badajoz]
+      noviembre suma 198.605 m² en cuatro parcelas, un perímetro diferente. El 22 de diciembre
+      Casa 47 aprobó adjudicar seis parcelas L.I.-4B, L.I.-6B, L.I.-8, L.I.-8A, L.I.-9 y L.I.-9A,
+      con 113.019 m² en conjunto; el listado de la nueva adjudicación no identifica la
+      superficie actualizada del recinto técnico ni licencia. La ficha corporativa
+      habla de 75 acres sin aclarar el perímetro. No se suman esas superficies ni se
+      sustituye el expediente ambiental por perímetros de operaciones inmobiliarias.
+    fuentes: [src-dcm, src-hibridos, src-parcelas-20261114, src-doe-aai-20260611, src-iren-badajoz, src-casa47-20261222]
   - campo: ubicacion
     descripcion: >-
       El anuncio original del DOE identifica el centro geométrico de la parcela en UTM huso
@@ -240,7 +247,7 @@ incertidumbres:
     fuentes: [src-hoy, src-doe-aai-20260611]
 
 confianza: media
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-boe-dup-20261117
@@ -256,16 +263,15 @@ fuentes:
       [...] Ocho (8) Transformadores de potencia 400/220 kV; 110/150 MVA [...] Seis (6)
       Transformadores de potencia 220/20/20 kV; 110/150 MVA
   - id: src-parcelas-20261114
-    url: "https://www.europapress.es/extremadura/noticia-junta-extremadura-formaliza-venta-cuatro-parcelas-centro-datos-badajoz-20261114165907.html"
-    titulo: "La Junta de Extremadura formaliza la venta de cuatro parcelas para un centro de datos en Badajoz"
-    editor: "Europa Press"
-    tipo: prensa_general
+    url: "https://www.juntaex.es/en/w/junta-extremadura-formaliza-venta-parcelas-para-centro-procesamiento-datos-badajoz?inheritRedirect=true"
+    titulo: "La Junta de Extremadura formaliza la venta de cuatro parcelas para un centro de procesamiento de datos en Badajoz"
+    editor: "Junta de Extremadura"
+    tipo: oficial
     fecha_publicacion: "2026-11-14"
-    fecha_consulta: "2026-11-30"
+    fecha_consulta: "2026-12-29"
     cita: >-
-      La escritura de compraventa se firmó el pasado viernes, 6 de noviembre, con Data Riocaya. Los
-      terrenos adquiridos suman una superficie de 198.605 metros cuadrados. [...] Tras la compraventa,
-      tiene previsto iniciar los trabajos de movimiento de tierras
+      Escritura de 6 de noviembre de 2026 con Data Riocaya para cuatro parcelas
+      de 198.605 m² destinadas a BAZ-01; movimiento de tierras previsto, no iniciado.
   - id: src-hoy-20261127
     url: "https://www.hoy.es/extremadura/centros-datos-badajoz-navalmoral-siguen-adelante-pese-20261127071616-nt.html"
     titulo: "Los centros de datos de Badajoz y Navalmoral siguen adelante pese a los nuevos requisitos del Gobierno"
@@ -462,3 +468,13 @@ fuentes:
     tipo: asociacion
     fecha_publicacion: "2026-12-23"
     fecha_consulta: "2026-12-26"
+  - id: src-casa47-20261222
+    url: "https://www.casa47.es/w/casa-47-adjudica-seis-parcelas-para-reforzar-el-desarrollo-empresarial-de-badajoz"
+    titulo: "Casa 47 adjudica seis parcelas para reforzar el desarrollo empresarial de Badajoz, 22 diciembre 2026"
+    editor: "Casa 47 / Ministerio de Vivienda y Agenda Urbana"
+    tipo: oficial
+    fecha_publicacion: "2026-12-22"
+    fecha_consulta: "2026-12-29"
+    cita: >-
+      Adjudicación a Data Riocaya por 16.975.453,80 euros, impuestos indirectos excluidos,
+      mediante concurso; seis parcelas logístico-industriales (113.019 m²).

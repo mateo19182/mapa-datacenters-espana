@@ -23,7 +23,7 @@ try {
     lineas.push(`- Fecha en el repositorio: **${fechaActual}**`, `- [Página oficial](${PAGINA})`, '')
     lineas.push('REE no enlaza ningún CSV y declara sin vigencia las capacidades calculadas con la planificación anterior.')
     if (vigencia?.estado === 'sin_vigencia') {
-      lineas.push(`El repositorio ya lo recoge; REE prevé reanudar el ${vigencia.reanudacion_prevista}. Importar la primera edición calculada con H2030.`)
+      lineas.push(`El repositorio ya lo recoge; REE prevé reanudar el análisis de procedimientos suspendidos el ${vigencia.reanudacion_prevista}; la publicación de la nueva edición no se da por garantizada. Importar la primera edición calculada con H2030.`)
     } else {
       lineas.push('', '## Pendiente', '', 'Registrar el bloque `vigencia` en `data/red/capacidad.yaml` sin cambiar las cifras.')
       process.exitCode = 10

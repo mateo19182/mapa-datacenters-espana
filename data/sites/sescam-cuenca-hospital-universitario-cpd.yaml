@@ -1,0 +1,59 @@
+id: sescam-cuenca-hospital-universitario-cpd
+nombre: "SESCAM — CPD Hospital Universitario de Cuenca"
+alias: ["CPD nuevo Hospital Universitario de Cuenca"]
+tipo: edificio
+operador: "Servicio de Salud de Castilla-La Mancha (SESCAM)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cuenca"
+  provincia: "Cuenca"
+  ccaa: "Castilla-La Mancha"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-2024, src-2026, src-aniversario]
+
+estado: operativo
+estado_detalle: "Centro de proceso de datos propio del nuevo Hospital Universitario de Cuenca. El Servicio de Salud documenta el 6 de marzo de 2024 la sala CPD diferenciada de las salas de comunicaciones y las tareas de implantación de sus equipos. El hospital está en pleno funcionamiento desde el 13 de diciembre de 2025, confirmado en el balance de 2026; no se atribuye esa fecha como acta específica de puesta en servicio del CPD. La actividad hospitalaria se trasladó desde el antiguo Hospital Virgen de la Luz; no se registra otro centro de datos por ese traslado. Sin inventario técnico o potencia verificadas."
+estado_fuentes: [src-2024, src-2026, src-aniversario]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-2024, src-2026, src-aniversario]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto."
+    fuentes: [src-2024, src-2026, src-aniversario]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-2024
+    url: "https://sanidad.castillalamancha.es/saladeprensa/notas-de-prensa/el-gobierno-de-castilla-la-mancha-inicia-la-digitalizacion-y-el"
+    titulo: "SESCAM — digitalización del nuevo Hospital Universitario de Cuenca"
+    editor: "SESCAM"
+    tipo: oficial
+    fecha_publicacion: "2024-03-06"
+    fecha_consulta: "2026-12-29"
+    cita: "Implantación de equipamiento del CPD físico del nuevo hospital."
+  - id: src-2026
+    url: "https://sanidad.castillalamancha.es/node/176049"
+    titulo: "SESCAM — balance de actividad 2025"
+    editor: "SESCAM"
+    tipo: oficial
+    fecha_publicacion: "2026-02-13"
+    fecha_consulta: "2026-12-29"
+    cita: "Hospital en pleno funcionamiento a partir del 13/12/2025."
+  - id: src-aniversario
+    url: "https://sanidad.castillalamancha.es/saladeprensa/notas-de-prensa/el-hospital-universitario-de-cuenca-cierra-el-mejor-ano-de-la-historia"
+    titulo: "SESCAM — balance primer aniversario"
+    editor: "SESCAM"
+    tipo: oficial
+    fecha_publicacion: "2026-12-11"
+    fecha_consulta: "2026-12-29"
+    cita: "Primer año en actividad del hospital, no fecha específica del CPD."

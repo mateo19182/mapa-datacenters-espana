@@ -27,11 +27,12 @@ estado_detalle: La UIB documentó en julio de 2026 la instalación de los equipo
   Complex Balear de Recerca del ParcBit; el 29 de octubre presentó en el ParcBit el procedimiento de
   acceso para empresas y entidades. El BSAI ofrece acceso por proyectos y ejecución de trabajos con
   Slurm; la RES publica sus recursos HPC. Se incluye como infraestructura pública de cómputo, sin
-  capacidad eléctrica publicada.
+  capacidad eléctrica publicada. La descripción técnica del operador cifra el Rpeak teórico conjunto del clúster en 2,004804 PFLOPS FP64 y 4,38 PFLOPS FP32 (cálculos simultáneos de CPU y GPU según especificaciones de fabricante, no una prueba LINPACK). El almacenamiento compartido con BeeGFS se describe como 2 PB, también como superior a 2 PB en conectividad; no son volúmenes sumables.
 estado_fuentes:
   - src-uib
   - src-acceso
   - src-res
+  - src-bsai-tecnicas
   - src-goib-20261101
 fecha_puesta_en_servicio: "2026-07"
 potencia: []
@@ -45,13 +46,13 @@ computo:
     rendimiento: 974.48
     rendimiento_unidad: tflops
     rendimiento_tipo: pico
-    rendimiento_precision: no_especificado
+    rendimiento_precision: fp64
     estado: operativo
     modalidad: instalado
     fuentes:
       - src-res
-    nota: La RES publica 43,008 TB de memoria y 2 PB compartidos con las otras particiones. No se deduce
-      un inventario GPU ni se convierte el rendimiento a MW eléctricos.
+      - src-bsai-tecnicas
+    nota: La RES publica 43,008 TB de memoria y 2 PB compartidos. El operador especifica Rpeak de 18,74 TFLOPS FP64 por nodo CPU, consistente con 974,48 TFLOPS en 52 nodos. Cuatro nodos tienen 1,5 TB RAM. El rendimiento conjunto del clúster incluye estas CPU y los nodos GPU, por lo que no se suma.
   - tipo: gpu
     ambito: particion
     sistema: TalaIA gpu-a
@@ -119,7 +120,7 @@ incertidumbres:
       - src-res
       - src-uib
 confianza: media
-ultima_verificacion: 2026-12-25
+ultima_verificacion: 2026-12-29
 fuentes:
   - id: src-uib
     url: https://www.uib.cat/w/supercomputador?redirect=%2F&title_redirect=UIB
@@ -175,5 +176,5 @@ fuentes:
     titulo: Especificaciones técnicas — TalaIA
     editor: Universitat de les Illes Balears, BSAI
     tipo: oficial
-    fecha_consulta: 2026-12-25
+    fecha_consulta: 2026-12-29
     cita: "16 tarjetas B200 en total [...] 10 tarjetas H200 en total [...] 16 tarjetas L40S en total"

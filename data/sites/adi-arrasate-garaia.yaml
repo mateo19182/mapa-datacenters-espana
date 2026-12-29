@@ -29,8 +29,10 @@ estado_detalle: >-
   primera arranca con 1 MW. El viceconsejero de Medio Ambiente del Gobierno Vasco
   concedió a Data Center Euskadi, S.L. la autorización ambiental única del centro
   (expediente AAU01338) por resolución firmada el 15 de julio de 2025. La actividad debe
-  iniciarse en tres años salvo prórroga.
-estado_fuentes: [src-1, src-2, src-4, src-5, src-aau-resolucion]
+  iniciarse en tres años salvo prórroga. La ficha vigente del operador confirma
+  construcción, 3 MW de potencia IT instalable, 300 racks, dos MMR y 960 m² (perímetro
+  no indicado); son especificaciones del proyecto, no equipos en servicio.
+estado_fuentes: [src-1, src-2, src-4, src-5, src-aau-resolucion, src-adi-gipuzkoa]
 
 potencia:
   - tipo: it
@@ -43,9 +45,11 @@ potencia:
       - src-1
       - src-3
       - src-aau-rnt-202407
+      - src-adi-gipuzkoa
     nota: >-
       El Parque Tecnológico Garaia dice «hasta 3MW en equipos IT» y KREAN, la
-      ingeniería del proyecto, «up to 3MW of IT equipment in two rooms».
+      ingeniería del proyecto, «up to 3MW of IT equipment in two rooms». El operador mantiene 3 MW de potencia IT
+      instalable, no instalada ni energizada.
   - tipo: it
     valor_mw: 1
     ambito: fase
@@ -96,7 +100,7 @@ incertidumbres:
     fuentes:
       - src-aau-rnt-202407
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-29
 fuentes:
   - id: src-1
     url: "https://www.ptgaraia.eus/es/adi-data-center-euskadi-adjudica-a-krean-el-proyecto-del-nuevo-edificio-de-centro-de-procesamiento-de-datos-en-ptgaraia/"
@@ -164,6 +168,13 @@ fuentes:
     tipo: empresa
     fecha_consulta: 2026-10-17
     cita: El servicio público entrante es de 30 kV
+  - id: src-adi-gipuzkoa
+    url: "https://adi-dc.com/data-centers/data-center-gipuzcoa/"
+    titulo: "ADI — Data Center Gipuzkoa"
+    editor: "Atlantic Data Infrastructure"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "En construcción; 3 MW de Potencia IT instalable; 300 racks; 2 MMR; 960 m²."
 superficie_parcela_m2: 3856
 refrigeracion: Sistema de agua-glicol para salas críticas, con enfriadoras condensadas por aire y
   fan-coils. El diseño excluye refrigeración evaporativa; el agua municipal se destina a sanitarios

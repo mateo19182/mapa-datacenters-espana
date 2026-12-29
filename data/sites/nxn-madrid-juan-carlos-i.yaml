@@ -2,6 +2,7 @@ id: nxn-madrid-juan-carlos-i
 nombre: NxN Data Centers — Madrid, entorno del Parque Juan Carlos I
 alias:
   - NxN Madrid
+  - NX02 Datacenter Madrid
   - NxN segundo centro de datos en España
 tipo: edificio
 operador: NxN Data Centers
@@ -22,11 +23,14 @@ estado: anunciado
 estado_detalle: NxN anunció el 23 de abril de 2026 un activo existente cerca del Parque Juan Carlos
   I, de 8.500 m², con 20 millones de euros de modernización y apertura prevista en septiembre. El 17
   de octubre su web todavía combina "próxima inauguración" con lenguaje de centro operativo.
-  Colliers lo da por abierto con 5 MW IT; no se ha recuperado confirmación inequívoca del operador.
+  Colliers lo da por abierto con 5 MW IT; el comunicado conjunto de Atos y NxN del 4 de noviembre de 2026 aún preveía la entrada en servicio. Posteriormente, una publicación pública de un directivo de NxN consultada el 29 de diciembre afirma que Madrid y Évora ya están operativos, sin fecha de puesta en servicio ni potencia IT. La política corporativa actualizada el 21 de diciembre identifica el centro Nx02 Madrid y su entidad responsable Nx02 Datacenter Madrid, S.L. No se acredita la fecha efectiva de puesta en servicio con un comunicado específico o acta. Se conserva la discrepancia sin promover la capacidad anunciada.
   Se mantienen separados los 7,5 y 15 MW sin tipo del anuncio y sus acometidas redundantes 2N.
 estado_fuentes:
   - src-nota
   - src-web
+  - src-atos
+  - src-directivo
+  - src-privacidad
 potencia:
   - tipo: no_especificado
     valor_mw: 7.5
@@ -110,8 +114,11 @@ incertidumbres:
       - src-colliers-20261008
       - src-nota
       - src-web
+      - src-atos
+      - src-directivo
+      - src-privacidad
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-29
 fuentes:
   - id: src-nota
     url: https://nxndata.com/downloads/NdP_NxN_Nuevo_centro_de_datos_Madrid.pdf
@@ -135,3 +142,26 @@ fuentes:
     tipo: consultora
     fecha_publicacion: 2026-10-08
     fecha_consulta: 2026-10-17
+  - id: src-atos
+    url: https://www.atos.ai/es-es/noticias-perspectivas/comunicados-de-prensa/atos-y-nxn-impulsan-una-plataforma-digital-europea
+    titulo: Atos y NxN — plataforma digital europea soberana
+    editor: Atos / NxN
+    tipo: empresa
+    fecha_publicacion: 2026-11-04
+    fecha_consulta: 2026-12-29
+    cita: Entrada en servicio del centro de Madrid prevista próximamente.
+  - id: src-privacidad
+    url: https://nxndata.com/privacy.html
+    titulo: NxN — política de privacidad corporativa, actualización 21 diciembre 2026
+    editor: NxN Data Centers
+    tipo: empresa
+    fecha_publicacion: 2026-12-21
+    fecha_consulta: 2026-12-29
+    cita: "Identificación de Nx02 Datacenter Madrid, S.L. como entidad responsable del centro Nx02."
+  - id: src-directivo
+    url: https://es.linkedin.com/posts/javier-salas-ntg_datacenters-centrosdedatos-econom%C3%ADadigital-activity-7530562095592001536-Ygqe
+    titulo: Declaración pública de directivo de NxN sobre proyectos operativos
+    editor: NxN Data Centers — declaración de directivo
+    tipo: empresa
+    fecha_consulta: 2026-12-29
+    cita: "Madrid y Évora operativos según declaración pública; sin fecha explícita de puesta en servicio."

@@ -1,0 +1,67 @@
+id: zaragoza-dinamica-cpd
+nombre: "Zaragoza Dinámica (IMEFEZ) — CPD corporativo"
+alias: ["CPD Instituto Municipal de Empleo y Fomento Empresarial de Zaragoza"]
+tipo: edificio
+operador: "Instituto Municipal de Empleo y Fomento Empresarial de Zaragoza (Zaragoza Dinámica)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Zaragoza"
+  provincia: "Zaragoza"
+  ccaa: "Aragón"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-2024, src-2025, src-2026]
+
+estado: operativo
+estado_detalle: "CPD físico corporativo del organismo autónomo Zaragoza Dinámica. El pliego técnico DIN 501-2024 identifica una ubicación propia y distinta de los dos CPDs corporativos municipales; la contratación de mantenimiento, el expediente DIN 153/2025 y el suministro del expediente DIN 343-2026 formalizado el 6 de noviembre de 2026 corroboran su continuidad. No consta recepción de los suministros nuevos; se omiten detalles de seguridad y ubicación precisa."
+estado_fuentes: [src-ppt, src-2024, src-2025, src-2026]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-ppt, src-2024, src-2025, src-2026]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-ppt, src-2024, src-2025, src-2026]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-ppt
+    url: "https://attachments.tender-service.com/07/1715/171565778_5e82976c90bab83ce84961acabd85f0f/OC20241108105631CPD%20PPT.pdf#page=2"
+    titulo: "IMEFEZ — PPT firmado DIN 501-2024, p. 2"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2024-11"
+    fecha_consulta: "2026-12-29"
+    cita: "Identificación del CPD propio en un centro de Zaragoza Dinámica."
+  - id: src-2024
+    url: "https://www.zaragoza.es/sede/servicio/contratacion-publica/6913"
+    titulo: "Ayuntamiento de Zaragoza — expediente DIN 501-2024"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2024"
+    fecha_consulta: "2026-12-29"
+    cita: "Mantenimiento del centro de procesamiento de datos del organismo autónomo."
+  - id: src-2025
+    url: "https://www.zaragoza.es/sede/servicio/contratacion-publica/7594"
+    titulo: "Ayuntamiento de Zaragoza — expediente DIN 153/2025"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2025"
+    fecha_consulta: "2026-12-29"
+    cita: "Suministro para el CPD de Zaragoza Dinámica."
+  - id: src-2026
+    url: "https://www.zaragoza.es/sede/servicio/contratacion-publica/8094"
+    titulo: "Ayuntamiento de Zaragoza — expediente DIN 343-2026"
+    editor: "Ayuntamiento de Zaragoza"
+    tipo: oficial
+    fecha_publicacion: "2026-11-06"
+    fecha_consulta: "2026-12-29"
+    cita: "Contrato formalizado de suministro para el CPD propio, no recepción."

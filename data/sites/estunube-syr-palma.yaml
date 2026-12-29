@@ -1,0 +1,59 @@
+id: estunube-syr-palma
+nombre: "EsTuNube — Sistemas y Redes, Palma"
+alias: ["Estunube", "SYR Data Center Palma", "J. Aguiló Sistemas y Redes"]
+tipo: edificio
+operador: "J. Aguiló Sistemas y Redes, S.L."
+modelo: colocation
+ubicacion:
+  municipio: "Palma"
+  provincia: "Illes Balears"
+  ccaa: "Baleares"
+  direccion: null
+  lat: null
+  lon: null
+  no_derivar: true
+  precision: municipio
+  fuentes: [src-en, src-syr-social]
+estado: operativo
+estado_detalle: >-
+  Centro de datos local de Sistemas y Redes, denominado EsTuNube, donde el operador
+  presta alojamiento de equipos de clientes, virtualización, backup y hosting.
+  Una publicación corporativa consultada el 29/12/2026 identifica expresamente
+  el centro de datos propio ubicado en Palma de Mallorca y la separación física
+  respecto a instalaciones de sus clientes. Se documenta el emplazamiento propio,
+  no un mero servicio de nube virtual o punto de presencia.
+estado_fuentes: [src-en, src-syr, src-syr-social]
+potencia: []
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El operador identifica Palma de Mallorca. La dirección comercial y social de Sistemas
+      y Redes no acredita por sí sola el edificio o sala del CPD; sin pin.
+    fuentes: [src-en, src-syr-social]
+  - campo: potencia
+    descripcion: "No consta potencia TI, consumo, superficie, recuento de racks o fecha de puesta en servicio."
+    fuentes: [src-en, src-syr]
+confianza: media
+ultima_verificacion: "2026-12-29"
+fuentes:
+  - id: src-en
+    url: "https://estunube.com/"
+    titulo: "EsTuNube — Servicios cloud y datacenter para empresas"
+    editor: "EsTuNube"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Estunube.es es un centro de datos local, pequeño"
+  - id: src-syr
+    url: "https://www.syr.es/web/hosting/"
+    titulo: "Hosting web en Mallorca — Estunube, un datacenter con nombre y apellidos"
+    editor: "Sistemas y Redes"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Hospedamos desde páginas web, servicios de correo avanzados, servidores virtuales, “colocation” y aplicaciones"
+  - id: src-syr-social
+    url: "https://es.linkedin.com/posts/sistemasyredes_sus-datos-est%C3%A1n-en-su-empresa-y-sus-copias-activity-7539003936289140750-DWoB"
+    titulo: "Sistemas y Redes — copias de seguridad en su centro de datos Palma"
+    editor: "Sistemas y Redes"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Estunube, nuestro centro de datos ubicado en Palma de Mallorca"

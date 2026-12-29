@@ -14,8 +14,9 @@ ubicacion:
   direccion: "Avenida de Madrid 15, Sector 26, Polígono Industrial Las Matillas, Alcalá de Henares"
   lat: null
   lon: null
-  precision: aproximada
-  fuentes: [src-1, src-5, src-6]
+  precision: municipio
+  fuentes: [src-1, src-5, src-6, src-iae-20261124]
+  no_derivar: true
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -24,12 +25,19 @@ estado_detalle: >-
   Las Matillas), promovido por Microsoft 7724 Spain, S.L.U. Tras la información pública procede
   la aprobación definitiva antes de iniciar los trámites de ejecución. El Plan Especial está
   además en evaluación ambiental estratégica en la Comunidad de Madrid con la referencia
-  SIA 25/139, en fase de consulta a las administraciones afectadas desde octubre de 2025. A 30
+  SIA 25/139, sometido a consultas desde octubre de 2025. La resolución de 27 de noviembre
+  de 2026, publicada el 23 de diciembre, hace público el Informe Ambiental Estratégico
+  del Plan Especial (26-UB2-00139.0/2025). El informe íntegro firmado el 24 de noviembre
+  concluye que no se prevén efectos ambientales significativos del Plan Especial si se
+  cumplen sus condiciones, cerrando la evaluación estratégica simplificada. Las condiciones
+  han de incorporarse antes de la aprobación definitiva; el informe no determina la
+  viabilidad urbanística, ni autoriza el proyecto de CPD o las obras. La aprobación
+  del Plan Especial debe producirse en cinco años desde la publicación del informe. A 30
   de abril de 2026 la prensa regional situaba el expediente todavía en tramitación
   administrativa, sin aprobación definitiva. El cambio de planeamiento era necesario porque la
   parcela seguía sujeta a una ordenación industrial de finales de los años ochenta que no
   permitía este uso.
-estado_fuentes: [src-1, src-3, src-4]
+estado_fuentes: [src-1, src-3, src-4, src-bocm-20261223, src-iae-20261124]
 
 potencia:
   - tipo: it
@@ -68,7 +76,7 @@ conexion_electrica:
     ni concedidos en el punto de conexión.
   fuentes: [src-5, src-6]
 
-superficie_parcela_m2: 98693.19
+superficie_parcela_m2: 98306.4
 refrigeracion: >-
   El proyecto sustituye el enfriamiento adiabático por una solución combinada de free cooling y
   enfriamiento por compresión, que elimina el agua de proceso; el agua se recicla en circuito
@@ -91,8 +99,12 @@ agua:
     protección contra incendios se le suma el llenado inicial del depósito y un posible llenado
     de 680 m³ en caso de mantenimiento, que el promotor no incluye en el consumo anual. El análisis ambiental (p. 42, PDF p. 50) prevé un llenado inicial de climatización de 840 m³ y de protección contra incendios de 680 m³ en el primer año, distintos del consumo anual ordinario. La cifra
     corresponde al diseño en desarrollo y el propio documento advierte de que «deberá precisarse
-    conforme se avance con el diseño».
-  fuentes: [src-5, src-6]
+    conforme se avance con el diseño». El IAE de noviembre de 2026 exige aprobación del
+    abastecimiento municipal y red separativa, autorizaciones de vertido según ámbito
+    municipal o dominio público hidráulico, e informe favorable de la Confederación Hidrográfica del Tajo
+    antes de la ejecución por riesgo de inundación. No acredita capacidad de suministro,
+    derecho de agua o vertido ya autorizado.
+  fuentes: [src-5, src-6, src-iae-20261124]
 
 empleo:
   - tipo: directo
@@ -106,6 +118,13 @@ empleo:
       trabajen en el data center». No hay estimación publicada de empleo de construcción.
 
 incertidumbres:
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      El análisis de abril de 2025 cifra el ámbito en 98.693,19 m². El informe ambiental
+      estratégico firmado el 24/11/2026 (p. 6 PDF) cita 98.306,4 m² según memoria.
+      Se registra la cifra de la memoria referida por el IAE más reciente, conservando
+      la anterior como diferencia de versión/superficie; no se afirma superficie construida.
+    fuentes: [src-5, src-iae-20261124]
   - campo: potencia
     descripcion: >-
       Un reportaje de prensa generalista de 2026 atribuía al campus una horquilla estimada de
@@ -118,14 +137,21 @@ incertidumbres:
       Las cifras son las del diseño presentado con el Plan Especial, todavía sin aprobación
       definitiva, y no hay proyecto de ejecución ni licencia que las confirme. El propio
       documento remite la evaluación de los efectos energéticos a la evaluación ambiental del
-      proyecto, aún por hacer.
-    fuentes: [src-5]
+      proyecto, aún por hacer. El IAE (noviembre de 2026, p. 10 PDF) propone asegurar
+      parte de la energía a partir de fuentes renovables sin cuantificar porcentaje;
+      no acredita cumplimiento del nuevo real decreto ni potencia de acceso.
+    fuentes: [src-5, src-iae-20261124]
   - campo: estado
     descripcion: >-
       A fecha de verificación no se ha localizado publicación de la aprobación definitiva del
-      Plan Especial ni licencia de obra. El expediente de evaluación ambiental estratégica
-      SIA 25/139 seguía en consulta a las administraciones afectadas.
-    fuentes: [src-1, src-3, src-4]
+      Plan Especial ni licencia de obra. El IAE del planeamiento firmado el 24/11/2026
+      concluye efectos no significativos condicionados, no sustituye permisos del proyecto.
+      El informe exige incorporar sus condiciones antes de aprobar el Plan Especial;
+      no consta aprobación definitiva ni informe ambiental específico de ejecución.
+      En p. 6 del IAE no consta informe técnico municipal favorable entre la documentación
+      aportada. El Ayuntamiento comprobará la incorporación de condiciones en normativa,
+      planos y estudio económico, además del seguimiento, antes de aprobar el instrumento.
+    fuentes: [src-1, src-3, src-4, src-bocm-20261223, src-iae-20261124]
 
   - campo: potencia
     descripcion: >-
@@ -135,7 +161,7 @@ incertidumbres:
     fuentes: [src-ms-alcala-energia-20250430]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-1
@@ -194,3 +220,32 @@ fuentes:
     fecha_publicacion: "2025-04-30"
     fecha_consulta: "2026-12-25"
     cita: "57.6 MW IT, PUE 1.5, 86.25 MW total."
+  - id: src-rlma-20261223
+    url: "https://gestiona.comunidad.madrid/rlma_web/html/web/BusquedaBasica.icm?6=&CD_AMBITO=&CD_AREA=070101&CD_AREA_TODOS=&CD_RANGO=&DS_DISPOSICION_ANYO=&DS_DISPOSICION_NUMERO=&SOLO_VIGENTE=S&TL_TITULO="
+    titulo: "Repertorio de Legislación de Medio Ambiente — Resolución de 27 noviembre 2026, publicación del Informe Ambiental Estratégico SIA 25/139 (BOCM 307 de 23 diciembre)"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-12-23"
+    fecha_consulta: "2026-12-29"
+    cita: >-
+      Resolución de publicación del Informe Ambiental Estratégico del Plan Especial del
+      solar Sector 26 Las Matillas, Alcalá de Henares, promotor Microsoft 7724 Spain S.L.,
+      expediente 26-UB2-00139.0/2025, SIA 25/139; publicada 23/12/2026.
+  - id: src-bocm-20261223
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/23/BOCM-20261223-42.PDF"
+    titulo: "BOCM núm. 307 — Resolución de 27 noviembre 2026, publicación del Informe Ambiental Estratégico SIA 25/139"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2026-12-23"
+    fecha_consulta: "2026-12-29"
+    cita: "Publicación del IAE de Plan Especial SIA 25/139, no conclusión ni licencia en el anuncio."
+  - id: src-iae-20261124
+    url: "https://gestiona.comunidad.madrid/rlma_web/html/web/Descarga.icm?idLegislacion=8491&idDocumento=2#page=12"
+    titulo: "Informe Ambiental Estratégico firmado 24 noviembre 2026, SIA 25/139, pp. 6, 12, 17–18, 20, 22–23 PDF"
+    editor: "Comunidad de Madrid / Dirección General de Transición Energética y Economía Circular"
+    tipo: oficial
+    fecha_publicacion: "2026-12-23"
+    fecha_consulta: "2026-12-29"
+    cita: >-
+      Conclusión condicionada de ausencia de efectos significativos del Plan Especial,
+      sin determinación de viabilidad urbanística; parcelas, arqueología, informe Confederación Hidrográfica del Tajo y condiciones previas; vigencia cinco años desde publicación.

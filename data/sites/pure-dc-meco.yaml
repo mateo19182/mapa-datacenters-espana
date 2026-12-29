@@ -3,6 +3,9 @@ nombre: "Pure DC — Centro de datos de Meco"
 alias:
   - "Pure DC Madrid"
   - "Solar de ActivumSG / ASG Iberia en Meco"
+  - "ST Zeus MAD01"
+  - "FVI ASG Spanish Propco 3, S.L. (denominación histórica)"
+  - "Pure DC (MAD01 Projects), S.L."
 tipo: campus
 operador: "Pure DC"
 propietario: "Pure DC"
@@ -12,12 +15,14 @@ ubicacion:
   municipio: Meco
   provincia: Madrid
   ccaa: Comunidad de Madrid
-  direccion: Calle Zeus 17-19, Polígono Industrial Meco R-2, Meco
+  direccion: Calle Zeus 17, Polígono Industrial Meco R-2, Meco
   lat: null
   lon: null
   precision: municipio
   fuentes:
     - src-3
+    - src-bocm-linea-20250616
+    - src-borme-nombre-20240809
   no_derivar: true
 
 estado: en_construccion
@@ -27,7 +32,11 @@ estado_detalle: >-
   en construcción. El promotor comunicó el 26 de noviembre de 2025 la aprobación urbanística
   final de la primera fase, incluida la subestación privada, cuya terminación situaba a
   principios de 2027, antes de las salas de datos. Es una previsión de obra eléctrica;
-  no acredita energización ni RFS, ni se ha localizado el acto municipal original. Una segunda fase de 40 MW depende de obtener permisos. Los 70 MW son el potencial
+  no acredita energización ni RFS, ni se ha localizado el acto municipal original.
+  Las resoluciones autonómicas de 16 de mayo y 12 de agosto de 2025 sí autorizan y
+  aprueban proyectos de ejecución de la línea de 132 kV y nueva ST Zeus MAD01 132/20 kV,
+  en calle Zeus 17. Son autorizaciones de infraestructura eléctrica, no del edificio ni
+  actas de puesta en servicio. Una segunda fase de 40 MW depende de obtener permisos. Los 70 MW son el potencial
   completo publicado por el operador, que no tipifica la magnitud ni da fecha de entrada en
   servicio. La resolución CNMC CFT/DE/246/26, de 17/12/2026, documenta dos
   permisos de acceso de 25 MW cada uno para una única instalación en ST Meco
@@ -41,6 +50,8 @@ estado_fuentes:
   - src-dcd-permisos-20251125
   - src-cnmc-246
   - src-pure-permiso-20251126
+  - src-bocm-linea-20250616
+  - src-bocm-set-20250930
 
 potencia:
   - tipo: conexion_red
@@ -87,7 +98,7 @@ potencia:
     nota: Ficha del operador sin fecha. No identifica la cifra como carga TI ni como potencia de acceso;
       no se suman las fases al total de campus.
 conexion_electrica:
-  subestacion: "ST Meco 132 kV"
+  subestacion: "ST Meco 132 kV (I-DE) — futura ST Zeus MAD01 132/20 kV"
   tension_kv: 132
   titular_red: "I-DE Redes Eléctricas Inteligentes, S.A.U."
   mw_concedidos: 25
@@ -96,8 +107,12 @@ conexion_electrica:
     de 2022, el complementario del 11 de abril de 2024. La capacidad simultánea de
     la instalación es de hasta 25 MW. No se computan como 50 MW de demanda, aunque
     la CNMC exige facturación individual por la reserva de cada permiso.
-    No acredita energización ni contratación ATR.
-  fuentes: [src-1, src-2, src-cnmc-246]
+    Resoluciones de 2025 autorizan línea de doble circuito de 132 kV y ST Zeus MAD01,
+    con dos transformadores 132/20 kV de 50 MVA cada uno. Son capacidades nominales
+    de transformación que no se convierten en MW ni se suman al acceso simultáneo.
+    Ambas aprobaciones fijan 24 meses de ejecución desde notificación (fecha no verificada),
+    salvo ampliación. No acredita energización ni contratación ATR.
+  fuentes: [src-1, src-2, src-cnmc-246, src-bocm-linea-20250616, src-bocm-set-20250930]
 
 superficie_parcela_m2: 17650
 inversion_anunciada_eur: 400000000
@@ -151,14 +166,15 @@ incertidumbres:
       - src-pure-madrid
       - src-dcd-permisos-20251125
   - campo: ubicacion
-    descripcion: "La dirección Zeus 17-19 procede de un directorio y el punto anterior era el centro de
-      la calle. La ficha primaria confirma Meco, pero no esa parcela: se retira el punto hasta obtener
-      plano o pin del campus."
-    fuentes:
-      - src-3
-      - src-pure-madrid
+    descripcion: >-
+      Los expedientes oficiales de línea y subestación documentan el centro de datos en Zeus 17
+      (el directorio decía 17-19). El BORME confirma que la peticionaria FVI ASG Spanish Propco 3
+      pasó a llamarse Pure DC (MAD01) en agosto de 2024 y fue absorbida por Pure DC (MAD01 Projects)
+      en enero de 2025. No es otro proyecto. Las coordenadas UTM de la resolución son de la
+      subestación o línea, no del edificio; se mantiene lat/lon nulo.
+    fuentes: [src-3, src-pure-madrid, src-bocm-linea-20250616, src-bocm-set-20250930, src-borme-nombre-20240809, src-borme-fusion-20250122]
 confianza: media
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-1
@@ -216,6 +232,39 @@ fuentes:
     fecha_publicacion: "2025-11-26"
     fecha_consulta: "2026-12-26"
     cita: "Aprobación comunicada, presupuesto anunciado del proyecto, previsiones de obra y refrigeración."
+
+  - id: src-bocm-linea-20250616
+    url: "https://bocm.es/boletin/CM_Orden_BOCM/2025/06/16/BOCM-20250616-52.PDF#page=2"
+    titulo: "BOCM — resolución de 16 mayo 2025, autorización y proyecto de ejecución de línea 132 kV, Zeus 17, expediente 2023P587"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2025-06-16"
+    fecha_consulta: "2026-12-29"
+    cita: "Línea de doble circuito entre el CPD calle Zeus 17 (futura ST Zeus) y ST Meco, I-DE; autorización y proyecto de ejecución, no puesta en servicio."
+  - id: src-bocm-set-20250930
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2025/09/30/BOCM-20250930-36.PDF#page=2"
+    titulo: "BOCM — resolución de 12 agosto 2025, autorización y proyecto de ejecución de ST Zeus MAD01 132/20 kV"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2025-09-30"
+    fecha_consulta: "2026-12-29"
+    cita: "Zeus 17, dos transformadores de 50 MVA, aprobación proyecto de ejecución, 24 meses desde notificación."
+  - id: src-borme-nombre-20240809
+    url: "https://www.boe.es/borme/dias/2024/08/09/pdfs/BORME-A-2024-153-28.pdf#page=33"
+    titulo: "BORME — acto 353646 de 2 agosto 2024, cambio de denominación FVI ASG Spanish Propco 3"
+    editor: "BORME"
+    tipo: oficial
+    fecha_publicacion: "2024-08-09"
+    fecha_consulta: "2026-12-29"
+    cita: "Cambio de denominación a Pure DC (MAD01), S.L., hoja M 739095."
+  - id: src-borme-fusion-20250122
+    url: "https://www.boe.es/borme/dias/2025/01/22/pdfs/BORME-A-2025-14-28.pdf#page=11"
+    titulo: "BORME — actos 31165 y 31168 de 15 enero 2025, absorción de Pure DC (MAD01)"
+    editor: "BORME"
+    tipo: oficial
+    fecha_publicacion: "2025-01-22"
+    fecha_consulta: "2026-12-29"
+    cita: "Pure DC (MAD01 Projects), S.L., absorbente de Pure DC (MAD01) y otras sociedades."
 
 fases:
   - nombre: Fase 1 — 30 MW

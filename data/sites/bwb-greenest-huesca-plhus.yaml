@@ -1,0 +1,134 @@
+id: bwb-greenest-huesca-plhus
+nombre: "Best Wonder Business / Greenest Aragón — Huesca PLHUS"
+alias:
+  - "BWB Centro de Datos (Huesca)"
+  - "Greenest Aragón Data Service"
+  - "Greenest Aragón Data Center"
+tipo: edificio
+operador: null
+propietario: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Huesca"
+  provincia: "Huesca"
+  ccaa: "Aragón"
+  direccion: "Plataforma Logístico-Industrial de Huesca (PLHUS); parcela anunciada junto al CPD de AWS"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-boa-202206, src-gob-202206]
+
+estado: en_tramitacion
+estado_detalle: >-
+  La declaración de inversión de interés autonómico de BWB del 1 de junio de 2022,
+  publicada por Orden EPE/832/2022, identifica a Greenest Aragón Data Service, S.L.U.
+  como filial que ejecutaría el CPD y a Progressum Energy Developments como filial
+  fotovoltaica. La modificación no sustancial número 4 del Proyecto Supramunicipal
+  PLHUS y de su reparcelación, aprobada el 25 de mayo de 2023 por Orden VMV/719/2023,
+  cita expresamente el proyecto BWB en la tramitación. La presentación de 2022
+  preveía completar el conjunto a finales de 2024; no hay prueba posterior de
+  construcción, puesta en servicio ni licencia individual del CPD, ni resolución
+  de desistimiento o caducidad localizada. El informe de 2025 de Fundación Basilio
+  Paraíso advierte de ejecución aparentemente paralizada; es valoración, no cancelación
+  administrativa acreditada.
+estado_fuentes: [src-boa-202206, src-boa-202306, src-gob-202205, src-fbp-2025]
+
+potencia: []
+
+superficie_parcela_m2: 40141.49
+superficie_construida_m2: null
+inversion_anunciada_eur: 130000000
+
+refrigeracion: "Aerotermia propuesta; sin mediciones verificadas."
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El acuerdo de 2022 indica una parcela de 40.141 m² en PLHUS: la presentación
+      anterior precisa 40.141,49 m² adquiridos por BWB (Progressum), no título
+      actual comprobado. El Gobierno especifica que se ubicaría junto al CPD AWS, por lo
+      que es un proyecto físicamente distinto de las fichas AWS Huesca. La
+      modificación urbanística de 2023 cambia la calificación de la parcela
+      LIF-6.2 y reordena varias manzanas para coordinar el PIGA de Amazon, pero no
+      atribuye inequívocamente esa parcela a BWB. No se asigna número catastral,
+      titularidad actual ni coordenadas.
+    fuentes: [src-boa-202206, src-gob-202206, src-gob-202205, src-boa-202306]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      El acuerdo cuantifica 130 millones de euros previstos para el CPD y 100
+      millones para cuatro fotovoltaicas distintas, 230 millones el conjunto.
+      La presentación de mayo publicó 110 millones de fotovoltaicas frente a
+      100 del acuerdo de junio, sin cambiar los 130 millones de CPD.
+      La cifra registrada solo corresponde al centro de datos; no acredita dinero
+      ejecutado.
+    fuentes: [src-boa-202206, src-gob-202205]
+  - campo: potencia
+    descripcion: >-
+      La comunicación oficial de mayo de 2022 prevé dos fases de CPD, 8 MW en la primera y literalmente 8 MWp en la segunda;
+      la segunda unidad es anómala en demanda, y tampoco se identifica carga IT. No se registra cifra agregada. Las cuatro centrales solares
+      proyectadas en Alfajarín y Perdiguera suman 178 MWp de generación, no
+      demanda del centro; se cita la conexión de las plantas a Peñaflor, no
+      acceso eléctrico del CPD. La cobertura solar del 100 %, baterías y
+      refrigeración por aerotermia son objetivos de diseño, no realidad operativa.
+    fuentes: [src-gob-202205, src-boa-202206]
+  - campo: operador
+    descripcion: >-
+      Greenest Aragón Data Service figura como filial ejecutora del proyecto;
+      no se acredita titularidad del suelo, operador en explotación ni cliente.
+      No se crean fichas por las otras ciudades mencionadas genéricamente en
+      la estrategia nacional de BWB.
+    fuentes: [src-boa-202206]
+  - campo: empleo
+    descripcion: >-
+      El acuerdo estima 1.000 empleos directos e indirectos vinculados al CPD,
+      incluidos construcción, operación y efectos inducidos; 200 permanentes
+      son un subconjunto. No se trata de plantilla directa. Los 1.200 de obra
+      y 60 de mantenimiento de fotovoltaicas no se asignan al centro.
+    fuentes: [src-boa-202206]
+
+confianza: media
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-boa-202206
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007925335"
+    titulo: "Orden EPE/832/2022, declaración de inversión de interés autonómico del proyecto de Best Wonder Business"
+    editor: "Gobierno de Aragón / BOA"
+    tipo: oficial
+    fecha_publicacion: "2022-06-14"
+    fecha_consulta: "2026-12-29"
+    cita: "Greenest Aragón Data Service como filial ejecutora; PLHUS parcela 40.141 m²; inversión CPD 130 millones; FV 100 millones; previsiones de empleo diferenciadas."
+  - id: src-gob-202206
+    url: "https://www.aragonhoy.es/consejos-de-gobierno/declarada-interes-autonomico-puesta-marcha-centro-datos-plhus-cuatro-plantas-solares-abastecerlo-86734"
+    titulo: "Declarada de interés autonómico la puesta en marcha de un centro de datos en PLHUS y cuatro plantas solares"
+    editor: "Gobierno de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2022-06-01"
+    fecha_consulta: "2026-12-29"
+    cita: "40.141 m² junto, no dentro, del emplazamiento AWS; objetivos de diseño de sostenibilidad."
+  - id: src-gob-202205
+    url: "https://www.aragonhoy.es/presidencia/bwb-invertira-230-millones-creara-2-200-empleos-centro-datos-plhus-cuatro-plantas-solares-abastecerlo-86556"
+    titulo: "Presentación conjunta de BWB y Gobierno de Aragón: centro de datos en PLHUS y fotovoltaicas"
+    editor: "Gobierno de Aragón"
+    tipo: oficial
+    fecha_publicacion: "2022-05-24"
+    fecha_consulta: "2026-12-29"
+    cita: "Primera fase de 8 MW, segunda descrita como 8 MWp; 178 MWp solares; parcela adquirida 40.141,49 m²; finalización prevista a finales de 2024."
+  - id: src-boa-202306
+    url: "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1280525620505#page=2"
+    titulo: "Orden VMV/719/2023 — modificación número 4 del Proyecto Supramunicipal PLHUS y reparcelación, pp. 1–3 PDF"
+    editor: "Gobierno de Aragón / BOA"
+    tipo: oficial
+    fecha_publicacion: "2023-06-07"
+    fecha_consulta: "2026-12-29"
+    cita: "El trámite de audiencia y exposición se realizó en plazo reducido por la declaración del proyecto BWB; se aprueba la modificación de zonificación y reparcelación."
+  - id: src-fbp-2025
+    url: "https://www.basilioparaiso.com/wp-content/uploads/2025/09/CentrosDatos_FBP.pdf#page=64"
+    titulo: "Centros de datos en Aragón, evaluación de riesgo de acceso energético, p. 64"
+    editor: "Fundación Basilio Paraíso"
+    tipo: otro
+    fecha_publicacion: "2025-09"
+    fecha_consulta: "2026-12-29"
+    cita: "La evaluación de riesgo BWB describe ejecución aparentemente paralizada; no aporta una resolución administrativa de cancelación."

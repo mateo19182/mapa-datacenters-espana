@@ -21,10 +21,13 @@ estado: operativo
 estado_detalle: >-
   El CSIC documenta un centro de proceso de datos del IAA ya en uso, con clúster propio.
   Es una infraestructura de investigación, no comercial. En noviembre de 2025 se publicó
-  la formalización del contrato de ampliación de cómputo y almacenamiento con GPU.
+  la formalización del contrato 33876/25 de ampliación de cómputo y almacenamiento con GPU.
+  El BOE indica adjudicación de 3 de noviembre a Specialist Computer Centres por 79.980 euros;
+  el nuevo grupo institucional CIAD documenta la administración y evolución del clúster propio,
+  con Slurm, sin enumerar el hardware ni confirmar la entrega de esa compra.
   El pliego pide cuatro servidores con un mínimo de dos GPU cada uno. Ese mínimo contractual
   no constituye un inventario instalado ni un recuento de GPU operativas.
-estado_fuentes: [src-iaa-ppt, src-iaa-centro, src-iaa-formalizacion]
+estado_fuentes: [src-iaa-ppt, src-iaa-centro, src-iaa-formalizacion, src-ciad]
 
 potencia: []
 
@@ -43,7 +46,7 @@ incertidumbres:
     fuentes: [src-iaa-sede, src-mapa-iaa]
 
 confianza: media
-ultima_verificacion: "2026-12-20"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-iaa-sede
@@ -82,3 +85,9 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-20"
     cita: "Instituto de Astrofísica de Andalucía [...] Latitude 37.16164° [...] Longitude -3.59026°"
+  - id: src-ciad
+    url: "https://ciad.iaa.csic.es/es"
+    titulo: "IAA-CSIC — Grupo de Computación, Inteligencia Artificial y Datos"
+    editor: "IAA-CSIC"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"

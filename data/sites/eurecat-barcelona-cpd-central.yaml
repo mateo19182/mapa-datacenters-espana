@@ -1,0 +1,50 @@
+id: eurecat-barcelona-cpd-central
+nombre: "Eurecat — CPD central Barcelona"
+alias: ["Eurecat CPD principal"]
+tipo: edificio
+operador: "Eurecat – Centre Tecnològic de Catalunya"
+modelo: corporativo
+ubicacion:
+  municipio: "Barcelona"
+  provincia: "Barcelona"
+  ccaa: "Cataluña"
+  direccion: null
+  lat: null
+  lon: null
+  no_derivar: true
+  precision: municipio
+  fuentes: [src-rittal, src-abast, src-eurecat-2019]
+estado: desconocido
+estado_detalle: >-
+  Centro de datos principal construido en la nueva sede corporativa de Barcelona para dar servicio centralizado a todas las sedes de Eurecat. El caso recibió el premio enerTIC de 2018 y el informe de prensa del titular de enero de 2019 recoge la instalación y puesta en marcha. El caso técnico documenta una sala de 57 m² y 10 racks iniciales, ampliables a 12 sin parada; no se acredita la ampliación. El proveedor sigue mostrando el caso ejecutado en 2026, sin confirmar mediante fecha el estado actual de esta sala.
+estado_fuentes: [src-rittal, src-abast, src-eurecat-2019]
+potencia: []
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      PUE 1,30 declarado como resultado del proyecto sin período o método; no se atribuye como indicador actual. Los dos SAI de 50 kW son equipos de continuidad, no potencia TI. Los 57 m² corresponden a la sala técnica y no al conjunto de la sede; sin coordenadas o potencia TI contrastadas.
+    fuentes: [src-rittal, src-abast, src-eurecat-2019]
+confianza: media
+ultima_verificacion: "2026-12-29"
+fuentes:
+  - id: src-rittal
+    url: "https://www.rittal.com/es-es/Soluciones/Referencias/eurecat"
+    titulo: "Nuevo centro de proceso de datos de Eurecat"
+    editor: "Rittal"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Ubicación Barcelona, España"
+  - id: src-abast
+    url: "https://www.abast.es/wp-content/uploads/2021/04/Folleto_caso_EURECAT_i.pdf#page=2"
+    titulo: "Caso de éxito Eurecat, pp. 1–2"
+    editor: "ABAST"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "PUE del 1,30"
+  - id: src-eurecat-2019
+    url: "https://eurecat.org/wp-content/uploads/2019/07/Clipping-Eurecat-gener-2019_compressed.pdf#page=174"
+    titulo: "Clipping Eurecat enero 2019, pp. 174–175"
+    editor: "Eurecat"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+    cita: "Gestión integrada con DCIM"

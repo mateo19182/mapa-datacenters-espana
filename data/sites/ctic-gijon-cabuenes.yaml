@@ -25,7 +25,10 @@ estado_detalle: >-
   El DataHub de CTIC documenta uso GPU para proyectos de I+D en el edificio de Cabueñes, Gijón.
   Hay suministros adjudicados con A100 y Blackwell, pero no se ha confirmado la recepción ni el
   modelo instalado de esas compras. El servicio existente y las adjudicaciones se registran por separado.
-estado_fuentes: [src-datahub, src-pcap-datahub, src-ppt-arqade]
+  CTIC describe el supercomputador ISAAC como infraestructura clásica CPU/GPU para simulación,
+  incluida la cuántica, con ampliación en 2024; no acredita un procesador cuántico físico ni
+  recepción de los suministros anteriores. ASDIH sitúa este servicio en el PCT de Gijón.
+estado_fuentes: [src-datahub, src-pcap-datahub, src-ppt-arqade, src-ctic-isaac, src-asdih-isaac]
 potencia: []
 
 computo:
@@ -114,7 +117,7 @@ incertidumbres:
     fuentes: [src-datahub, src-ppt-arqade]
 
 confianza: media
-ultima_verificacion: 2026-10-15
+ultima_verificacion: 2026-12-29
 fuentes:
   - id: src-cuentas-2024
     url: https://www.fundacionctic.org/sites/default/files/2026-02/cuentasanualeseinformedeauditoria2024.pdf
@@ -179,3 +182,15 @@ fuentes:
     fecha_publicacion: 2026-03-10
     fecha_consulta: 2026-10-15
     cita: 8× NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB GDDR7 ECC [...] Edificio CTIC Centro Tecnológico del Parque Científico Tecnológico de Cabueñes
+  - id: src-ctic-isaac
+    url: "https://www.fundacionctic.org/es/infraestructuras-singulares/supercomputador-isaac"
+    titulo: "CTIC — Supercomputador ISAAC"
+    editor: "Fundación CTIC"
+    tipo: empresa
+    fecha_consulta: "2026-12-29"
+  - id: src-asdih-isaac
+    url: "https://www.asdih.es/equipamientos-org/infraestructura-para-simulacion-en-computacion-cuantica-isaac/"
+    titulo: "ASDIH — Infraestructura para simulación en computación cuántica ISAAC"
+    editor: "Asturias Digital Innovation Hub"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"

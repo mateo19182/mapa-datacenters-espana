@@ -1,0 +1,64 @@
+id: diputacion-pontevedra-cpd-principal
+nombre: "Diputación de Pontevedra — CPD principal"
+alias: ["CPDP Deputación de Pontevedra"]
+tipo: edificio
+operador: "Diputación de Pontevedra"
+modelo: corporativo
+
+ubicacion:
+  municipio: Pontevedra
+  provincia: Pontevedra
+  ccaa: Galicia
+  direccion: "Edificio Administrativo, avenida Montero Ríos s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-acta]
+
+estado: operativo
+estado_detalle: >-
+  CPD principal de la Diputación, distinto del CPD de respaldo Centro Príncipe Felipe.
+  El acta de Xunta de Goberno de 24 de noviembre de 2022 acredita servidores de
+  virtualización distribuidos entre ambos CPD. La contratación de almacenamiento
+  de alta capacidad de 29 de diciembre de 2023 identifica los dos emplazamientos.
+  El pliego 2026072439, publicado el 21 de diciembre de 2026, identifica el principal
+  en el Edificio Administrativo y proyecta ampliar los recursos de procesamiento
+  gráfico y memoria de la infraestructura de virtualización existente. El listado
+  de suministro exige ocho tarjetas NVIDIA A16 PCIe (4 x 16 GB por tarjeta);
+  licitación sin recepción acreditada. No se interpreta como 32 tarjetas ni
+  inventario operativo.
+estado_fuentes: [src-ppt, src-acta, src-2022]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: "El pliego describe ampliación de recursos GPU, pero no identifica modelo ni recuento material de tarjetas ya instaladas. Las ocho A16 de la licitación no se suman al inventario."
+    fuentes: [src-ppt]
+  - campo: potencia
+    descripcion: "Potencia TI, energía y superficie no verificadas."
+    fuentes: [src-ppt, src-acta]
+
+confianza: media
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=TeATtvsRX26jUiAlNnH4YG%2BjRriZyujy8gKqZPIKcAsTCdjsdZ0A%2FltoMqr32ckuvFtXJelvYSqrAkY896kMs21qPw3ai6fh8qJXpoJgWNy1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8"
+    titulo: "Diputación de Pontevedra — PPT 2026072439, pp. 5 y 8"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-acta
+    url: "https://www.depo.gal/documents/37861/600558/Acta-XG-2023-12-29.pdf#page=24"
+    titulo: "Xunta de Goberno — Acta 29/12/2023, p. 24"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-2022
+    url: "https://www.depo.gal/documents/37861/600558/Acta-XG-2022-11-24.pdf#page=37"
+    titulo: "Xunta de Goberno — Acta 24/11/2022, p. 37"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"

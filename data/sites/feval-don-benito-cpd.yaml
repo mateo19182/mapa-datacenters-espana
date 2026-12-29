@@ -1,0 +1,65 @@
+id: feval-don-benito-cpd
+nombre: "FEVAL — Centro Tecnológico Don Benito"
+alias: ["CPD FEVAL","CPD de respaldo SES alojado en FEVAL"]
+tipo: edificio
+operador: "FEVAL Gestión de Servicios, S.L.U."
+modelo: colocation
+
+ubicacion:
+  municipio: "Don Benito"
+  provincia: "Badajoz"
+  ccaa: "Extremadura"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-feval, src-recinto, src-ppt, src-consejo]
+
+estado: operativo
+estado_detalle: "CPD físico de la Institución Ferial de Extremadura en Don Benito; presta servicios propios y de housing a clientes externos. El operador confirmó el 29 de abril de 2025 que mantuvo la continuidad de sus servicios durante el apagón. El Servicio Extremeño de Salud aloja aquí su CPD de respaldo, mediante encargo de housing de 169.603,08 euros autorizado el 10 de marzo de 2026. Se registra el emplazamiento anfitrión una sola vez; ni la relación contractual ni la denominación CPD de respaldo SES acreditan otra instalación física independiente en FEVAL."
+estado_fuentes: [src-feval, src-recinto, src-ppt, src-consejo]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-feval, src-recinto, src-ppt, src-consejo]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto."
+    fuentes: [src-feval, src-recinto, src-ppt, src-consejo]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-feval
+    url: "https://www.feval.com/nota-de-prensa/"
+    titulo: "FEVAL — nota de prensa 29 abril 2025"
+    editor: "FEVAL Institución Ferial de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2025-04-29"
+    fecha_consulta: "2026-12-29"
+    cita: "Continuidad de servicios de CPD propio, SES y clientes externos."
+  - id: src-recinto
+    url: "https://www.feval.com/recinto/"
+    titulo: "FEVAL — instalaciones del recinto"
+    editor: "FEVAL Institución Ferial de Extremadura"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Zona CPD del Centro Tecnológico."
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d4bab5b1-c773-4cb7-9b9d-801c9e511835&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=2"
+    titulo: "SES — PPT de mantenimiento de parque IBM, p. 2"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Centros de datos del Servicio Extremeño de Salud en Mérida y Don Benito."
+  - id: src-consejo
+    url: "https://www.juntaex.es/w/20260310-acuerdos-del-consejo-de-gobierno?inheritRedirect=true"
+    titulo: "Junta de Extremadura — Consejo de Gobierno, 10 marzo 2026"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2026-03-10"
+    fecha_consulta: "2026-12-29"
+    cita: "Encargo de housing del CPD de respaldo SES a Feval por 169.603,08 euros."

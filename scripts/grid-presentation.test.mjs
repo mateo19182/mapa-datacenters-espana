@@ -12,7 +12,7 @@ test('Capacidad de acceso no equivale a potencia IT; nulo y cero se distinguen',
 })
 test('El histórico conserva su fecha y aviso de caducidad', () => {
   const {severity,text} = accessStatus({fecha_publicacion_dato:'2026-10-01',vigencia:{estado:'sin_vigencia',desde:'2026-11-26',reanudacion_prevista:'2027-01-27'}})
-  assert.equal(severity,'historic'); assert.match(text,/Sin vigencia/); assert.match(text,/2027/)
+  assert.equal(severity,'historic'); assert.match(text,/Sin vigencia/); assert.match(text,/2027/); assert.match(text,/Reanudación del análisis prevista/)
   assert.match(fechaEs('2026-12-28T07:15:00Z'), /Madrid/)
 })
 test('Sin posiciones derivadas y sin URLs ejecutables', () => {

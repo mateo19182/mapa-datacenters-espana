@@ -146,7 +146,8 @@ obligaciones:
   - quien: "Entidad operadora o, si no la hay, titular del centro de datos"
     que: >-
       Remitir a MITECO la información de los anexos I y II del Reglamento Delegado (UE) 2024/1364, que
-      se publica en su portal web, salvo secretos empresariales justificados (artículo 13).
+      se publica en su portal web, salvo datos sujetos a confidencialidad o secretos empresariales, con comunicación motivada. Se aplica a ≥500 kW IT, con
+      exclusiones del artículo 2.4; procedimiento mediante orden ministerial (artículos 2.3 y 13).
     umbral: "≥ 500 kW de potencia de tecnología de la información, con independencia de la potencia de acceso"
     plazo: "Anual, antes del 15 de mayo"
     fuentes: [src-art13, src-preambulo-umbrales]
@@ -167,7 +168,8 @@ obligaciones:
     fuentes: [src-dt3]
   - quien: "Solicitudes de centros de datos suspendidas por la activación de un concurso de capacidad de demanda"
     que: >-
-      Acreditar los requisitos o la solicitud se deniega. El operador del sistema decide después si
+      Acreditar los requisitos; si no, se deniega previo requerimiento de subsanación y trámite de audiencia.
+      El operador del sistema decide después si
       otorga acceso a las solicitudes restantes o libera el nudo y desactiva el concurso. Para activar un
       concurso se inadmiten las solicitudes que no acrediten el artículo 4 al solicitar o en diez días tras
       requerimiento. Toda solicitud de demanda suspendida por concurso que cambie el tipo de consumo
@@ -178,12 +180,13 @@ obligaciones:
     fuentes: [src-dt4, src-da1, src-da3]
   - quien: "Proyectos con permisos de acceso y conexión otorgados y no conectados a la entrada en vigor"
     que: >-
-      Acreditar todos los requisitos salvo los de soberanía digital. Si no, caducan los permisos y se
-      ejecutan las garantías. Se considera conectado el centro acoplado a la red con contrato ATR
-      suscrito. Si va a alojar sistemas ALTA, dispone de doce meses para adaptarse al artículo 5, sin
+      Acreditar los requisitos salvo los del artículo 5 y sin perjuicio de la DT2. Si no, caducan
+      los permisos y se ejecutan las garantías, salvo renuncia de la DA2. Se considera conectado el centro acoplado a la red con contrato ATR
+      suscrito. Si va a alojar sistemas ALTA, dispone de doce meses para adaptarse al artículo 5.2 y presentar
+      la declaración del artículo 5.5, sin
       riesgo de caducidad por ese motivo (disposición transitoria quinta).
     umbral: "Centros incluidos en el artículo 2"
-    plazo: "Seis meses desde la entrada en vigor; doce para el artículo 5"
+    plazo: "Seis meses desde la entrada en vigor; doce para los artículos 5.2 y 5.5"
     fuentes: [src-dt5]
   - quien: "Promotores, operadores o titulares con solicitudes no resueltas o permisos sin conexión"
     que: >-
@@ -208,7 +211,7 @@ obligaciones:
     fuentes: [src-dt2]
   - quien: "MITECO, Ministerio para la Transformación Digital, gestores de red, operador del sistema y CNMC"
     que: >-
-      Publicar informes de seguimiento del cumplimiento, comunicados a las comunidades autónomas. La CNMC
+      Publicar informes de seguimiento exclusivamente informativos, comunicados a las comunidades autónomas. La CNMC
       evalúa cada dos años la aplicación y la eficacia de los requisitos y puede proponer su revisión
       (disposición adicional quinta).
     umbral: null
@@ -356,8 +359,8 @@ incertidumbres:
   - campo: plazos
     descripcion: >-
       Los plazos de tres, seis y doce meses cuentan desde el 22 de noviembre de 2026; el texto no da su
-      fecha de vencimiento. Para los proyectos que pidan el régimen europeo de soberanía digital quedan
-      suspendidos hasta los informes. La caducidad de un permiso concreto depende de si estaba otorgado y
+      fecha de vencimiento. La DT2.4 suspende los plazos hasta ambos informes si el ministerial se solicitó en el mes
+      siguiente a la entrada en vigor o, si es posterior, a la candidatura aplicable; si desfavorable, se reanuda el plazo restante. La caducidad de un permiso concreto depende de si estaba otorgado y
       de si el centro estaba acoplado con contrato ATR: no se calcula por ficha.
     fuentes: [src-dt5, src-dt2]
   - campo: eficiencia

@@ -1,0 +1,60 @@
+id: diputacion-pontevedra-cpd-respaldo
+nombre: "Diputación de Pontevedra — CPD de respaldo, Centro Príncipe Felipe"
+alias: ["CPDR Deputación de Pontevedra"]
+tipo: edificio
+operador: "Diputación de Pontevedra"
+modelo: corporativo
+
+ubicacion:
+  municipio: Pontevedra
+  provincia: Pontevedra
+  ccaa: Galicia
+  direccion: "Centro Príncipe Felipe, avenida de Montecelo s/n"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-acta]
+
+estado: operativo
+estado_detalle: >-
+  CPD de respaldo de la Diputación en emplazamiento distinto del principal,
+  identificado expresamente por el acta de Xunta de Goberno de 29 de diciembre
+  de 2023. El contrato de infraestructura de acondicionamiento adjudicado en
+  2018 fue liquidado en enero de 2023. En noviembre de 2022 la Diputación
+  documenta servidores en sus dos CPD y en diciembre de 2023 adjudica
+  infraestructura de almacenamiento con entrega en ambos.
+estado_fuentes: [src-acta, src-liquidacion, src-2022]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: "No consta inventario GPU propio; la ampliación de tarjetas de 2026 se limita al CPD principal y no se atribuye al respaldo."
+    fuentes: [src-2022, src-acta]
+  - campo: potencia
+    descripcion: "No verificada potencia TI, acometida, superficie ni consumo."
+    fuentes: [src-acta, src-liquidacion]
+
+confianza: media
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-acta
+    url: "https://www.depo.gal/documents/37861/600558/Acta-XG-2023-12-29.pdf#page=24"
+    titulo: "Xunta de Goberno — Acta 29/12/2023, p. 24"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-liquidacion
+    url: "https://www.depo.gal/documents/37861/600558/Acta-XG-2023-01-13.pdf#page=52"
+    titulo: "Xunta de Goberno — Liquidación del contrato de acondicionamiento del CPD de respaldo, p. 52"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-2022
+    url: "https://www.depo.gal/documents/37861/600558/Acta-XG-2022-11-24.pdf#page=37"
+    titulo: "Xunta de Goberno — Acta 24/11/2022, p. 37"
+    editor: Diputación de Pontevedra
+    tipo: oficial
+    fecha_consulta: "2026-12-29"

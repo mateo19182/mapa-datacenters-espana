@@ -25,9 +25,15 @@ estado_detalle: >-
   aprobó definitivamente la modificación del plan parcial, que agrupa las parcelas industriales en
   una sola de 132.865 m². EuroHPC amplió el 25 de noviembre hasta el 30 de diciembre de 2026 el
   plazo del lote 2 de la convocatoria; a 30 de noviembre la candidatura no se había presentado y la
-  selección se espera a comienzos de 2027. Ninguno de estos actos es una adjudicación ni una
-  licencia de obras.
-estado_fuentes: [ src-1, src-5, src-6, src-prtr, src-govern-20261117, src-govern-20261118, src-eurohpc-aigf ]
+  selección se espera a comienzos de 2027. En el BORME de 23 y 28 de diciembre constan seis
+  sociedades unipersonales constituidas por la promotora; DC1 y DC2 para infraestructura,
+  GPU1, GPU2 y GPU3 para equipamiento informático e Integrated Solutions para tecnología y
+  propiedad intelectual. Las seis declaran comienzo de operaciones societarias el 26 de
+  noviembre, no puesta en servicio física del CPD. La convocatoria EuroHPC seguía abierta el
+  29 de diciembre: plazo del lote 2 el 30 de diciembre y del lote 1 el 4 de febrero de 2027.
+  Ninguno de estos actos acredita adjudicación, licencia de obras, instalación de GPU ni
+  asignación de una filial a una sede física concreta.
+estado_fuentes: [src-1, src-5, src-6, src-prtr, src-govern-20261117, src-govern-20261118, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228 ]
 
 potencia:
   - tipo: no_especificado
@@ -209,11 +215,12 @@ incertidumbres:
       por la convocatoria oficial cuyo plazo acababa el 12 de noviembre de 2026 y que EuroHPC ha
       ampliado para el lote 2 hasta el 30 de diciembre de 2026. Las previsiones de
       obras 2027 y operación 2028 publicadas antes de esa convocatoria no constituyen una
-      adjudicación ni una puesta en marcha.
-    fuentes: [ src-6, src-prtr, src-eurohpc-aigf ]
+      adjudicación ni una puesta en marcha. Los seis vehículos societarios tampoco son seis
+      instalaciones físicas; no se desglosa su equipamiento ni se atribuye a las sedes.
+    fuentes: [src-6, src-prtr, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228]
 
 confianza: media
-ultima_verificacion: "2026-12-24"
+ultima_verificacion: "2026-12-29"
 
 fuentes:
   - id: src-1
@@ -326,14 +333,9 @@ fuentes:
     titulo: "Call for tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI Gigafactories (EUROHPC-2026-CEI-AIGF-01)"
     editor: "EuroHPC Joint Undertaking"
     tipo: oficial
-    fecha_publicacion: "2026-11-25"
-    fecha_consulta: "2026-11-30"
-    cita: >-
-      Important announcement (Updated on 25.11.2026) The Contracting Authority has decided to extend
-      the deadline for the receipt of tenders under Lot 2 in order to give tenderers the necessary
-      time to prepare their proposals. [...] The new deadline for receipt of tenders for Lot 2 remains
-      set on 30 December 2026 at 17h00 (Europe/Luxembourg). The deadline for receipt of tenders for
-      Lot 1 is set on 4 February 2027 at 17h00
+    fecha_publicacion: "2026-07-30"
+    fecha_consulta: "2026-12-29"
+    cita: "Deadline dates: 30 Dec 2026, 17:00 / 4 Feb 2027, 17:00 (CET)."
   - id: src-expansion-20261125
     url: "https://www.expansion.com/inmobiliario/2026/11/25/gobierno-recurre-merlin-salvar-gigafactoria-madrid.html"
     titulo: "El Gobierno recurre a Merlin para salvar la gigafactoría de Madrid"
@@ -387,3 +389,20 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2026-07-21"
     fecha_consulta: "2026-12-24"
+
+  - id: src-borme-20261223
+    url: "https://www.boe.es/borme/dias/2026/12/23/pdfs/BORME-A-2026-244-43.pdf"
+    titulo: "BORME Tarragona, núm. 244 — inscripciones 581077, 581082, 581092, 581097 y 581101 (pp. 1–3)"
+    editor: "Boletín Oficial del Registro Mercantil"
+    tipo: oficial
+    fecha_publicacion: "2026-12-23"
+    fecha_consulta: "2026-12-29"
+    cita: "Constitución. Comienzo de operaciones: 26.11.26."
+  - id: src-borme-20261228
+    url: "https://www.boe.es/borme/dias/2026/12/28/pdfs/BORME-A-2026-246-43.pdf#page=5"
+    titulo: "BORME Tarragona, núm. 246 — inscripción 586359, Gigafactoría Española GPU2"
+    editor: "Boletín Oficial del Registro Mercantil"
+    tipo: oficial
+    fecha_publicacion: "2026-12-28"
+    fecha_consulta: "2026-12-29"
+    cita: "Constitución. Comienzo de operaciones: 26.11.26."

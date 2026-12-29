@@ -1,0 +1,57 @@
+id: ayto-valladolid-cpd-principal
+nombre: "Ayuntamiento de Valladolid — CPD principal"
+alias: ["CPD municipal CDIT"]
+tipo: edificio
+operador: "Ayuntamiento de Valladolid"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-dos, src-2026, src-cdit]
+
+estado: operativo
+estado_detalle: "CPD corporativo principal del Ayuntamiento, identificado en el pliego oficial como instalación física del Centro de Difusión Tecnológica. El mismo documento distingue el centro de respaldo en otro edificio. La nota municipal de diciembre de 2026 anuncia renovación de equipamiento del CPD, sin individualizar el emplazamiento. Se mantiene una ficha separada del respaldo municipal y del alojamiento contratado a la Fundación UVa."
+estado_fuentes: [src-dos, src-2026, src-cdit]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-dos, src-2026, src-cdit]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-dos, src-2026, src-cdit]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-dos
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d8a0a355-61b0-4dca-86d2-b76978571e8e&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=3"
+    titulo: "Ayuntamiento de Valladolid — Pliego de prescripciones técnicas, p. 3"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Dos CPDs corporativos existentes, principal y de respaldo, en edificios diferentes."
+  - id: src-2026
+    url: "https://www.valladolid.es/participa/fr/puede-interesar/ayuntamiento-consolida-renovacion-infraestructuras-tecnolog"
+    titulo: "Ayuntamiento de Valladolid — renovación de recursos TIC"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_publicacion: "2026-12-11"
+    fecha_consulta: "2026-12-29"
+    cita: "Renovación de almacenamiento y otros elementos del CPD, sin identificar emplazamiento concreto."
+  - id: src-cdit
+    url: "https://www.valladolid.es/en/ayuntamiento/notas-prensa/alcalde-visita-centro-municipal-difusion-tecnologica-motivo"
+    titulo: "Ayuntamiento de Valladolid — visita al CDIT"
+    editor: "Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "El CDIT alberga el CPD municipal."

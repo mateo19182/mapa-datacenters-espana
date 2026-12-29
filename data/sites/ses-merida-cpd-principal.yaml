@@ -1,0 +1,57 @@
+id: ses-merida-cpd-principal
+nombre: "Servicio Extremeño de Salud — CPD principal Mérida"
+alias: ["CPD Servicios Centrales SES"]
+tipo: edificio
+operador: "Servicio Extremeño de Salud"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Mérida"
+  provincia: "Badajoz"
+  ccaa: "Extremadura"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-consejo, src-ppt-2020]
+
+estado: operativo
+estado_detalle: "Centro de proceso de datos físico de los servicios centrales del SES en Mérida, distinto del centro de respaldo alojado en FEVAL Don Benito (ficha feval-don-benito-cpd) y de los centros corporativos de la Junta de Extremadura de Morerías y Agricultura. Los pliegos oficiales sitúan el equipamiento de los dos centros en Mérida y Don Benito; el Consejo de Gobierno de 10 de marzo de 2026 confirma la existencia de un CPD principal y encarga el housing para su respaldo. No se convierte la contratación del housing en otro emplazamiento del SES."
+estado_fuentes: [src-ppt, src-consejo, src-ppt-2020]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-ppt, src-consejo, src-ppt-2020]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto."
+    fuentes: [src-ppt, src-consejo, src-ppt-2020]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d4bab5b1-c773-4cb7-9b9d-801c9e511835&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=2"
+    titulo: "SES — PPT de mantenimiento de parque IBM, p. 2"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Centros de datos del Servicio Extremeño de Salud en Mérida y Don Benito."
+  - id: src-consejo
+    url: "https://www.juntaex.es/w/20260310-acuerdos-del-consejo-de-gobierno?inheritRedirect=true"
+    titulo: "Junta de Extremadura — Consejo de Gobierno, 10 marzo 2026"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2026-03-10"
+    fecha_consulta: "2026-12-29"
+    cita: "Encargo de housing del CPD de respaldo SES a Feval por 169.603,08 euros."
+  - id: src-ppt-2020
+    url: "https://www.juntaex.es/documents/77055/34094652/01%2BPliego%2Bde%2BPrescripciones%2BT%C3%A9cnicas.pdf#page=288"
+    titulo: "Junta de Extremadura — PPT TELCOM2020, p. 288"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "CPD de Servicios Centrales SES en Mérida y CPD FEVAL en Don Benito."

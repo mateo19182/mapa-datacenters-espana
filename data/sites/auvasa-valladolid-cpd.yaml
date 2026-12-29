@@ -1,0 +1,43 @@
+id: auvasa-valladolid-cpd
+nombre: "AUVASA — CPD corporativo"
+alias: ["CPD Autobuses Urbanos de Valladolid"]
+tipo: edificio
+operador: "Autobuses Urbanos de Valladolid, S.A. (AUVASA)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cuentas]
+
+estado: operativo
+estado_detalle: "En las cuentas anuales de 2024 el organismo municipal de transporte AUVASA declara haber creado ese año un centro de procesamiento de datos para alojar su infraestructura corporativa de sistemas y telecomunicaciones. Es una instalación corporativa distinta de los dos CPDs del Ayuntamiento, cuya función es la prestación de servicios de AUVASA. No se localiza físicamente la sala ni se infiere su capacidad."
+estado_fuentes: [src-cuentas]
+fecha_puesta_en_servicio: "2024"
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-cuentas]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna pin exacto a la instalación técnica."
+    fuentes: [src-cuentas]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-cuentas
+    url: "https://www.valladolid.es/es/temas/hacemos/auditorias-sector-publico-municipal/auditoria-sector-publico-municipal-2024/auvasa.ficheros/1128977-CCAA%202024%20AUVASA%20.pdf#page=186"
+    titulo: "AUVASA — cuentas anuales 2024, p. 186"
+    editor: "AUVASA / Ayuntamiento de Valladolid"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "Creación en 2024 de un CPD que aloja los sistemas y telecomunicaciones de AUVASA."

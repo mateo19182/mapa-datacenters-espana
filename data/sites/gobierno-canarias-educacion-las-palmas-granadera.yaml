@@ -1,0 +1,62 @@
+id: gobierno-canarias-educacion-las-palmas-granadera
+nombre: "Gobierno de Canarias — CPD de Educación Granadera Canaria (Las Palmas)"
+alias: ["CPD de Granadera Canaria"]
+tipo: edificio
+operador: "Gobierno de Canarias — Consejería de Educación"
+modelo: corporativo
+
+ubicacion:
+  municipio: Las Palmas de Gran Canaria
+  provincia: Las Palmas
+  ccaa: Canarias
+  direccion: "Edificio Granadera Canaria"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-plan2026, src-cesda2024, src-ppt2026]
+
+estado: operativo
+estado_detalle: >-
+  El expediente CESDA-0141-2024 identifica dos centros de proceso de datos
+  de la Consejería, en Las Palmas y Santa Cruz de Tenerife. El plan de contratación de
+  febrero de 2026 contempla renovar sistemas ya alojados en Granadera Canaria;
+  el PPT firmado el 4 de septiembre de 2026 confirma mantenimiento de la
+  climatización de este CPD existente. No se acredita ejecución de las renovaciones
+  previstas ni una nueva apertura.
+estado_fuentes: [src-plan2026, src-cesda2024, src-ppt2026]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No se acredita potencia IT o de acceso, superficie técnica ni inventario de GPU."
+    fuentes: [src-plan2026, src-cesda2024]
+  - campo: ubicacion
+    descripcion: "Edificio identificado documentalmente; no se asigna coordenada de la instalación ni se detalla la sala."
+    fuentes: [src-plan2026, src-cesda2024, src-ppt2026]
+
+confianza: alta
+ultima_verificacion: "2026-12-29"
+
+fuentes:
+  - id: src-plan2026
+    url: "https://www.gobiernodecanarias.org/cmsgob1/export/sites/transparencia/temas/contratos-convenios-subvenciones/contratacion-y-concesion-servicios/actividad-contractual/plan-anual-contratacion/doc-xi-legislatura/efpafd/plan-anual-de-contratacion-2026.pdf#page=4"
+    titulo: "Gobierno de Canarias — Consejería de Educación, plan anual de contratación 2026, apartados 6–8"
+    editor: "Gobierno de Canarias"
+    tipo: oficial
+    fecha_publicacion: "2026-02-11"
+    fecha_consulta: "2026-12-29"
+  - id: src-cesda2024
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=XOliB3eVZmo2qnYDQkNGsUesC03FO7IrehaMh2wqjBercI3EEZ3KYM0qCnf9eLR716jMX0NpTNjltnkfR5F3v2XEhhkVpbNRhbsCqHgVnb4%2F%2Fq7NB2iMZvNyf0xrJmjt&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "CESDA-0141-2024 / SL_24/2022_1140/2024, suministro a los dos CPD de Educación, p. 2"
+    editor: "Gobierno de Canarias / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+  - id: src-ppt2026
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ZlzZEGceZKSx2LYHzqCN7EMALCvgkIJ6ETo4JWt90yeTpmaLcWEqAieCRfoo88Q%2BoVpnasV6S3dlaqqgIcr6B9SfRfumri1I%2BN/hA03TYYH3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "Gobierno de Canarias — SER/2026/0000221497, PPT mantenimiento CPD Granadera, p. 3"
+    editor: "Gobierno de Canarias"
+    tipo: oficial
+    fecha_consulta: "2026-12-29"
+    cita: "CPD de la Consejería, ubicado en el edificio Granadera Canaria (Las Palmas)"
