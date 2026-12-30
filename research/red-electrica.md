@@ -46,6 +46,11 @@ perímetros, fechas y estados son distintos; no se suman entre sí ni a los MW d
   (20 a 50 MW de importación) o tipo II (desde 50 MW), con requisitos como soportar huecos de
   tensión.
 
+- **Intercambio mensual de permisos.** La [resolución CNMC de 14 de diciembre de 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27148), vigente desde el día 25, exige a distribuidores informar al gestor de transporte el día 15 de cada mes sobre instalaciones en servicio o con permisos vigentes, de acceso superior a 5 MW en península o 1 MW fuera de ella, cuando no hayan requerido su informe de aceptabilidad. Primer envío no más tarde del 15 de febrero de 2027; excluye electrificación genérica de parcelas sin demanda individual. Es un intercambio entre gestores, no un registro público ni una base directa de cálculo de capacidad; no cambia permisos ni acredita MW de un CPD.
+- **Coordinación entre distribuidoras.** La [resolución CNMC de 14 de diciembre de 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27149), efectiva el 24 de diciembre, concreta los criterios de evaluación de acceso y conexión entre redes de distribución aguas abajo y aguas arriba, y de instalaciones de demanda de la primera que puedan afectar a la segunda. No otorga permisos de acceso.
+- **Vigencia de derechos y permisos.** El [acuerdo CNS/DE/1175/26 de 26 de noviembre](https://www.cnmc.es/sites/default/files/6982545.pdf#page=11) interpreta el art. 26.7 del RD 1183/2020 también para permisos o contratos anteriores; para alta tensión el plazo de cinco años se cuenta desde la rescisión efectiva del contrato, incluso anterior a 7/11/2025. Al calcular el margen por criterio estático deben considerarse la pérdida de vigencia de derechos de extensión y la caducidad total o parcial de permisos; no se deducen MW particulares sin resolución o nuevo dato del gestor.
+- **Actuación administrativa.** El [anuncio BOE-B-2026-42366](https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42366), publicado el 24 de diciembre, convoca actas previas relacionadas con una ampliación de red autorizada el 11 de junio de 2026. No acredita ejecución, suministro ni capacidad disponible o asignada a un CPD.
+
 ## Concursos y acceso flexible
 
 La regla general es el orden de llegada. Cuando un nudo no da para todos, la capacidad se

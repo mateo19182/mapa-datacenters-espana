@@ -1,0 +1,137 @@
+id: aionx-alcobendas-innovation-campus
+nombre: "AiOnX / SWI — Alcobendas Innovation Campus"
+alias:
+  - "Alcobendas Innovation Campus"
+  - "Atlas DC2"
+tipo: campus
+operador: null
+propietario: null
+modelo: mayorista
+ubicacion:
+  municipio: Alcobendas
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Ámbito urbanístico Escobares, según documentación de planeamiento; sin edificio acreditado"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-aionx, src-bocm-inicial, src-bocm-electricidad]
+estado: en_tramitacion
+estado_detalle: >-
+  AiOnX identifica Alcobendas Innovation Campus como proyecto en fase de predesarrollo.
+  El folleto de SWI Capital Holding del 16/02/2026 identifica a Atlas DC2, S.L.
+  como sociedad de desarrollo y describe adquisición del suelo y acuerdos de suministro
+  todavía sujetos a ejecución. El Ayuntamiento aprobó inicialmente el Plan Parcial
+  del sector S-2 Escobares I el 20/08/2024 (publicación 16/09/2024), cuya memoria
+  prevé suelo destinado a centros de proceso de datos. El BOCM de 25/11/2025
+  publica autorización administrativa de una instalación eléctrica promovida por
+  Atlas DC2 en Escobares, de 21/10/2025. No es autorización de construcción del CPD. El BOCM de 18/03/2025 publica el informe ambiental estratégico del 24/02/2025 del Plan Parcial; no se ha leído el sentido del informe.
+  No consta licencia individual ni puesta en servicio del centro, ni operador técnico.
+estado_fuentes: [src-aionx, src-swi-prospectus, src-bocm-inicial, src-bocm-electricidad, src-bocm-iae]
+potencia: []
+superficie_parcela_m2: null
+superficie_construida_m2: null
+incertidumbres:
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La presentación comercial de AiOnX indica 56 ha de parcela. El folleto del 16/02/2026
+      distingue 519.097 m² brutos adquiridos, aproximadamente 301.787 m² netos desarrollables
+      tras urbanización y 232.376 m² de superficie edificable útil proyectada, no superficie
+      construida. El resumen ejecutivo de planeamiento de 2024 (p. 8) describe una manzana de
+      308.576 m² destinada exclusivamente a CPD. Los diferentes perímetros y fechas no se suman;
+      no consta superficie final de un CPD efectivamente edificado.
+    fuentes: [src-aionx, src-swi-prospectus, src-escobares-resumen]
+  - campo: potencia
+    descripcion: >-
+      AiOnX publica un máximo de 500 MW sin indicar tipo. En febrero de 2026 SWI describía
+      compromisos comerciales para 200 MW iniciales y posibilidad de 400 MW adicionales;
+      cartas, depósitos y pagos parciales no son permisos administrativos de acceso ni carga TI.
+      En septiembre de 2026 se acordó adquirir un permiso de acceso y conexión de 34 MW por
+      3 millones de euros, sujeto a condiciones de cierre y aprobación del gestor de red.
+      No se acredita que esa adquisición se haya completado ni que sea adicional a los 200 MW.
+      El gráfico H1 2026 publica 634 MW y primera fase 234 MW sin tipificar. El informe anual 2025 declara 200 MW asegurados y prevé disponibilidad en 2028; son afirmaciones corporativas, no actos administrativos. Las cifras no se suman ni se imputan a acceso concedido, IT o potencia operativa.
+    fuentes: [src-aionx, src-swi-prospectus, src-swi-h1, src-swi-h1-p10, src-swi-annual25]
+  - campo: computo
+    descripcion: >-
+      SWI Compute anunció el 15/12/2026 un clúster NVIDIA GB300 NVL72 en Madrid con lanzamiento
+      previsto en abril de 2027, y una futura plataforma Vera Rubin. No identifica el recinto
+      anfitrión; no se atribuye el clúster a este campus ni a Templus Alcalá. La cifra cercana
+      a 9.000 GPU corresponde al conjunto de la expansión europea anunciada, no a Madrid.
+    fuentes: [src-swi-gigabyte]
+  - campo: ubicacion
+    descripcion: >-
+      El vehículo de desarrollo Atlas DC2 y la documentación de Escobares identifican el ámbito
+      del proyecto, no una sala ni edificio construido. No se asigna coordenada a partir de
+      planos de sector, infraestructura eléctrica o domicilio social. Se conserva un solo campus.
+    fuentes: [src-swi-prospectus, src-bocm-inicial, src-bocm-electricidad]
+confianza: media
+ultima_verificacion: "2026-12-30"
+fuentes:
+  - id: src-aionx
+    url: "https://aionx.com/our-strategy/?campus=alcobendas"
+    titulo: "AiOnX — Data Centre Portfolio, Alcobendas Innovation Campus"
+    editor: "AiOnX"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "Plot Size (HA) 56; Max Power (MW) 500; Phase Pre-Development."
+  - id: src-swi-prospectus
+    url: "https://swi.com/wp-content/uploads/SWICH-Prospectus-final.pdf#page=66"
+    titulo: "SWI Capital Holding Ltd — Prospectus 16 February 2026, Alcobendas Innovation Campus, pp. 65–66"
+    editor: "SWI Capital Holding Ltd"
+    tipo: empresa
+    fecha_publicacion: "2026-02-16"
+    fecha_consulta: "2026-12-30"
+  - id: src-swi-h1
+    url: "https://docs.swi.com/Half-Year-Results-2026.pdf#page=21"
+    titulo: "SWI Capital Holding Ltd — Half Year Results 2026, p. 21, subsequent events"
+    editor: "SWI Capital Holding Ltd"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+  - id: src-bocm-inicial
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2024/09/16/BOCM-20240916-60.PDF#page=2"
+    titulo: "BOCM-20240916-60 — Aprobación inicial del Plan Parcial S-2 Escobares I, Alcobendas"
+    editor: "Ayuntamiento de Alcobendas — BOCM"
+    tipo: oficial
+    fecha_publicacion: "2024-09-16"
+    fecha_consulta: "2026-12-30"
+  - id: src-escobares-resumen
+    url: "https://www.alcobendas.org/sites/default/files/2024-09/3%20Anexo%20I%20Resumen%20ejecutivo.pdf#page=8"
+    titulo: "Plan Parcial Sector S-2 Escobares I — Anexo I Resumen ejecutivo, p. 8"
+    editor: "Ayuntamiento de Alcobendas / Arnaiz Arquitectos"
+    tipo: oficial
+    fecha_publicacion: "2024-07"
+    fecha_consulta: "2026-12-30"
+  - id: src-bocm-electricidad
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2025/11/25/BOCM-20251125-33.PDF#page=1"
+    titulo: "BOCM-20251125-33 — Resolución 21/10/2025, autorización de infraestructura eléctrica promovida por Atlas DC2 (2025P290)"
+    editor: "Comunidad de Madrid — BOCM"
+    tipo: oficial
+    fecha_publicacion: "2025-11-25"
+    fecha_consulta: "2026-12-30"
+  - id: src-swi-gigabyte
+    url: "https://www.swi-compute.com/news/swi-compute-selects-gigabyte"
+    titulo: "SWI Compute selects GIGABYTE as primary OEM for its NVIDIA-accelerated AI cloud in Europe"
+    editor: "SWI Compute"
+    tipo: empresa
+    fecha_publicacion: "2026-12-15"
+    fecha_consulta: "2026-12-30"
+  - id: src-bocm-iae
+    url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2025/03/18/BOCM-20250318-47.PDF#page=1"
+    titulo: "BOCM — anuncio del informe ambiental estratégico del Plan Parcial Escobares I"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2025-03-18"
+    fecha_consulta: "2026-12-30"
+  - id: src-swi-h1-p10
+    url: "https://docs.swi.com/Half-Year-Results-2026.pdf#page=10"
+    titulo: "SWI Capital Holding — Half Year Results 2026, p. 10"
+    editor: "SWI Capital Holding"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+  - id: src-swi-annual25
+    url: "https://docs.swi.com/SWI-Capital-Holding-LTD-Annual-Report-FS-2025.pdf#page=39"
+    titulo: "SWI Capital Holding — Annual Report 2025, p. 39"
+    editor: "SWI Capital Holding"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"

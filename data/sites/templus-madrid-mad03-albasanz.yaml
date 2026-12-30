@@ -44,14 +44,18 @@ enlaces_proyecto:
 
 incertidumbres:
   - campo: potencia
-    descripcion: "Templus no indica si los 1,5 MW son carga TI o potencia total instalada."
-    fuentes: [src-1]
+    descripcion: >-
+      La ficha individual de Templus publica 1,5 MW bajo Total power. El listado de red
+      también ofrece 1,5 MW Total power en un bloque y 1 MW Potencia IT en otro, sin fecha
+      de dato o de entrega de esa capacidad IT. No se contabiliza como nueva potencia
+      operativa ni se suma a los 1,5 MW.
+    fuentes: [src-1, src-red-actual]
   - campo: superficie_construida_m2
     descripcion: "Los 1.000 m² publicados por Templus son superficie IT; no consta la superficie construida total."
     fuentes: [src-1]
 
 confianza: media
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -76,3 +80,10 @@ fuentes:
     fecha_publicacion: "2024-07-15"
     fecha_consulta: "2026-12-26"
     cita: "Certificación histórica de categoría ALTA para colocation e IaaS, con anexo de CPD corporativo Madrid, Albasanz 65; válida hasta 15 de julio de 2026."
+  - id: src-red-actual
+    url: "https://templus.com/data-centers/"
+    titulo: "Templus, inventario de data centers (dos bloques de potencia)"
+    editor: "Templus"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "Madrid 03: Total power 1,5MW / Potencia IT 1MW; m² IT 1.000m²"

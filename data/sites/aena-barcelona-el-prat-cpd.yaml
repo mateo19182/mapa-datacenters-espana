@@ -1,0 +1,50 @@
+id: aena-barcelona-el-prat-cpd
+nombre: "Aena — CPDs Aeropuerto Josep Tarradellas Barcelona-El Prat"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "El Prat de Llobregat"
+  provincia: "Barcelona"
+  ccaa: "Cataluña"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-tacrc, src-ubicacion]
+
+estado: operativo
+estado_detalle: "Instalaciones corporativas de proceso de datos existentes del aeropuerto Josep Tarradellas Barcelona-El Prat, agrupadas en una única ficha de recinto. La resolución TACRC 552/2026 de 26 de marzo identifica el expediente DTC-314/2025 de renovación de infraestructura física de los CPDs del aeropuerto. No se atribuye al contrato una nueva apertura ni recepción de mejoras."
+estado_fuentes: [src-tacrc, src-ubicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-tacrc, src-ubicacion]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-tacrc, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-tacrc
+    url: "https://www.hacienda.gob.es/tacrc/resoluciones/a%C3%B1o%202026/recurso%202049-2025%20%28res%20552%29%2026-03-2026.pdf#page=1"
+    titulo: "TACRC — resolución 552/2026, p. 1"
+    editor: "Tribunal Administrativo Central de Recursos Contractuales"
+    tipo: oficial
+    fecha_publicacion: "2026-03-26"
+    fecha_consulta: "2026-12-30"
+    cita: "Renovación de CPDs del aeropuerto Barcelona-El Prat, expediente DTC-314/2025."
+  - id: src-ubicacion
+    url: "https://airportcities.aena.es/documents/d/sobre-aena/memoria-mer-bcn-faseiii-0-pdf#page=15"
+    titulo: "Aena — memoria mapa de ruido, p. 15"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Aeropuerto en el término de El Prat de Llobregat."

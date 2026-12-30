@@ -1,0 +1,49 @@
+id: aena-fuerteventura-cpd
+nombre: "Aena — CPD Aeropuerto de Fuerteventura"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Puerto del Rosario"
+  provincia: "Las Palmas"
+  ccaa: "Canarias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-exp, src-ubicacion]
+
+estado: operativo
+estado_detalle: "CPD corporativo físico existente del aeropuerto de Fuerteventura, acreditado por el expediente FUE-72/2026 de Aena para renovación de componentes del CPD. Presupuesto de licitación de 33.810 euros sin impuestos; no se acredita recepción. Se registra el recinto aeroportuario una vez, sin sumar otros CPDs cuya puesta en servicio individual no está acreditada."
+estado_fuentes: [src-exp, src-ubicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-exp, src-ubicacion]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-exp, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-exp
+    url: "https://contratacion.aena.es/contratacion/principal?idexp=9632133670&portal=infoexp&tipoexp=400"
+    titulo: "Aena — expediente FUE-72/2026"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Suministro para un CPD existente del aeropuerto."
+  - id: src-ubicacion
+    url: "https://www.aena.es/es/fuerteventura/conocenos/contacta.html"
+    titulo: "Aena — datos de contacto del aeropuerto"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Puerto del Rosario, Las Palmas."

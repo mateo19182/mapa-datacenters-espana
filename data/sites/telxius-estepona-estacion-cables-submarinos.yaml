@@ -18,10 +18,11 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Estación de amarre de cables submarinos supervisada de forma remota desde el Centro de Operaciones
-  de Red de Telxius en Conil. Es el punto de aterraje del enlace Estepona–Tetuán (113 km,
+  de Red de Telxius en Conil. Es el punto de aterraje del enlace Estepona–Tetuán (112 km según el operador (113 km en fuente secundaria),
   España–Marruecos, en servicio desde 1994) y uno de los dos aterrajes de la provincia de Málaga
-  junto con Manilva. No es un centro de datos de colocation.
-estado_fuentes: [src-1, src-2, src-3]
+  junto con Manilva. Telxius atribuye la propiedad del cable a Telxius y Maroc Telecom, sin detallar propiedad del inmueble.
+  No es un centro de datos de colocation.
+estado_fuentes: [src-1, src-2, src-3, src-est-tet]
 
 enlaces_proyecto: []
 
@@ -43,12 +44,12 @@ incertidumbres:
     descripcion: >-
       El 16 de julio de 2026 Telefónica (70%) y Pontegadea (30%) iniciaron el proceso de venta del
       100% de Telxius, con un precio de salida estimado en 1.200 millones de euros y mandato a
-      Guggenheim y JPMorgan. La operación no estaba cerrada a la fecha de verificación, por lo que se
-      mantiene la titularidad registrada.
-    fuentes: [src-venta]
+      Guggenheim y JPMorgan. El informe periodístico del 30/11/2026 mantiene abierto el proceso; Telefónica publicó el 26/02/2026
+      la participación 70%/30%. No se ha contrastado cierre ni cambio del titular del emplazamiento.
+    fuentes: [src-venta, src-propiedad-2026, src-venta-nov]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -85,3 +86,26 @@ fuentes:
       Telefónica controla actualmente el 70% del capital de la compañía con sede en Madrid, mientras
       que Pontegadea, el vehículo inversor del fundador de Inditex, Amancio Ortega, posee el 30%
       restante. La venta puede rondar un precio de salida de 1.200 millones de euros
+  - id: src-est-tet
+    url: "https://telxius.com/en/other-cables/"
+    titulo: "Other cables — Est-Tet"
+    editor: "Telxius"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "The Est-Tet subsea cable, with a length of 112 kilometers"
+  - id: src-propiedad-2026
+    url: "https://www.telefonica.com/es/sala-comunicacion/prensa/antonio-ledesma-nuevo-ceo-telxius/"
+    titulo: "Antonio Ledesma, nuevo CEO de Telxius"
+    editor: "Telefónica"
+    tipo: empresa
+    fecha_publicacion: "2026-02-26"
+    fecha_consulta: "2026-12-30"
+    cita: "participada por Telefónica (70%) y Pontegadea (30%)"
+  - id: src-venta-nov
+    url: "https://kiosco.eleconomista.es/e-paper/xml_epaper/Superlunes/30_11_2026/pla_1585_Superlunes/pdf_pags/1585.pdf#page=23"
+    titulo: "elEconomista, 30/11/2026, p. 23"
+    editor: "elEconomista"
+    tipo: prensa_general
+    fecha_publicacion: "2026-11-30"
+    fecha_consulta: "2026-12-30"
+    cita: "un proceso que sigue abierto"

@@ -20,7 +20,11 @@ estado_detalle: >-
   certificación ENS de Ayesa lo identifica como uno de los emplazamientos que presta
   el servicio Data center B2B. La conexión de Euskaltel con el hub Telxius de Derio
   es un hecho distinto y no hace de Telxius otro nombre de este emplazamiento.
-estado_fuentes: [src-aenor, src-ayesa, src-telxius]
+  La certificación histórica AENOR modificada el 02/07/2024 confirma que el servicio
+  de housing está incluido en el alcance del CPD, con expiración el 31/10/2025.
+  La declaración EMAS 2022 documenta la licencia de apertura del edificio mixto
+  el 20/10/2003 y la de primera ocupación el 10/02/2005, no el alta del CPD.
+estado_fuentes: [src-aenor, src-ayesa, src-telxius, src-aenor-2024, src-emas-2022]
 potencia: []
 incertidumbres:
   - campo: potencia
@@ -31,8 +35,24 @@ incertidumbres:
       El punto corresponde al edificio 809, no a la sala. El CPD Derio sin número y
       el centro de Zamudio que cita el certificado no se asignan a esta ficha.
     fuentes: [src-aenor, src-parke, src-mapa]
+  - campo: sostenibilidad
+    descripcion: >-
+      La Declaración Ambiental 2022 de Euskaltel (registro EMAS ES-EU-000024,
+      verificada por AENOR, pp. 15, 18, 30, 34) declara monitorización de indicadores
+      de CPD bajo gestión energética ISO 50001, pero no ofrece PUE numérico del
+      edificio 809. Los 30.523 MWh de electricidad y 4.008 m³ de agua del año 2022
+      corresponden al alcance agregado de la organización, no a la sala CPD; el
+      consumo eléctrico incluye una pequeña parte estimada y el agua abarca usos
+      humanos, riego, limpieza y refrigeración. No se asignan estos valores al sitio.
+    fuentes: [src-emas-2022]
+  - campo: certificacion
+    descripcion: >-
+      El enlace al certificado de 2025 redirige actualmente a la web corporativa;
+      se conserva como referencia histórica, sin asumir vigencia actual ni
+      certificación de consumo/PUE del emplazamiento.
+    fuentes: [src-aenor, src-aenor-2024, src-emas-2022]
 confianza: media
-ultima_verificacion: "2026-12-21"
+ultima_verificacion: "2026-12-30"
 fuentes:
   - id: src-aenor
     url: "https://masorange.es/wp-content/uploads/2025/09/ISO-27001-EUSKALTEL-S.A.U.pdf#page=1"
@@ -70,3 +90,18 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-21"
     cita: "se conecta al Hub de Comunicaciones de Derio de Telxius"
+  - id: src-aenor-2024
+    url: "https://www.euskaltel.com/docs_prod/euskaltel-front/pdf/CertificadoSI-0058-2012-001-00_ES_2024-09-05.pdf#page=1"
+    titulo: "Certificado AENOR SI-0058/2012-001/00, modificación 02/07/2024 (expiración 31/10/2025)"
+    editor: "AENOR"
+    tipo: empresa
+    fecha_publicacion: "2024-07-02"
+    fecha_consulta: "2026-12-30"
+    cita: "Datacenter, Cloud y Seguridad: housing, conectividad nube publica, AntiDDoS"
+  - id: src-emas-2022
+    url: "https://estatico.euskaltel.com/doc/Declaracion-ambiental-Anexo-VII-EUSKALTEL-cast-compressed.pdf#page=29"
+    titulo: "Declaración Ambiental Euskaltel 2022, pp. 15, 18, 29–30, 34–35, EMAS ES-EU-000024"
+    editor: "Euskaltel / AENOR"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "Licencia de apertura, de fecha 20/10/2003."

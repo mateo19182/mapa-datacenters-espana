@@ -1,0 +1,49 @@
+id: aena-malaga-t3-cpd
+nombre: "Aena — CPD Aeropuerto de Málaga"
+alias: ["CPD T3 Aeropuerto Málaga-Costa del Sol"]
+tipo: edificio
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Málaga"
+  provincia: "Málaga"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-aena, src-doeu]
+
+estado: operativo
+estado_detalle: "CPD corporativo existente del aeropuerto de Málaga-Costa del Sol. El portal oficial de Aena identifica el expediente DTC-174/2026 de remodelación del centro; la apertura económica prevista es el 28 de diciembre de 2026. El presupuesto de licitación es de 2.932.188,91 euros sin IVA (3.547.948,58 euros con IVA), frente al valor estimado de 3.518.626,69 euros sin IVA. No se acredita adjudicación, ejecución ni recepción de la remodelación; no es un segundo CPD ni nueva apertura."
+estado_fuentes: [src-aena, src-doeu]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, potencia de conexión, recuento GPU, PUE o WUE por emplazamiento verificables."
+    fuentes: [src-aena, src-doeu]
+  - campo: ubicacion
+    descripcion: "Municipio acreditado; no se asigna un pin exacto a la instalación técnica."
+    fuentes: [src-aena, src-doeu]
+
+confianza: alta
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-aena
+    url: "https://contratacion.aena.es/contratacion/principal?idexp=9610177805&portal=infoexp&tipoexp=400"
+    titulo: "Aena — expediente DTC-174/2026, información de apertura"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Remodelación de un CPD existente del aeropuerto de Málaga."
+  - id: src-doeu
+    url: "https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/28795c21-c0df-4500-9cc7-e8af1c324c63"
+    titulo: "Oficina de Publicaciones de la UE — expediente DTC-174/2026"
+    editor: "Unión Europea"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Contrato de remodelación del CPD del aeropuerto Málaga-Costa del Sol."

@@ -1,0 +1,56 @@
+id: aena-vitoria-cpd
+nombre: "Aena — CPD Aeropuerto de Vitoria"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Vitoria-Gasteiz"
+  provincia: "Álava"
+  ccaa: "País Vasco"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-listado, src-exp, src-ubicacion]
+
+estado: operativo
+estado_detalle: "CPD corporativo físico existente en el recinto aeroportuario de Vitoria. Aena publica los expedientes de mejoras del CPD VIT-47/2025, adjudicado el 15 de enero de 2026 según el listado oficial, y VIT-36/2025. No se acredita recepción de estas actuaciones ni nueva instalación."
+estado_fuentes: [src-listado, src-exp, src-ubicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-listado, src-exp, src-ubicacion]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-listado, src-exp, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-listado
+    url: "https://contratacion.aena.es/contratacion/ecompras/pedidos/pedidos?accion=EDIT&campoOrdenacion=IMPORTEADJUDICADO&ciudad=null&coddes=null&consultaEstado=403&naturaleza=null&paginaActual=35&sentidoOrdenacion=DESC"
+    titulo: "Aena — listado de adjudicaciones, VIT-47/2025"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Adjudicación de mejoras del CPD de Vitoria, 15/01/2026."
+  - id: src-exp
+    url: "https://contratacion.aena.es/contratacion/ecompras/pedidos/pedidos?accion=LIST&codexp=VIT+36%2F2025+-+1&consultaEstado=403&idExp=2"
+    titulo: "Aena — expediente VIT-36/2025"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Obras en un CPD existente del aeropuerto."
+  - id: src-ubicacion
+    url: "https://www.aena.es/es/aerolineas/aeropuertos-y-destinos/nuestros-aeropuertos/vitoria.html"
+    titulo: "Aena — descripción del aeropuerto Vitoria"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Aeropuerto situado en la pedanía de Foronda."

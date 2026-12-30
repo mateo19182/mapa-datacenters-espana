@@ -25,9 +25,11 @@ estado_detalle: >-
   fibra. La inversión publicada de más de medio millón de euros incluye
   adecuación del recinto, almacenamiento y servidores; no es una cifra de
   coste exclusivo de edificio. El pliego UGR/2026/0114 identifica el CPD existente como lugar
-  previsto de instalación del nuevo sistema de IA. El estado de funcionamiento
+  previsto de instalación del nuevo sistema de IA. El acta firmada el 22 de
+  diciembre de 2026 propone la adjudicación a Azken Muga por 5 M€ sin IVA;
+  todavía no acredita una resolución definitiva, formalización o recepción. El estado de funcionamiento
   del CPD es independiente del estado del contrato y del futuro equipo.
-estado_fuentes: [src-ugr-cpd, src-ugr-pliego]
+estado_fuentes: [src-ugr-cpd, src-ugr-pliego, src-ugr-propuesta]
 potencia: []
 refrigeracion: "Climatización autónoma y redundancia del recinto descritas en la inauguración de 2019; cubo inicial diseñado para eficiencia energética, sin valor PUE medido publicado."
 computo:
@@ -35,25 +37,27 @@ computo:
     modalidad: previsto
     ambito: sistema
     sistema: "Alhambra IA-Gen"
-    modelo: "Blackwell Ultra o equivalente (referencia del pliego: NVIDIA B300)"
+    modelo: "NVIDIA B300 (nodos DGX B300 ofertados; pendiente de recepción)"
     tipo_unidad: acelerador
     nodos: 8
     estado: en_tramitacion
-    fuentes: [src-ugr-pliego, src-ugr-expediente, src-ugr-inicio]
+    fuentes: [src-ugr-pliego, src-ugr-expediente, src-ugr-inicio, src-ugr-propuesta, src-ugr-oferta]
     nota: >-
       Mínimo exigido por la licitación: ocho nodos con ocho GPU por nodo.
       No se publica un total de GPU agregado; se conserva el número de nodos.
-      No consta recepción ni puesta en servicio; el modelo de referencia no
-      acredita qué equipo se entregará.
+      El acta de propuesta de adjudicación confirma los ocho nodos ofertados,
+      con 537,06 TB netos de almacenamiento paralelo y 309,78 TB netos de
+      almacenamiento de usuario. La evaluación técnica identifica nodos DGX B300.
+      No consta adjudicación definitiva, recepción ni puesta en servicio.
 incertidumbres:
   - campo: potencia
     descripcion: "No se publica potencia IT operativa ni de acceso del emplazamiento en estas fuentes."
     fuentes: [src-ugr-cpd, src-ugr-pliego]
   - campo: computo
-    descripcion: "El pliego documenta un mínimo y una referencia técnica; no acredita inventario instalado. No se atribuyen a esta sala otros clústeres universitarios por nombre."
+    descripcion: "El pliego documenta un mínimo y la evaluación técnica identifica el modelo ofertado; la propuesta de adjudicación no acredita inventario instalado. No se atribuyen a esta sala otros clústeres universitarios por nombre."
     fuentes: [src-ugr-pliego, src-ugr-expediente]
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-30"
 fuentes:
   - id: src-ugr-cpd
     url: "https://canal.ugr.es/noticia/nuevo-centro-de-proceso-de-datos-ugr/"
@@ -85,3 +89,19 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-20"
     cita: "bajo la denominación «Alhambra IA-Gen»"
+  - id: src-ugr-propuesta
+    url: "https://econtra.ugr.es/licitacion/descargaAdjuntoPub?idAdjunto=197044#page=4"
+    titulo: "Acta de Mesa de Contratación con propuesta de adjudicación del expediente UGR/2026/0114, p. 4"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2026-12-22"
+    fecha_consulta: "2026-12-30"
+    cita: "PROPONE al órgano de contratación la ADJUDICACIÓN"
+  - id: src-ugr-oferta
+    url: "https://econtra.ugr.es/licitacion/descargaAdjuntoPub?idAdjunto=196867#page=6"
+    titulo: "Informe técnico de valoración de la oferta, UGR/2026/0114, p. 6"
+    editor: "Universidad de Granada"
+    tipo: oficial
+    fecha_publicacion: "2026-12-18"
+    fecha_consulta: "2026-12-30"
+    cita: "para los nodos DGX B300"

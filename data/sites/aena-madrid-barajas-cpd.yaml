@@ -1,0 +1,57 @@
+id: aena-madrid-barajas-cpd
+nombre: "Aena — CPDs Aeropuerto Adolfo Suárez Madrid-Barajas"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Madrid"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-renovacion, src-2026]
+
+estado: operativo
+estado_detalle: "Instalaciones físicas de proceso de datos propias del aeropuerto Madrid-Barajas, documentadas por el pliego oficial MAD-122/2021 como entorno de producción existente y por la contratación de renovación de componentes de CPD en 2025 y 2026. Se registra un solo recinto aeroportuario, sin desglosar ubicaciones internas o sumar instalaciones no individualizadas. La delimitación municipal del recinto no identifica la sala."
+estado_fuentes: [src-ppt, src-renovacion, src-2026]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-ppt, src-renovacion, src-2026]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-ppt, src-renovacion, src-2026]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/0e543d0b-bd14-4b54-b0f9-e3bc86dca0d9/DOC20210617121734mad-exp-mad1222021-0ppt.pdf?MOD=AJPERES#page=12"
+    titulo: "Aena — MAD-122/2021, PPT junio 2021 p. 12"
+    editor: "Aena"
+    tipo: oficial
+    fecha_publicacion: "2021-06"
+    fecha_consulta: "2026-12-30"
+    cita: "Entorno de producción existente en CPDs del aeropuerto."
+  - id: src-renovacion
+    url: "https://contratacion.aena.es/contratacion/principal?idexp=9700109082&portal=infoexp&tipoexp=401"
+    titulo: "Aena — expediente de renovación de componentes del CPD del aeropuerto, 2025"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Renovación de un CPD del aeropuerto Madrid-Barajas."
+  - id: src-2026
+    url: "https://contratacion.aena.es/contratacion/ecompras/pedidos/pedidos?accion=LIST&codexp=MAD+129%2F2026+-+1&consultaEstado=403&idExp=0"
+    titulo: "Aena — expediente MAD-129/2026"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Contratación para CPD existente del aeropuerto."

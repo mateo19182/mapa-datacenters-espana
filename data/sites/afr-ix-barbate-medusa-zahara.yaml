@@ -22,10 +22,12 @@ estado_detalle: >-
   Zahara figura como punto de aterraje español del sistema de cable submarino Medusa, junto a
   Manilva y Barcelona. El primer aterrizaje del sistema fue el de Marsella, en octubre de 2025, y el
   operador situó el despliegue de los aterrajes restantes «a lo largo de 2026»; la primera fase en
-  servicio (Marsella, Bizerta y Nador) no incluye Zahara. El directorio GeoCables da el sistema por
-  disponible para servicio en 2026. No se publica el estado concreto de la estación de Zahara. Es un
+  servicio (Marsella, Bizerta y Nador) no incluye Zahara. La Comisión Europea identifica Zahara como parte del proyecto ATMED-DG. La cronología del operador
+  confirma la primera fase completada y DCD actualiza el 21/12/2026 la previsión de alcance a España
+  a junio de 2027, sin fecha acreditada de alta de Zahara. El plazo del proyecto subvencionado
+  no prueba la puesta en servicio ni la existencia de un CPD. Es un
   punto de aterraje de cable submarino, no un centro de datos de colocation.
-estado_fuentes: [src-1, src-3, src-4]
+estado_fuentes: [src-1, src-3, src-4, src-ue-atmed, src-medusa-cronologia, src-dcd-20261221]
 
 enlaces_proyecto:
   - "https://medusascs.com/"
@@ -35,9 +37,12 @@ incertidumbres:
     descripcion: >-
       No hay fuente que confirme si la estación de aterraje de Zahara está construida, en obras o
       solo prevista. Lo único acreditado es que en octubre de 2025 aún no había aterrizado el cable
-      —el primer aterrizaje fue Marsella— y que el despliegue restante se anunció para 2026. Se deja
-      como desconocido.
-    fuentes: [src-1, src-3, src-4]
+      —el primer aterrizaje fue Marsella— y que el despliegue restante se anunció para 2026.
+      El calendario de llegada a España actualizado a junio de 2027 no confirma obras ni alta local.
+      El plazo subvencionado de ATMED-DG (marzo 2023–febrero 2026) y 15,6 M€ de presupuesto total,
+      incluidos 7,8 M€ de MCE Digital, corresponden al proyecto transnacional, no al punto de Zahara.
+      Se mantiene como desconocido.
+    fuentes: [src-1, src-3, src-4, src-ue-atmed, src-medusa-cronologia, src-dcd-20261221]
   - campo: potencia
     descripcion: "No consta potencia eléctrica. Campo omitido."
     fuentes: [src-1]
@@ -54,7 +59,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: baja
-ultima_verificacion: "2026-08-31"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -94,3 +99,26 @@ fuentes:
     cita: >-
       The Medusa Submarine Cable System is 8,760 km in length and is scheduled to be ready for
       service in 2026 [...] 36.1348°N 5.8438°W
+  - id: src-ue-atmed
+    url: "https://digital-strategy.ec.europa.eu/es/news/atlantic-mediterranean-data-gateway-atmed-dg"
+    titulo: "Portal Atlántico-Mediterráneo de Datos (ATMED-DG)"
+    editor: "Comisión Europea"
+    tipo: oficial
+    fecha_publicacion: "2024-12-03"
+    fecha_consulta: "2026-12-30"
+    cita: "presupuesto total de 15,6 millones EUR"
+  - id: src-medusa-cronologia
+    url: "https://medusascs.com/timeline/"
+    titulo: "Medusa Submarine Cable System, Timeline"
+    editor: "Medusa"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "successfully completed Phase 1"
+  - id: src-dcd-20261221
+    url: "https://www.datacenterdynamics.com/es/noticias/el-cable-submarino-medusa-conectar%C3%A1-espa%C3%B1a-con-%C3%A1frica-en-2027/"
+    titulo: "Medusa conectará España con África en 2027"
+    editor: "Data Center Dynamics"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-12-21"
+    fecha_consulta: "2026-12-30"
+    cita: "alcanzar España en junio de 2027"

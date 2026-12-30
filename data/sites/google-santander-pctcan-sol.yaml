@@ -28,10 +28,14 @@ estado_detalle: >-
   centro de transmisión de datos vinculado al cable submarino de fibra óptica Sol,
   que conectará desde Cantabria Europa con Estados Unidos, las islas Bermudas y las
   Azores, y será el primer cable de fibra óptica con conexión directa en servicio
-  entre Europa y Florida. Con esta venta el PCTCAN alcanza el 99% de ocupación de sus
+  entre Europa y Florida. Google anunció el proyecto en 2025 y confirmó su colaboración
+  con Telxius para el aterrizaje. El BOE de 28/08/2026 abre información pública sobre
+  solicitud de concesión del cable Sol, no la construcción de la estación. Prensa sectorial
+  del 23/09/2026 recoge la solicitud de licencia de obra del edificio, no su concesión.
+  Con esta venta el PCTCAN alcanza el 99% de ocupación de sus
   240.000 m². No es un centro de datos de colocación: es infraestructura de aterraje
   y transmisión.
-estado_fuentes: [src-1, src-2]
+estado_fuentes: [src-1, src-2, src-google-sol, src-boe-sol, src-licencia-20260923]
 
 superficie_parcela_m2: 5907
 
@@ -52,9 +56,16 @@ incertidumbres:
       para la conectividad del norte peninsular y su vínculo con el proyecto Altamira.
     fuentes: [src-1]
   - campo: superficie_parcela_m2
-    descripcion: "La fuente da 5.907,72 m²; se redondea a la unidad."
-    fuentes: [src-1, src-2]
+    descripcion: "La sociedad gestora da 5.907,72 m²; una publicación secundaria de septiembre señala 5.907,77 m². Se mantiene la superficie ya registrada, sin inferir un nuevo perímetro."
+    fuentes: [src-1, src-2, src-licencia-20260923]
 
+  - campo: estado
+    descripcion: >-
+      El anuncio oficial BOE-B-2026-28001 corresponde al expediente CNC02/26/39/0002 de
+      ocupación de dominio público marítimo-terrestre del cable. No acredita concesión
+      ni licencia del edificio. UNITNAVE atribuye a prensa local la solicitud de licencia de
+      obra, sin que se haya localizado resolución municipal. Se mantiene anunciado.
+    fuentes: [src-boe-sol, src-licencia-20260923]
   - campo: ubicacion
     descripcion: Las notas identifican una parcela de 5.907,72 m² del PCTCAN, sin referencia ni plano
       que permita fijar el punto del centro de transmisión. Se retiran las coordenadas anteriores.
@@ -62,7 +73,7 @@ incertidumbres:
       - src-1
       - src-2
 confianza: media
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -90,3 +101,27 @@ fuentes:
       Unidos, las islas Bermudas y las Azores [...] Con la venta de esta parcela y de
       sus edificios de oficinas [...] el PCTCAN alcanza una ocupación del 99% de su
       superficie total (240.000 metros cuadrados).
+  - id: src-google-sol
+    url: "https://cloud.google.com/blog/products/infrastructure/announcing-sol-transatlantic-cable"
+    titulo: "Announcing Sol transatlantic cable"
+    editor: "Google Cloud"
+    tipo: empresa
+    fecha_publicacion: "2025-07-09"
+    fecha_consulta: "2026-12-30"
+    cita: "partner with Telxius to provide the necessary infrastructure"
+  - id: src-boe-sol
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-28001"
+    titulo: "BOE-B-2026-28001: información pública de solicitud de concesión del cable Sol"
+    editor: "Demarcación de Costas en Cantabria"
+    tipo: oficial
+    fecha_publicacion: "2026-08-28"
+    fecha_consulta: "2026-12-30"
+    cita: "se abre un periodo de información pública"
+  - id: src-licencia-20260923
+    url: "https://unitnave.com/blog/google-centro-datos-cable-sol-pctcan-santander"
+    titulo: "Solicitud de licencia de obra de Estación Marítima, noticia secundaria"
+    editor: "UNITNAVE"
+    tipo: prensa_especializada
+    fecha_publicacion: "2026-09-23"
+    fecha_consulta: "2026-12-30"
+    cita: "solicitud de licencia de obra"

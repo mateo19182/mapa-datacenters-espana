@@ -21,34 +21,25 @@ ubicacion:
   no_derivar: true
 
 estado: anunciado
-estado_detalle: 'Iberdrola mantiene el plan de un centro de procesamiento de datos en el polígono
-  industrial de Toledo pese al rechazo del MITECO a la fotovoltaica FV Aceca (347,51 MW nominales,
-  726.180 módulos, 531 hectáreas en Toledo, Mocejón y Almonacid) que debía dar soporte energético a
-  la operación. La Dirección General de Calidad y Evaluación Ambiental emitió declaración de impacto
-  ambiental desfavorable en agosto de 2026 por impacto "crítico e incompatible" sobre avifauna
-  protegida —águila imperial ibérica, sisón común y cernícalo primilla—; además, al no obtener las
-  autorizaciones en plazo, Red Eléctrica comunicó a finales de junio de 2026 la caducidad del
-  permiso de acceso y conexión de la fotovoltaica. Iberdrola ha manifestado su "total
-  disconformidad". Según El Español, a 19 de agosto de 2026 "el plan sigue plenamente vigente": la
-  compañía busca reubicar los paneles y sostiene que el nudo de Aceca conserva sus derechos de
-  evacuación por el ciclo combinado. En septiembre de 2026 el alcalde anunció un centro de datos sin
-  nombrar al promotor; El Español lo identifica con el proyecto de Iberdrola de la antigua Standard
-  Eléctrica y lo relaciona con Echelon. Esta atribución sigue sin documento técnico que permita
-  fusionarlo con Madrid Sur.'
+estado_detalle: >-
+  Iberdrola sostiene, según El Español del 19/08/2026, que mantiene el proyecto de CPD en los antiguos terrenos de Standard Eléctrica, sin expediente del CPD localizado. La planta FV Aceca de 347,51 MW de potencia instalada, promovida para hibridación con el ciclo combinado, obtuvo DIA desfavorable por resolución de 05/06/2026 (BOE 20/06) y desestimación de las autorizaciones previa y de construcción y de la utilidad pública por resolución de 16/07/2026 (BOE 13/08). La resolución de julio confirma que el 23/06/2026 entró el escrito de REE comunicando la caducidad de los permisos de acceso y conexión de la planta fotovoltaica. El vínculo de esta planta con el CPD es periodístico, no establecido por estos actos. En septiembre de 2026 el alcalde anunció un gran CPD en Toledo, con inversión superior a 1.000 millones y unos 150 puestos especializados previstos, sin identificar promotor o parcela. El Español lo vincula a Iberdrola y Echelon; no consta documento técnico que permita fusionarlo con Madrid Sur.
 
 estado_fuentes:
   - src-elespanol
   - src-elmundo
   - src-toledo-septiembre
+  - src-boe-aceca-dia
+  - src-boe-aceca-desestimacion
+  - src-ayto-toledo-20260917
 
 potencia:
   - tipo: generacion_asociada
     valor_mw: 347.51
     ambito: campus
-    referencia: "Potencia nominal de la fotovoltaica FV Aceca, prevista para dar soporte energético al CPD"
+    referencia: "Potencia instalada de la fotovoltaica FV Aceca, vinculada por prensa al CPD"
     estado_asociado: cancelado
-    fecha_dato: "2026-08-18"
-    fuentes: [src-elespanol, src-elmundo]
+    fecha_dato: "2026-07-16"
+    fuentes: [src-elespanol, src-elmundo, src-boe-aceca-dia, src-boe-aceca-desestimacion]
     nota: >-
       No es capacidad del centro de datos y no entra en ningún agregado: es la
       potencia de una planta de generación que la prensa vincula a este proyecto y
@@ -59,7 +50,7 @@ potencia:
 fases: []
 
 conexion_electrica:
-  subestacion: "Nudo de Aceca (central de ciclo combinado de Villaseca de la Sagra)"
+  subestacion: null
   tension_kv: null
   titular_red: null
   mw_solicitados: null
@@ -67,11 +58,9 @@ conexion_electrica:
   nota: >-
     Fuentes oficiales de Iberdrola sostienen que "la central térmica de ciclo
     combinado de Iberdrola permanece como alternativa para un acceso a la red
-    híbrido entre tecnologías, ciclo combinado y fotovoltaica". El permiso de
-    acceso y conexión de la fotovoltaica FV Aceca caducó a finales de junio de
-    2026. No consta ninguna solicitud ni concesión de acceso para el propio centro
+    híbrido entre tecnologías, ciclo combinado y fotovoltaica". La resolución del MITECO registra la comunicación de REE recibida el 23 de junio sobre caducidad del permiso de la fotovoltaica FV Aceca, no del CPD. No consta ninguna solicitud ni concesión de acceso para el propio centro
     de datos, ni el nudo al que se conectaría.
-  fuentes: [src-elespanol, src-elmundo]
+  fuentes: [src-elespanol, src-elmundo, src-boe-aceca-desestimacion]
 
 incertidumbres:
   - campo: potencia
@@ -100,11 +89,8 @@ incertidumbres:
     fuentes: [src-rankia, src-elespanol, src-elespanol-jv, src-cincodias, src-elmundo]
   - campo: estado
     descripcion: >-
-      No se ha localizado expediente urbanístico, ambiental ni de acceso a red para
-      este emplazamiento. Las únicas fuentes son informaciones periodísticas
-      basadas en declaraciones de la compañía; no hay comunicación corporativa
-      propia sobre el CPD de Toledo capital.
-    fuentes: [src-elespanol, src-elmundo]
+      No se ha localizado expediente urbanístico, ambiental ni de acceso a red del CPD ni comunicación propia de Iberdrola sobre el emplazamiento. La comunicación municipal de 17/09/2026 confirma un anuncio de centro de datos en Toledo, sin promotor ni parcela; las resoluciones del BOE se refieren exclusivamente a la FV Aceca.
+    fuentes: [src-elespanol, src-ayto-toledo-20260917, src-boe-aceca-dia, src-boe-aceca-desestimacion]
 
   - campo: ubicacion
     descripcion: El punto anterior procedía de geocodificar la calle Río Jarama, sin identificar la
@@ -114,7 +100,7 @@ incertidumbres:
       - src-elespanol
       - src-toledo-septiembre
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-elespanol
@@ -199,3 +185,24 @@ fuentes:
     fecha_publicacion: 2026-09-17
     cita: el centro de datos que proyecta Iberdrola en los terrenos de la antigua Standard Eléctrica
     fecha_consulta: 2026-10-17
+  - id: src-boe-aceca-dia
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13449"
+    titulo: "BOE-A-2026-13449 — DIA desfavorable de FV Aceca, resolución 05/06/2026"
+    editor: "MITECO — Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-06-20"
+    fecha_consulta: "2026-12-30"
+  - id: src-boe-aceca-desestimacion
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17717"
+    titulo: "BOE-A-2026-17717 — Desestimación de autorizaciones de FV Aceca, resolución 16/07/2026"
+    editor: "MITECO — Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-08-13"
+    fecha_consulta: "2026-12-30"
+  - id: src-ayto-toledo-20260917
+    url: "https://www.toledo.es/carlos-velazquez-avanza-la-llegada-a-toledo-de-un-gran-centro-de-datos-vinculado-a-la-innovacion-y-las-nuevas-tecnologias/"
+    titulo: "Carlos Velázquez anuncia la llegada a Toledo de un gran Centro de Datos vinculado a la innovación y las nuevas tecnologías"
+    editor: "Ayuntamiento de Toledo"
+    tipo: oficial
+    fecha_publicacion: "2026-09-17"
+    fecha_consulta: "2026-12-30"
