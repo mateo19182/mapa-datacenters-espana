@@ -66,10 +66,13 @@ incertidumbres:
     descripcion: >-
       AtlasEdge publicaba 3 MVA de potencia aparente para MAD001 en su ficha histórica.
       No se convierte a MW ni se equipara a los MW del operador actual o del directorio.
-    fuentes: [src-1, src-4, src-atlasedge-ficha]
+      El listado actual de Templus publica 3,2 MW Total power y, en un bloque distinto,
+      3,15 MW Potencia IT. No aporta fecha de dato ni evidencia de entrega diferenciada;
+      no se contabiliza como nueva potencia operativa ni se suma a la anterior.
+    fuentes: [src-1, src-4, src-atlasedge-ficha, src-red-actual]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -108,3 +111,10 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "Over 2.400m2 technical space [...] 3 MVA of power available [...] Wet cooling tower, CRAH and CRAC [...] Avenida de Manoteras 42B"
+  - id: src-red-actual
+    url: "https://templus.com/data-centers/"
+    titulo: "Templus, inventario de data centers (dos bloques de potencia)"
+    editor: "Templus"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "Madrid 02: Total power 3,2MW / Potencia IT 3,15MW; m² IT 1.800m²"

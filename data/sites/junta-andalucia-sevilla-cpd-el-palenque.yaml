@@ -35,7 +35,8 @@ estado_detalle: >-
   20.127.147,49 euros sin IVA tras la modificación; no es la inversión total del CPD.
   Las duraciones contractuales de 24 y 18 meses, respectivamente, no acreditan
   una fecha de puesta en servicio ni una entrega.
-estado_fuentes: [ src-1, src-2, src-3, src-5, src-6, src-dcd-20260907, src-obra-adj-2025, src-obra-mod-2026 ]
+  En la presentación presupuestaria de 04/11/2026 la Junta reservó 20,05 millones de euros para finalizar el CPD corporativo de la Cartuja en 2027, con entrega prevista en diciembre de 2027. Esta previsión de entrega es posterior a la previsión de servicio en junio de 2027 publicada en septiembre; no acredita recepción ni puesta en servicio.
+estado_fuentes: [ src-1, src-2, src-3, src-5, src-6, src-dcd-20260907, src-obra-adj-2025, src-obra-mod-2026, src-junta-presupuesto-20261104 ]
 
 potencia:
   - tipo: generacion_asociada
@@ -115,8 +116,8 @@ incertidumbres:
       con fondos Next Generation; la nota de Sevilla TechPark y la nota de la Junta del acto de la
       primera piedra hablan de 35 millones, y el subdelegado del Gobierno situó en unos 23 millones
       la aportación del Plan de Recuperación «de los 34 que son necesarios aproximadamente». La
-      Consejería cita 36 millones el 24 de noviembre de 2026. Se mantiene la cifra de 34,1 millones.
-    fuentes: [src-1, src-2, src-3, src-5, src-junta-20261124]
+      Consejería cita 36 millones el 24 de noviembre de 2026. Se mantiene la cifra de 34,1 millones. Los 20,05 millones de la previsión presupuestaria para completar el centro en 2027 no son el coste total y no se suman a los 34,1 millones de obra previamente anunciados. Los 11 millones para infraestructura de IA/HPC con aceleradores GPU son una partida regional distinta; no se identifica número de tarjetas ni emplazamiento anfitrión.
+    fuentes: [src-1, src-2, src-3, src-5, src-junta-20261124, src-junta-presupuesto-20261104]
   - campo: superficie_construida_m2
     descripcion: >-
       Sevilla TechPark da 5.150 m² de superficie con 6.240 m² de edificabilidad,
@@ -157,7 +158,7 @@ incertidumbres:
     fuentes: [src-4, src-obra-adj-2025, src-obra-mod-2026, src-dcd-20260907]
 
 confianza: media
-ultima_verificacion: "2026-12-28"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -273,3 +274,11 @@ fuentes:
     tipo: oficial
     fecha_publicacion: "2024-07-29"
     fecha_consulta: "2026-12-28"
+  - id: src-junta-presupuesto-20261104
+    url: "https://www.juntadeandalucia.es/organismos/inteligenciaartificialdesarrollodigitalyadministracionpublica/servicios/actualidad/noticias/detalle/691654.html"
+    titulo: "La Junta moviliza 242 millones en 2027 para acelerar la transformación digital de Andalucía"
+    editor: "Junta de Andalucía — Consejería de Inteligencia Artificial, Desarrollo Digital y Administración Pública"
+    tipo: oficial
+    fecha_publicacion: "2026-11-04"
+    fecha_consulta: "2026-12-30"
+    cita: "Las cuentas reservan 20,05 millones para finalizar el nuevo Centro de Proceso de Datos corporativo [...] con entrega prevista en diciembre de 2027."

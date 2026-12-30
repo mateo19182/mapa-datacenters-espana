@@ -1,0 +1,56 @@
+id: aena-madrid-servicios-centrales-cpd
+nombre: "Aena — CPD Servicios Centrales Madrid"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Madrid"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-encargo, src-aena]
+
+estado: operativo
+estado_detalle: "CPD corporativo físico existente de los servicios centrales de Aena, en Madrid, independiente del recinto aeroportuario Madrid-Barajas. El encargo oficial Aena–Isdefe de gestión de actuaciones TIC para 2025 (p. 12) identifica expresamente el expediente DTC 320/24 de mejora del CPD de los servicios centrales. No se registra otro centro por cada actuación ni se publican detalles internos."
+estado_fuentes: [src-encargo, src-aena, src-produccion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-encargo, src-aena]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-encargo, src-aena]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-encargo
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=81znwIaOpLDS18AwtdaYlHNRKADYTwwREnyZ20IHSwB1G5flnJls1WMQcwSpKLiwiNQkP6PC1jPW1kRV6GTdVObYMnSr5J%2BjUgWMyfZF3MsC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=12"
+    titulo: "Aena — encargo Isdefe gestión proyectos TIC 2025, p. 12"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Actuaciones de mejora del CPD existente de los servicios centrales."
+  - id: src-aena
+    url: "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576873373470&ssbinary=true#page=91"
+    titulo: "Aena — Cuentas anuales consolidadas 2025, p. 91"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Las oficinas centrales del grupo en España (edificio identificado en el encargo de Isdefe) se sitúan en Madrid; contrato de arrendamiento renovado a finales de 2023."
+  - id: src-produccion
+    url: "https://contrataciondelestado.es/wps/wcm/connect/54eea889-bb17-4905-a408-236e5702e3d8/DOC20240304133258sscc-exp-ddt522024-0ppt.pdf?MOD=AJPERES#page=6"
+    titulo: "Aena — PPT 2024, servicios de producción"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Distinción entre el CPD central y los recintos aeroportuarios."

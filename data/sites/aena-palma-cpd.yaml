@@ -1,0 +1,51 @@
+id: aena-palma-cpd
+nombre: "Aena — CPD Aeropuerto de Palma de Mallorca"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Palma"
+  provincia: "Illes Balears"
+  ccaa: "Baleares"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-inauguracion, src-prorroga]
+
+estado: operativo
+estado_detalle: "CPD corporativo físico del recinto aeroportuario de Palma; la nota de Aena de 1 de junio de 2011 declara la puesta en servicio de un nuevo CPD y una inversión de 1.554.673 euros. El anuncio oficial de modificación del contrato PMI-16/2024 publicado el 5 de febrero de 2026 confirma la continuidad del mantenimiento del CPD (prórroga). Se conserva una ficha del recinto sin multiplicarlo por las salas internas ni atribuir al contrato capacidad nueva."
+estado_fuentes: [src-inauguracion, src-prorroga]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-inauguracion, src-prorroga]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-inauguracion, src-prorroga]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-inauguracion
+    url: "https://www.aena.es/doc/detalleprensa/pmi-cpd.pdf#page=1"
+    titulo: "Aena — puesta en servicio nuevo CPD, 1 junio 2011"
+    editor: "Aena"
+    tipo: oficial
+    fecha_publicacion: "2011-06-01"
+    fecha_consulta: "2026-12-30"
+    cita: "Puesta en servicio del nuevo CPD de Palma de Mallorca."
+  - id: src-prorroga
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Amqk51Meb3Y7cYv5D8uDex5cnasnsXknykpvbgj1iSlWW89DjDlS3cp%2Bcd4s0esKnI9Lmz89ImFKJAdqbESdab1pr6g8JSKP0egWLLN8HlGHAj0WEJrB5sP7amrh2jBD&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Aena — modificación del contrato PMI-16/2024"
+    editor: "Aena"
+    tipo: oficial
+    fecha_publicacion: "2026-02-05"
+    fecha_consulta: "2026-12-30"
+    cita: "Prórroga del mantenimiento del CPD del aeropuerto."

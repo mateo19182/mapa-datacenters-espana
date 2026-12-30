@@ -1,0 +1,49 @@
+id: aena-tenerife-sur-cpd
+nombre: "Aena — CPD Aeropuerto de Tenerife Sur"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Granadilla de Abona"
+  provincia: "Santa Cruz de Tenerife"
+  ccaa: "Canarias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-contrato, src-ubicacion]
+
+estado: operativo
+estado_detalle: "CPD corporativo físico existente del aeropuerto de Tenerife Sur. El contrato de renovación TFS-45/2026 tiene fecha contractual de inicio el 24 de agosto de 2026 y adjudicación de 794.430 euros sin impuestos. No se acredita la recepción de esta renovación, y el importe no es inversión total del CPD."
+estado_fuentes: [src-contrato, src-ubicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "Sin potencia TI, conexión, superficie técnica, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas."
+    fuentes: [src-contrato, src-ubicacion]
+  - campo: ubicacion
+    descripcion: "Municipio o recinto general acreditado; no se asigna pin ni se detallan ubicaciones internas."
+    fuentes: [src-contrato, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-30"
+
+fuentes:
+  - id: src-contrato
+    url: "https://contratacion.aena.es/contratacion/principal?idexp=7639139631&portal=infocontrato&tipoexp=417"
+    titulo: "Aena — contrato TFS-45/2026"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Renovación del CPD, con inicio contractual 24/08/2026."
+  - id: src-ubicacion
+    url: "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576870838795&ssbinary=true#page=3"
+    titulo: "Aena — declaración medioambiental del aeropuerto, p. 3"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Aeropuerto situado en Granadilla de Abona."

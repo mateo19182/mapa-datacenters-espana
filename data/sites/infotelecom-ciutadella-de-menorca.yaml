@@ -15,8 +15,8 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 estado: operativo
-estado_detalle: "El operador identifica un centro propio en Ciutadella de Menorca, enlazado con su red de centros de datos de Baleares. Su oferta para Menorca incluye alojamiento, housing y servicios cloud. No corresponde a la central de Palma."
-estado_fuentes: [src-1, src-2]
+estado_detalle: "El operador identifica un centro propio en Ciutadella de Menorca, enlazado con su red de centros de datos de Baleares. Su oferta para Menorca incluye alojamiento, housing y servicios cloud. No corresponde a la central de Palma. Una entrevista de 12/02/2016 al gerente de Infotelecom relata el inicio de su actividad en Ciutadella en 1995 y la instalación del primer CPD de Menorca. No acredita que las actuales salas sean físicamente las originales."
+estado_fuentes: [src-1, src-2, src-historia]
 potencia: []
 incertidumbres:
   - campo: potencia
@@ -26,7 +26,7 @@ incertidumbres:
     descripcion: "La fuente identifica el municipio, no el edificio; no se usa como dirección del CPD la publicada para la oficina comercial."
     fuentes: [src-1]
 confianza: media
-ultima_verificacion: "2026-12-20"
+ultima_verificacion: "2026-12-30"
 fuentes:
   - id: src-1
     url: "https://www.infotelecom.es/es/noticias/105/"
@@ -43,3 +43,11 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-20"
     cita: "Nuestros Data Centers en Mallorca y Menorca ofrecen servicios de hosting, housing, cloud computing, edge computing, almacenamiento y backup escalables y seguros"
+  - id: src-historia
+    url: "https://www.menorca.info/balears/economico/2016/02/12/1511494/menorquines-pioneros-telecomunicacion-1.html"
+    titulo: "Menorquines y pioneros en telecomunicación, entrevista al gerente de Infotelecom"
+    editor: "Menorca.info / El Económico"
+    tipo: prensa_general
+    fecha_publicacion: "2016-02-12"
+    fecha_consulta: "2026-12-30"
+    cita: "Montaron el primer data center de Menorca"

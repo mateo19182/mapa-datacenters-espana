@@ -45,7 +45,7 @@ potencia:
     estado_asociado: operativo
     fecha_dato: "2026-08-29"
     fuentes: [src-2]
-    nota: "Cifra discrepante respecto a la ficha individual del mismo operador y a la prensa."
+    nota: "Lectura histórica del listado; el bloque actual especifica 0,8 MW IT, frente a otro de 1 MW Total power, sin fecha de entrega. No se convierte la fila histórica."
   - tipo: no_especificado
     valor_mw: 0.5
     ambito: edificio
@@ -62,8 +62,10 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      La ficha del operador y la prensa dan 1 MW; la tabla de la red europea del mismo operador da
-      0,8 MW. Ninguna especifica el tipo de potencia. Se registran ambas.
+      La ficha del operador y la prensa dan 1 MW. En la consulta de 30/12/2026, el propio listado
+      de red presenta un bloque con 1 MW Total power y otro con 0,8 MW Potencia IT, sin fecha
+      del dato o acta de entrega. Las lecturas no son necesariamente discrepantes si describen
+      alcances distintos, pero no se normalizan como IT nueva ni se suman.
     fuentes: [src-1, src-2, src-3, src-4]
   - campo: superficie_construida_m2
     descripcion: >-
@@ -72,7 +74,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -87,8 +89,8 @@ fuentes:
     titulo: "Data Centers en Europa | Red de Infraestructura | Templus"
     editor: "Templus"
     tipo: empresa
-    fecha_consulta: "2026-08-29"
-    cita: "Sevilla | SEV01 | 0.8 | 370"
+    fecha_consulta: "2026-12-30"
+    cita: "SEV01: Total power 1MW / Potencia IT 0,8MW; m² IT 370m²"
   - id: src-3
     url: "https://www.computing.es/noticias/templus-inaugura-un-centro-de-datos-en-sevilla/"
     titulo: "Templus inaugura un centro de datos en Sevilla"

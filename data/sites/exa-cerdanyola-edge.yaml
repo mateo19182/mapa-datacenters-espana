@@ -21,8 +21,10 @@ estado_detalle: >-
   Instalación nominada en PeeringDB como EXA Edge DC Barcelona, en Bosc Tancat 1.
   El operador publica un PoP en Cerdanyola llamado Bcn-Bos, con servicios de fibra
   y longitudes de onda, pero sin dirección. No se ha confirmado documentalmente
-  que sea esta misma instalación ni su estado actual en esa dirección.
-estado_fuentes: [src-1, src-2, src-pop-actual]
+  que sea esta misma instalación ni su estado actual en esa dirección. La oferta actual de
+  colocation de EXA abarca estaciones de amarre, emplazamientos de amplificación y PoPs;
+  el término comercial no acredita por sí solo un centro de procesamiento dedicado.
+estado_fuentes: [src-1, src-2, src-pop-actual, src-exa-colocation]
 
 potencia: []
 
@@ -38,11 +40,13 @@ incertidumbres:
       Figurar en PeeringDB no prueba operatividad. La lista actual del operador
       identifica Cerdanyola del Valles (Bcn-Bos) como PoP, pero deja vacía la
       dirección. Se necesita una ficha del operador que vincule ese nodo con
-      Bosc Tancat 1 para confirmar la continuidad de este emplazamiento.
-    fuentes: [src-1, src-pop-actual]
+      Bosc Tancat 1 para confirmar la continuidad de este emplazamiento. La lista antigua
+      del operador no se ha podido abrir directamente en esta revisión; no se infiere cierre,
+      servicio actual ni tipo de instalación a partir de la oferta genérica.
+    fuentes: [src-1, src-pop-actual, src-exa-colocation]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-1
@@ -68,3 +72,10 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-10-17"
     cita: "Cerdanyola del Valles (Bcn-Bos) [...] Site type PoP [...] Fibre, Wavelength 10G/100G"
+  - id: src-exa-colocation
+    url: "https://www.exainfra.net/capability-pages/colocation"
+    titulo: "EXA Infrastructure — Colocation"
+    editor: "EXA Infrastructure"
+    tipo: empresa
+    fecha_consulta: "2026-12-30"
+    cita: "space at cable landing stations, amplifier sites and PoPs"

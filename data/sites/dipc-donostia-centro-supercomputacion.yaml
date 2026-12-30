@@ -33,7 +33,7 @@ estado_detalle: >-
   ordenador cuántico del edificio de Ikerbasque. La instalación de Atenea está
   prevista para comenzar en 2027 en Ibaeta, junto al sistema cuántico; no se
   asigna todavía como equipo de este CPD.
-estado_fuentes: [src-scc, src-gv-atenea-20261027, src-licitacion-atenea]
+estado_fuentes: [src-scc, src-gv-atenea-20261027, src-licitacion-atenea, src-gv-hibridacion-20261214]
 
 potencia: []
 refrigeracion: >-
@@ -95,6 +95,10 @@ enlaces_proyecto:
 incertidumbres:
   - campo: computo
     descripcion: >-
+      El expediente CC2026/08 formalizó el 11 de diciembre de 2026 con NEMIX un servidor equipado con ocho NVIDIA B200, por 447.413 euros sin IVA y plazo de cuatro meses. La contratación no acredita recepción ni ubicación física (solo Gipuzkoa), ni permite adjudicar este equipo a Hyperion o al futuro Atenea. No se cuenta como inventario instalado.
+    fuentes: [src-b200-cc2026-08, src-b200-ted]
+  - campo: computo
+    descripcion: >-
       Las fichas técnicas del DIPC anuncian 105 GPU para Hyperion y 54 para Atlas EDR, sin
       fecha de corte. Al sumar las filas de Hyperion de las particiones general y
       preemption, sin volver a contar los nodos repetidos en preemption-gpu, se obtienen 100;
@@ -114,11 +118,11 @@ incertidumbres:
   - campo: ubicacion
     descripcion: >-
       Las coordenadas son las que publica el DIPC para su sede de Manuel Lardizabal 4. Identifican el
-      edificio, no la sala de los superordenadores.
-    fuentes: [src-scc]
+      edificio, no la sala de los superordenadores. La ubicación publicada para Atenea en Ibaeta no se confunde con este emplazamiento.
+    fuentes: [src-scc, src-gv-hibridacion-20261214]
 
 confianza: media
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2026-12-30"
 
 fuentes:
   - id: src-scc
@@ -208,3 +212,23 @@ fuentes:
     editor: "EBI Efficient Facilities"
     tipo: empresa
     fecha_consulta: "2026-12-27"
+  - id: src-b200-cc2026-08
+    url: "https://www.euskadi.eus/anuncio_contratacion/suministro-servidor-8-gpus-nvidia-b200/web01-tramite/es/"
+    titulo: "CC2026/08 — Suministro servidor 8 GPU NVIDIA B200"
+    editor: "Portal de contratación de Euskadi"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+  - id: src-b200-ted
+    url: "https://ted.europa.eu/en/notice/-/detail/874819-2026"
+    titulo: "TED 874819-2026 — Suministro de servidor con 8 GPUs NVIDIA B200"
+    editor: "Diario Oficial de la Unión Europea"
+    tipo: oficial
+    fecha_publicacion: "2026-12-16"
+    fecha_consulta: "2026-12-30"
+  - id: src-gv-hibridacion-20261214
+    url: "https://www.irekia.euskadi.eus/eu/news/115025"
+    titulo: "Euskadi nazioarteko abangoardian, superkonputazio hibridoa lortu ondoren"
+    editor: "Gobierno Vasco — Irekia"
+    tipo: oficial
+    fecha_publicacion: "2026-12-14"
+    fecha_consulta: "2026-12-30"
