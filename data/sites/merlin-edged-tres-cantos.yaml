@@ -3,6 +3,7 @@ nombre: "MERLIN Edged — Tres Cantos"
 alias:
   - "Merlin Madrid-Tres Cantos"
   - "MERLIN Edged Madrid II"
+  - "MAD-TCS 01"
 tipo: edificio
 operador: "MERLIN Edged"
 propietario: "MERLIN Properties"
@@ -19,31 +20,39 @@ ubicacion:
 
 estado: en_tramitacion
 estado_detalle: >-
-  Emplazamiento incluido en la Fase II del Plan MEGA de MERLIN Properties. En noviembre de 2026 la
-  compañía precisa que en Tres Cantos avanzan las obras de urbanización y que la licencia de
-  construcción está prevista para el primer trimestre de 2027. No consta inicio de obra del
-  edificio del centro de datos. Según la prensa económica, MERLIN ha reservado 20 MW
-  de este centro para la sede madrileña de la candidatura española a gigafactoría de IA de la UE,
-  sin decisión final.
-estado_fuentes: [src-1, src-merlin-9m26, src-gigafactoria-20261125]
+  Emplazamiento de la Fase II del Plan MEGA de MERLIN Properties. En noviembre de 2026 la
+  compañía indica obras de urbanización y licencia de construcción prevista para el primer
+  trimestre de 2027, no el inicio de obra del edificio. El resumen 9M26 identifica 30 MW IT
+  previstos de MAD-TCS 01 y 20 MW reservados comercialmente, sin cliente identificado.
+  La SETT confirma Móra la Nova como sede de la candidatura y una eventual ampliación
+  en Madrid condicionada a validación de socios; no identifica emplazamiento madrileño.
+estado_fuentes: [src-1, src-merlin-9m26, src-gigafactoria-20261125, src-merlin-deck-9m26, src-merlin-3m26, src-sett-candidatura-20261230]
 
-potencia: []
+potencia:
+  - tipo: it
+    valor_mw: 30
+    ambito: edificio
+    referencia: "Capacidad IT prevista de MAD-TCS 01, Fase II Plan MEGA"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-11-12"
+    fuentes: [src-merlin-deck-9m26]
+    nota: "Capacidad prevista del edificio; 20 MW reservados comercialmente son un subconjunto sin cliente identificado, no potencia operativa ni de acceso."
 
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      MERLIN publica la capacidad de la Fase II del Plan MEGA como un agregado de 254 MW IT que
-      reparte entre Bilbao-Arasur 01 y 02, Lisboa, Madrid-Getafe II y Madrid-Tres Cantos, y solo
-      desglosa las tres primeras. No consta ninguna cifra atribuible a Tres Cantos, y deducirla
-      por resta sería inventarla.
-    fuentes: [src-1]
+      El resumen de resultados 9M26 de MERLIN, pp. 6–7, desglosa MAD-TCS 01 con 30 MW IT previstos
+      en la fase II. Es el proyecto Madrid Tres Cantos que la compañía identificó en los resultados
+      3M26. No es potencia en servicio; no se suma la reserva comercial parcial de 20 MW.
+    fuentes: [src-merlin-deck-9m26, src-merlin-3m26]
   - campo: potencia
     descripcion: >-
-      Los 20 MW reservados para la candidatura de gigafactoría proceden de fuentes de mercado citadas
-      por la prensa y no dicen si son carga TI ni qué parte del edificio ocupan. MERLIN no los ha
-      confirmado y la elección de la sede madrileña, frente al campus de Iron Mountain, sigue
-      abierta. No se registran como potencia del centro.
-    fuentes: [src-gigafactoria-20261125]
+      En el resumen 9M26 MERLIN indica 20 MW reservados, sin identificar cliente. La prensa atribuyó
+      esta reserva a una posible sede madrileña de la gigafactoría, pero la comunicación primaria
+      SETT de 30/12/2026 confirma únicamente Móra la Nova en la candidatura presentada; Madrid es una
+      eventual ampliación condicionada a validación de socios. No se asigna cliente ancla ni suma
+      potencia a los 30 MW IT de fase II.
+    fuentes: [src-merlin-deck-9m26, src-gigafactoria-20261125, src-sett-candidatura-20261230]
   - campo: estado
     descripcion: >-
       La ficha pasó a en construcción por la frase de julio «avanzan las obras», sin precisar de qué
@@ -57,7 +66,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-1
@@ -104,3 +113,25 @@ fuentes:
       la sede en Madrid que forma parte del proyecto [...] este data center de Tres Cantos es el
       favorito para convertirse en la sede de Madrid, frente al de la estadounidense Iron Mountain en
       San Fernando de Henares, que es el otro candidato, aunque la decisión final no está tomada.
+  - id: src-merlin-deck-9m26
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Resumen-Ejecutivo-9M26.pdf#page=7"
+    titulo: "MERLIN Properties — Resumen Ejecutivo 9M26, pp. 6–7, capacidad IT de fase II"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2026-12-31"
+    cita: "MAD-TCS 01 (30 MW); MAD-GET 02 (48 MW)."
+  - id: src-merlin-3m26
+    url: "https://www.merlinproperties.com/en/press/merlin-properties-cierra-un-fuerte-primer-trimestre-con-un-incremento-en-rentas-brutas-del-112-hasta-e1462-millones/"
+    titulo: "MERLIN Properties — Resultados 3M26, Madrid Tres Cantos"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-05-13"
+    fecha_consulta: "2026-12-31"
+  - id: src-sett-candidatura-20261230
+    url: "https://sett.gob.es/espana-presenta-su-candidatura-para-liderar-la-transformacion-de-la-ia-en-europa/"
+    titulo: "España presenta su candidatura para liderar la transformación de la IA en Europa"
+    editor: "SETT"
+    tipo: oficial
+    fecha_publicacion: "2026-12-30"
+    fecha_consulta: "2026-12-31"

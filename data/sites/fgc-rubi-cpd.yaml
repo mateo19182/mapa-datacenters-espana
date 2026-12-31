@@ -1,0 +1,56 @@
+id: fgc-rubi-cpd
+nombre: "Ferrocarrils de la Generalitat de Catalunya — CPD de Rubí"
+alias: []
+tipo: edificio
+operador: "Ferrocarrils de la Generalitat de Catalunya (FGC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Rubí"
+  provincia: "Barcelona"
+  ccaa: "Cataluña"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-2026, src-localizacion, src-renovacion]
+
+estado: operativo
+estado_detalle: "Centro físico de proceso de datos existente de FGC en Rubí. El informe de necesidad CONTR/2026/152, p. 1, acredita dos CPDs en instalaciones corporativas diferenciadas, identificadas por municipio en el pliego oficial de 2025, p. 16. El PPT CONTR/2026/668 de diciembre de 2026 documenta la renovación de servidores existentes en producción. No se atribuye al contrato una nueva apertura, recepción del hardware ni capacidad adicional. El inventario se limita al municipio, sin detallar funciones internas, ubicaciones exactas o infraestructura."
+estado_fuentes: [src-2026, src-localizacion, src-renovacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-2026, src-localizacion, src-renovacion]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-2026, src-localizacion, src-renovacion]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-2026
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302188434/465D5D1C11C4181DD85F499F7026DF6E#page=1"
+    titulo: "FGC — informe de necesidad CONTR/2026/152, p. 1"
+    editor: "Ferrocarrils de la Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "FGC dispone de dos centros de proceso de datos existentes situados en dos instalaciones propias distintas."
+  - id: src-localizacion
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302100333/10FE7752F92EE61DBADBFE5E70089379#page=16"
+    titulo: "FGC — PPT de acuerdo marco de material informático, versión 2025, p. 16"
+    editor: "Ferrocarrils de la Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Identificación municipal de las dos instalaciones en Barcelona y Rubí."
+  - id: src-renovacion
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302960126/C69826C47BACDA45B92B27EF99E6CBE5"
+    titulo: "FGC — PPT CONTR/2026/668, renovación de nodos de cómputo"
+    editor: "Ferrocarrils de la Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Reposición de servidores actualmente en producción en los CPDs de FGC."

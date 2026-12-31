@@ -30,31 +30,6 @@ estado_detalle: >-
 estado_fuentes: [src-1, src-2, src-5]
 
 potencia:
-  - tipo: no_especificado
-    valor_mw: 30
-    ambito: edificio
-    referencia: "Capacidad total al completar las tres fases"
-    estado_asociado: en_tramitacion
-    fecha_dato: "2026-07-03"
-    fuentes: [src-1, src-3]
-    nota: "«una capacidad total de 30 MW en varias fases»; no se especifica si es carga TI o potencia de conexión."
-  - tipo: no_especificado
-    valor_mw: 10
-    ambito: fase
-    referencia: "Fase 1"
-    estado_asociado: en_tramitacion
-    fecha_dato: "2026-07-03"
-    fuentes: [src-1, src-2]
-  - tipo: no_especificado
-    valor_mw: 60
-    ambito: edificio
-    referencia: "Capacidad aproximada según DatacenterDynamics"
-    estado_asociado: en_tramitacion
-    fecha_dato: "2026-07-07"
-    fuentes: [src-4]
-    nota: >-
-      Valor discrepante con las fuentes primarias sobre la memoria del proyecto. Se
-      registra sin fusionar con los anteriores.
   - tipo: instalada_total
     valor_mw: 30
     ambito: edificio
@@ -63,8 +38,8 @@ potencia:
     fecha_dato: "2026-04-28"
     fuentes: [src-5]
     nota: >-
-      Resolución de admisión a trámite del PIA: «tres fases independientes de 10 MW cada
-      una hasta alcanzar una capacidad total de 30 MW de demanda».
+      Capacidad de diseño, no instalada en servicio ni permiso concedido. Resolución de admisión
+      a trámite del PIA: tres fases independientes de 10 MW hasta 30 MW de demanda total.
   - tipo: it
     valor_mw: 25
     ambito: edificio
@@ -158,7 +133,9 @@ incertidumbres:
       06/07/2026); y «una capacidad aproximada de 60 MW» (DatacenterDynamics, 07/07/2026).
       El expediente administrativo, localizado en agosto de 2026, tipifica la cifra:
       30 MW de demanda total en tres fases de 10 MW y unos 25 MW de carga TI. Los 60 MW de
-      DatacenterDynamics no aparecen en ningún documento del expediente.
+      DatacenterDynamics no aparecen en ningún documento del expediente y se conservan solo como
+      antecedente discordante, no como potencia agregable. Los 30 MW de demanda y 10 MW por fase
+      de la prensa son las mismas magnitudes del expediente, no capacidad adicional sin tipificar.
     fuentes: [src-1, src-2, src-3, src-4, src-5]
   - campo: inversion_anunciada_eur
     descripcion: >-
@@ -220,7 +197,7 @@ incertidumbres:
     fuentes: [src-5, src-7]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-1

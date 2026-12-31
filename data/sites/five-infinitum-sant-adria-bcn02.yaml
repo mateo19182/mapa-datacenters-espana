@@ -1,0 +1,70 @@
+id: five-infinitum-sant-adria-bcn02
+nombre: "Five Infinitum — FI_BCN_02 (Sant Adrià de Besòs)"
+alias: ["FI_BCN_02", "Five Infinitum BCN02"]
+tipo: edificio
+operador: null
+modelo: mayorista
+ubicacion:
+  municipio: "Sant Adrià de Besòs"
+  provincia: Barcelona
+  ccaa: Cataluña
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-five-202507]
+estado: anunciado
+estado_detalle: >-
+  En julio de 2025 Five Infinitum anunció FI_BCN_02 en Sant Adrià de Besòs, distinto
+  de FI_BCN_01 y FI_BBO_01 por la propia numeración y presentación de su cartera.
+  La compañía afirma disponer de suelo y potencia. Su cartera prevé el inicio de
+  construcción en el cuarto trimestre de 2026 y de operaciones en el tercero de 2028.
+  No se ha localizado expediente urbanístico, autorización administrativa, licencia,
+  inicio efectivo de obra ni suministro en servicio que confirme estas previsiones.
+estado_fuentes: [src-five-202507, src-five-portfolio]
+potencia: []
+superficie_parcela_m2: null
+superficie_construida_m2: null
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      El anuncio de julio de 2025 describe 30 MW de potencia eléctrica inicial ampliables a 45 MW;
+      no identifica carga IT, resolución de acceso ni potencia en servicio. IDP publica una
+      viabilidad/testfit para Five Infinitum en zona Besòs de 20 MW ampliables a 30 MW sin identificar
+      el código FI_BCN_02; no se atribuyen al proyecto las magnitudes de ese estudio ni se suman.
+    fuentes: [src-five-202507, src-five-idp-besos]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      La comunicación en inglés del promotor describe 33.000 m² de emplazamiento, mientras que la
+      cartera española etiqueta 33.000 m² como edificabilidad. No consta parcela definitiva ni
+      edificación terminada. Los 7.628 m² del testfit de IDP se refieren a un estudio sin código;
+      no son superficie construida acreditada de FI_BCN_02.
+    fuentes: [src-five-202507, src-five-portfolio, src-five-idp-besos]
+  - campo: ubicacion
+    descripcion: >-
+      El promotor identifica el municipio, no la parcela o edificio, y no consta relación con
+      otras instalaciones del municipio. No se asigna pin ni se confunde con el proyecto
+      AtlasEdge BCN002 que su propio operador sitúa en Sant Joan Despí.
+    fuentes: [src-five-202507]
+confianza: media
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-five-202507
+    url: "https://fiveinfinitum.com/five-infinitum-announces-a-45-mw-data-center-in-sant-adria-de-besos-deepening-its-presence-in-barcelona/"
+    titulo: "Five Infinitum announces a 45 MW Data Center in Sant Adrià de Besòs, deepening its presence in Barcelona"
+    editor: "Five Infinitum"
+    tipo: empresa
+    fecha_publicacion: "2025-07"
+    fecha_consulta: "2026-12-31"
+  - id: src-five-portfolio
+    url: "https://fiveinfinitum.com/es/proyectos/"
+    titulo: "Five Infinitum — cartera de proyectos BCN02"
+    editor: "Five Infinitum"
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+  - id: src-five-idp-besos
+    url: "https://www.idp.es/proyectos/data-center-para-five-infinitum-en-el-besos-barcelona/"
+    titulo: "Data Center para Five Infinitum en el Besòs (Barcelona), due diligence y testfit"
+    editor: "IDP — Ingeniería, Medio Ambiente y Arquitectura"
+    tipo: empresa
+    fecha_consulta: "2026-12-31"

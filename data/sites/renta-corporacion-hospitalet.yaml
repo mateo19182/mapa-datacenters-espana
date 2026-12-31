@@ -20,19 +20,24 @@ ubicacion:
 estado: anunciado
 estado_detalle: >-
   Promoción inmobiliaria de Renta Corporación sobre suelo antes ocupado por las
-  plantas químicas de BASF y STAHL: un centro de datos de 10.000 m² y tres naves
+  plantas químicas de BASF y STAHL: un centro de datos proyectado de 10.000 m² y tres naves
   industriales de 8.500 m² sobre rasante y 2.500 m² bajo rasante. La compra de la
   parcela y el proyecto se anunciaron en julio de 2021 y la promotora los situó
-  en la Carretera del Mig de L'Hospitalet. Baxtel indica año previsto 2027.
-estado_fuentes: [src-1, src-2, src-3]
+  en la Carretera del Mig de L'Hospitalet. Renta confirma que 14 millones de euros corresponden
+  a la adquisición de suelo industrial de 16.500 m², para la operación mixta, no al presupuesto
+  exclusivo del CPD. La plataforma de Ripollet de KKR/Mirastar es otra promoción logística.
+  Baxtel indica año previsto 2027, sin confirmación por el promotor.
+estado_fuentes: [src-1, src-2, src-3, src-renta-industrial, src-renta-mirastar]
 
 potencia: []
 
-superficie_construida_m2: 10000
+superficie_construida_m2: null
 superficie_parcela_m2: 16500
-inversion_anunciada_eur: 14000000
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: Los 10.000 m² se anunciaron como superficie de diseño futuro del CPD, no como obra terminada; no consta edificación efectiva de ese alcance.
+    fuentes: [src-2, src-renta-industrial]
   - campo: operador
     descripcion: >-
       No consta operador de centro de datos: Renta Corporación es promotora
@@ -41,11 +46,18 @@ incertidumbres:
   - campo: potencia
     descripcion: "No se ha publicado ninguna cifra de potencia."
     fuentes: [src-1]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      El promotor precisa que los 14 millones de euros son el precio de adquisición de la parcela
+      industrial mixta. No publica presupuesto de construcción del centro de datos; la cifra no se
+      agrega como inversión CPD.
+    fuentes: [src-2, src-3, src-renta-industrial, src-renta-mirastar]
   - campo: estado
     descripcion: El anuncio contrastado es de julio de 2021; no se ha localizado licencia, comienzo de
-      obra ni confirmación reciente del promotor. La falta de novedades no acredita abandono o
+      obra. El promotor conserva la descripción comercial histórica, sin calendario actualizado ni acta
+      de obra. La falta de novedades no acredita abandono o
       cancelación.
-    fuentes: [src-1, src-2, src-3]
+    fuentes: [src-1, src-2, src-3, src-renta-industrial, src-renta-mirastar]
   - campo: ubicacion
     descripcion: Se conserva la dirección Carretera del Mig que publicó la prensa contemporánea a la
       compra. Carrer 42 procede del directorio Baxtel y no se ha acreditado que corresponda a la misma
@@ -53,7 +65,7 @@ incertidumbres:
     fuentes: [src-1, src-3]
 
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2026-12-31
 
 fuentes:
   - id: src-1
@@ -93,3 +105,18 @@ fuentes:
       parcela de 16.500 metros cuadrados de uso industrial y logístico en
       L'Hospitalet de Llobregat (Barcelona) ... El grupo se ha hecho con la
       antigua planta química de Basf y Stahl, situada en la Carretera del Mig.
+
+  - id: src-renta-industrial
+    url: https://www.rentacorporacion.com/es/venta-naves-industriales/
+    titulo: Expertos en la venta de naves industriales
+    editor: Renta Corporación
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+    cita: "parcela de 16.500 m2 que adquirimos por 14 millones de euros."
+  - id: src-renta-mirastar
+    url: https://www.rentacorporacion.com/es/blog/desarrollamos-plataforma-logistica-ultima-milla-barcelona/
+    titulo: Renta Corporación desarrollará una plataforma logística de última milla en Barcelona
+    editor: Renta Corporación
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+    cita: "un centro de datos de 10.000 metros cuadrados y tres naves industriales de 8.500 metros cuadrados sobre rasantes"

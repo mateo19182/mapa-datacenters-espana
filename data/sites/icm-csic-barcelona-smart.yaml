@@ -26,8 +26,12 @@ estado_detalle: >-
   del ICM publica los recursos técnicos de ese sistema, incluidos dos
   aceleradores Tesla V100, y el inventario BCBHub lo identifica como
   alojado en un CPD del CSIC, del ICM y no compartido con otra institución.
-  No se trata del CPD del PRBB ni de sus usuarios de cómputo.
-estado_fuentes: [src-aei, src-icm, src-bcb]
+  No se trata del CPD del PRBB ni de sus usuarios de cómputo. El ICM
+  publica también el servicio BEC-RS, una infraestructura de teledetección
+  con inventario propio del servicio (22 servidores, 1 GPU V100-SXM2 y
+  1,5 PB de almacenamiento), cuya asignación física al CPD SMART y
+  posible solapamiento con SMART no quedan acreditados.
+estado_fuentes: [src-aei, src-icm, src-bcb, src-bec]
 
 potencia: []
 
@@ -70,8 +74,12 @@ incertidumbres:
       de corte publicada. El campo CPU de BCBHub no es coherente con
       la descripción técnica del servicio; se conservan los ocho
       nodos CPU y 360 núcleos declarados por el operador, no se
-      concilian indicadores de perímetros distintos.
-    fuentes: [src-icm, src-bcb]
+      concilian indicadores de perímetros distintos. El catálogo del CSIC
+      para BEC-RS describe otro inventario sin fecha de corte (30 servidores,
+      una Tesla 2050 y 12 GPU Quadro en estaciones de trabajo). No se suma
+      este catálogo ni la V100 publicada por BEC-RS al recuento de SMART
+      sin conocer fecha, ubicación y solapamientos.
+    fuentes: [src-icm, src-bcb, src-bec, src-bec-csic]
   - campo: ubicacion
     descripcion: La AEI identifica la sala de servidores del ICM; no se fija su punto geográfico exacto.
     fuentes: [src-aei, src-contacto]
@@ -80,7 +88,7 @@ incertidumbres:
     fuentes: [src-aei, src-icm]
 
 confianza: alta
-ultima_verificacion: "2026-12-26"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-icm
@@ -119,3 +127,18 @@ fuentes:
     tipo: oficial
     fecha_consulta: "2026-12-26"
     cita: "Passeig Marítim de la Barceloneta, 37-49"
+
+  - id: src-bec
+    url: "https://icm.csic.es/es/servicio/teledeteccion"
+    titulo: "ICM — Servicio de teledetección BEC-RS, recursos técnicos"
+    editor: "Institut de Ciències del Mar (CSIC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "22 servidores [...] 1 GPU NVIDIA Tesla V100-SXM2"
+  - id: src-bec-csic
+    url: "https://www.csic.es/es/investigacion/catalogo-de-servicios-cientifico-tecnico/servicios/procesado-de-datos-de/en-apoyo-teledeteccion"
+    titulo: "CSIC — Procesado de datos de teledetección BEC-RS"
+    editor: "Consejo Superior de Investigaciones Científicas"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "30 servidores [...] una GPU Nvidia Tesla 2050 [...] 11 estaciones de trabajo con 12 GPU"

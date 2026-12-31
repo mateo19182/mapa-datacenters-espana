@@ -77,6 +77,8 @@ const limiteT = ind('limite-transporte')
 const cpdCurso = ind('ree-cpd-solicitudes-curso-2026-10-31')
 const cpdPermisos = ind('ree-cpd-permisos-pendientes-2026-10-31')
 const cpdServicio = ind('ree-cpd-puesta-servicio-2026-10-31')
+const ire63Mes = ind('ree-ire-cnae63-interanual-2026-11')
+const ire63Ano = ind('ree-ire-cnae63-doce-meses-2026-11')
 const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
 ---
 
@@ -107,6 +109,7 @@ const apagon = acontecimientos.find((a) => a.id === 'informe-apagon')
         El total con permiso, incluida la puesta en servicio, es {numero(cpdPermisos.valor + cpdServicio.valor, 2)} MW.
       </p>
       <details class="pequeno"><summary>Desglose de solicitudes de CPD por comunidad autónoma</summary><p>{cpdCurso.nota}</p></details>
+      <p class="pequeno"><strong>Demanda en servicios de información (IRE), noviembre de 2026.</strong>{' '} La división 63 CNAE-2025 aumentó un {valorIndicador(ire63Mes)} interanual y un {valorIndicador(ire63Ano)} en los doce meses de diciembre de 2025 a noviembre de 2026 frente a los doce anteriores<Ref n={[...ref(ire63Mes), ...ref(ire63Ano)]} />. Su contribución al IRE general fue de +0,3 y +0,6 puntos porcentuales, respectivamente. Son índices peninsulares provisionales ajustados por laboralidad y temperatura, para puntos de medida tipos 1 y 2 con potencia contratada superior a 450 kW; no son exclusivamente CPD/IA, ni GWh o MW, ni una suma mensual.</p>
       <div class="inversion">
         <div>
           <h3>Inversión de Red Eléctrica en transporte</h3>

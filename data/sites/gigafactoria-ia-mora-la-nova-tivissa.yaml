@@ -17,23 +17,19 @@ ubicacion:
 
 estado: en_tramitacion
 estado_detalle: >-
-  Emplazamiento principal de la candidatura española multisede al programa europeo de
-  gigafactorías de IA; la segunda sede está en la Comunidad de Madrid. El 17 de noviembre de 2026
+  Sede de la candidatura española presentada al proceso EuroHPC de gigafactorías de gran escala, según la comunicación de la SETT del 30/12/2026. La candidatura plantea Móra la Nova como sede y contempla conversaciones para una futura ampliación en la Comunidad de Madrid, condicionada a la decisión y validación de los socios. El 17 de noviembre de 2026
   el Govern ordenó al Incasòl vender directamente los terrenos de El Molló a Gigafactoría Española
   de Inteligencia Artificial, S.L., la sociedad público-privada que prepara la candidatura y debe
   ejecutar el proyecto. Al día siguiente la Comisión Territorial de Urbanismo de Terres de l'Ebre
   aprobó definitivamente la modificación del plan parcial, que agrupa las parcelas industriales en
-  una sola de 132.865 m². EuroHPC amplió el 25 de noviembre hasta el 30 de diciembre de 2026 el
-  plazo del lote 2 de la convocatoria; a 30 de noviembre la candidatura no se había presentado y la
-  selección se espera a comienzos de 2027. En el BORME de 23 y 28 de diciembre constan seis
+  una sola de 132.865 m². EuroHPC amplió el plazo del lote 2 al 30/12/2026; la SETT comunicó la presentación de la candidatura el 30/12, sin confirmar el día exacto de registro que EFE había situado el 29/12. Selección y ejecución permanecen pendientes. En el BORME de 23 y 28 de diciembre constan seis
   sociedades unipersonales constituidas por la promotora; DC1 y DC2 para infraestructura,
   GPU1, GPU2 y GPU3 para equipamiento informático e Integrated Solutions para tecnología y
   propiedad intelectual. Las seis declaran comienzo de operaciones societarias el 26 de
-  noviembre, no puesta en servicio física del CPD. La convocatoria EuroHPC seguía abierta el
-  29 de diciembre: plazo del lote 2 el 30 de diciembre y del lote 1 el 4 de febrero de 2027.
+  noviembre, no puesta en servicio física del CPD. El plazo del lote 1 sigue previsto para el 4 de febrero de 2027.
   Ninguno de estos actos acredita adjudicación, licencia de obras, instalación de GPU ni
   asignación de una filial a una sede física concreta. La Junta de Gobierno Local de Móra la Nova aprobó inicialmente el 17/12/2026 el proyecto de urbanización para adecuar el sector El Molló a la modificación del plan parcial, promovido por INCASÒL. El anuncio firmado el 22/12 y publicado el 28/12 abre un mes de información pública. Es un trámite de urbanización del sector, no una licencia de obras del CPD, ni acredita su construcción.
-estado_fuentes: [src-1, src-5, src-6, src-prtr, src-govern-20261117, src-govern-20261118, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228, src-bopt-mollo-20261228 ]
+estado_fuentes: [src-1, src-5, src-6, src-prtr, src-govern-20261117, src-govern-20261118, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228, src-bopt-mollo-20261228, src-sett-candidatura-20261230 ]
 
 potencia:
   - tipo: no_especificado
@@ -134,11 +130,9 @@ computo:
     sistema: "Gigafactoría de IA de la candidatura española a InvestAI"
     estado: en_tramitacion
     fecha_dato: "2026-07-22"
-    fuentes: [src-prtr]
+    fuentes: [src-prtr, src-sett-candidatura-20261230]
     nota: >-
-      Ninguna fuente publica hardware de este emplazamiento, porque la candidatura no está
-      resuelta: EuroHPC amplió hasta el 30 de diciembre de 2026 el plazo del lote 2 y la selección
-      se espera a comienzos de 2027. La única magnitud de cómputo
+      Ninguna fuente publica el hardware de este emplazamiento. La SETT comunicó el 30/12/2026 que la candidatura se había presentado, pero su selección y ejecución siguen pendientes. La única magnitud de cómputo
       publicada es el umbral del programa, no una cifra de este sitio: el Reglamento EuroHPC
       modificado exige que una gigafactoría cuente con «más de 100.000 chips avanzados de IA»,
       frente a los 25.000 de los mayores superordenadores de las fábricas de IA. Se registra
@@ -164,8 +158,8 @@ incertidumbres:
       millones según CGT. El Govern habló en junio de 2025 de «una inversió
       prevista d'entre 3.000 i 5.000 milions d'euros» y el Diari de Tarragona, en
       julio de 2026, de una inversión que «podría alcanzar los 5.000 millones».
-      No se suman ni se promedian.
-    fuentes: [src-1, src-2, src-3, src-5, src-6]
+      No se suman ni se promedian. La SETT distingue la eventual adquisición pública de capacidad de cómputo, si la oferta resulta seleccionada, de su participación en el capital; no se añade importe.
+    fuentes: [src-1, src-2, src-3, src-5, src-6, src-sett-candidatura-20261230]
   - campo: refrigeracion
     descripcion: >-
       La documentación del proyecto habla de refrigeración por aire en circuito
@@ -180,9 +174,8 @@ incertidumbres:
       solo consta en prensa: Expansión y ABC lo reparten entre la SETT (47,99 % o 48 %),
       Telefónica, ACS y Banco Santander (15,67 % cada una), Multiverse Computing (4 %) y la
       Generalitat (1 %), en línea con el 48/1/51 que citaba CGT. El Crític y La Directa nombraban
-      además a MasOrange, Nvidia y Submer, que no figuran en ese reparto. No hay operador técnico
-      adjudicado.
-    fuentes: [src-2, src-3, src-4, src-govern-20261117, src-expansion-20261125, src-abc-20261128]
+      además a MasOrange, Nvidia y Submer, que no figuran en ese reparto. La SETT identifica directamente a ACS, Santander, Generalitat vía INCASÒL, Multiverse Computing, SETT y Telefónica, sin porcentajes. No hay operador técnico adjudicado.
+    fuentes: [src-2, src-3, src-4, src-govern-20261117, src-expansion-20261125, src-abc-20261128, src-sett-candidatura-20261230]
   - campo: inversion_anunciada_eur
     descripcion: >-
       Los 719 millones de euros se describen como inversión del Estado para
@@ -197,11 +190,11 @@ incertidumbres:
     fuentes: [src-1, src-govern-20261117, src-govern-20261118]
   - campo: ubicacion
     descripcion: >-
-      La segunda sede de la candidatura está en duda. El PRTR y la Comunidad de Madrid nombraban
+      La SETT identifica Móra la Nova como sede propuesta y conversaciones para una futura ampliación madrileña, condicionada a decisiones y validación de los socios; no confirma una segunda sede. El PRTR y la Comunidad de Madrid nombraban
       San Fernando de Henares, en el centro de Iron Mountain; según Expansión, MERLIN ha reservado
       20 MW de su centro de Tres Cantos y es la opción favorita, y ABC añade que el Gobierno ya solo
-      habla de una candidatura «multisede Cataluña-Madrid». No hay confirmación oficial.
-    fuentes: [src-prtr, src-expansion-20261125, src-abc-20261128]
+      habla de una candidatura «multisede Cataluña-Madrid». No hay confirmación oficial de los emplazamientos madrileños citados.
+    fuentes: [src-prtr, src-expansion-20261125, src-abc-20261128, src-sett-candidatura-20261230]
   - campo: agua
     descripcion: >-
       El BOE de 13 de noviembre de 2026 somete a información pública la petición del Ayuntamiento
@@ -216,11 +209,11 @@ incertidumbres:
       ampliado para el lote 2 hasta el 30 de diciembre de 2026. Las previsiones de
       obras 2027 y operación 2028 publicadas antes de esa convocatoria no constituyen una
       adjudicación ni una puesta en marcha. Los seis vehículos societarios tampoco son seis
-      instalaciones físicas; no se desglosa su equipamiento ni se atribuye a las sedes. EFE informó el 30/12/2026, citando fuentes conocedoras del proceso, de que el consorcio registró la candidatura al lote 2 el 29/12. No se ha localizado confirmación directa del consorcio ni de EuroHPC. La presentación de una oferta no equivale a su admisión o adjudicación ni confirma las sedes definitivas.
-    fuentes: [src-6, src-prtr, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228, src-efe-20261230]
+      instalaciones físicas; no se desglosa su equipamiento ni se atribuye a las sedes. EFE informó el 30/12/2026, citando fuentes conocedoras del proceso, de que el consorcio registró la candidatura al lote 2 el 29/12. SETT confirmó la presentación el 30/12, sin acreditar el día exacto de registro ni admisión o adjudicación. La presentación de una oferta no equivale a su admisión o adjudicación ni confirma las sedes definitivas.
+    fuentes: [src-6, src-prtr, src-eurohpc-aigf, src-borme-20261223, src-borme-20261228, src-efe-20261230, src-sett-candidatura-20261230]
 
 confianza: media
-ultima_verificacion: "2026-12-30"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-1
@@ -420,3 +413,11 @@ fuentes:
     tipo: prensa_general
     fecha_publicacion: "2026-12-30"
     fecha_consulta: "2026-12-30"
+  - id: src-sett-candidatura-20261230
+    url: "https://sett.gob.es/espana-presenta-su-candidatura-para-liderar-la-transformacion-de-la-ia-en-europa/"
+    titulo: "España presenta su candidatura para liderar la transformación de la IA en Europa"
+    editor: "Sociedad Española para la Transformación Tecnológica (SETT)"
+    tipo: oficial
+    fecha_publicacion: "2026-12-30"
+    fecha_consulta: "2026-12-31"
+    cita: "La presentación de la candidatura constituye el hito actual; la selección y la ejecución posterior quedan sujetas al procedimiento europeo."

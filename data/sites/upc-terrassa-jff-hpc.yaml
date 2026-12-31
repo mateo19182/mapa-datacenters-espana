@@ -1,0 +1,102 @@
+id: upc-terrassa-jff-hpc
+nombre: "UPC — Clúster HPC JFF (ESEIAAT, Terrassa)"
+alias: ["CTTC-UPC JFF", "JFF5", "Sala HPC-JFF"]
+tipo: edificio
+operador: "Universitat Politècnica de Catalunya (CTTC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Terrassa
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "ESEIAAT, campus Terrassa"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-cluster, src-campus]
+
+estado: operativo
+estado_detalle: >-
+  Infraestructura científica de cálculo paralelo del CTTC en el campus de
+  la UPC en Terrassa, operativa según la ficha técnica y de servicio del
+  CER-H2. El operador ubica el clúster en ESEIAAT, cuya dirección identifica
+  la UPC como edificio TR5, distinto del CPD corporativo GAIA (TR14).
+  El catálogo de ayudas de la AEI identifica una sala HPC-JFF existente
+  para ampliaciones de equipamiento. La convocatoria EQC2024-008985-P
+  financia un nuevo clúster CPU/GPU, con un nodo GPU de cuatro tarjetas
+  propuesto; no se ha verificado recepción ni servicio de las tarjetas.
+  La ayuda EQC2025-009701-P prevé otra ampliación de CPU.
+  Se incluye como emplazamiento de cómputo, no como CPD general acreditado.
+estado_fuentes: [src-cluster, src-campus, src-aei2024, src-aei2025]
+
+potencia: []
+
+computo:
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: sistema
+    sistema: "JFF HPC"
+    estado: operativo
+    fuentes: [src-cluster]
+    nota: "La ficha de servicio declara más de 3.000 núcleos y medio petabyte de almacenamiento de alta velocidad, sin fecha de corte. No se convierte el límite inferior en recuento exacto."
+  - tipo: gpu
+    modalidad: previsto
+    ambito: sistema
+    sistema: "EQC2024-008985-P — ampliación JFF"
+    tipo_unidad: acelerador
+    unidades: 4
+    nodos: 1
+    estado: anunciado
+    fecha_dato: "2024"
+    fuentes: [src-aei2024, src-upc-grants]
+    nota: "Equipamiento previsto por la ayuda, sin modelo, adjudicación definitiva, recepción ni puesta en servicio acreditada. No es inventario instalado."
+
+incertidumbres:
+  - campo: computo
+    descripcion: "Las ampliaciones financiadas en 2024 y 2025 no acreditan el inventario instalado; no se suman los núcleos de otras generaciones del JFF."
+    fuentes: [src-cluster, src-aei2024, src-aei2025]
+  - campo: ubicacion
+    descripcion: "Se ha localizado el edificio académico, no el punto exacto del clúster; no se ha acreditado un CPD corporativo independiente en él."
+    fuentes: [src-cluster, src-campus]
+  - campo: potencia
+    descripcion: "No consta potencia IT o acceso eléctrico, superficie técnica ni PUE."
+    fuentes: [src-cluster]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-cluster
+    url: "https://es.cerh2.upc.edu/sobre-el-centro/laboratorios/cl%C3%BAster-inform%C3%A1tico-de-alto-rendimiento"
+    titulo: "UPC CER-H2 — Clúster informático de alto rendimiento JFF"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "más de 3.000 núcleos y medio petabyte de almacenamiento de alta velocidad"
+  - id: src-campus
+    url: "https://www.upc.edu/esports/ca/campus/terrassa"
+    titulo: "UPC — identificación de ESEIAAT (TR5), carrer Colom 11"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Edifici TR5 ESEIAAT (C/ colom 11"
+  - id: src-aei2024
+    url: "https://www.aei.gob.es/ayudas-concedidas/buscador-ayudas-concedidas?area=&ccaa=All&cif=&code=&convocatory=All&gender=All&granted%5Bmax%5D=&granted%5Bmin%5D=&keywords=&name=&order=province&page=6406&province=All&sort=desc&subarea=&summary=&tit=&title=&year=All"
+    titulo: "AEI — EQC2024-008985-P, Clúster de 100 teraFLOPS CPU y CPU+GPU"
+    editor: "Agencia Estatal de Investigación"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "un nodo de cálculo [...] acelerado con cuatro unidades de procesamiento gráfico"
+  - id: src-aei2025
+    url: "https://www.aei.gob.es/en/awarded-grants/awarded-grants-finder?area=&ccaa=All&cif=&code=&convocatory=All&gender=All&granted%5Bmax%5D=&granted%5Bmin%5D=&keywords=&name=&order=gender&page=262&province=All&sort=asc&subarea=&summary=&tit=&title=&year=All"
+    titulo: "AEI — EQC2025-009701-P, ampliación del clúster JFF5"
+    editor: "Agencia Estatal de Investigación"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Ampliación del clúster de cálculo computacional JFF5"
+  - id: src-upc-grants
+    url: "https://www.upc.edu/transparencia/ca/publicitat-activa/informacio-economica-i-pressupostaria/ajudes-upc-nacional-_2026.pdf#page=33"
+    titulo: "UPC — ayudas nacionales concedidas 2026, EQC2024-008985-P, p. 33"
+    editor: "Universitat Politècnica de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"

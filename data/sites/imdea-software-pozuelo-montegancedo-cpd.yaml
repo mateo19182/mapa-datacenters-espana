@@ -1,0 +1,89 @@
+id: imdea-software-pozuelo-montegancedo-cpd
+nombre: "IMDEA Software — CPD de Montegancedo"
+alias: ["CPD-IS", "CPD-OP", "IMDEA Software", "REDIMadrid Montegancedo"]
+tipo: edificio
+operador: Instituto IMDEA Software
+modelo: corporativo
+
+ubicacion:
+  municipio: Pozuelo de Alarcón
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Campus de Montegancedo, sede de IMDEA Software"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-mant, src-proyecto]
+
+estado: operativo
+estado_detalle: >-
+  El expediente de mantenimiento 2025-02-MANT-CPD identifica dos centros de
+  procesamiento de datos existentes en la sede de IMDEA Software, CPD-IS y
+  CPD-OP (sala de operadoras de REDIMadrid). Se representa la sede física
+  una sola vez; la documentación de ampliación de 2023 evidencia que ambas
+  instalaciones se sitúan en el mismo edificio. El expediente 2026-05-CPD
+  licita el proyecto de ingeniería y dirección de obra de una nueva sala
+  de CPD en la misma sede. No acredita su construcción, recepción ni
+  ampliación de potencia operativa. El expediente 2025-10-GPU solicitó
+  un servidor con cuatro NVIDIA H100, con entrega prevista en la sede
+  de Montegancedo. No se ha verificado adjudicación, recepción, puesta
+  en servicio ni asignación a una de sus salas.
+estado_fuentes: [src-mant, src-2023, src-proyecto, src-gpu, src-gpu-destino]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: "No consta potencia IT de los CPD ni acceso eléctrico acreditado."
+    fuentes: [src-mant, src-proyecto]
+  - campo: computo
+    descripcion: "El pliego GPU solo acredita solicitud de cuatro H100 y lugar de entrega, no inventario ni sala de alojamiento."
+    fuentes: [src-gpu, src-gpu-destino]
+  - campo: ubicacion
+    descripcion: "Sede institucional documentada, sin fijar coordenadas. El CPD de REDIMadrid en instalaciones del CSIC es distinto."
+    fuentes: [src-mant, src-proyecto]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-mant
+    url: "https://software.imdea.org/tenders/2025/2025-02-mant-cpd-ppt.pdf#page=3"
+    titulo: "IMDEA Software — pliego de mantenimiento 2025-02-MANT-CPD, p. 3"
+    editor: "Instituto IMDEA Software"
+    tipo: oficial
+    fecha_publicacion: "2025"
+    fecha_consulta: "2026-12-31"
+    cita: "CPD-IS (CPD IMDEA Software) y CPD-OP"
+  - id: src-2023
+    url: "https://software.imdea.org/tenders/2023/SALA-OP-IMDEA-PCAP.pdf#page=3"
+    titulo: "IMDEA Software — pliego de ampliación de CPD en el edificio, 2023"
+    editor: "Instituto IMDEA Software"
+    tipo: oficial
+    fecha_publicacion: "2023"
+    fecha_consulta: "2026-12-31"
+    cita: "centro de proceso de datos existente en el edificio"
+  - id: src-proyecto
+    url: "https://software.imdea.org/es/tenders/2026/06-11-proyecto-cpd/"
+    titulo: "IMDEA Software — proyecto para la construcción de CPD y nuevo SAI, 2026-05-CPD"
+    editor: "Instituto IMDEA Software"
+    tipo: oficial
+    fecha_publicacion: "2026-06-11"
+    fecha_consulta: "2026-12-31"
+    cita: "proyecto técnico de ingeniería para la dotación de infraestructura de una nueva sala CPD"
+  - id: src-gpu
+    url: "https://software.imdea.org/tenders/2025/2025-11-servidor-gpu-ppt.pdf#page=1"
+    titulo: "IMDEA Software — pliego de servidor GPU 2025-10-GPU, p. 1"
+    editor: "Instituto IMDEA Software"
+    tipo: oficial
+    fecha_publicacion: "2025"
+    fecha_consulta: "2026-12-31"
+    cita: "un servidor con 4 procesadoras GPU Nvidia H100"
+  - id: src-gpu-destino
+    url: "https://software.imdea.org/tenders/2025/2025-11-servidor-gpu-ppt.pdf#page=6"
+    titulo: "IMDEA Software — pliego de servidor GPU, lugar de suministro, p. 6"
+    editor: "Instituto IMDEA Software"
+    tipo: oficial
+    fecha_publicacion: "2025"
+    fecha_consulta: "2026-12-31"
+    cita: "UPM Campus de Montegancedo"

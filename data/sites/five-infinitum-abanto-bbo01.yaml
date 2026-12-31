@@ -1,0 +1,124 @@
+id: five-infinitum-abanto-bbo01
+nombre: "Five Infinitum / Osmio — FI_BBO_01 (Abanto-Zierbena)"
+alias: ["FI_BBO_01", "FI-BBO-01", "Osmio Data Center"]
+tipo: edificio
+operador: null
+modelo: mayorista
+ubicacion:
+  municipio: "Abanto y Ciérvana-Abanto Zierbena"
+  provincia: Bizkaia
+  ccaa: "País Vasco"
+  direccion: "Campus Abanto del Parque Tecnológico de Euskadi"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-bopv-20261230, src-parke, src-five-202507]
+estado: en_tramitacion
+estado_detalle: >-
+  Five Infinitum anunció FI_BBO_01 en julio de 2025 en el Campus Abanto. El portal del
+  Parque Tecnológico identifica por separado a Osmio Data Center, vinculada a Five Infinitum,
+  y a ADI Data Center. El BOPV de 30/12/2026 publica el anuncio firmado el 18/12/2026 que
+  somete a información pública durante veinte días hábiles el proyecto técnico y estudio
+  de impacto ambiental de Osmio Data Center, S.L.U., expediente AAI00501_SOL_2026_001.
+  La memoria de solicitud identifica FI_BBO_01. Es un trámite para obtener AAI y evaluación
+  de impacto ambiental, no una autorización concedida, licencia de obras ni puesta en servicio.
+  La cartera de la promotora prevé construcción en el cuarto trimestre de 2026 y operación
+  en el tercero de 2028; no se acredita cumplimiento del primer hito.
+estado_fuentes: [src-bopv-20261230, src-aai-memoria, src-parke, src-five-202507, src-five-portfolio]
+potencia:
+  - tipo: it
+    valor_mw: 30
+    ambito: edificio
+    referencia: "Potencia IT total del proyecto FI_BBO_01 según memoria AAI, p. 40 PDF (p. 31 impresa)"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-10"
+    fuentes: [src-aai-memoria]
+    nota: "Diseño publicado en información pública; no potencia instalada efectivamente ni en servicio."
+  - tipo: instalada_total
+    valor_mw: 45
+    ambito: edificio
+    referencia: "Potencia eléctrica instalada de diseño del proyecto, memoria AAI p. 12 PDF (p. 3 impresa)"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-10"
+    fuentes: [src-aai-memoria]
+    nota: "La expresión instalada se refiere al proyecto; no prueba de ejecución, energización o acceso concedido."
+superficie_parcela_m2: null
+superficie_construida_m2: null
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      En julio de 2025 Five Infinitum presentó 30 MW de potencia eléctrica inicial ampliables a 60 MW y
+      afirmó tener suelo y potencia asegurados; no publica el permiso. La memoria AAI posterior
+      tipifica 30 MW como IT y 45 MW como potencia eléctrica instalada de diseño. Son magnitudes
+      de diferente alcance; no se suma la expansión anunciada ni se atribuye acceso concedido.
+      IDOM presenta un testfit para Five Infinitum en Bizkaia de 30 MW IT ampliables a 45 MW,
+      sin código de proyecto; no se identifica inequívocamente con esta configuración.
+    fuentes: [src-five-202507, src-aai-memoria, src-idom-bizkaia]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      El anuncio comercial publica 41.000 m² de edificabilidad. El resumen no técnico de la solicitud
+      AAI indica 20.174 m² de superficie ocupada por proyecto; no es una superficie construida
+      terminada ni una parcela exacta. La memoria (p. 32 PDF, p. 23 impresa) menciona 34.676 m² de superficie total prevista del edificio; se conserva como diseño, no campo de superficie construida física. No consta edificación acabada.
+    fuentes: [src-five-202507, src-aai-memoria]
+  - campo: energia
+    descripcion: >-
+      La memoria AAI publicada en diciembre prevé PUE 1,23 y consumo anual de 217.102,29 MWh
+      (pp. 78–79 PDF). Son estimaciones de diseño y no consumos medidos. Las promesas comerciales
+      de energía renovable y refrigeración sin consumo continuo de agua son objetivos, no datos operativos.
+    fuentes: [src-aai-memoria, src-five-202507]
+  - campo: ubicacion
+    descripcion: >-
+      Se conoce el campus y el municipio por el promotor y las fuentes oficiales; no se deriva
+      coordenada de planos, subestaciones o directorios. La ficha ADI Data Center Euskadi en este
+      parque pertenece a otro promotor, con autorización ambiental propia AAU01497; no se duplica.
+    fuentes: [src-bopv-20261230, src-parke, src-five-202507]
+confianza: alta
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-bopv-20261230
+    url: "https://www.euskadi.eus/bopv2/datos/2026/12/2605489a.shtml"
+    titulo: "BOPV núm. 249, anuncio 5489 — información pública de AAI00501_SOL_2026_001 Osmio Data Center"
+    editor: "Gobierno Vasco — BOPV"
+    tipo: oficial
+    fecha_publicacion: "2026-12-30"
+    fecha_consulta: "2026-12-31"
+  - id: src-aai-memoria
+    url: "https://www.euskadi.eus/contenidos/anuncio_tablon/inf_3929720/es_def/adjuntos/Doc%20IP%20OSMIO.zip"
+    titulo: "AAI00501_SOL_2026_001 — Memoria para AAI FI_BBO_01_rev3_comp_Censurado.pdf, pp. 12, 40, 78–79 PDF; resumen no técnico pp. 3–4"
+    editor: "Osmio Data Center / Gobierno Vasco, información pública"
+    tipo: oficial
+    fecha_publicacion: "2026-12-30"
+    fecha_consulta: "2026-12-31"
+    cita: "Potencia IT total por Data Center: 30 MW. Potencia instalada (kW): 45.000 kW."
+  - id: src-parke
+    url: "https://parke.eus/en/companies/"
+    titulo: "Parque Tecnológico de Euskadi — directorio de empresas, OSMIO Data Center"
+    editor: "Parque Tecnológico de Euskadi"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+  - id: src-five-202507
+    url: "https://fiveinfinitum.com/es/five-infinitum-anuncia-un-proyecto-de-centro-de-datos-de-60-mw-en-bilbao-acelerando-la-expansion-en-el-mercado-iberico/"
+    titulo: "Five Infinitum anuncia un proyecto de centro de datos de 60 MW en Bilbao"
+    editor: "Five Infinitum"
+    tipo: empresa
+    fecha_publicacion: "2025-07"
+    fecha_consulta: "2026-12-31"
+  - id: src-five-portfolio
+    url: "https://fiveinfinitum.com/es/proyectos/"
+    titulo: "Five Infinitum — cartera de proyectos BBO01"
+    editor: "Five Infinitum"
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+  - id: src-idom-bizkaia
+    url: "https://www.idom.com/proyecto/data-center-in-bizkaia/"
+    titulo: "IDOM — Data center in Bizkaia, estudio de viabilidad y testfit para Five Infinitum"
+    editor: "IDOM"
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+  - id: src-euskadi-eiao180
+    url: "https://www.euskadi.eus/contenidos/informacion/estado_expedientes_ea/es_def/adjuntos/EIAD%2BEIAO-es.pdf#page=1"
+    titulo: "Gobierno Vasco — Estado de expedientes de evaluación ambiental ordinaria, EIAO-180 (AAI00501 FI-BBO-01)"
+    editor: "Gobierno Vasco"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"

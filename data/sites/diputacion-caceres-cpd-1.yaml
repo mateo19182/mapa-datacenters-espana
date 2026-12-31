@@ -1,0 +1,56 @@
+id: diputacion-caceres-cpd-1
+nombre: "Diputación de Cáceres — CPD corporativo 1"
+alias: []
+tipo: edificio
+operador: "Diputación Provincial de Cáceres"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cáceres"
+  provincia: "Cáceres"
+  ccaa: "Extremadura"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt21, src-ppt26, src-formalizacion]
+
+estado: operativo
+estado_detalle: "CPD físico existente de la Diputación en la ciudad de Cáceres. El PPT 72/2021, p. 2, identifica explícitamente dos centros situados en emplazamientos distintos de Cáceres. El PPT 098/2025 SV PA, publicado en marzo de 2026, documenta infraestructura instalada y su mantenimiento, incluido el par identificado en 2021. La numeración 1 distingue ambos CPDs en el orden de aquel documento; no se publican dirección, función individual ni detalles internos. No se convierte la mención de otras instalaciones institucionales en nuevos emplazamientos sin identificación municipal individual."
+estado_fuentes: [src-ppt21, src-ppt26, src-formalizacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt21, src-ppt26, src-formalizacion]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt21, src-ppt26, src-formalizacion]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ppt21
+    url: "https://licitaciones.dip-caceres.es/licitacion/descargaAdjuntoPub?idAdjunto=148946#page=2"
+    titulo: "Diputación de Cáceres — PPT 72/2021, p. 2, firmado 26 octubre 2021"
+    editor: "Diputación Provincial de Cáceres"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Dos CPDs físicos, principal y secundario, en localizaciones diferentes en la ciudad de Cáceres."
+  - id: src-ppt26
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=hoAQoYbwcx2Hw9zL9ggCXQVmmf61RLRyu%2B9tbrMN96LjPdBG17Dpgf4Pt0KVAqy6%2FN%2F80bZ0RO0Yll%2BEo2ikqWq7lAFdKejQETFi0CoF5X545ClyWkoJ44mKM70IFcOu&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Diputación — PPT 098/2025 SV PA, publicado marzo 2026, apartados iniciales"
+    editor: "Diputación Provincial de Cáceres"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Infraestructura de cómputo y almacenamiento instalada en CPDs existentes; el mantenimiento incluye el par identificado en el PPT 72/2021."
+  - id: src-formalizacion
+    url: "https://licitaciones.dip-caceres.es/licitacion/fichaExpte.do?idExpediente=28509"
+    titulo: "Diputación — expediente 098/2025 SV PA, publicación de formalización 16 septiembre 2026"
+    editor: "Diputación Provincial de Cáceres"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Mantenimiento de infraestructura instalada, formalización publicada el 16 de septiembre de 2026."

@@ -28,7 +28,8 @@ estado_detalle: >-
   proyectos de Madrid y Barcelona como obras en marcha, con 90 millones comprometidos en cada uno. El
   18 de noviembre Quetta anunció la certificación Tier III de Uptime Institute para los documentos
   de diseño de la fase 1; es una certificación de diseño, no de instalación construida.
-estado_fuentes: [src-1, src-2, src-viu-20260902, src-confidencial-20261113, src-economiadigital-20261113, src-tier-20261118]
+  El registro del certificador identifica QTT-BCN1 en Barcelona, sin documentar puesta en servicio.
+estado_fuentes: [src-1, src-2, src-viu-20260902, src-confidencial-20261113, src-economiadigital-20261113, src-tier-20261118, src-uptime-bcn1]
 
 potencia:
   - tipo: it
@@ -47,9 +48,10 @@ potencia:
     referencia: "Consumo eléctrico máximo de la instalación"
     estado_asociado: en_construccion
     fecha_dato: "2026-04-14"
-    fuentes: [src-2]
+    fuentes: [src-2, src-typsa-20260309]
     nota: >-
-      La fuente dice "consumirá hasta 10 megavatios de energía eléctrica". No se
+      TYPSA, responsable del proyecto y dirección de obra, indica 10 MW de carga total de diseño,
+      corroborando la magnitud sin acreditar energización o permiso. La fuente dice "consumirá hasta 10 megavatios de energía eléctrica". No se
       tipifica como potencia instalada ni como potencia de acceso porque la
       fuente no lo precisa.
 
@@ -61,8 +63,9 @@ conexion_electrica:
   fuentes: [src-2]
 
 refrigeracion: >-
-  Refrigeración líquida directa en circuito cerrado (DLC), consumo nulo de agua
-  (WUE 0) y PUE declarado inferior a 1,15.
+  Diseño de refrigeración mixta según TYPSA, compatible con refrigeración líquida directa en
+  circuito cerrado (DLC). La cartera de Quetta anuncia WUE 0 y PUE inferior a 1,15 como objetivos
+  de diseño, sin medición operativa específica de Molins.
 
 agua:
   circuito: cerrado
@@ -71,12 +74,11 @@ agua:
     cerrado de agua por tuberías que, según la compañía, no requiere absorción
     de agua del entorno.
   origen: null
-  wue_l_kwh: 0
   nota: >-
     La gestora publica «WUE 0» para el modelo de la plataforma; El Periódico
     describe el sistema como circuito cerrado de agua, no como ausencia total de
-    agua en la instalación.
-  fuentes: [src-1, src-2]
+    agua en la instalación. No se publica WUE medido del emplazamiento.
+  fuentes: [src-1, src-2, src-typsa-20260309]
 
 incertidumbres:
   - campo: potencia
@@ -91,10 +93,13 @@ incertidumbres:
       Prensa especializada atribuía 10 MW al centro de Molins de Rei frente a la
       cifra agregada de 30 MW de la gestora. En abril de 2026 la propia compañía
       precisó a El Periódico dos magnitudes distintas para este centro: 7,2 MW de
-      capacidad de procesamiento y hasta 10 MW de consumo eléctrico. Los «10 MW»
-      que circulaban parecen corresponder al consumo, no a la capacidad, pero
-      ninguna fuente lo afirma.
-    fuentes: [src-1, src-2]
+      capacidad de procesamiento y hasta 10 MW de consumo eléctrico. TYPSA identifica 10 MW de carga total de diseño, sin acreditar potencia instalada o acceso concedido. No se confunde con los MW de procesamiento ni se suman las cifras.
+    fuentes: [src-1, src-2, src-typsa-20260309]
+  - campo: refrigeracion
+    descripcion: >-
+      TYPSA describe el diseño de Molins como refrigeración mixta y edificio de oficinas anexo;
+      las características comerciales de la plataforma no prueban el desempeño del centro.
+    fuentes: [src-1, src-2, src-typsa-20260309]
   - campo: ubicacion
     descripcion: "El anuncio de licencia ambiental de marzo de 2026 identifica Avinguda Barcelona 243,
       polígono El Pla. No se han fijado coordenadas a partir de la dirección ni confirmado una
@@ -116,7 +121,7 @@ incertidumbres:
       - src-economiadigital-20261113
 
 confianza: media
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-viu-20260902
@@ -194,3 +199,21 @@ fuentes:
     cita: >-
       Nuestro centro de datos QTT-BCN1, Fase 1, ubicado en Molins de Rei (Barcelona), ha obtenido la
       "Tier III Certification of Design Documents", otorgada por Uptime Institute.
+
+  - id: src-typsa-20260309
+    url: https://www.typsa.com/typsa-disena-el-primer-data-center-de-quetta-en-espana/
+    titulo: TYPSA diseña el primer data center de Quetta en España
+    editor: TYPSA
+    tipo: empresa
+    fecha_publicacion: "2026-03-09"
+    fecha_consulta: "2026-12-31"
+    cita: >-
+      Molins de Rei, Barcelona, denominada BCN 1 [...] 10 MW de carga total, un sistema
+      de refrigeración mixto y un edificio de oficinas anexo.
+  - id: src-uptime-bcn1
+    url: https://uptimeinstitute.com/uptime-institute-awards/list/datacenter/qttbcn1-data-center/2486
+    titulo: Uptime Institute Awards — QTT-BCN1 Data Center
+    editor: Uptime Institute
+    tipo: empresa
+    fecha_consulta: "2026-12-31"
+    cita: "Quetta Data Centers — QTT-BCN1 Data Center — Barcelona, Spain."

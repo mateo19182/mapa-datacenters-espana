@@ -1,0 +1,105 @@
+id: upct-cartagena-sedic-cpd
+nombre: "Universidad Politécnica de Cartagena — CPD SEDIC (SAIT)"
+alias: ["SEDIC", "SAIT-UPCT", "Prometeo"]
+tipo: edificio
+operador: "Universidad Politécnica de Cartagena (SAIT)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Cartagena
+  provincia: Murcia
+  ccaa: Región de Murcia
+  direccion: "Edificio I+D+I, campus Muralla del Mar"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sait, src-memoria]
+
+estado: operativo
+estado_detalle: >-
+  El Servicio de Diseño Industrial y Cálculo Científico (SEDIC) identifica
+  un CPD propio para cálculo científico de altas prestaciones. La UPCT
+  sitúa la sede del SAIT en el edificio I+D+I de Cartagena desde enero
+  de 2008 y su documentación académica lo distingue del edificio
+  Antigones y del CEDIT de Fuente Álamo. Su catálogo publicita el servicio
+  de cómputo Prometeo, con GPUs Tesla K40m y K20c. En 2025 se licitó la
+  ampliación de cálculo científico híbrido CPU/GPU (PA-06/25), cuya
+  adjudicación o configuración no equivale a recepción ni confirma que
+  se haya mantenido el inventario anterior.
+estado_fuentes: [src-cpd, src-sait, src-memoria, src-prometeo, src-ppt]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Prometeo — inventario publicado"
+    modelo: "NVIDIA Tesla K40m y K20c"
+    tipo_unidad: acelerador
+    estado: desconocido
+    fecha_dato: null
+    fuentes: [src-prometeo, src-cpd]
+    nota: >-
+      Servicio institucional que documenta seis K40m y dos K20c sin fecha
+      de corte, además de coprocesadores Intel Xeon Phi que no son GPU.
+      No consta si las tarjetas siguen en servicio después de la ampliación
+      licitada en 2025. Se conserva la configuración en texto sin sumar
+      tarjetas al inventario operativo.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      La memoria de recursos académicos describe otro inventario y el
+      pliego PA-06/25 de 7/7/2025 requiere un nodo GPU Linux y otro Windows,
+      cada uno con dos tarjetas de al menos 48 GB y espacio para cuatro.
+      Se trata de requisitos, no de tarjetas instaladas. No se asigna
+      modelo por especificaciones, ni se suma el equipamiento solicitado.
+    fuentes: [src-prometeo, src-memoria, src-ppt]
+  - campo: potencia
+    descripcion: "No consta potencia TI, acceso de red eléctrica, superficie técnica o PUE/WUE."
+    fuentes: [src-cpd, src-sait]
+  - campo: ubicacion
+    descripcion: "Edificio institucional, sin coordenadas exactas. No se atribuye el inventario a CEDIT Fuente Álamo."
+    fuentes: [src-sait, src-memoria]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-cpd
+    url: "https://sait.upct.es/sedic/informacion"
+    titulo: "UPCT SEDIC — Infraestructuras del Centro de Proceso de Datos"
+    editor: "Universidad Politécnica de Cartagena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "El SEDIC dispone de, un Centro de Proceso de Datos (CPD)"
+  - id: src-sait
+    url: "https://sait.upct.es/about/quienes-somos"
+    titulo: "UPCT SAIT — ubicación institucional del edificio I+D+I"
+    editor: "Universidad Politécnica de Cartagena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "El edificio de I+D+I es, desde enero de 2008 la sede del SAIT"
+  - id: src-memoria
+    url: "https://estudios.upct.es/downloadFile/BebrqM6jGX#page=34"
+    titulo: "UPCT — memoria de recursos materiales del programa de doctorado, p. 34"
+    editor: "Universidad Politécnica de Cartagena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "El edificio donde se encuentra el SAIT es anexo al edificio de Antigones"
+  - id: src-prometeo
+    url: "https://sait.upct.es/sedic/servicios/servidores-de-calculo-cientifico"
+    titulo: "UPCT — servidores de cálculo científico, Prometeo"
+    editor: "Universidad Politécnica de Cartagena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "6 GPUs Tesla K40m y 2 Tesla K20c"
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=HaL4tvDA2G49bXjCm%2BzlF1KoujI0ggGJA2a%2FV2TgR0esIBodcfXXw%2FROIykSAHF4aTPhaDcMYnU8v4iPZ%2F19I45CtuGvjDgsybd%2BkFTKaWEC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "UPCT — PPT PA-06/25, ampliación de cálculo del SAIT, pp. 2, 4 y 5"
+    editor: "Universidad Politécnica de Cartagena / PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2025-07-07"
+    fecha_consulta: "2026-12-31"
+    cita: "El sistema aumentará la capacidad de cálculo disponible en el Servicio de Apoyo a la Investigación Tecnológica"

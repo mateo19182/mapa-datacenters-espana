@@ -60,33 +60,33 @@ fases:
     fuentes: [src-1, src-2, src-lv-20261115]
   - nombre: "Fase 2"
     estado: anunciado
-    fuentes: [src-1]
+    fuentes: [src-1, src-accio-20260713]
 
 superficie_parcela_m2: null
 
 inversion_anunciada_eur: 1000000000
 refrigeracion: >-
-  Tecnología de refrigeración de alta eficiencia energética que, según la
-  compañía, permitirá operar sin consumo de agua.
+  Tecnología de refrigeración líquida de alta eficiencia diseñada para operación normal sin consumo
+  de agua, según Submer y la nota de ACCIÓ de 13 de julio de 2026. No constituye una métrica medida.
 
 agua:
   circuito: sin_agua
   sistema: >-
     Refrigeración líquida de última generación que, según Submer, no consume
-    agua durante la operación.
+    agua durante la operación normal, según el diseño anunciado.
   origen: null
   nota: >-
     La compañía no publica consumo de agua auxiliar ni WUE. El emplazamiento
     está junto al Ebro y esa proximidad se ha señalado en el debate público, sin
     que exista dato de captación.
-  fuentes: [src-4]
+  fuentes: [src-4, src-accio-20260713]
 
 empleo:
   - tipo: directo
     valor: 150
     referencia: "Puestos permanentes con la instalación terminada"
     fecha_dato: "2026-07"
-    fuentes: [src-4, src-5]
+    fuentes: [src-4, src-5, src-accio-20260713]
     nota: >-
       Submer habla de "up to 150 permanent jobs covering operations &
       maintenance, critical facilities engineering, facilities management,
@@ -133,7 +133,7 @@ incertidumbres:
       - src-1
       - src-3
 confianza: media
-ultima_verificacion: 2026-11-30
+ultima_verificacion: 2026-12-31
 
 fuentes:
   - id: src-1
@@ -228,3 +228,13 @@ fuentes:
     cita: >-
       Estamos buscando un/a Project Manager para Flix (Tarragona) para el Centro de Datos que
       estamos desarrollando.
+
+  - id: src-accio-20260713
+    url: https://catalonia.com/w/submer-to-invest-over-1-billion-euro-in-ai-data-center-in-catalonia
+    titulo: Submer to invest over €1 billion in AI data center in Catalonia
+    editor: ACCIÓ — Catalonia Trade & Investment
+    tipo: oficial
+    fecha_publicacion: "2026-07-13"
+    fecha_consulta: "2026-12-31"
+    cita: >-
+      requiring no water during normal operation [...] The project will be developed in two phases.

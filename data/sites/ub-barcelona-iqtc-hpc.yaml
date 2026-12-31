@@ -1,0 +1,138 @@
+id: ub-barcelona-iqtc-hpc
+nombre: "Universitat de Barcelona — Infraestructura de cómputo IQTC"
+alias: ["IQTCUB", "Institut de Química Teòrica i Computacional", "IQTC — clústeres HPC"]
+tipo: edificio
+operador: "Universitat de Barcelona (IQTC)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Barcelona
+  provincia: Barcelona
+  ccaa: Cataluña
+  direccion: "Facultades de Física y Química, Campus Diagonal"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-inventario, src-facultad, src-contacto, src-aei, src-memoria2025]
+
+estado: operativo
+estado_detalle: >-
+  El Instituto de Química Teórica y Computacional publica diez clústeres
+  de cálculo alojados en dos salas acondicionadas de las facultades de
+  Física y Química, que comparten un edificio según la UB. Su inventario
+  general declara expresamente operativos 150 nodos, 8.800 núcleos de CPU,
+  137 GPU, 112 TB de RAM, 458 TB de almacenamiento de cálculo y 333 TB
+  de almacenamiento de usuario, sin fecha de corte. La memoria de actividad
+  2025, publicada en 2026 (tabla 64), recoge 130 GPU, 253 nodos, 8.898
+  núcleos, 112 TB de RAM, 444 TB de almacenamiento de cálculo y 515 TB
+  de almacenamiento de usuario. Son distintos inventarios y no se
+  reconstruye una diferencia de tarjetas. La AEI confirma el 26 de octubre
+  de 2026 dos CPD propios en la Facultad de Química. Se contabiliza
+  un único emplazamiento con inventario agregado; no se suman salas ni
+  clústeres individuales. No es el CPD central del Pavelló Rosa ni se
+  agregan recursos que el instituto pueda utilizar en CSUC o BSC.
+estado_fuentes: [src-inventario, src-facultad, src-memoria, src-aei, src-memoria2025]
+
+potencia: []
+
+refrigeracion: "Salas de cómputo con climatización dedicada documentadas en la memoria institucional de 2020. No se asigna capacidad de refrigeración ni PUE por divergencia de unidades en las ediciones de la memoria."
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "IQTC — inventario agregado de sus clústeres"
+    operador_computo: IQTC-UB
+    unidades: 130
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2025"
+    fuentes: [src-memoria2025, src-inventario, src-iqtc09, src-iqtc10, src-iqtc13]
+    nota: >-
+      Recuento literal de 130 aceleradores de la tabla 64 de la memoria 2025,
+      que documenta la operación y mantenimiento de los recursos de cálculo.
+      Se prioriza esta cifra fechada frente al inventario operativo sin fecha
+      de 137 aceleradores. Los inventarios por clúster identifican tarjetas
+      GeForce RTX 2080 Ti, RTX 3090 y RTX 4090, pero no se suman. No se
+      acredita una instalación de siete aceleradores entre ambas fuentes.
+
+incertidumbres:
+  - campo: computo
+    descripcion: "La memoria 2025 (130 GPU) y el inventario web sin fecha (137 GPU) publican diferentes totales y configuraciones de nodos y almacenamiento; no se supone que sean dos sistemas ni se reconstruye su diferencia. Se conserva el dato de la memoria anual."
+    fuentes: [src-memoria2025, src-inventario, src-iqtc09, src-iqtc10, src-iqtc13, src-memoria]
+  - campo: potencia
+    descripcion: "No consta potencia IT ni acceso eléctrico del recinto. Las cifras de climatización de la memoria de 2020 no son potencia IT y difieren de unidades entre ediciones."
+    fuentes: [src-memoria]
+  - campo: ubicacion
+    descripcion: "Se ha localizado el edificio académico, no las coordenadas de las salas."
+    fuentes: [src-inventario, src-facultad]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-inventario
+    url: "https://www.iqtc.ub.edu/research/equipment/equipment/"
+    titulo: "IQTC-UB — Computational Resources, Operational Resources Overview"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Graphics Processing Units: 137 GPUs [...] These resources are fully operational"
+  - id: src-facultad
+    url: "https://web.ub.edu/es/web/facultat-fisica/la-facultat"
+    titulo: "UB — Facultad de Física, edificio compartido con Facultad de Química"
+    editor: "Universitat de Barcelona"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "edificio compartido con la Facultad de Química"
+  - id: src-contacto
+    url: "https://www.iqtc.ub.edu/iqtc/contact/"
+    titulo: "IQTC-UB — Contact IQTC"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Martí i Franqués, 1"
+  - id: src-memoria
+    url: "https://www.iqtc.ub.edu/wp-content/uploads/2020/12/MEM-CAT-IQTC-2020_compressed.pdf#page=15"
+    titulo: "IQTC-UB — Memoria de actividad 2020, equipamientos, p. 15"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_publicacion: "2020"
+    fecha_consulta: "2026-12-31"
+    cita: "nou clústers de càlcul disposats en dos sales condicionades"
+  - id: src-iqtc09
+    url: "https://www.iqtc.ub.edu/research/equipment/iqtc09-cluster/"
+    titulo: "IQTC-UB — inventario detallado iqtc09"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "NVIDIA GeForce RTX 2080 Ti"
+  - id: src-iqtc10
+    url: "https://www.iqtc.ub.edu/research/equipment/iqtc10-cluster/"
+    titulo: "IQTC-UB — inventario detallado iqtc10"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "NVIDIA GeForce RTX 3090"
+  - id: src-iqtc13
+    url: "https://www.iqtc.ub.edu/research/equipment/iqtc13-cluster/"
+    titulo: "IQTC-UB — inventario detallado iqtc13"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "NVIDIA GeForce RTX 4090"
+  - id: src-aei
+    url: "https://www.aei.gob.es/gl/axudas-concedidas/axudas-destacadas/centros-excelencia-severo-ochoa-unidades-excelencia-maria-8"
+    titulo: "AEI — IQTC CEX2021-001202-M, recursos computacionales propios"
+    editor: "Agencia Estatal de Investigación"
+    tipo: oficial
+    fecha_publicacion: "2026-10-26"
+    fecha_consulta: "2026-12-31"
+    cita: "2 centros de proceso de datos situados en la Facultad de Química de la UB"
+  - id: src-memoria2025
+    url: "https://www.iqtc.ub.edu/wp-content/uploads/2026/07/IQTCUB-Report-2025_final2.pdf#page=29"
+    titulo: "IQTCUB Annual Report 2025, tabla 64, p. 29"
+    editor: "Universitat de Barcelona (IQTC)"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Total Number of GPUs 130"
