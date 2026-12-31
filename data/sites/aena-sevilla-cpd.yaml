@@ -1,0 +1,50 @@
+id: aena-sevilla-cpd
+nombre: "Aena — CPD Aeropuerto de Sevilla"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Sevilla"
+  provincia: "Sevilla"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria, src-contrato]
+
+estado: desconocido
+estado_detalle: "CPD físico corporativo previamente existente en el recinto aeroportuario de Sevilla, identificado expresamente por la memoria del expediente DTC-631/2023. El contrato formalizado en junio de 2024 documenta una actuación de ampliación de infraestructura posterior, sin equipamiento informático incluido en el alcance de aquella actuación. No se ha hallado recepción ni confirmación individual de actividad del centro a finales de 2026; por prudencia se mantiene estado desconocido y se registra una sola ficha del recinto general, sin multiplicarla por proyectos internos."
+estado_fuentes: [src-memoria, src-contrato]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-memoria, src-contrato]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-memoria, src-contrato]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-memoria
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=a45899fc-a446-4a62-ba6a-64f7abbf8980&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=1"
+    titulo: "Aena — memoria de inicio del expediente DTC-631/2023, p. 1"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Identifica un CPD físico ya existente del aeropuerto de Sevilla."
+  - id: src-contrato
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Nlkq39lRcACQ5OG2uiz%2Baap1FWuUAxAgN30YhLaSsU5DNw4GTFgXK9I6jj6jH8tijhuN7FYNUNnuLPVrHCzPH%2FsGS8At2JZrLcapb1THMZk%3D&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "Aena — formalización DTC-631/2023, 6 junio 2024, p. 1"
+    editor: "Aena"
+    tipo: oficial
+    fecha_publicacion: "2024-06-06"
+    fecha_consulta: "2026-12-31"
+    cita: "Actuación de infraestructura en el aeropuerto de Sevilla. Sin prueba de puesta en servicio posterior."

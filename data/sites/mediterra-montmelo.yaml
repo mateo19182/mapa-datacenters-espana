@@ -17,7 +17,8 @@ ubicacion:
 
 estado: en_construccion
 estado_detalle: >-
-  Instalación de 9.700 m² con diseño modular orientado a cargas de IA y HPC de alta densidad. La
+  Proyecto de 9.700 m² de superficie total según su ficha comercial, sin desglose de superficie
+  construida, con diseño modular orientado a cargas de IA y HPC de alta densidad. La
   compañía italiana anunció la compra de los terrenos el 17 de febrero de 2026 y declaró tener ya
   las aprobaciones necesarias. Baxtel y la propia compañía sitúan la puesta en servicio en el
   segundo semestre de 2027. El BOP de 29 de septiembre de 2026 publica el acuerdo municipal de 28 de
@@ -72,12 +73,11 @@ conexion_electrica:
   fuentes: [ src-2, src-bop-concesion-20260929 ]
   subestacion: Subestación de Montmeló, según el expediente de ocupación de subsuelo
 
-superficie_construida_m2: 9700
 refrigeracion: >-
-  Refrigeración líquida con circuito cerrado de bajo consumo de agua, energía
-  renovable, grupos de respaldo con HVO100 y sistema de exportación de calor
-  residual a servicios públicos locales. La compañía describe un circuito cerrado
-  con refrigerante que no se expulsa ni se repone.
+  Diseño de circuito cerrado con refrigerante sin reposición, compatible con cargas de alta densidad
+  y refrigeración líquida. Se proyecta suministro renovable y respaldo con HVO100. El diseño permite
+  recuperar calor residual e intercambiarlo con servicios locales, sin prueba de instalación ni acuerdo
+  de aprovechamiento.
 
 agua:
   circuito: sin_agua
@@ -85,7 +85,7 @@ agua:
     Circuito cerrado con refrigerante que, según la compañía, elimina el consumo
     de agua; compatible además con refrigeración líquida para alta densidad.
   origen: null
-  nota: "No se publican consumos de agua auxiliar ni WUE."
+  nota: "La ausencia de agua se refiere al circuito de refrigeración proyectado; no se publican consumos de agua auxiliar ni WUE ni mediciones."
   fuentes: [src-2, src-3]
 
 incertidumbres:
@@ -96,6 +96,11 @@ incertidumbres:
       "Installed electricity" y no menciona los 12 MW. No se ha podido
       determinar cuál de las dos etiquetas es la correcta.
     fuentes: [src-2, src-3]
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La operadora denomina los 9.700 m² superficie total, sin confirmar el perímetro construido
+      o que las obras hayan terminado. Se conserva la magnitud de diseño en el estado descriptivo.
+    fuentes: [src-1, src-2, src-3]
   - campo: ubicacion
     descripcion: La concesión de subsuelo identifica los tramos de conexión entre la subestación de
       Montmeló, el puente de Tres Creus y el centro de recepción y medida, pero no identifica la
@@ -104,7 +109,7 @@ incertidumbres:
     fuentes: [ src-1, src-4, src-bop-concesion-20260929 ]
 
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2026-12-31"
 
 fuentes:
   - id: src-1
@@ -136,12 +141,10 @@ fuentes:
     editor: "Mediterra DataCenters"
     tipo: empresa
     fecha_publicacion: "2026-02-16"
-    fecha_consulta: "2026-10-17"
+    fecha_consulta: "2026-12-31"
     cita: >-
-      Total Surface 9.700 m2 Installed electricity 8 MW delivered in 1.3 MW
-      blocks ... Equipped with a closed-circuit cooling system that eliminates
-      water consumption by using a refrigerant that is never expelled or
-      replenished ... Expected to be operational by the second half of 2027.
+      Total Surface 9.700 m2 [...] Installed electricity 8 MW delivered in 1.3 MW blocks.
+      Designed to enable residual heat recovery and exchange with local utilities.
   - id: src-4
     url: "https://el9nou.cat/valles-oriental/actualitat/economia/mediterra-construira-un-centre-de-dades-de-9-700-metres-quadrats-a-montmelo/"
     titulo: "Mediterra construirà un centre de dades de 9.700 metres quadrats a Montmeló"

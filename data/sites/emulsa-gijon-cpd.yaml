@@ -1,0 +1,56 @@
+id: emulsa-gijon-cpd
+nombre: "EMULSA — CPD corporativo de Gijón"
+alias: ["CPD Empresa Municipal de Servicios de Medio Ambiente Urbano de Gijón"]
+tipo: edificio
+operador: "Empresa Municipal de Servicios de Medio Ambiente Urbano de Gijón, S.A. (EMULSA)"
+modelo: corporativo
+
+ubicacion:
+  municipio: Gijón
+  provincia: Asturias
+  ccaa: Asturias
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de proceso de datos ya existente de EMULSA. El pliego técnico
+  del expediente 20260057, firmado el 17 de diciembre de 2026, describe la
+  actualización de su CPD mediante renovación de la plataforma corporativa de
+  virtualización, almacenamiento y copia de seguridad (p. 1), e identifica
+  la instalación en las propias dependencias de EMULSA en Gijón (p. 7).
+  Distinto del CPD del Ayuntamiento de Gijón y de CTIC Cabueñes.
+  El procedimiento publicado en diciembre de 2026 es una renovación,
+  no una nueva apertura ni prueba de recepción del nuevo equipamiento.
+estado_fuentes: [src-ppt, src-exp]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=/URD9nW44VgPmSewMNJgGvcIGLPHpLhXqnJ600Q%2Bqd%2Bi3WyBaXkx7v6Hhsvy4Ay%2BlETS82Za/cp1TixZrr9H25C10fOQNqbrQ/y4alMxnfX3GVhXrFFqN7yFncy7YfRK#page=7"
+    titulo: "EMULSA — expediente 20260057, PPT firmado 17 diciembre 2026, pp. 1 y 7"
+    editor: "EMULSA"
+    tipo: oficial
+    fecha_consulta: "2026-12-30"
+    cita: "Actualización del CPD existente e instalación en las propias dependencias de EMULSA."
+  - id: src-exp
+    url: "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BS20qNi8ivP%2B3JAijKO%2Bkg%3D%3D"
+    titulo: "PLACSP — expediente 20260057, actualización del CPD de EMULSA"
+    editor: "EMULSA"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"

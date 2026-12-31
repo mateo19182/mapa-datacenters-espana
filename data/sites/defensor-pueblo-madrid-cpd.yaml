@@ -1,0 +1,55 @@
+id: defensor-pueblo-madrid-cpd
+nombre: "Defensor del Pueblo — CPD corporativo de Madrid"
+alias: []
+tipo: edificio
+operador: "Defensor del Pueblo"
+modelo: corporativo
+
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt]
+
+estado: operativo
+estado_detalle: >-
+  Centro físico de proceso de datos existente en las propias dependencias del
+  Defensor del Pueblo en Madrid. El pliego técnico del expediente 2026Rg800256
+  documenta expresamente una sala dedicada al CPD con instalaciones físicas
+  existentes (p. 3). La resolución de adjudicación confirma la renovación de
+  dichas instalaciones por 69.623,33 euros. No se acredita la recepción de la
+  renovación ni se interpreta el importe como coste total del CPD.
+estado_fuentes: [src-ppt, src-award]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=kKzL4QfR6HcQaGWdlhypIY8SjxeEHnJhB2jlu07io9zNfccFVsQLPefZjOf6PMbrR9Hp5PvJkOd36s2hydU9T6j%2Fa5EaOjVxzUsnsNZ%2FzQbfdyQgZAdTm3EfcUAC7CJ6&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "Defensor del Pueblo — expediente 2026Rg800256, PPT p. 3"
+    editor: "Defensor del Pueblo"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Renovación de instalaciones existentes de la sala dedicada al CPD."
+  - id: src-award
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=na8Eaa0bgUPdMQK8R2XFeAUGJRlEFDnTu3rzKoV%2F%2FuPkrTlU0tZzGkZhjIRmuuDITKYWR71bSCjbOgAEb4mVKxdeoDSRqqc7fcsCTVqDVn17QB3HKyQaFUExmUVQCerk&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Defensor del Pueblo — resolución de adjudicación del expediente 2026Rg800256"
+    editor: "Defensor del Pueblo"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Adjudicación de la renovación por 69.623,33 euros."

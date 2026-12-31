@@ -1,0 +1,57 @@
+id: chduero-valladolid-cpd
+nombre: "Confederación Hidrográfica del Duero — CPD corporativo"
+alias: []
+tipo: edificio
+operador: "Confederación Hidrográfica del Duero, O.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Valladolid"
+  provincia: "Valladolid"
+  ccaa: "Castilla y León"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ann, src-boe, src-tender]
+
+estado: operativo
+estado_detalle: "CPD físico existente de la sede central de la Confederación Hidrográfica del Duero, identificado por el anuncio de mantenimiento de almacenamiento de 2025 (p. 3). La formalización publicada el 26 de febrero de 2026 confirma mantenimiento de infraestructura física, adjudicado el 17 de febrero por 15.269,92 euros. El expediente 452-A.216.00.04/2026 vuelve a licitar mantenimiento y operación del centro, sin que ello acredite ampliación o nueva puesta en servicio. No se confunde con un alojamiento externo ni se atribuye al contrato el coste total del centro."
+estado_fuentes: [src-ann, src-boe, src-tender]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ann, src-boe, src-tender]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ann, src-boe, src-tender]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ann
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=9Kfh3XhG11UgTD4kKUNUNOoWh6V4rZmLoibNtTTicnZWrdvf1MoTvEDVYgVWR7aUZhyrzI%2FGKkZt2IOOW5%2F4xDF8Yly%2B6gsDJbQgTx3A%2F1ffdyQgZAdTm3EfcUAC7CJ6&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "CHD — anuncio de mantenimiento de almacenamiento del CPD, 2025, p. 3"
+    editor: "Confederación Hidrográfica del Duero"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Equipamiento de almacenamiento situado en el CPD de la sede central; lugar de ejecución Valladolid."
+  - id: src-boe
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-5821"
+    titulo: "BOE-B-2026-5821, formalización de mantenimiento del CPD"
+    editor: "BOE / Confederación Hidrográfica del Duero"
+    tipo: oficial
+    fecha_publicacion: "2026-02-26"
+    fecha_consulta: "2026-12-31"
+    cita: "Mantenimiento de infraestructura hardware del CPD, adjudicado el 17 de febrero de 2026."
+  - id: src-tender
+    url: "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mQH2GLDHHpU%2B1TMyIiZmzw%3D%3D"
+    titulo: "PLACSP — expediente 452-A.216.00.04/2026, operación y mantenimiento"
+    editor: "Confederación Hidrográfica del Duero"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Contrato de mantenimiento y operación del Data Center."

@@ -1,0 +1,57 @@
+id: diputacion-coruna-cpd-a-coruna
+nombre: "Diputación de A Coruña — CPD de A Coruña"
+alias: []
+tipo: edificio
+operador: "Diputación Provincial de A Coruña"
+modelo: corporativo
+
+ubicacion:
+  municipio: "A Coruña"
+  provincia: "A Coruña"
+  ccaa: "Galicia"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-acta, src-ted]
+
+estado: operativo
+estado_detalle: "CPD físico existente de la Diputación en A Coruña. El PPT del expediente PCO001202400967, p. 1, identifica expresamente dos CPDs existentes en municipios distintos, A Coruña y Santiago. El acta provincial de 28 de marzo de 2025 y el anuncio TED 861202-2025 documentan modernización y mantenimiento de la infraestructura conjunta. No se atribuye a este CPD un rol principal o de respaldo sin identificación individual en la documentación consultada, ni se afirma propiedad inmobiliaria del edificio. No se trata del CPD de otra administración ni de un nuevo centro por cada contrato."
+estado_fuentes: [src-ppt, src-acta, src-ted]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt, src-acta, src-ted]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt, src-acta, src-ted]
+
+confianza: alta
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=3mCQS326y6HF69U1EEnY25mqMHOeOZsG%2FCuo1%2BhrX1VbVQnyGm25coNujUBnrWawlaNr15eoVbAbcAxu10fQ5pevikzuu5BmtrDr6fxZiJmHAj0WEJrB5sP7amrh2jBD&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "Diputación — PPT PCO001202400967, p. 1"
+    editor: "Diputación Provincial de A Coruña"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "La Diputación declara disponer de dos CPDs, uno en A Coruña y otro en Santiago."
+  - id: src-acta
+    url: "https://www.dacoruna.gal/files/2317/4668/9318/AC28032025.pdf#page=32"
+    titulo: "Diputación — acta de pleno de 28 de marzo de 2025, p. 32"
+    editor: "Diputación Provincial de A Coruña"
+    tipo: oficial
+    fecha_publicacion: "2025-03-28"
+    fecha_consulta: "2026-12-31"
+    cita: "Segunda prórroga de la fase 2 de modernización de infraestructura del CPD y creación del centro de respaldo."
+  - id: src-ted
+    url: "https://ted.europa.eu/es/notice/861202-2025/pdfs#page=1"
+    titulo: "TED 861202-2025 — mantenimiento de infraestructura de los CPDs"
+    editor: "Diputación Provincial de A Coruña / TED"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Contrato de mantenimiento y ampliación de capacidades existentes."

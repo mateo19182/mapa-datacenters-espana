@@ -1,0 +1,92 @@
+id: imdea-networks-leganes-cpd
+nombre: "IMDEA Networks — CPD de Leganés"
+alias: ["IMDEA Networks", "5TONIC", "NEXTONIC", "SLICES-Madrid (sede IMDEA)"]
+tipo: edificio
+operador: Instituto IMDEA Networks
+modelo: corporativo
+
+ubicacion:
+  municipio: Leganés
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Sede institucional, Leganés"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-visita, src-sede]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional de la sede de IMDEA Networks en Leganés, visitado en
+  marzo de 2026 durante el programa 4º ESO+Empresa. La memoria institucional
+  de 2018 documenta el CPD del laboratorio 5TONIC que presta servicio al
+  instituto y al laboratorio. La memoria presupuestaria de 2026 incluye
+  renovación de equipamiento y componentes del nuevo CPD, sin acreditar
+  nueva instalación independiente. Se representa una sola sede y no se
+  suma a ella la parte de SLICES-Madrid desplegada en UC3M. El grupo
+  Pervasive Wireless Systems describe sistemas de cómputo GPU y recursos
+  de clase A100, sin recuento publicado ni asignación a una sala física;
+  los contratos de adquisición de aceleradores de 2025 no prueban su
+  instalación. No se establece un inventario GPU de este CPD.
+estado_fuentes: [src-visita, src-memoria, src-presupuesto, src-grupo, src-slices]
+
+potencia: []
+
+incertidumbres:
+  - campo: computo
+    descripcion: "No se dispone de un inventario de tarjetas del CPD, su fecha de corte ni la correspondencia física de los recursos de grupos de investigación."
+    fuentes: [src-grupo, src-slices]
+  - campo: potencia
+    descripcion: "No constan potencia IT ni acceso eléctrico acreditados, ni PUE/WUE medidos."
+    fuentes: [src-visita, src-memoria]
+  - campo: ubicacion
+    descripcion: "Localización de sede institucional, no coordenadas exactas. SLICES-Madrid es una infraestructura distribuida."
+    fuentes: [src-sede, src-slices]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+fuentes:
+  - id: src-visita
+    url: "https://networks.imdea.org/es/29-estudiantes-descubren-el-mundo-de-la-investigacion-en-imdea-networks-con-el-programa-4oesoempresa/"
+    titulo: "IMDEA Networks — visita al CPD del instituto en marzo de 2026"
+    editor: "Instituto IMDEA Networks"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "una visita al laboratorio NEXTONIC y al centro de procesamiento de datos (CPD)"
+  - id: src-memoria
+    url: "https://networks.imdea.org/wp-content/uploads/2021/11/media-file-annual_report_2018_imdea_networks_institute_web.pdf#page=131"
+    titulo: "IMDEA Networks — memoria anual 2018, p. 131"
+    editor: "Instituto IMDEA Networks"
+    tipo: oficial
+    fecha_publicacion: "2018"
+    fecha_consulta: "2026-12-31"
+    cita: "5TONIC Laboratory CPD and will serve both IMDEA Networks and 5TONIC"
+  - id: src-presupuesto
+    url: "https://networks.imdea.org/wp-content/uploads/2025/07/media-file-2026-presupuesto-imdea-networks-final.pdf#page=4"
+    titulo: "IMDEA Networks — solicitudes presupuestarias 2026, p. 4"
+    editor: "Instituto IMDEA Networks"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "despliegue de componentes redundantes para el nuevo CPD del Instituto"
+  - id: src-grupo
+    url: "https://networks.imdea.org/team/research-groups/pervasive-wireless-systems-group/"
+    titulo: "IMDEA Networks — inventario de infraestructura de Pervasive Wireless Systems"
+    editor: "Instituto IMDEA Networks"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "the presence of A100-class GPU resources"
+  - id: src-sede
+    url: "https://www.comunidad.madrid/noticias/2024/03/05/comunidad-madrid-amplia-instalaciones-imdea-networks-incrementar-su-capacidad-investigadora"
+    titulo: "Comunidad de Madrid — ampliación de las instalaciones IMDEA Networks en Leganés"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_publicacion: "2024-03-05"
+    fecha_consulta: "2026-12-31"
+  - id: src-slices
+    url: "https://www.slices-ri.eu/slices-madrid-the-spanish-slices-national-node/"
+    titulo: "SLICES-Madrid — nodo nacional, UC3M e IMDEA Networks"
+    editor: "SLICES RI"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "one in Madrid (UC3M & IMDEA Networks)"

@@ -1,0 +1,56 @@
+id: aena-alicante-elche-cpd
+nombre: "Aena — CPD Aeropuerto Alicante-Elche Miguel Hernández"
+alias: []
+tipo: campus
+operador: "Aena S.M.E., S.A."
+modelo: corporativo
+
+ubicacion:
+  municipio: "Elche"
+  provincia: "Alicante"
+  ccaa: "Comunidad Valenciana"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-anterior, src-ubicacion]
+
+estado: desconocido
+estado_detalle: "CPD físico corporativo del recinto aeroportuario Alicante-Elche, cuya infraestructura existente se documentó en el PPT DTC 692/2021 y cuyo equipamiento se declaró en operación en el PPT de 30 de mayo de 2024 (p. 8). El segundo documento se refiere a renovación de infraestructura, no a una nueva apertura. No se ha hallado confirmación individual de su actividad a finales de 2026; no se presupone cierre. Se registra únicamente el recinto general."
+estado_fuentes: [src-ppt, src-anterior, src-ubicacion]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt, src-anterior, src-ubicacion]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt, src-anterior, src-ubicacion]
+
+confianza: media
+ultima_verificacion: "2026-12-31"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=e38c6a84-7327-4384-994c-5437e5713c7e&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=8"
+    titulo: "Aena — PPT renovación electrónica del aeropuerto de Alicante-Elche, 30 mayo 2024, p. 8"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Equipamiento de CPD en servicio desde 2011; renovación documentada en 2024."
+  - id: src-anterior
+    url: "https://contrataciondelestado.es/wps/wcm/connect/56eaebd9-4989-40ce-ba64-55cdae3225e6/DOC20220203104717sscc-exp-dtc6922021-0ppt.pdf?MOD=AJPERES#page=25"
+    titulo: "Aena — PPT DTC 692/2021, 5 enero 2022, p. 25"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "CPD identificado como instalación física de destino del suministro en el recinto aeroportuario."
+  - id: src-ubicacion
+    url: "https://www.aena.es/es/alicante-elche-miguel-hernandez/conocenos/presentacion.html"
+    titulo: "Aena — presentación del aeropuerto de Alicante-Elche"
+    editor: "Aena"
+    tipo: oficial
+    fecha_consulta: "2026-12-31"
+    cita: "Aeropuerto situado en el término de Elche."
