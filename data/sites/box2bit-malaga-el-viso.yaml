@@ -3,9 +3,10 @@ nombre: "Box2bit Málaga — Polígono Industrial El Viso"
 alias:
   - "Box2bit Malaga Data Center"
   - "Olive Urban"
+  - "B2B Olive, S.L.U."
 tipo: edificio
 operador: "Box2bit"
-propietario: "Box2bit"
+propietario: "B2B Olive, S.L.U. (Box2bit)"
 modelo: colocation
 
 ubicacion:
@@ -16,7 +17,7 @@ ubicacion:
   lat: 36.6957
   lon: -4.4538
   precision: aproximada
-  fuentes: [ src-1, src-2, src-gmu-uap-20250324 ]
+  fuentes: [ src-1, src-2, src-gmu-uap-20250324, src-jgl-20250606 ]
 
 estado: en_tramitacion
 estado_detalle: >-
@@ -29,11 +30,13 @@ estado_detalle: >-
   aportar la promotora una garantía económica. En febrero de 2026 Box2bit refinanció 25,5 millones
   de euros con Eiffel Investment Group, extendiendo vencimientos hasta 2027 para completar sus
   proyectos de Málaga, Guadalajara y Épila. No se ha localizado licencia de obra ni constancia del
-  inicio de la construcción.
-estado_fuentes: [ src-2, src-3, src-4, src-5, src-6, src-gmu-uap-20250324 ]
+  inicio de la construcción. El acuerdo JGL 06/06/2025 (PL 3/2021, punto 5) acredita que B2B Olive
+  adquirió los terrenos de Landcompany 2020, según certificación registral de 27/05/2025 aportada
+  el 29/05/2025. Aprueba inicialmente estudio de detalle, prevé 20 días hábiles de información
+  pública e informes sectoriales preceptivos. No es licencia de edificación.
+estado_fuentes: [ src-2, src-3, src-4, src-5, src-6, src-gmu-uap-20250324, src-jgl-20250606 ]
 
-superficie_parcela_m2: 16770
-superficie_construida_m2: 15000
+superficie_parcela_m2: 10879.55
 inversion_anunciada_eur: 279000000
 
 empleo:
@@ -57,11 +60,10 @@ enlaces_proyecto: []
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      No consta potencia eléctrica ni carga TI en ninguna fuente, incluidos el expediente municipal
-      recogido por la prensa local y las notas sectoriales. Solo se publican superficies: 15.000 m²
-      totales, unos 12.770 m² de superficie TI y 2.260 m² de edificio administrativo. Campo potencia
-      omitido.
-    fuentes: [src-1, src-2, src-4]
+      No consta potencia eléctrica ni carga IT. El Resumen Ejecutivo municipal (p. 15) recoge una ordenación
+      no vinculante de 15.030 m²t: 12.770 m²t de techo edificable CPD y 2.260 m²t de administrativo.
+      No acredita superficie útil IT, construcción ejecutada ni MW.
+    fuentes: [src-1, src-2, src-4, src-ed-resumen]
   - campo: estado
     descripcion: >-
       Baxtel da el proyecto por «en construcción», pero el rastro municipal y la prensa local sitúan
@@ -79,10 +81,11 @@ incertidumbres:
     fuentes: [src-1, src-4]
   - campo: superficie_parcela_m2
     descripcion: >-
-      El estudio de detalle da 16.770,60 m² de parcela, con una edificabilidad máxima de
-      21.562,05 m² que el proyecto no agota; Sur in English redondea a «17.000 m²». Se registra la
-      cifra del expediente truncada a metros enteros.
-    fuentes: [src-2, src-4]
+      El cuadro parcelario del Resumen Ejecutivo (p. 11) diferencia 16.770,67 m² de ámbito topográfico total
+      (17.034 m² en PGOU) de 10.879,55 m² de parcela lucrativa productiva neta y 5.891,12 m² de viario.
+      La edificabilidad máxima es 21.562,05 m²t, no superficie ejecutada. Se registra la parcela lucrativa
+      neta que incluye CPD y administrativo; la cifra de prensa aproximaba el ámbito bruto.
+    fuentes: [src-2, src-4, src-ed-resumen, src-jgl-20250606]
   - campo: agua
     descripcion: >-
       No consta sistema de refrigeración ni consumo de agua. El expediente sí exige informe de la
@@ -96,7 +99,7 @@ incertidumbres:
     fuentes: [ src-gmu-uap-20250324 ]
 
 confianza: baja
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1
@@ -178,3 +181,20 @@ fuentes:
     fecha_consulta: "2026-10-17"
     cita: Asignar a la Unidad Aceleradora de Proyectos el seguimiento e impulso del proyecto para la
       construcción y desarrollo de un Centro de Procesamiento de Datos
+
+  - id: src-jgl-20250606
+    url: "https://urbanismo.malaga.eu/export/sites/urbanismo/anuncios-de-planeamiento/planificacion/estudios-de-detalle/.galleries/PL3-2021/04-Acuerdo-JGL-AI_PL3-21.pdf#page=3"
+    titulo: "Acuerdo JGL 06/06/2025, PL3/2021, aprobación inicial del estudio de detalle SUNC-O-G.13 Calle Canadá, pp. 1, 3 y 14–15"
+    editor: "Ayuntamiento de Málaga"
+    tipo: oficial
+    fecha_publicacion: "2025-06-06"
+    fecha_consulta: "2027-01-01"
+    cita: "B2B Olive S.L.U. figura como propietaria por compraventa de Landcompany 2020."
+
+  - id: src-ed-resumen
+    url: "https://urbanismo.malaga.eu/export/sites/urbanismo/anuncios-de-planeamiento/planificacion/estudios-de-detalle/.galleries/PL3-2021/05-RESUMEN-EJECUTIVO_F.pdf#page=11"
+    titulo: "Estudio de Detalle SUNC-O-G.13 Calle Canadá — Resumen Ejecutivo, pp. 11 y 15"
+    editor: "Ayuntamiento de Málaga / B2B Olive"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Parcela lucrativa 10.879,55; viario 5.891,12; total sector 16.770,67."

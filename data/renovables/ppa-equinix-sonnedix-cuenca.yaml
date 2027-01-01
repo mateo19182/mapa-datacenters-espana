@@ -1,5 +1,5 @@
 id: ppa-equinix-sonnedix-cuenca
-nombre: "PPA Equinix — tres plantas fotovoltaicas de Sonnedix en Cuenca (150 MWp)"
+nombre: "PPA Equinix — Betierra, tres plantas fotovoltaicas de Sonnedix en Cuenca (150 MWp)"
 tipo: fotovoltaica
 potencia_mw: 150
 tipo_potencia: pico
@@ -15,8 +15,8 @@ ccaa: "Castilla-La Mancha"
 lat: null
 lon: null
 precision: provincia
-estado: anunciado
-estado_detalle: "Firmado en mayo de 2023 con entrada en operación prevista a finales de 2024. No se ha verificado la puesta en servicio."
+estado: operativo
+estado_detalle: "Sonnedix confirma el inicio de operación comercial de Betierra en septiembre de 2024 y el vínculo con el PPA de Equinix; son tres plantas de 50 MW. El estado se refiere a generación, no a suministro físico o consumo de un CPD."
 fecha_firma: "2023-05-04"
 adicionalidad: nueva_construccion
 adicionalidad_fuentes: [src-1]
@@ -24,13 +24,13 @@ clusters_relacionados: [madrid, barcelona]
 cpds_relacionados: []
 incertidumbres:
   - campo: municipio
-    descripcion: "Se citan «tres plantas solares fotovoltaicas» en Cuenca sin nombre ni municipio."
-    fuentes: [src-1]
+    descripcion: "El operador identifica el conjunto como Betierra y la provincia Cuenca; inaugura en Belinchón. No se atribuye ese municipio a las tres plantas sin desglose individual."
+    fuentes: [src-1, src-sonnedix-inauguracion]
   - campo: cpds_relacionados
     descripcion: "La fuente identifica al comprador como Equinix pero no dice a qué centros de datos se asigna la energía."
     fuentes: [src-1]
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://www.pv-magazine.es/2023/05/04/sonnedix-firma-un-ppa-en-espana-por-150-mwp-el-mayor-que-anuncia-en-europa/"
@@ -40,3 +40,19 @@ fuentes:
     fecha_publicacion: "2023-05-04"
     fecha_consulta: "2026-08-29"
     cita: "Equinix, una empresa de infraestructuras digitales que opera más de 240 centros de datos en 32 países [...] tres plantas solares fotovoltaicas [...] Cuenca (Castilla-La Mancha) [...] 10 años"
+  - id: src-sonnedix-ppa
+    url: "https://sonnedix.com/es/news/sonnedix-signs-a-10-year-power-purchase-agreement-ppa-with-equinix-for-150mwp-portfolio-in-spain"
+    titulo: "Sonnedix — acuerdo a diez años con Equinix"
+    editor: "Sonnedix"
+    tipo: empresa
+    fecha_publicacion: "2023-05-04"
+    fecha_consulta: "2027-01-01"
+    cita: "150 MWp de cartera fotovoltaica en Cuenca."
+  - id: src-sonnedix-inauguracion
+    url: "https://sonnedix.com/es/news/sonnedix-surpasses-1gw-of-operating-capacity-in-spain-with-the-inauguration-of-its-150mw-betierra-solar-portfolio"
+    titulo: "Sonnedix — inauguración de Betierra"
+    editor: "Sonnedix"
+    tipo: empresa
+    fecha_publicacion: "2024-11-27"
+    fecha_consulta: "2027-01-01"
+    cita: "Operación comercial desde septiembre de 2024; Equinix PPA."

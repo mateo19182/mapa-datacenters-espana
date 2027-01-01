@@ -16,7 +16,7 @@ ubicacion:
   lat: 43.2860
   lon: -2.8650
   precision: aproximada
-  fuentes: [src-1]
+  fuentes: [src-1, src-3]
 
 estado: permisos_concedidos
 estado_detalle: >-
@@ -28,22 +28,13 @@ estado_detalle: >-
   del anexo I.A de la Ley 10/2021, «instalaciones de combustión con una potencia
   térmica nominal total igual o superior a 50MW», por la suma de sus grupos
   electrógenos de emergencia. El promotor prevé iniciar obras en 2026 y poner en
-  servicio la primera fase hacia abril de 2028.
-estado_fuentes: [src-1, src-2, src-3]
+  servicio la primera fase hacia abril de 2028. El expediente AAI00494_SOL_2025_001 incluye informe
+  municipal de compatibilidad urbanística de 16/05/2025. DIA favorable y AAI condicionadas;
+  cinco años para iniciar actividad, con posible prórroga justificada y acreditación de conformidad
+  antes de inicio, sin perjuicio de otros títulos sectoriales. No se acredita inicio de obras ni servicio.
+estado_fuentes: [src-1, src-2, src-3, src-rnt-20251114]
 
 potencia:
-  - tipo: no_especificado
-    valor_mw: 30
-    ambito: campus
-    referencia: "Capacidad total prevista de la instalación (tres fases de 10 MW)"
-    estado_asociado: permisos_concedidos
-    fecha_dato: "2026-06-03"
-    fuentes: [src-1, src-2]
-    nota: >-
-      El Correo la describe como «potencia eléctrica de 30 MW» y Crónica Vasca como
-      «30 MW de capacidad»; un titular posterior habla de «capacidad TI». Al no ser
-      unívoco, se registra como no especificado. La autorización ambiental integrada
-      no publica ninguna cifra de potencia eléctrica del centro.
   - tipo: termica_respaldo
     valor_mw: 7.465
     ambito: edificio
@@ -69,16 +60,19 @@ fases:
   - nombre: "Fase 1 (10 MW)"
     estado: permisos_concedidos
     fecha_puesta_en_servicio: "2028-04"
-    fuentes: [src-1, src-2]
+    fuentes: [src-1, src-2, src-rnt-20251114]
   - nombre: "Fase 2 (10 MW)"
     estado: anunciado
-    fuentes: [src-1, src-2]
+    fuentes: [src-1, src-2, src-rnt-20251114]
   - nombre: "Fase 3 (10 MW)"
     estado: anunciado
-    fuentes: [src-1, src-2]
+    fuentes: [src-1, src-2, src-rnt-20251114]
+
+conexion_electrica:
+  nota: "Suministro de red previsto 30 MW en tres fases de 10 MW cada una; no se acredita resolución de acceso/conexión ni puesta en servicio."
+  fuentes: [src-rnt-20251114]
 
 superficie_parcela_m2: 21423.72
-superficie_construida_m2: 5726.5
 
 agua:
   circuito: desconocido
@@ -86,12 +80,9 @@ agua:
   origen: "Red municipal; vertido de aguas sanitarias y pluviales al colector general del Consorcio de Aguas Bilbao Bizkaia"
   consumo_m3_ano: 850
   nota: >-
-    La autorización ambiental integrada estima 850 m³/año de agua de red municipal y
-    no describe el sistema de refrigeración, más allá de exigir el cumplimiento del
-    documento de mejores técnicas disponibles para sistemas de refrigeración. Un
-    consumo de ese orden es compatible con un circuito sin reposición significativa,
-    pero la resolución no lo afirma y aquí no se deduce.
-  fuentes: [src-3]
+    Previsión de 850 m³/año de agua de red municipal, según la AAI y resumen no técnico (pp. 32–33).
+    No es consumo real medido, ni WUE observado; no se infiere circuito de refrigeración.
+  fuentes: [src-3, src-rnt-20251114]
 
 enlaces_proyecto:
   - "https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/05/2602178a.pdf"
@@ -99,24 +90,24 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      Fuentes distintas describen los 30 MW como «potencia eléctrica» (El Correo, vía
-      resumen) y como «capacidad TI» (titular de Crónica Vasca de enero de 2026). No se
-      publica el tipo de potencia del centro en la AAI del BOPV, que sí se ha leído.
-      Los generadores de emergencia tienen su potencia térmica separada.
-    fuentes: [src-1, src-2, src-3]
+      Fuentes de prensa describieron los 30 MW como capacidad eléctrica o TI. El resumen no técnico oficial
+      (páginas PDF 4 y 19) resuelve la tipificación: suministro de red previsto de 30 MW para tres fases
+      de 10 MW, no carga TI. No se conoce potencia IT ni solicitud/concesión eléctrica; por ello queda en la documentación
+      de conexión, fuera de las series de MW de acceso. Las potencias térmicas
+      de respaldo no se suman con la demanda.
+    fuentes: [src-1, src-2, src-3, src-rnt-20251114]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La prensa redondea la parcela a dos hectáreas. Se registra la superficie más precisa
-      de la autorización ambiental integrada, 21.423,72 m², conservando el carácter
-      aproximado que expresa el propio texto.
-    fuentes: [src-1, src-3]
+      La AAI y el resumen no técnico sitúan la superficie del proyecto en 21.423,72 m². El resumen
+      (pp. 10–11) prevé 5.726,5 m² de superficie construida en las tres fases, no superficie ejecutada.
+    fuentes: [src-1, src-3, src-rnt-20251114]
   - campo: otros
     descripcion: >-
       La AAI estima un consumo total de energía eléctrica de 278.805 MWh y un consumo
       de gasóleo de unos 119.388 litros al año en pruebas, con 254.500 litros
       adicionales en caso de 24 horas de interrupción de la red. Son magnitudes de
-      energía y combustible, no de potencia, y no se registran en potencia[].
-    fuentes: [src-3]
+      energía y combustible, no de potencia, y no se registran en potencia[]. Son previsiones, no consumos medidos.
+    fuentes: [src-3, src-rnt-20251114]
   - campo: operador
     descripcion: >-
       Moana Data, S.L. es la sociedad vehículo; el grupo promotor es la sevillana
@@ -124,7 +115,7 @@ incertidumbres:
     fuentes: [src-1, src-2]
 
 confianza: alta
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1
@@ -161,3 +152,12 @@ fuentes:
       la atmósfera provenientes de 16 generadores de emergencia de CPD [...] 15
       generadores dispondrán de una potencia térmica nominal de 7,465 MWh. 1
       generador dispondrá de una potencia térmica nominal de 1,818 Mwh.
+
+  - id: src-rnt-20251114
+    url: "https://www.euskadi.eus/contenidos/anuncio_tablon/inf_3227378/es_def/adjuntos/OneDrive_2_5-11-2025.zip"
+    titulo: "Moana Data — Resumen no técnico (AAI00494_SOL_2025_001; RESUMEN NO TECNICO_16_1749038017272.pdf, pp. 4, 10–11, 19, 30, 32–33)"
+    editor: "Gobierno Vasco / Moana Data"
+    tipo: oficial
+    fecha_publicacion: "2025-11-14"
+    fecha_consulta: "2027-01-01"
+    cita: "Previsión de suministro de red de 30 MW para las tres fases (10 MW por fase)."

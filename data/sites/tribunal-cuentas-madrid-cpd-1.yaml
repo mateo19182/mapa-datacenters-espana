@@ -1,0 +1,49 @@
+id: tribunal-cuentas-madrid-cpd-1
+nombre: "Tribunal de Cuentas — CPD corporativo 1"
+alias: []
+tipo: edificio
+operador: "Tribunal de Cuentas"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Madrid"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-sedes]
+
+estado: operativo
+estado_detalle: "Centro físico de proceso de datos existente en una de las dos sedes distintas de la institución, identificadas por el PPT 08/27, p. 5, y el directorio institucional de sedes de Madrid. La numeración 1 distingue las instalaciones en el orden del documento sin publicar direcciones, funciones individuales ni detalles internos. El pliego documenta una actualización de la infraestructura en 2023 y plantea su siguiente renovación, no una nueva apertura ni recepción del hardware."
+estado_fuentes: [src-ppt, src-sedes]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt, src-sedes]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt, src-sedes]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ecF2bICR8LLHcXPbNXLdX7ZyYDj0kI%2F9J4ipKoj6UZ3FN8C0S9VGA5DoX1XFZNhM5Sejkii32YGskfse3lClU0XEIBCrPtNkQsJ3eArHGIg%2F%2Fq7NB2iMZvNyf0xrJmjt&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=5"
+    titulo: "Tribunal de Cuentas — PPT 08/27, nueva infraestructura de virtualización, p. 5"
+    editor: "Tribunal de Cuentas"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Dos centros físicos existentes, en dos sedes distintas; renovación anterior en 2023."
+  - id: src-sedes
+    url: "https://tcu.es/es/institucion/contacto-y-localizacion/"
+    titulo: "Tribunal de Cuentas — Contacto y localización de las dos sedes"
+    editor: "Tribunal de Cuentas"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Las dos sedes identificadas en el pliego están en Madrid."

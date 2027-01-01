@@ -3,6 +3,7 @@ nombre: "Campus Data Center CC Green — Cáceres (ecopolígono Las Capellanías
 alias:
   - "CCGreen"
   - "Ecopolígono CCGreen"
+  - "CC Green And Sustainable, S.L."
 tipo: campus
 operador: "Ingenostrum"
 propietario: "Ingenostrum, S.L. (Nostrum Group, adquirido por IREN)"
@@ -16,13 +17,13 @@ ubicacion:
   lat: 39.4862979
   lon: -6.419025
   precision: aproximada
-  fuentes: [src-regiondigital, src-osm]
+  fuentes: [src-regiondigital, src-osm, src-doe-premia-20240902, src-ayto-protocolo-20250630]
 
 estado: en_tramitacion
 estado_detalle: >-
   Declarado Proyecto Empresarial de Interés Autonómico (PREMIA) por el Consejo de
-  Gobierno de Extremadura en agosto de 2024 y con visto bueno ambiental de la
-  Dirección General de Sostenibilidad en octubre de 2024. El 30 de junio de 2025 el Ayuntamiento de
+  Gobierno de Extremadura en agosto de 2024 y con visto bueno ambiental de la Dirección General de
+  Sostenibilidad en octubre de 2024 según fuentes secundarias; resolución ambiental no localizada. El 30 de junio de 2025 el Ayuntamiento de
   Cáceres, la Junta de Extremadura e Ingenostrum firmaron un protocolo general de actuación. El
   proyecto se integra en la ampliación Capellanías II: en marzo de 2026 el Ayuntamiento tenía
   asegurado en torno al 85% del suelo y el 29 de julio de 2026 aprobó la delimitación de las áreas
@@ -30,8 +31,12 @@ estado_detalle: >-
   urbanización y el inicio de obras en 2026 y la operación en torno a 2028, a la espera de que Red
   Eléctrica confirme la potencia: a esa fecha tenía adjudicados 34 MW frente a los 300 MW que
   necesita. El 28 de agosto de 2026 la consejera de Industria afirmó que el proyecto «avanzará más
-  ahora con el polígono desbloqueado».
-estado_fuentes: [src-regiondigital, src-dcd-feb, src-dcd-mar, src-hoy]
+  ahora con el polígono desbloqueado». El Decreto 99/2024 (DOE 2/09/2024) identifica como solicitante
+  CC Green And Sustainable, S.L. y excluye efectos de utilidad pública/expropiación y servidumbres.
+  El DOE 30/05/2025 publicó la aprobación inicial de modificación del Sector S.8.01 Capellanías II,
+  con 45 días de información pública; no licencia del CPD. El protocolo municipal de 30/06/2025
+  prevé integrar el proyecto antes independiente en la ampliación industrial.
+estado_fuentes: [src-regiondigital, src-dcd-feb, src-dcd-mar, src-hoy, src-doe-premia-20240902, src-ayto-protocolo-20250630, src-doe-pgm-20250530]
 
 potencia:
   - tipo: it
@@ -79,8 +84,6 @@ fases:
     nota: "Calendario histórico de la memoria: 2028. No confirmado tras la previsión de 2028 para el
       primer despliegue publicada en 2026; no acredita entrada en servicio."
 
-superficie_parcela_m2: 2000000
-
 empleo:
   - tipo: construccion
     valor: 1500
@@ -101,8 +104,9 @@ incertidumbres:
       Las cifras publicadas discrepan: 850 millones de euros en presentaciones
       iniciales, 1.300 millones "a lo largo de varias fases, que se desarrollarán
       desde 2023 hasta 2030" y unos 1.000 millones en 2026. Data Center Dynamics recoge en 2026 una
-      horquilla de 1.000 a 1.300 millones. No se registra ninguna como dato firme.
-    fuentes: [src-ti, src-regiondigital, src-dcd-feb]
+      horquilla de 1.000 a 1.300 millones. No se registra ninguna como dato firme. El Decreto 99/2024 identifica inversión prevista de
+      1.040 millones y 220 UTA en el proyecto declarado en 2024, no inversión ejecutada ni empleo actual.
+    fuentes: [src-ti, src-regiondigital, src-dcd-feb, src-doe-premia-20240902]
   - campo: potencia
     descripcion: >-
       Coexisten 70 MW IT (primera fase), 300 MW de necesidad total sin tipificar
@@ -112,11 +116,11 @@ incertidumbres:
     fuentes: [src-ti, src-regiondigital, src-dcd-feb]
   - campo: superficie_parcela_m2
     descripcion: >-
-      La superficie del ecopolígono se cita entre 200 y 300 hectáreas según la
-      fuente y el año; se registra la cifra de 200 hectáreas de la memoria más
-      reciente consultada. La delimitación municipal aprobada en julio de 2026 para expropiar en
-      Capellanías II y Montebola suma más de 548.000 m², que no son los mismos terrenos.
-    fuentes: [src-ti, src-pex-expropiaciones]
+      La superficie de 200–300 ha se refiere al ecopolígono, no a una parcela neta de CPD. La extensión
+      municipal de Capellanías II/Montebola de más de 548.000 m² tampoco es una parcela asignada
+      al CPD; el protocolo 2025 integra el antiguo proyecto independiente en esa ampliación.
+      No hay superficie de parcela neta verificada.
+    fuentes: [src-ti, src-pex-expropiaciones, src-doe-premia-20240902, src-ayto-protocolo-20250630]
   - campo: operador
     descripcion: IREN confirma la adquisición de Ingenostrum/Nostrum. El 20-F fecha la compra del 100%
       el 12 de junio de 2026 y el comunicado del 15 de junio confirma la operación. Es una operación
@@ -125,13 +129,13 @@ incertidumbres:
     fuentes: [ src-iren, src-iren-cierre-20260615, src-iren-fy2026 ]
   - campo: agua
     descripcion: >-
-      No se ha localizado ninguna cifra de consumo de agua ni descripción del circuito de
-      refrigeración del campus. Las fuentes solo hablan de «sistemas avanzados de refrigeración».
-      Campo agua omitido.
-    fuentes: [src-dcd-feb]
-
+      El Decreto 99/2024 plantea un lago artificial de 52.608 m² de lámina de agua con localización
+      alternativa aún en estudio, como parte del diseño de refrigeración. No publica consumo, volumen,
+      captación ni circuito finalmente implementado. Contempla generación FV de autoconsumo de 218 MW,
+      no potencia del CPD. No se acredita realización tras integración en Capellanías II.
+    fuentes: [src-doe-premia-20240902, src-dcd-feb, src-ayto-protocolo-20250630]
 confianza: media
-ultima_verificacion: "2026-10-17"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-ti
@@ -230,3 +234,30 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-10-17"
     cita: Group acquired 100% of the equity interests
+
+  - id: src-doe-premia-20240902
+    url: "https://doe.juntaex.es/pdfs/doe/2024/1700o/24040171.pdf#page=3"
+    titulo: "Decreto 99/2024 PREMIA CC Green And Sustainable, S.L."
+    editor: "Diario Oficial de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2024-09-02"
+    fecha_consulta: "2027-01-01"
+    cita: "Inversión prevista 1.040 millones de euros y 220 UTA."
+
+  - id: src-ayto-protocolo-20250630
+    url: "https://www.ayto-caceres.es/noticias/el-ayuntamiento-junta-de-extremadura-e-ingenostrum-firman-un-protocolo-de-actuacion-para-que-el-proyecto-ccgreen-pueda-ejecutarse-lo-antes-posible/"
+    titulo: "Protocolo general de actuación Ayuntamiento, Junta e Ingenostrum"
+    editor: "Ayuntamiento de Cáceres"
+    tipo: oficial
+    fecha_publicacion: "2025-06-30"
+    fecha_consulta: "2027-01-01"
+    cita: "El proyecto antes independiente se integra en Capellanías II."
+
+  - id: src-doe-pgm-20250530
+    url: "https://doe.juntaex.es/pdfs/doe/2025/1030o/25080877.pdf#page=1"
+    titulo: "Aprobación inicial modificación PGM, Sector S.8.01 Capellanías II"
+    editor: "Ayuntamiento de Cáceres / DOE"
+    tipo: oficial
+    fecha_publicacion: "2025-05-30"
+    fecha_consulta: "2027-01-01"
+    cita: "Aprobación inicial de modificación del PGM relativo al Sector S.8.01."

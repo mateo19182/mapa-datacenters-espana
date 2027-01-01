@@ -1,0 +1,50 @@
+id: autoridad-portuaria-cartagena-cpd
+nombre: "Autoridad Portuaria de Cartagena — CPD corporativo"
+alias: []
+tipo: edificio
+operador: "Autoridad Portuaria de Cartagena"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cartagena"
+  provincia: "Murcia"
+  ccaa: "Región de Murcia"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [apc-13-2025-ppt, apc-13-2025-contrato]
+
+estado: desconocido
+estado_detalle: "El PPT del expediente 13/2025.0-SIS documenta infraestructura instalada en un CPD propio temporal en Cartagena. La renovación y futuros CPDs contemplados no acreditan puesta en servicio ni sedes actuales adicionales. El contrato de suministro se formalizó el 20/11/2025, sin acta de recepción en las fuentes consultadas. El carácter temporal y la futura mudanza impiden confirmar que continúe en servicio en el mismo emplazamiento a enero de 2027. Se registra únicamente el CPD físico acreditado en 2025, sin dirección ni detalle interno."
+estado_fuentes: [apc-13-2025-ppt, apc-13-2025-contrato]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [apc-13-2025-ppt, apc-13-2025-contrato]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [apc-13-2025-ppt, apc-13-2025-contrato]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: apc-13-2025-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=JgEXaJurnoKytn5o0ryKlZGcdzFpfHAvLQ0LEb7rqSvTh4ypNpMLEo49R3IGnbr07Ls%2B8Y4P0adwpDHPnaiI99wRWicDgE60GtkE7RIWhOrfdyQgZAdTm3EfcUAC7CJ6&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "Expediente 13/2025.0-SIS. Pliego de prescripciones técnicas"
+    editor: "Autoridad Portuaria de Cartagena / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Páginas 2–3: infraestructura instalada en dependencias de la APC en un CPD temporal; instalaciones futuras no equivalen a puesta en servicio."
+  - id: apc-13-2025-contrato
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8QPAG6VyvIgLmDfjnX2D1zoXA07NlxowFzdGtKalIzcbPJna%2B%2BYM4T%2BZoIyRV%2BDYnFB4hSTXo%2FmC5y5bYynr7Bsn1PQzWba8%2Fr7S3g0LkQu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"
+    titulo: "Expediente 13/2025.0-SIS. Contrato formalizado"
+    editor: "Autoridad Portuaria de Cartagena / PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2025-11-20"
+    fecha_consulta: "2027-01-01"
+    cita: "Páginas 2–3: contrato a cinco años, por 861.230 euros sin IVA, formalizado el 20/11/2025. No acredita recepción o puesta en servicio."

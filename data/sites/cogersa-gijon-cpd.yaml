@@ -1,0 +1,49 @@
+id: cogersa-gijon-cpd
+nombre: "COGERSA — CPD corporativo de Gijón"
+alias: []
+tipo: campus
+operador: "Compañía para la Gestión de Residuos Sólidos en Asturias, S.A.U. (COGERSA)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Gijón"
+  provincia: "Asturias"
+  ccaa: "Asturias"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-memoria]
+
+estado: operativo
+estado_detalle: "El pliego oficial 132/2026, publicado en diciembre de 2026, identifica CPDs físicos existentes dentro del mismo recinto corporativo de Gijón, con renovación de infraestructura prevista. Se agrupan en una única ficha del recinto por ausencia de evidencia de emplazamientos geográficos independientes. Distinto del CPD del Ayuntamiento de Gijón, EMULSA y CTIC. No se atribuye al contrato nueva instalación, recepción o capacidad."
+estado_fuentes: [src-ppt, src-memoria]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt, src-memoria]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt, src-memoria]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=QOzq4IQ8Cbzm6lfOFthGyQhaAr3s3KsZIh01RYKTiK%2FDkjYOVH37VaK5lht1MLTvCjNe9r1U4LwJsDy3Y3VbOV%2BwqzurcO7%2FlJbBWoBr2fdJOVDbGCDM%2BMigrvuVS7Rv&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "COGERSA — PPT 132/2026, suministro de infraestructura de salas CPD, p. 1"
+    editor: "COGERSA"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Instalaciones físicas existentes de CPD en el mismo centro de tratamiento de residuos; renovación."
+  - id: src-memoria
+    url: "https://recursos.cogersa.es/otros/EINF-2024-Cogersa.pdf#page=19"
+    titulo: "COGERSA — Estado de información no financiera 2024, p. 19"
+    editor: "COGERSA"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "El centro de tratamiento de residuos se sitúa en Serín, Gijón."

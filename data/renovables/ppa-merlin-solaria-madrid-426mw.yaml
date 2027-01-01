@@ -1,8 +1,9 @@
 id: ppa-merlin-solaria-madrid-426mw
-nombre: "PPA Merlin Properties — 426 MW solares de Solaria (Comunidad de Madrid)"
+nombre: "PPA Merlin Properties — 426 MWp solares de Solaria (Comunidad de Madrid)"
 tipo: fotovoltaica
 potencia_mw: 426
-tipo_potencia: contratada_ppa
+tipo_potencia: pico
+potencia_nota: "426 MWp fotovoltaicos contratados en PPA; potencia pico de generación, no demanda ni capacidad IT."
 capacidad_mwh: null
 promotor: "Solaria"
 contraparte_ppa: "Merlin Properties"
@@ -21,13 +22,13 @@ adicionalidad: no_consta
 clusters_relacionados: [madrid]
 cpds_relacionados: []
 cpd_demanda_mw: 213
-cpd_demanda_nota: "213 MW es la potencia de acceso y conexión del centro de datos; no es generación y no se suma con los 426 MW."
+cpd_demanda_nota: "213 MW es la potencia de acceso y conexión del centro de datos; no es generación y no se suma con los 426 MWp."
 incertidumbres:
   - campo: municipio
     descripcion: "Ni Solaria ni la prensa localizan el centro de datos más allá de «Comunidad de Madrid». En febrero de 2025 Solaria obtuvo 213 MW de acceso para un CPD que sitúa en «Madrid Sur»."
     fuentes: [src-1, src-3]
 confianza: alta
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://solariaenergia.com/solaria-alcanza-un-nuevo-acuerdo-con-merlin-para-un-segundo-centro-de-datos-213mw-alimentado-por-un-ppa-hibrido/"
@@ -53,3 +54,11 @@ fuentes:
     fecha_publicacion: "2025-02-13"
     fecha_consulta: "2026-08-29"
     cita: "213 MW de demanda para el suministro de un centro de procesamiento de datos (CPD) [...] Madrid Sur"
+  - id: src-cnmv-20260226
+    url: "https://www.cnmv.es/portal/otra-informacion-relevante/resultado-oir?lang=es&nreg=39252"
+    titulo: "Solaria — comunicación CNMV 39252, PPA híbrido"
+    editor: "Solaria / CNMV"
+    tipo: empresa
+    fecha_publicacion: "2026-02-26"
+    fecha_consulta: "2027-01-01"
+    cita: "426 MWp fotovoltaicos y 40 años."

@@ -18,21 +18,24 @@ ccaas: ["Castilla y León", "Cantabria"]
 lat: null
 lon: null
 precision: municipio
-estado: anunciado
-estado_detalle: "Anunciados el 16-17 de diciembre de 2025 como los primeros PPA de Microsoft e Iberdrola en Europa."
+estado: desconocido
+estado_detalle: "PPA anunciados en diciembre de 2025. Factbook 2026 documenta ambos parques en construcción o puesta en marcha a diciembre de 2025. Los resultados 1S2026 (pp. 23 y 83 PDF) indican puesta en servicio / primeros MWh de Iglesias (70 MW) durante el segundo trimestre y continuación de trabajos en El Escudo (97 MW). La web actual de Iberdrola España indica El Escudo en desarrollo, con 44,10 MW operativos según la página regional; no acredita el estado de ambos parques a enero de 2027 ni suministro contractual."
 fecha_firma: "2025-12-16"
 adicionalidad: no_consta
 clusters_relacionados: [madrid, aragon]
 cpds_relacionados: []
 incertidumbres:
   - campo: potencia_mw
-    descripcion: "Los 150 MW son la potencia contratada conjunta de los dos parques; ninguna fuente consultada la reparte entre Iglesias y El Escudo."
-    fuentes: [src-1, src-2]
+    descripcion: "Los 150 MW son la potencia contratada conjunta de los dos parques; ninguna fuente consultada la reparte entre Iglesias y El Escudo. El Factbook distingue capacidad total de ambos parques (70 y 97 MW), no desglose de PPA ni capacidad operativa."
+    fuentes: [src-1, src-2, src-iberdrola-ppa, src-iberdrola-factbook]
   - campo: cpds_relacionados
     descripcion: "Las fuentes vinculan el acuerdo al objetivo de Microsoft de operar con 100 % renovable en Europa, no a un CPD concreto. En la misma alianza se cita explorar «el uso del calor de los centros de datos en Zaragoza»."
     fuentes: [src-1]
+  - campo: estado
+    descripcion: "El operador publica 105 MW previstos para El Escudo en la ficha individual y 44,10 MW operativos en la página regional sin fecha de corte; el Factbook 2026 da 97 MW totales a diciembre de 2025. No se asigna una parte de los 150 MW contratados a los activos efectivamente en servicio, ni se afirma estado conjunto actual."
+    fuentes: [src-iberdrola-factbook, src-iberdrola-1s26, src-iberdrola-escudo, src-iberdrola-cantabria]
 confianza: alta
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://www.energias-renovables.com/eolica/iberdrola-y-microsoft-firman-dos-ppa-a-20251217"
@@ -50,3 +53,40 @@ fuentes:
     fecha_publicacion: "2025-12-16"
     fecha_consulta: "2026-08-29"
     cita: "dos PPA a largo plazo, los primeros que ambas compañías firman en Europa"
+  - id: src-iberdrola-ppa
+    url: "https://www.iberdrola.com/sala-comunicacion/noticias/detalle/iberdrola-microsoft-refuerzan-alianza-ppa-150-mw-nuevas-soluciones-globales-ia"
+    titulo: "Iberdrola y Microsoft — alianza PPA 150 MW"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_publicacion: "2025-12-16"
+    fecha_consulta: "2027-01-01"
+    cita: "150 MW contratados conjuntamente."
+  - id: src-iberdrola-factbook
+    url: "https://www.iberdrola.com/documents/20125/41740/Iberdrola_factbook_2026.pdf#page=88"
+    titulo: "Iberdrola Factbook 2026, p.88, construcción o puesta en marcha"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_consulta: "2027-01-01"
+    cita: "El Escudo 97 MW totales; Iglesias 70 MW totales, diciembre de 2025."
+  - id: src-iberdrola-escudo
+    url: "https://www.iberdrolaespana.com/conocenos/lineas-negocios/energia-eolica-terrestre/cantabria/parque-eolico-terrestre-el-escudo"
+    titulo: "Iberdrola España — parque eólico El Escudo"
+    editor: "Iberdrola España"
+    tipo: empresa
+    fecha_consulta: "2027-01-01"
+    cita: "En desarrollo; 105 MW previstos."
+  - id: src-iberdrola-cantabria
+    url: "https://www.iberdrolaespana.com/conocenos/lineas-negocios/energia-eolica-terrestre/cantabria"
+    titulo: "Iberdrola España — parques eólicos en Cantabria"
+    editor: "Iberdrola España"
+    tipo: empresa
+    fecha_consulta: "2027-01-01"
+    cita: "El Escudo: 105 MW, de los que 44,10 MW operativos."
+  - id: src-iberdrola-1s26
+    url: "https://www.iberdrola.com/documents/20125/6030708/informe-261S.pdf#page=23"
+    titulo: "Iberdrola — Resultados 1S2026, pp. 23 y 83 PDF"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_publicacion: "2026-07-22"
+    fecha_consulta: "2027-01-01"
+    cita: "Iglesias (70 MW) en puesta en servicio y primeros MWh 2T26; continúan trabajos de El Escudo (97 MW)."
