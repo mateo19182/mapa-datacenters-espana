@@ -1,0 +1,110 @@
+id: cipf-valencia-cpd
+nombre: "Centro de Investigación Príncipe Felipe (CIPF) — CPD y clúster de computación"
+alias: ["CIPF", "Valencia Biomedical Research Foundation", "Clúster BigData", "Plataforma de Computación CIPF", "Unidad mixta FISABIO-CIPF"]
+tipo: edificio
+operador: "Fundación de la Comunitat Valenciana Centro de Investigación Príncipe Felipe"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Valencia
+  provincia: Valencia
+  ccaa: Comunidad Valenciana
+  direccion: "Centro de Investigación Príncipe Felipe, València"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-contrato, src-cluster]
+
+estado: operativo
+estado_detalle: >-
+  CPD institucional del Centro de Investigación Príncipe Felipe (CIPF), con
+  infraestructura tecnológica propia contratada en 2017 y registrada en el
+  inventario de las cuentas auditadas de 2024. El servicio de computación de
+  alto rendimiento sigue ofreciendo recursos para investigación biomédica.
+  El clúster BigData y los recursos de la unidad mixta FISABIO-CIPF se
+  describen como compartidos, no como CPDs ni inventarios de GPU independientes.
+  Las cuentas anuales 2024 indican 44 nodos, 744 CPU según su terminología,
+  4 GPUs, 11 TB de RAM y 1 PB de almacenamiento. El catálogo del servicio
+  actual indica 20 nodos, 744 núcleos, 4 tarjetas GPU, 9 TB de RAM y 1 PB
+  bruto; las diferencias de perímetro/fecha no se suman. No se asigna
+  al CPD del CIPF la ampliación GPU de FISABIO de diciembre de 2026,
+  cuyo emplazamiento exacto todavía no se ha verificado.
+estado_fuentes: [src-contrato, src-inventario, src-memoria, src-cluster, src-unidad]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Clúster BigData / plataforma HPC del CIPF"
+    unidades: 4
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2024"
+    fuentes: [src-memoria, src-cluster, src-unidad]
+    nota: >-
+      Recuento literal de cuatro GPU en la memoria auditada de 2024 y cuatro
+      tarjetas en el catálogo sin fecha de corte. La unidad mixta FISABIO-CIPF
+      describe cuatro NVIDIA Tesla V100 en su infraestructura compartida con
+      CIPF y en funcionamiento desde 2018; no se suma este recuento al anterior
+      ni se deduce el modelo vigente o la memoria de las tarjetas. El modelo
+      exacto del inventario de 2024 no está fechado independientemente.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      Las fuentes describen inventarios de época/perímetro distintos.
+      No se ha verificado recepción, instalación ni inventario de tarjetas
+      adquiridas por FISABIO después de 2024; tampoco se confirma fecha de
+      corte del catálogo actual ni se infiere que 4 tarjetas sea todo el CPD.
+    fuentes: [src-memoria, src-cluster, src-unidad]
+  - campo: potencia
+    descripcion: "Sin potencia IT, potencia de acceso, superficie técnica o PUE/WUE verificados."
+    fuentes: [src-contrato, src-cluster]
+  - campo: ubicacion
+    descripcion: "Identificado por la documentación del propio centro; no se fija coordenada ni emplazamiento interno."
+    fuentes: [src-contrato, src-cluster]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-contrato
+    url: "https://www.cipf.es/wp-content/uploads/2025/01/SUM-2017-04-Publicidad-Formalizacion-contrato.pdf#page=1"
+    titulo: "CIPF — SUM 2017/04, formalización de suministro para el CPD"
+    editor: "Centro de Investigación Príncipe Felipe"
+    tipo: oficial
+    fecha_publicacion: "2017-08-28"
+    fecha_consulta: "2027-01-01"
+    cita: "Infraestructura tecnológica del CPD, formalización 8 de agosto de 2017, importe 799.995 euros sin IVA."
+  - id: src-inventario
+    url: "https://www.cipf.es/wp-content/uploads/2025/07/Cuentas-Anuales-Auditadas-2024.pdf#page=143"
+    titulo: "CIPF — Cuentas anuales auditadas 2024, inventario de activos"
+    editor: "Centro de Investigación Príncipe Felipe"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "AF065473 — Centro de Proceso de Datos"
+  - id: src-memoria
+    url: "https://www.cipf.es/wp-content/uploads/2025/07/Cuentas-Anuales-Auditadas-2024.pdf#page=180"
+    titulo: "CIPF — Cuentas anuales auditadas 2024, plataformas tecnológicas, p. 176"
+    editor: "Centro de Investigación Príncipe Felipe"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Clúster BigData: 44 nodos, 4 GPUs, 11 TB RAM y 1 PB de almacenamiento."
+  - id: src-cluster
+    url: "https://www.cipf.es/es/science/core-facilities/cluster/"
+    titulo: "CIPF — Clúster de computación"
+    editor: "Centro de Investigación Príncipe Felipe"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "20 nodos, 744 núcleos CPU, 4 tarjetas GPU, 9 TB de memoria."
+  - id: src-unidad
+    url: "https://fisabio.san.gva.es/es/apoyo-a-la-investigacion/plataformas-y-servicios-cientifico-tecnicos/plataformas/fisabio-cipf/infrasestructura/"
+    titulo: "FISABIO — Infraestructura de la unidad mixta de imagen biomédica e IA"
+    editor: FISABIO
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Infraestructura compartida con CIPF, cuatro GPU NVIDIA V100; clúster en servicio desde 2018."

@@ -1,7 +1,7 @@
 id: ppa-microsoft-zelestra-aragon
 nombre: "PPA Microsoft — plantas solares Escatrón II y Fuendetodos II (Zelestra)"
 tipo: fotovoltaica
-tipo_detalle: "Dos plantas solares. La fuente da la capacidad conjunta, no el reparto."
+tipo_detalle: "Dos plantas solares, 95,7 MWac conjuntos, no el reparto."
 potencia_mw: 95.7
 tipo_potencia: nominal
 capacidad_mwh: null
@@ -17,18 +17,18 @@ lat: null
 lon: null
 precision: municipio
 estado: en_construccion
-estado_detalle: "En noviembre de 2025 las dos plantas estaban «actualmente en construcción»."
+estado_detalle: "Las dos plantas siguen figurando en construcción en el listado del operador consultado el 1 de enero de 2027, sin fecha de puesta en servicio."
 fecha_firma: "2025-11-24"
 adicionalidad: nueva_construccion
-adicionalidad_fuentes: [src-1]
+adicionalidad_fuentes: [src-1, src-zelestra-ppa]
 clusters_relacionados: [aragon]
 cpds_relacionados: []
 incertidumbres:
   - campo: potencia_mw
-    descripcion: "95,7 MW es la capacidad conjunta de Escatrón II y Fuendetodos II; la fuente no la desglosa por planta."
-    fuentes: [src-1]
+    descripcion: "95,7 MWac es la capacidad conjunta de Escatrón II y Fuendetodos II; la fuente no la desglosa por planta."
+    fuentes: [src-1, src-zelestra-mwac, src-zelestra-ppa]
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://elperiodicodelaenergia.com/zelestra-cierra-un-ppa-con-microsoft-para-suministrar-energia-de-dos-plantas-solares-en-aragon-para-sus-centros-de-datos/"
@@ -38,3 +38,26 @@ fuentes:
     fecha_publicacion: "2025-11-24"
     fecha_consulta: "2026-08-29"
     cita: "Microsoft adquirirá la energía limpia generada por los proyectos solares Escatrón II y Fuendetodos II de Zelestra en Zaragoza, Aragón, que se encuentran actualmente en construcción. Los proyectos tendrán una capacidad total de 95,7 MW."
+  - id: src-zelestra-mwac
+    url: "https://zelestra.energy/en/insights/nature-conservancy-microsoft-"
+    titulo: "Zelestra — colaboración con TNC y Microsoft"
+    editor: "Zelestra"
+    tipo: empresa
+    fecha_publicacion: "2026-11-04"
+    fecha_consulta: "2027-01-01"
+    cita: "95.7 MWac combined."
+  - id: src-zelestra-listado
+    url: "https://zelestra.energy/en/global/espaa?limit=20"
+    titulo: "Zelestra — cartera de proyectos en España"
+    editor: "Zelestra"
+    tipo: empresa
+    fecha_consulta: "2027-01-01"
+    cita: "Escatrón II y Fuendetodos II: Under Construction."
+  - id: src-zelestra-ppa
+    url: "https://zelestra.energy/en/news/microsoft-ecodes"
+    titulo: "Zelestra — PPA con Microsoft y colaboración con ECODES"
+    editor: "Zelestra"
+    tipo: empresa
+    fecha_publicacion: "2025-11-24"
+    fecha_consulta: "2027-01-01"
+    cita: "Escatrón II y Fuendetodos II en construcción, capacidad conjunta de 95,7 MWac."

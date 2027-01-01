@@ -5,9 +5,9 @@ alias:
 tipo: fotovoltaica
 potencia_mw: 212
 tipo_potencia: contratada_ppa
-# La cifra de 212 MW es la capacidad que Amazon compra. Las fuentes consultadas
-# no permiten fijar sin contradicción la potencia total de la planta.
-potencia_planta_mw: null
+# 212 MW corresponden al PPA; la potencia de planta completa se registra aparte.
+potencia_planta_mw: 316
+potencia_nota: "212 MW contratados por Amazon dentro de una planta de 316 MW; no sumar."
 capacidad_mwh: null
 promotor: "Iberdrola"
 contraparte_ppa: "Amazon"
@@ -18,8 +18,8 @@ ccaa: "Castilla y León"
 lat: null
 lon: null
 precision: municipio
-estado: en_construccion
-estado_detalle: "En febrero de 2025 las fuentes la describen como en construcción, con finalización prevista en 2025. No se ha verificado la puesta en servicio."
+estado: operativo
+estado_detalle: "Iberdrola confirma puesta en servicio a finales de 2025 en comunicación de 2 de febrero de 2026. El estado corresponde a la generación de Ciudad Rodrigo, no a entrega contractual ni CPD."
 fecha_firma: "2025-02-03"
 adicionalidad: nueva_construccion
 adicionalidad_fuentes: [src-1, src-2]
@@ -28,13 +28,13 @@ clusters_relacionados: []
 cpds_relacionados: []
 incertidumbres:
   - campo: potencia_planta_mw
-    descripcion: "pv magazine titula «planta fotovoltaica de 212 MW» mientras que Data Center Market presenta los 212 MW como la capacidad comprada por Amazon dentro de una planta mayor. No se ha verificado en fuente primaria accesible la potencia total instalada."
-    fuentes: [src-1, src-2]
+    descripcion: "El titular de pv magazine habla de 212 MW de planta; la comunicación del PPA distingue los 212 MW de compra de Amazon y la comunicación posterior de Iberdrola los 316 MW de toda la planta. No son sumables."
+    fuentes: [src-1, src-2, src-iberdrola-ppa, src-iberdrola-operacion]
   - campo: cpds_relacionados
     descripcion: "El PPA es corporativo de Amazon; ninguna de las fuentes lo asigna a un centro de datos concreto de AWS en España."
     fuentes: [src-1, src-2]
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://www.datacentermarket.es/sostenibilidad/iberdrola-y-amazon-amplian-su-alianza-en-renovables-y-nube/"
@@ -52,3 +52,19 @@ fuentes:
     fecha_publicacion: "2025-02-27"
     fecha_consulta: "2026-08-29"
     cita: "Cuando esté terminada, en 2025 [...] inversión cercana a los 200 millones de euros."
+  - id: src-iberdrola-ppa
+    url: "https://www.iberdrola.com/sala-comunicacion/noticias/detalle/-/d/iberdrola-amazon-expand-renewable-energy-partnership-aws"
+    titulo: "Iberdrola y Amazon amplían alianza de energía renovable"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_publicacion: "2025-02-03"
+    fecha_consulta: "2027-01-01"
+    cita: "Amazon compra capacidad de 212 MW en Ciudad Rodrigo."
+  - id: src-iberdrola-operacion
+    url: "https://www.iberdrola.com/documents/20125/5700145/2026-02-02-alianza-entre-iberdrola-norges-alcanza-1500-mw-.pdf#page=1"
+    titulo: "Iberdrola y Norges Bank — capacidad renovable en operación"
+    editor: "Iberdrola"
+    tipo: empresa
+    fecha_publicacion: "2026-02-02"
+    fecha_consulta: "2027-01-01"
+    cita: "Ciudad Rodrigo, 316 MW, operativa desde finales de 2025."

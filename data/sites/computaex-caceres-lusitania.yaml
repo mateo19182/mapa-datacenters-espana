@@ -1,8 +1,9 @@
 id: computaex-caceres-lusitania
-nombre: "CénitS — Centro de Supercomputación de Extremadura (LUSITANIA III)"
+nombre: "CénitS — Centro de Supercomputación de Extremadura (LUSITANIA III y IV)"
 alias:
   - "COMPUTAEX"
   - "Supercomputador LUSITANIA III"
+  - "Supercomputador LUSITANIA IV"
   - "Centro Extremeño de Investigación, Innovación Tecnológica y Supercomputación"
   - "Nodo Lusitania de la RES"
 tipo: edificio
@@ -34,8 +35,16 @@ estado_detalle: >-
   LUSITANIA III, financiado con fondos FEDER gestionados por la Junta de Extremadura. En julio
   de 2026 la fundación amplió la capacidad de almacenamiento con una nueva infraestructura
   Lustre de alto rendimiento. La página de LUSITANIA IV declara 253,44 TB RAW
-  de Lustre; no se suma a la capacidad de otras fases ni se convierte en capacidad neta. El 50 % de LUSITANIA III se destina a la RES.
-estado_fuentes: [src-res, src-computaex, src-memoria-2021, src-memoria-2022]
+  de Lustre; no se suma a la capacidad de otras fases ni se convierte en capacidad neta. El operador incluye en LUSITANIA IV
+  los 144 nodos procedentes de MareNostrum 4 ya descritos por la RES para LUSITANIA III,
+  más 10 nodos Fujitsu con 1.280 núcleos físicos: el total publicado es de 154 nodos
+  CPU y 8.192 núcleos físicos. No se contabilizan de nuevo los 144 nodos por el cambio
+  de generación. La RES declara un 50 % de LUSITANIA III asignado a su red.
+  El expediente 2026AA/001, lote 2 (PERTE Chip), solicita tres servidores como mínimo,
+  cada uno con cuatro GPU de al menos 180 GB HBM. Son al menos 12 GPU solicitadas,
+  no un modelo identificado ni un suministro recepcionado; no se confunde esta
+  licitación con el anuncio previo SECTI 2026AA/004 de diciembre de 2026.
+estado_fuentes: [src-res, src-computaex, src-memoria-2021, src-memoria-2022, src-lusitania-iv, src-ppt-2026aa001]
 
 fecha_puesta_en_servicio: "2021"
 potencia: []
@@ -56,7 +65,7 @@ computo:
   - tipo: cpu_hpc
     modalidad: instalado
     ambito: sistema
-    sistema: "LUSITANIA III"
+    sistema: "LUSITANIA III / IV — nodos procedentes de MareNostrum 4"
     modelo: "Intel Xeon Platinum 8160 a 2,1 GHz, 2 por nodo (6.912 núcleos)"
     unidades: 144
     tipo_unidad: nodo
@@ -65,13 +74,25 @@ computo:
     rendimiento_tipo: pico
     rendimiento_precision: fp64
     estado: operativo
-    fecha_dato: "2026-08-31"
-    fuentes: [src-res]
+    fecha_dato: null
+    fuentes: [src-res, src-lusitania-iv]
     nota: >-
+      El inventario de LUSITANIA IV incluye estos mismos 144 nodos; no se repiten.
       COMPUTAEX cifra la capacidad de LUSITANIA III en 313 TFlops, distinta de la que publica la
       ficha del nodo. La discrepancia queda en `incertidumbres[]`. La configuración es idéntica
       a la de Mequinenza, Cibeles 4 y Tirant 4: hardware de la generación de MareNostrum 4
       repartido entre nodos de la RES.
+
+  - tipo: cpu_hpc
+    modalidad: instalado
+    ambito: particion
+    sistema: "LUSITANIA IV — nuevo clúster de memoria distribuida"
+    modelo: "Fujitsu PRIMERGY RX2530 M8, Intel Xeon 6760P"
+    unidades: 10
+    tipo_unidad: nodo
+    estado: operativo
+    fuentes: [src-lusitania-iv]
+    nota: "1.280 núcleos físicos. Esta partición y los 144 nodos de MareNostrum 4 componen el total publicado de 154 nodos y 8.192 núcleos; no se añade una fila total."
 
   - tipo: gpu
     modalidad: instalado
@@ -97,6 +118,16 @@ incertidumbres:
       se conserva el choque. La misma ficha da además «420 PB Lustre» de almacenamiento, cifra
       inverosímil que no se registra.
     fuentes: [src-res, src-computaex]
+  - campo: computo
+    descripcion: >-
+      El pliego 2026AA/001 del proyecto PERTE Chip (p. 19 y 35) identifica el CPD
+      de COMPUTAEX en Cáceres como destino de un mínimo de tres nodos GPU con cuatro
+      aceleradores cada uno, al menos 180 GB HBM y 7 TB/s por acelerador.
+      No se ha acreditado la adjudicación ni recepción del lote GPU; no se asigna
+      modelo ni número instalado. El catálogo de LUSITANIA IV no enumera dicha
+      ampliación GPU. El expediente SECTI 2026AA/004 sigue siendo anuncio previo,
+      sin pliego ni host confirmado, independiente del lote anterior.
+    fuentes: [src-ppt-2026aa001, src-lusitania-iv]
   - campo: potencia
     descripcion: >-
       En la memoria de 2021 se declaraban 200 kW de consumo IT y 400 kVA totales,
@@ -112,7 +143,7 @@ incertidumbres:
     fuentes: [src-mincyt, src-memoria-2021]
 
 confianza: media
-ultima_verificacion: "2026-12-27"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-res
@@ -180,3 +211,11 @@ fuentes:
     editor: "Fundación COMPUTAEX"
     tipo: oficial
     fecha_consulta: "2026-12-27"
+
+  - id: src-ppt-2026aa001
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=KSW0rx%2FnkgRZhVM7EejqE6QcGZ036mh%2FFa4o%2Fa1bbPnUz6ZEqdKVX648jBF1F%2BOvYeYX4Ei6p3LOuY3903js1MyapcKGmKPU%2B%2FINDGBmvGz6CYyL7SIrUOBFfNf52ZqA&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "COMPUTAEX — PPT 2026AA/001, lote 2 GPU, pp. 19 y 35"
+    editor: "Fundación COMPUTAEX / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Mínimo de tres servidores físicos; cuatro aceleradores GPU por servidor; 180 GB HBM mínimos por acelerador."

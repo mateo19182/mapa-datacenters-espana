@@ -1,0 +1,112 @@
+id: ciiae-caceres-cpd
+nombre: "Centro Ibérico de Investigación en Almacenamiento Energético (CIIAE) — CPD"
+alias: ["CIIAE", "FUNDECYT-PCTEX — HPC CIIAE"]
+tipo: edificio
+operador: "FUNDECYT-PCTEX / CIIAE"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: "Cáceres"
+  provincia: "Cáceres"
+  ccaa: Extremadura
+  direccion: "Complejo científico-tecnológico del CIIAE, Finca El Cuartillo, Cáceres"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pliego, src-licitacion, src-junta-obra]
+
+estado: en_construccion
+estado_detalle: >-
+  Nuevo CPD institucional del Centro Ibérico de Investigación en Almacenamiento
+  Energético (CIIAE) en su sede definitiva de Cáceres. Las obras del complejo
+  comenzaron en agosto de 2024 tras licencia municipal. El expediente
+  2025-04-CIIAE de noviembre de 2025 identifica expresamente la sala CPD
+  del edificio principal entonces en construcción y pide un clúster HPC on-premises.
+  La adjudicación de febrero de 2026 fue a Atos IT Solutions and Services Iberia
+  por 115.473 euros sin IVA; no se ha verificado la recepción o la puesta en
+  producción. El 2 de diciembre de 2026 la Junta sitúa las instalaciones
+  definitivas en la fase final previa a la puesta en marcha, sin declarar
+  funcionamiento del CPD. Es distinto de los recursos de COMPUTAEX y CETA-CIEMAT,
+  a los que el convenio publicado el 25 de abril de 2026 permite acceso
+  compartido, y de la sede provisional universitaria. No se atribuye al CIIAE
+  la capacidad de otras entidades por dicho convenio.
+estado_fuentes: [src-pliego, src-adjudicacion, src-junta-obra, src-junta-diciembre, src-boe]
+
+potencia: []
+
+computo:
+  - tipo: cpu_hpc
+    modalidad: previsto
+    ambito: sistema
+    sistema: "Clúster HPC CIIAE — expediente 2025-04-CIIAE"
+    estado: desconocido
+    fuentes: [src-pliego, src-adjudicacion]
+    nota: >-
+      El pliego solicita arquitectura x86-64 CPU, al menos 128 núcleos agregados
+      entre nodos estándar y un nodo de alta memoria, y al menos 120 TB
+      de almacenamiento. La solución excluye explícitamente GPU para este
+      contrato. Son requisitos mínimos del suministro adjudicado, no el
+      inventario final ni evidencia de que todo el CPD carezca de GPU.
+
+incertidumbres:
+  - campo: ubicacion
+    descripcion: >-
+      El anuncio tiene un campo NUTS ES431 Badajoz discrepante, pero el
+      texto del anuncio, el PPT y la Junta de Extremadura sitúan la instalación
+      de destino en Cáceres. No se fija punto exacto.
+    fuentes: [src-licitacion, src-pliego, src-junta-obra]
+  - campo: computo
+    descripcion: "Adjudicación del clúster CPU confirmada; no se ha verificado recepción o puesta en producción."
+    fuentes: [src-pliego, src-adjudicacion, src-junta-diciembre]
+  - campo: potencia
+    descripcion: "La inversión y superficie descritas por la Junta se refieren al complejo de investigación, no al CPD. No se asigna potencia, superficie técnica ni PUE."
+    fuentes: [src-junta-obra, src-junta-diciembre]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-pliego
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=yCaBSnDSciQU4yVYIvrWOg0zXZ3BopO5fRZK0SgFT6C1LLheOFReOUdA9lYrTN8CBVJ8Dyqcm2yklXDEAnt6xJe574WAGXb2Ki2ahhRTmQGCx2e6p7hqtlp2aFupgHMr&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "FUNDECYT-PCTEX — PPT 2025-04-CIIAE, pp. 7–13"
+    editor: "FUNDECYT-PCTEX / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Clúster HPC on-premises en el CPD CIIAE; nodos CPU, sin soluciones GPU en el contrato."
+  - id: src-licitacion
+    url: "https://ciiae.org/wp-content/uploads/2026/02/DOC_CD2025-001310241-documento-de-pliegos.pdf#page=1"
+    titulo: "CIIAE — documento de pliegos 2025-04-CIIAE"
+    editor: CIIAE
+    tipo: oficial
+    fecha_publicacion: "2025-11-17"
+    fecha_consulta: "2027-01-01"
+  - id: src-adjudicacion
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=shxMKXGKBrnhWcnymkj9mVj0PAAVALcOCy%2BCOR0NbCyAlROao7%2BJwg%2FtLTaRTAwSGSyXJgz0ImxPoV2PEPGK2Jemb02kQR3luTIsl%2BUAjJpJOVDbGCDM%2BMigrvuVS7Rv&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "Resolución de adjudicación 2025-04-CIIAE, p. 2"
+    editor: "FUNDECYT-PCTEX / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Adjudicación a Atos por 115.473 euros sin IVA."
+  - id: src-junta-obra
+    url: "https://www.juntaex.es/w/ciiae-obras?inheritRedirect=true"
+    titulo: "Comienzan las obras para construir el complejo CIIAE"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2024-08-07"
+    fecha_consulta: "2027-01-01"
+  - id: src-junta-diciembre
+    url: "https://www.juntaex.es/w/mercedes-moran-y-el-embajador-de-portugal-visitan-el-ciiae-como-centro-llamado-a-convertir-a-extremadura-en-referente-iberico-del-almacenamiento-de-energia?inheritRedirect=true"
+    titulo: "Junta de Extremadura — visita al CIIAE, fase final"
+    editor: "Junta de Extremadura"
+    tipo: oficial
+    fecha_publicacion: "2026-12-02"
+    fecha_consulta: "2027-01-01"
+  - id: src-boe
+    url: "https://www.boe.es/boe/dias/2026/04/25/pdfs/BOE-A-2026-9075.pdf#page=9"
+    titulo: "BOE-A-2026-9075 — Convenio de colaboración científica CIIAE, COMPUTAEX y CIEMAT, anexo III"
+    editor: "Boletín Oficial del Estado"
+    tipo: oficial
+    fecha_publicacion: "2026-04-25"
+    fecha_consulta: "2027-01-01"

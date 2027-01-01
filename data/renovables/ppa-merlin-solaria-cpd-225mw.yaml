@@ -1,8 +1,9 @@
 id: ppa-merlin-solaria-cpd-225mw
-nombre: "PPA Merlin Properties — 445 MW solares de Solaria (primer acuerdo)"
+nombre: "PPA Merlin Properties — 445 MWp solares de Solaria (primer acuerdo)"
 tipo: fotovoltaica
 potencia_mw: 445
-tipo_potencia: contratada_ppa
+tipo_potencia: pico
+potencia_nota: "445 MWp fotovoltaicos contratados en PPA; potencia pico de generación, no demanda ni capacidad IT."
 capacidad_mwh: null
 promotor: "Solaria"
 contraparte_ppa: "Merlin Properties"
@@ -21,13 +22,16 @@ adicionalidad: no_consta
 clusters_relacionados: []
 cpds_relacionados: []
 cpd_demanda_mw: 225
-cpd_demanda_nota: "225 MW es demanda del centro de datos (potencia de acceso), magnitud distinta de los 445 MW de generación contratada. No sumar."
+cpd_demanda_nota: "225 MW es demanda del centro de datos (potencia de acceso), magnitud distinta de los 445 MWp de generación contratada. No sumar."
 incertidumbres:
   - campo: ccaa
     descripcion: "La nota de Solaria no localiza el centro de datos. En febrero de 2025 Solaria había obtenido 225 MW de acceso para un CPD en el País Vasco, pero ninguna fuente consultada confirma que sea el mismo activo."
     fuentes: [src-1, src-2]
+  - campo: duracion_anios
+    descripcion: "La comunicación original a CNMV dice 15 años; la presentación de resultados FY2025 rotula 40 años. Se mantiene la duración del anuncio original sin acreditar modificación del contrato."
+    fuentes: [src-cnmv-20251117, src-solaria-fy25]
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://solariaenergia.com/solaria-dispara-beneficio-un-148-y-preve-superar-su-guia-de-ebitda-tras-un-fuerte-crecimiento-operativo-en-2025-2/"
@@ -45,3 +49,19 @@ fuentes:
     fecha_publicacion: "2025-02-25"
     fecha_consulta: "2026-08-29"
     cita: "225 MW de demanda para el suministro de un centro de procesamiento de datos (CPD)"
+  - id: src-cnmv-20251117
+    url: "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B02af0f6d-9528-4446-a8fd-5fb3434572c0%7D#page=1"
+    titulo: "Solaria — comunicación CNMV de 17 noviembre 2025"
+    editor: "Solaria / CNMV"
+    tipo: empresa
+    fecha_publicacion: "2025-11-17"
+    fecha_consulta: "2027-01-01"
+    cita: "445 MWp fotovoltaicos, duración de 15 años."
+  - id: src-solaria-fy25
+    url: "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B836aae10-f976-4f96-8cb4-9bfffcb68175%7D#page=14"
+    titulo: "Solaria FY2025 Results, diapositiva 14"
+    editor: "Solaria / CNMV"
+    tipo: empresa
+    fecha_publicacion: "2026-02-26"
+    fecha_consulta: "2027-01-01"
+    cita: "Merlin 1: 445 MW/40y PPA."

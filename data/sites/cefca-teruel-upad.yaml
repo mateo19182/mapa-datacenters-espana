@@ -1,0 +1,122 @@
+id: cefca-teruel-upad
+nombre: "Centro de Estudios de Física del Cosmos de Aragón (CEFCA) — centro de datos UPAD"
+alias: ["UPAD", "Unidad de Procesado y Archivo de Datos", "HPC de Ciencia CEFCA", "ICTS Observatorio Astrofísico de Javalambre"]
+tipo: edificio
+operador: "Fundación Centro de Estudios de Física del Cosmos de Aragón"
+propietario: null
+modelo: corporativo
+
+ubicacion:
+  municipio: Teruel
+  provincia: Teruel
+  ccaa: Aragón
+  direccion: "Centro de datos CEFCA, ciudad de Teruel"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt, src-cefca]
+
+estado: operativo
+estado_detalle: >-
+  Centro de datos científico propio de CEFCA, Unidad de Procesado y Archivo
+  de Datos (UPAD) en la ciudad de Teruel. Recibe, procesa, almacena y
+  distribuye datos del Observatorio Astrofísico de Javalambre, del que forma
+  parte dentro de la ICTS, sin confundir el emplazamiento urbano con los
+  telescopios de la sierra. La memoria de 2016 identifica los sistemas
+  principales de UPAD instalados en 2015. La descripción institucional sin
+  fecha de corte enumera 6,1 PB, 3,3 TB de RAM y 406 núcleos, con otras
+  configuraciones históricas distintas, no sumables. El PPT de ampliación
+  del HPC de Ciencia firmado en mayo de 2025 identifica el destino en el
+  CPD de Teruel. Se contrataron cinco servidores de cómputo con un mínimo
+  de dos tarjetas GPU cada uno y la oferta adjudicada añadió otras dos
+  por servidor (20 tarjetas derivadas de la configuración contratada).
+  El registro oficial de contratos del CEFCA señala acta de recepción del
+  lote GPU el 20 de noviembre de 2025. No se ha acreditado servicio actual
+  de esas tarjetas, su modelo exacto ni el total de GPU del CPD.
+estado_fuentes: [src-cefca, src-memoria, src-descripcion, src-ppt, src-adjudicacion, src-recepcion]
+
+potencia: []
+
+computo:
+  - tipo: gpu
+    modalidad: adquirido
+    ambito: particion
+    sistema: "HPC de Ciencia — ampliación CEFCA-2025-20002 lote 1"
+    unidades: null
+    tipo_unidad: acelerador
+    nodos: 5
+    estado: desconocido
+    fecha_dato: "2025-11-20"
+    fuentes: [src-ppt, src-adjudicacion, src-recepcion]
+    nota: >-
+      Cálculo del alcance contractual (20 en conjunto, sin recuento literal publicado):
+      cinco servidores idénticos, dos GPU
+      mínimas más dos adicionales por servidor comprometidas en la adjudicación.
+      El PPT exige al menos 24 GB VRAM por tarjeta, sin publicar modelo
+      concreto. La fecha es la de acta de recepción consignada en el registro
+      institucional, no una fecha de producción. El suministro se exige sin
+      sistema operativo preinstalado; recepción no demuestra que las GPU
+      estuvieran en servicio ni que las 20 tarjetas fueran el inventario total.
+
+incertidumbres:
+  - campo: computo
+    descripcion: >-
+      No se ha encontrado inventario de GPU en servicio con modelo o recuento
+      vigentes. El pliego describe el HPC previo como CPU y almacenamiento,
+      pero no prueba la ausencia de otras GPU en el CPD. Los totales CPU y
+      almacenamiento históricos no son directamente comparables.
+    fuentes: [src-ppt, src-recepcion, src-descripcion, src-memoria]
+  - campo: potencia
+    descripcion: "Sin potencia IT, acceso, superficie técnica o PUE/WUE verificados."
+    fuentes: [src-cefca, src-ppt]
+  - campo: ubicacion
+    descripcion: "El pliego identifica el CPD en Teruel, distinto del observatorio; no se fija punto exacto."
+    fuentes: [src-ppt, src-cefca]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-cefca
+    url: "https://www.cefca.es/noticias/mostrar/347"
+    titulo: "CEFCA — inclusión de OAJ y UPAD en el mapa ICTS 2025–2028"
+    editor: CEFCA
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+  - id: src-descripcion
+    url: "https://www.cefca.es/cefca_es/descripcion"
+    titulo: "CEFCA — descripción institucional, centro de datos UPAD"
+    editor: CEFCA
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "UPAD completa el proyecto OAJ en la ciudad de Teruel: 6,1 PB y 406 núcleos en esta descripción."
+  - id: src-memoria
+    url: "https://www.cefca.es/doc/transparency_portal/cuentas_anuales/CuentasAnuales2016.pdf#page=40"
+    titulo: "CEFCA — Cuentas anuales 2016, instalación del centro de datos"
+    editor: CEFCA
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "Sistemas principales instalados en 2015."
+  - id: src-ppt
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=xgvqAmmmJ%2Bsn2tiL8wvHnagq2oqMOEqH8veCc6PBl92Jxts6b9z3%2B1US2d5udzi%2BM%2F86h8%2F%2BZRsJxHnTPiekCA7ugKsJNfpOdtnQIqfPKlkZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "CEFCA — PPT CEFCA-2025-20002, pp. 3–4 y 9"
+    editor: "CEFCA / PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2025-05-08"
+    fecha_consulta: "2027-01-01"
+  - id: src-adjudicacion
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zN1akaZC%2FChsZ8MegvTMxLx6LLYe7ypP6BjQBeOQJXx0qWy7sqd4DegJBgKFt%2Fx95GbAR%2BrZBtFj8VYGUb%2FSRe56warnYK4v83KcIChBJym1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+    titulo: "CEFCA — Resolución de adjudicación lote 1, p. 7"
+    editor: "CEFCA / PLACSP"
+    tipo: oficial
+    fecha_publicacion: "2025-08-01"
+    fecha_consulta: "2027-01-01"
+    cita: "Adjudicación a BIOS Technology Solution SLU, 154.500 euros sin IVA, dos GPU adicionales por servidor."
+  - id: src-recepcion
+    url: "https://www.cefca.es/doc/transparency_portal/contratos/contratos_adjudicados_2025.pdf#page=1"
+    titulo: "CEFCA — Contratos adjudicados 2025, lote 1 y fecha acta recepción"
+    editor: CEFCA
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "CEFCA-2025-20002 lote 1, fecha acta de recepción: 20/11/2025."

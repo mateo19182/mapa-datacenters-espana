@@ -23,8 +23,11 @@ estado_detalle: >-
   finalización prevista en 2029. Orientado a clientes hiperescalares. En marzo de 2026 DATA4 puso en
   operación el primero de los cuatro edificios, con refrigeración en circuito cerrado sin consumo de
   agua.
-  El informe RSE 2025 de Data4 (p. 38) distingue dos certificaciones BREEAM Excellent para MAD02: DC01 (74,46 %) y DC02 (77,28 %). La acreditación del segundo no establece su fecha de puesta en operación ni la potencia entregada.
-estado_fuentes: [src-2, src-3, src-d4-rse2025]
+  El informe RSE 2025 de Data4 (p. 38) distingue dos evaluaciones BREEAM Excellent para MAD02:
+  DC01 (74,46 %) y DC02 (77,28 %). La nota publicada por @aslan el 5 de septiembre de 2025
+  precisa que la de DC02 corresponde a la fase de diseño, sin acreditar certificación final,
+  puesta en operación ni potencia entregada; la etapa de DC01 no se especifica.
+estado_fuentes: [src-2, src-3, src-d4-rse2025, src-aslan-breeam-20250905]
 fecha_puesta_en_servicio: "2026-03"
 
 potencia:
@@ -81,7 +84,10 @@ superficie_parcela_m2: 67000
 inversion_anunciada_eur: 530000000
 refrigeracion: >-
   El primer edificio incorpora un sistema de refrigeración en circuito cerrado que, según la
-  compañía, permite operar sin consumo de agua.
+  compañía, permite operar sin consumo de agua de refrigeración. La nota de diseño de DC02
+  publicada por @aslan describe a escala de campus recuperación de calor para viviendas,
+  reutilización de aguas pluviales y grises y fotovoltaica propia, sin cuantificar rendimiento
+  real, conexión a viviendas ni potencia fotovoltaica instalada.
 
 agua:
   circuito: cerrado
@@ -129,11 +135,11 @@ incertidumbres:
       - src-3
 
   - campo: fases
-    descripcion: "El informe RSE 2025 diferencia DC01 y DC02 en MAD02 con BREEAM Excellent, sin identificar fecha operativa ni capacidad entregada del segundo edificio."
-    fuentes: [src-d4-rse2025]
+    descripcion: "El informe RSE 2025 diferencia DC01 y DC02 en MAD02 con BREEAM Excellent. @aslan precisa Design Stage para DC02; no hay certificado final ni fecha operativa o capacidad entregada acreditados para el segundo edificio."
+    fuentes: [src-d4-rse2025, src-aslan-breeam-20250905]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1
@@ -184,3 +190,12 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "MAD02 DC01 74,46 % EXCELLENT; MAD02 DC02 77,28 % EXCELLENT."
+
+  - id: src-aslan-breeam-20250905
+    url: https://aslan.es/data4-logra-la-certificacion-breeam-excellent-design-stage-para-uno-de-sus-data-centers-en-espana/
+    titulo: DATA4 logra la certificación BREEAM Excellent — Design Stage para uno de sus data centers en España
+    editor: Asociación @aslan
+    tipo: asociacion
+    fecha_publicacion: "2025-09-05"
+    fecha_consulta: "2027-01-01"
+    cita: "BREEAM® Excellent – Design Stage para el edificio DC02 de su campus MAD2 de San Agustín del Guadalix."

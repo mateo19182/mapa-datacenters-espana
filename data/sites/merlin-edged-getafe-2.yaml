@@ -27,34 +27,17 @@ estado_detalle: >-
   solicitada, con servicio previsto en el segundo semestre de 2029. En noviembre de 2026 MERLIN
   mantiene en curso la demolición y prevé la licencia de construcción en el primer trimestre de
   2027. La web de Edged repite un bloque "Now Open" y 20 MW que contradice tanto su ficha técnica
-  como el informe del propietario. No se acredita apertura ni capacidad operativa.
+  como el informe del propietario. No se acredita apertura ni capacidad operativa. El informe original
+  9M26 precisa que MAD-GET02 está reservado comercialmente; no acredita contrato definitivo,
+  licencia concedida ni entrega.
 estado_fuentes:
   - src-1
   - src-spec-mad02
   - src-merlin-6m26
   - src-merlin-9m26
+  - src-merlin-9m26-pdf
 
 potencia:
-  - tipo: no_especificado
-    valor_mw: 48
-    ambito: edificio
-    referencia: "Critical Load Capacity (encabezado de la ficha)"
-    estado_asociado: en_tramitacion
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-1, src-3, src-merlin-6m26 ]
-    nota: 'Cifra de la ficha comercial. No acredita capacidad entregada: el informe 6M26 sitúa MAD-GET
-      02 en demolición preparatoria, con licencia de construcción solicitada. La página repite un
-      bloque de 20 MW y "Now Open" incompatible con ese estado.'
-  - tipo: no_especificado
-    valor_mw: 20
-    ambito: edificio
-    referencia: "Critical Load Capacity (segundo bloque de la misma ficha)"
-    estado_asociado: en_tramitacion
-    fecha_dato: "2026-08-31"
-    fuentes: [ src-1, src-3, src-merlin-6m26 ]
-    nota: "Cifra de la ficha comercial. No acredita capacidad entregada: el informe 6M26 sitúa MAD-GET
-      02 en demolición preparatoria, con licencia de construcción solicitada. La página repite un
-      bloque de 20 MW y \"Now Open\" incompatible con ese estado."
   - tipo: it
     valor_mw: 48
     ambito: edificio
@@ -63,6 +46,7 @@ potencia:
     fecha_dato: 2026-06-30
     fuentes:
       - src-merlin-6m26
+      - src-merlin-9m26-pdf
     nota: Capacidad futura del segundo edificio, no ampliación operativa de MAD01. La tabla indica
       demolición en curso, licencia solicitada y servicio previsto en el segundo semestre de 2029.
   - tipo: conexion_red
@@ -78,7 +62,8 @@ potencia:
       en MW IT.
 
 refrigeracion: >-
-  Sistema ThermalWorks sin consumo de agua (WUE 0,00 l/kWh); PUE de diseño de cartera 1,15;
+  Diseño ThermalWorks sin agua de refrigeración (0,00 l/kWh de refrigeración, según Edged);
+  PUE 1,15 de diseño de cartera, sin periodo de medición del edificio;
   transferencia de calor con glicol y enfriadoras de techo refrigeradas por aire; evaporadores de
   circuito cerrado para la refrigeración secundaria; 500 kW por pasillo caliente.
 
@@ -90,10 +75,9 @@ agua:
     Edged declara que el sistema no consume agua.
   origen: null
   consumo_m3_ano: null
-  wue_l_kwh: 0
   nota: >-
-    Cifra publicada por el operador para toda su cartera y repetida en la ficha de este edificio;
-    no hay medición independiente ni consumo declarado en metros cúbicos.
+    Edged publica 0,00 l/kWh de refrigeración y PUE 1,15 de diseño de cartera; no acredita WUE
+    normalizado medido del edificio ni un periodo de medición o consumo en metros cúbicos.
   fuentes: [src-3]
 enlaces_proyecto:
   - "https://www.edged.es/madrid-getafe-2"
@@ -101,11 +85,11 @@ enlaces_proyecto:
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      La ficha de Edged para Madrid-Getafe 2 muestra "48 MW Critical Load Capacity" en el
-      encabezado y "20 MW Critical Load Capacity" en el bloque inferior. La versión en español de
-      la misma página, consultada en agosto de 2026, repite las dos cifras, de modo que no es un
-      error puntual de una traducción. Se conservan ambos valores sin elegir.
-    fuentes: [src-1, src-3]
+      Edged mantiene 48 MW de carga crítica en el encabezado y 20 MW con apertura en el bloque inferior.
+      La tabla IT del informe 9M26 de MERLIN distingue MAD-GET01 (20 MW) de MAD-GET02 (48 MW previstos).
+      Se conserva el conflicto comercial como discrepancia documental, no como potencias adicionales.
+      Los 48 MW se registran una sola vez como IT futura; no se atribuyen 20 MW a MAD02.
+    fuentes: [src-1, src-3, src-merlin-9m26-pdf]
   - campo: estado
     descripcion: >-
       La ficha web de Edged muestra "Now Open", pero la ficha técnica enlazada identifica MAD02 en
@@ -131,7 +115,7 @@ incertidumbres:
       - src-merlin-6m26
 
 confianza: baja
-ultima_verificacion: "2026-11-30"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1
@@ -196,6 +180,16 @@ fuentes:
     fecha_consulta: "2026-11-30"
     cita: En Madrid-Getafe II y Madrid-Tres Cantos progresan las obras de demolición y urbanización,
       respectivamente, con las licencias de construcción previstas para el primer trimestre de 2027.
+  - id: src-merlin-9m26-pdf
+    url: "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Resumen-Ejecutivo-9M26.pdf#page=7"
+    titulo: "MERLIN Properties — Resumen ejecutivo 9M26, informe de actividad, páginas 6–7"
+    editor: "MERLIN Properties"
+    tipo: empresa
+    fecha_publicacion: "2026-11-12"
+    fecha_consulta: "2027-01-01"
+    cita: "MAD-GET 02 (48 MW): demolición próxima a finalizar, licencia solicitada prevista 1T27, reservado; tabla IT p. 7."
+
+
 fases:
   - nombre: Desarrollo MAD-GET 02
     estado: en_tramitacion

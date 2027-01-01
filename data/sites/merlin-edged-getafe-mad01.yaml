@@ -42,26 +42,6 @@ estado_fuentes:
 
 potencia:
   - tipo: no_especificado
-    valor_mw: 20
-    ambito: edificio
-    referencia: "Critical Load Capacity"
-    estado_asociado: operativo
-    fecha_dato: "2026-08-29"
-    fuentes: [ src-1, src-merlin-6m26 ]
-    nota: "La cifra describe el total del edificio y no se añade a las otras lecturas de 20 MW. Edged
-      presenta actualmente MAD01 como operativo; el informe de MERLIN de julio de 2026 preveía las
-      conexiones finales para octubre. No consta el día de su terminación."
-  - tipo: no_especificado
-    valor_mw: 20
-    ambito: edificio
-    referencia: "Capacidad en operación (MERLIN, enero 2025)"
-    estado_asociado: operativo
-    fecha_dato: "2025-01-14"
-    fuentes: [ src-3, src-merlin-6m26 ]
-    nota: La cifra describe el total del edificio y no se añade a las otras lecturas de 20 MW. Edged
-      presenta actualmente MAD01 como operativo; el informe de MERLIN de julio de 2026 preveía las
-      conexiones finales para octubre. No consta el día de su terminación.
-  - tipo: no_especificado
     valor_mw: 27
     ambito: edificio
     referencia: "Capacidad ampliable"
@@ -85,15 +65,18 @@ potencia:
     referencia: "Potencia eléctrica instalada para uso IT según la ingeniería del proyecto"
     estado_asociado: operativo
     fecha_dato: "2024-10"
-    fuentes: [ src-7, src-merlin-6m26, src-spec-mad01 ]
+    fuentes: [ src-7, src-merlin-6m26, src-spec-mad01, src-1, src-3 ]
     nota: >-
       JG Ingenieros tipifica los 20 MW como potencia instalada para uso IT. El informe 6M26 de
       MERLIN confirma ese total IT equipado, aunque todavía preveía las conexiones finales para
       octubre. El estado operativo corresponde a la ficha actual MAD01 de Edged. No consta el día de
-      energización completa; estas lecturas describen el mismo edificio y no se suman.
+      energización completa. Las fichas comerciales de Edged y MERLIN de 2025 citan 20 MW de
+      capacidad sin tipificar, ya identificados como los mismos 20 MW IT; no se crean filas
+      adicionales de potencia sin especificar.
 
 refrigeracion: >-
-  Sistema ThermalWorks sin consumo de agua (WUE 0,00 l/kWh); PUE anualizado de 1,15; plantas
+  Diseño ThermalWorks sin agua de refrigeración (0,00 l/kWh de refrigeración, según Edged);
+  PUE 1,15 anualizado de diseño de cartera, sin periodo de medición del edificio; plantas
   enfriadoras condensadas por aire con distribución de agua fría glicolada y evaporadores de
   circuito cerrado; 500 kW por pasillo caliente, hasta 70 kW por rack en refrigeración por aire y
   hasta 200 kW por rack si se pasa a refrigeración líquida.
@@ -107,11 +90,11 @@ agua:
     nulo.
   origen: null
   consumo_m3_ano: null
-  wue_l_kwh: 0
   nota: >-
-    JG Ingenieros cifra en unos 290 millones de litros al año el agua que se ahorra respecto a una
-    solución con torres de refrigeración; es un ahorro estimado frente a una alternativa, no un
-    consumo, y por eso no se registra como cifra de consumo.
+    Edged publica 0,00 l/kWh de refrigeración y PUE 1,15 de diseño de cartera. No acredita WUE
+    normalizado medido del edificio ni un periodo de medición. JG Ingenieros estima unos 290
+    millones de litros de ahorro anual frente a torres de refrigeración; no es consumo efectivo,
+    ni captación autorizada, ni WUE medido.
   fuentes: [ src-7, src-8 ]
 enlaces_proyecto:
   - "https://www.edged.es/madrid-getafe"
@@ -180,7 +163,7 @@ incertidumbres:
       - src-spec-mad01
 
 confianza: alta
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1

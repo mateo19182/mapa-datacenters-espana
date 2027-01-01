@@ -90,7 +90,9 @@ refrigeracion: >-
   La compañía declara consumo cero de agua y energía 100% renovable; los grupos
   electrógenos de respaldo funcionan con biodiésel HVO100. La ficha técnica del
   edificio declara redundancia N+1 en alimentación ininterrumpida y N+2 en
-  refrigeración, y certificación LEED Gold.
+  refrigeración. El registro del certificador USGBC identifica BCN1 en Av. del Maresme 43,
+  Sant Adrià, con LEED v4 BD+C: Data Centers Gold, 73 puntos y fecha 21 de octubre de 2026.
+  Es una certificación de construcción y diseño, no una medición de consumo o PUE.
 enlaces_proyecto:
   - "https://www.digitalrealty.com/data-centers/emea/barcelona/bcn1"
 
@@ -112,8 +114,10 @@ incertidumbres:
   - campo: superficie_construida_m2
     descripcion: >-
       Los 15.000 m² son el "total building size" que publica la compañía en la
-      ficha del edificio. No consta si incluye o no la superficie técnica.
-    fuentes: [src-6]
+      ficha del edificio. El registro LEED muestra 13.536 m² en el ámbito del proyecto
+      certificado, no necesariamente toda la superficie construida; no se sustituye la
+      cifra del operador ni se calcula una diferencia como superficie técnica.
+    fuentes: [src-6, src-usgbc-leed-20261021]
   - campo: potencia
     descripcion: >-
       Ninguna de las fuentes localizadas especifica si los 14 MW son carga TI,
@@ -146,7 +150,7 @@ incertidumbres:
       - src-dlr-20261029
 
 confianza: media
-ultima_verificacion: "2026-12-29"
+ultima_verificacion: "2027-01-01"
 
 fuentes:
   - id: src-1
@@ -275,3 +279,11 @@ fuentes:
     fecha_publicacion: "2026-10-06"
     fecha_consulta: "2026-12-29"
     cita: "Capacidades escalables desde 1G hasta 100G, sujetas a disponibilidad técnica y comercial."
+
+  - id: src-usgbc-leed-20261021
+    url: https://www.usgbc.org/projects/digital-realty-bcn1
+    titulo: USGBC — Digital Realty BCN1, project directory
+    editor: U.S. Green Building Council
+    tipo: asociacion
+    fecha_consulta: "2027-01-01"
+    cita: "LEED v4 BD+C: Data Centers | gold | 73 | October 21, 2026"

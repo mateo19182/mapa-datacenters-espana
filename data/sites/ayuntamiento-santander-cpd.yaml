@@ -1,0 +1,49 @@
+id: ayuntamiento-santander-cpd
+nombre: "Ayuntamiento de Santander — CPD municipal"
+alias: []
+tipo: edificio
+operador: "Ayuntamiento de Santander"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Santander"
+  provincia: "Cantabria"
+  ccaa: "Cantabria"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt22, src-ppt26]
+
+estado: operativo
+estado_detalle: "Centro físico de proceso de datos municipal, documentado en el PPT de Red.es firmado el 26 de diciembre de 2022 (p. 10) como instalación existente en dependencias municipales de Santander. El PPT de 339/2026, firmado el 4 de noviembre de 2026, confirma la infraestructura existente y la renovación prevista. El órgano informa de un segundo CPD, pero no se registra como un sitio separado al no acreditarse su ubicación geográfica independiente. No se atribuye al contrato nueva puesta en servicio ni recepción."
+estado_fuentes: [src-ppt22, src-ppt26]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt22, src-ppt26]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt22, src-ppt26]
+
+confianza: alta
+ultima_verificacion: "2027-01-01"
+
+fuentes:
+  - id: src-ppt22
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d3e41844-1be2-4989-9308-f41d894c2378&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=10"
+    titulo: "Red.es — PPT suministro e implantación de hardware, firmado 26 diciembre 2022, p. 10"
+    editor: "Red.es"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "El CPD municipal está ubicado en dependencias propias en Santander y aloja servicios municipales."
+  - id: src-ppt26
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=CPgK38P736DsxY0PSbyGFFwY0WmuR%2Bk%2FvLV4vE4K2AINpFsYZvR1RAKT%2BBSP2Pn6GBOrx889M5C7pzK3JNyJGirTGKYx4uQusT7b%2BuKkKtt7QB3HKyQaFUExmUVQCerk&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4"
+    titulo: "Ayuntamiento de Santander — PPT 339/2026, firmado 4 noviembre 2026, p. 4"
+    editor: "Ayuntamiento de Santander"
+    tipo: oficial
+    fecha_consulta: "2027-01-01"
+    cita: "El Ayuntamiento declara disponer de dos CPDs con infraestructura instalada. Suministro propuesto de renovación."

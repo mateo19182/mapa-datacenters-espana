@@ -1,9 +1,10 @@
 id: ppa-data4-totalenergies-espana
-nombre: "PPA Data4 — 30 MW eólicos y solares de TotalEnergies en España"
+nombre: "PPA Data4 — 30 MW equivalentes eólicos y solares de TotalEnergies en España"
 tipo: hibrida
 tipo_detalle: "Parques eólicos y plantas solares de TotalEnergies en España."
 potencia_mw: 30
-tipo_potencia: nominal
+tipo_potencia: no_especificado
+potencia_nota: "La nota conjunta describe capacidad equivalente de 30 MW, sin tipificar la potencia nominal. Los 610 GWh corresponden al volumen contractual de una década."
 capacidad_mwh: null
 energia_total_gwh: 610
 energia_nota: "610 GWh es el volumen total de energía a lo largo de los 10 años del contrato."
@@ -17,8 +18,8 @@ ccaa: null
 lat: null
 lon: null
 precision: desconocida
-estado: en_construccion
-estado_detalle: "En noviembre de 2025 las plantas estaban «a punto de empezar a producir»; el suministro arranca en enero de 2026."
+estado: operativo
+estado_detalle: "La nota original preveía suministro contractual desde enero de 2026. El informe de sostenibilidad 2026 identifica las plantas españolas como recientemente puestas en servicio; estado de generación, no prueba de entrega efectiva a los CPD ni fecha exacta."
 fecha_firma: "2025-11-04"
 adicionalidad: nueva_construccion
 adicionalidad_fuentes: [src-1]
@@ -28,9 +29,9 @@ cpds_declarados: "Instalaciones de Data4 en España (la fuente no identifica cu�
 incertidumbres:
   - campo: municipio
     descripcion: "No se identifican las plantas eólicas y solares ni su ubicación."
-    fuentes: [src-1]
+    fuentes: [src-1, src-total-ppa, src-total-rse]
 confianza: media
-ultima_verificacion: "2026-08-29"
+ultima_verificacion: "2027-01-01"
 fuentes:
   - id: src-1
     url: "https://www.energetica-india.net/news/totalenergies-to-supply-power-to-data4-from-30-mw-wind-and-solar-plants-in-spain"
@@ -40,3 +41,18 @@ fuentes:
     fecha_publicacion: "2025-11-06"
     fecha_consulta: "2026-08-29"
     cita: "30 MW, which are about to start production [...] 10 years [...] 610 GWh"
+  - id: src-total-ppa
+    url: "https://totalenergies.com/system/files/documents/totalenergies_pr-totalenergies-supply-renewable-electricity-Data4s-data-centers-10-years_2025_en.pdf#page=1"
+    titulo: "TotalEnergies y Data4 — acuerdo de suministro a diez años"
+    editor: "TotalEnergies / Data4"
+    tipo: empresa
+    fecha_publicacion: "2025-11-04"
+    fecha_consulta: "2027-01-01"
+    cita: "610 GWh previstos, equivalente a 30 MW."
+  - id: src-total-rse
+    url: "https://totalenergies.com/system/files/documents/totalenergies_sustainability-climate-2026-progress-report_2026_en.pdf#page=60"
+    titulo: "TotalEnergies Sustainability & Climate 2026 Progress Report, p. 60"
+    editor: "TotalEnergies"
+    tipo: empresa
+    fecha_consulta: "2027-01-01"
+    cita: "Recently commissioned Spanish wind and solar farms."
