@@ -2,8 +2,16 @@
 import Base from '../layouts/Base.astro'
 import Listado from '../components/Listado.astro'
 import companias from '../data/companias.json'
+import sitios from '../data/sitios.json'
 import { ESTADO_ETIQUETA, ORDEN_ESTADOS, numero } from '../lib/etiquetas.js'
 import Termino from '../components/Termino.astro'
+const sinOperador = sitios.filter((s) => !s.operador)
+const sinOperadorPlanificado = sinOperador.filter((s) =>
+  s.estado !== 'cancelado' && s.potencia_por_etapa?.prevista?.it?.valor_mw != null,
+)
+const mwItPrevistosSinOperador = sinOperadorPlanificado.reduce(
+  (total, s) => total + s.potencia_por_etapa.prevista.it.valor_mw, 0,
+)
 const regiones = [...new Set(companias.flatMap((c) => c.ccaas))].sort((a, b) => a.localeCompare(b, 'es'))
 const filtros = [{ nombre: 'region', etiqueta: 'Comunidad', opciones: regiones.map((r) => ({ valor: r, etiqueta: r })) }]
 const ordenes = [{ valor: 'nombre', etiqueta: 'Operador' }, { valor: 'emplazamientos', etiqueta: 'Más emplazamientos', numerico: true, direccion: 'desc' }, { valor: 'it', etiqueta: 'Más MW IT operativos', numerico: true, direccion: 'desc' }]
@@ -13,6 +21,14 @@ const ordenes = [{ valor: 'nombre', etiqueta: 'Operador' }, { valor: 'emplazamie
     <h1>Operadores</h1>
     <p class="sumario">{numero(companias.length)} operadores con emplazamientos documentados.</p>
     <p class="pequeno"><a href="/inversion">Propietarios y grupos cotizados</a></p>
+    {sinOperador.length > 0 && (
+      <p class="pequeno silencio" id="sin-operador">
+        Hay {numero(sinOperador.length)} emplazamientos sin operador asignado; no aparecen en este listado.
+        {sinOperadorPlanificado.length > 0 && <>{' '}El total nacional incluye {numero(mwItPrevistosSinOperador, 3)} MW IT previstos de
+          {' '}{sinOperadorPlanificado.map((s, i) => <>{i > 0 ? ', ' : ''}<a href={`/proyecto/${s.id}`}>{s.nombre}</a></>)}.
+          Esos MW no se incluyen en la suma por operadores.</>}
+      </p>
+    )}
     <Listado nombre="operadores" filtros={filtros} ordenes={ordenes} porPagina={25}>
       <div class="tabla-envoltorio"><table class="tabla-fichas">
         <thead><tr><th>Operador</th><th class="num">Emplazamientos</th><th>Por estado</th><th class="num"><Termino id="mw-it">MW IT</Termino> operativos</th><th class="num">Con dato IT</th><th>Comunidades</th></tr></thead>

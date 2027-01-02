@@ -1,0 +1,70 @@
+id: h12o-madrid-cpd-principal
+nombre: "Hospital Universitario 12 de Octubre — CPD principal"
+alias: ["CPD H12O", "Clúster Quimera i+12", "H12O"]
+tipo: edificio
+operador: "Hospital Universitario 12 de Octubre"
+modelo: corporativo
+ubicacion:
+  municipio: Madrid
+  provincia: Madrid
+  ccaa: Comunidad de Madrid
+  direccion: "Hospital Universitario 12 de Octubre"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-memoria]
+estado: operativo
+estado_detalle: >-
+  La memoria de gestión de 2024 del hospital documenta la migración del
+  antiguo CPD a su nuevo CPD principal. La antigua Residencia General ha
+  sido demolida; no se añade como otro centro activo. El Instituto de
+  Investigación i+12 publica un clúster Quimera i+12-CPD H12O, con
+  recursos acelerados NVIDIA K20m. No se asigna a este CPD principal
+  el número de tarjetas del servicio, pues no se ha verificado su
+  ubicación física tras la migración y el texto mezcla servidores
+  con tarjetas sin aclarar si el número es agregado o por servidor.
+estado_fuentes: [src-memoria, src-demolicion, src-bio, src-instituto]
+potencia: []
+computo: []
+incertidumbres:
+  - campo: computo
+    descripcion: "El servicio i+12 documenta GPU K20m en su clúster Quimera, sin recuento físico atribuible al CPD principal actual; no se multiplica el número de servidores por tarjetas."
+    fuentes: [src-bio, src-instituto]
+  - campo: ubicacion
+    descripcion: "Un CPD principal en el campus hospitalario; ubicación municipal sin coordenada exacta."
+    fuentes: [src-memoria]
+  - campo: potencia
+    descripcion: "No se ha verificado potencia IT ni de conexión de red."
+    fuentes: [src-memoria]
+confianza: alta
+ultima_verificacion: "2027-01-02"
+fuentes:
+  - id: src-memoria
+    url: "https://www.comunidad.madrid/hospital/12octubre/file/11120/download?token=7Fj56Z_M#page=46"
+    titulo: "Hospital 12 de Octubre — Memoria de gestión 2024"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Migración de la Residencia General al CPD principal del hospital."
+  - id: src-demolicion
+    url: "https://www.comunidad.madrid/hospital/12octubre/noticia/hospital-publico-12-octubre-completa-demolicion-residencia-general-retirada-80000-metros-cubicos"
+    titulo: "Hospital 12 de Octubre — Demolición de la antigua Residencia General"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Demolición concluida de la antigua Residencia General."
+  - id: src-bio
+    url: "https://imas12.es/servicios/servicio-de-bioinformatica/"
+    titulo: "Instituto i+12 — Servicio de Bioinformática"
+    editor: "Instituto de Investigación Sanitaria Hospital 12 de Octubre"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Clúster Quimera i+12-CPD H12O, equipos con GPU K20m."
+  - id: src-instituto
+    url: "https://imas12.es/wp-content/uploads/Doc_imas12/Memorias%20i%2B12/251003_MEMORIA%20ACTIVIDAD%202024%20Instituto%20i%2B12_TOTAL_OK.pdf#page=39"
+    titulo: "Instituto i+12 — Memoria actividad 2024, plataforma bioinformática"
+    editor: "Instituto de Investigación Sanitaria Hospital 12 de Octubre"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Inventario institucional del clúster Quimera."

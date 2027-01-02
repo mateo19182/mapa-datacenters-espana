@@ -1,0 +1,96 @@
+id: ihcantabria-santander-galerna
+nombre: "IHCantabria — CPD y supercomputador Galerna"
+alias: ["IHCantabria", "IH-IT Lab", "Galerna", "Neptuno", "Neptune", "Poseidón"]
+tipo: campus
+operador: "Fundación Instituto de Hidráulica Ambiental de Cantabria"
+modelo: corporativo
+ubicacion:
+  municipio: Santander
+  provincia: Cantabria
+  ccaa: Cantabria
+  direccion: "Parque Científico y Tecnológico de Cantabria"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-campus, src-lab]
+estado: operativo
+estado_detalle: >-
+  El laboratorio de tecnologías de la información y supercomputación del
+  instituto declara gestionar dos CPD propios. Se registra únicamente el
+  emplazamiento institucional documentado, sin desglosar dos ubicaciones
+  físicas distintas. El instituto inauguró Galerna el 2 de junio de 2026,
+  con 32 nodos de cómputo, más de 6.000 núcleos, unos 30 TB de memoria y
+  almacenamiento paralelo de 3 PB. El reparto incluye 26 nodos de CPU
+  general, dos de memoria elevada, dos acelerados por GPU y dos de
+  visualización. Neptuno es el sistema anterior, adquirido en 2012, no otro
+  emplazamiento. La evaluación técnica de la oferta del suministro de
+  Galerna describe dos nodos con dos NVIDIA L40S por nodo y dos nodos de
+  visualización con una A16 por nodo; no hay un recuento literal total de
+  aceleradores instalado en la noticia de inauguración.
+estado_fuentes: [src-lab, src-campus, src-galerna, src-neptuno, src-oferta]
+potencia: []
+computo:
+  - tipo: gpu
+    modalidad: instalado
+    ambito: sistema
+    sistema: "Galerna"
+    unidades: null
+    tipo_unidad: acelerador
+    estado: operativo
+    fecha_dato: "2026-06-02"
+    fuentes: [src-galerna, src-oferta]
+    nota: >-
+      Dos nodos GPU confirmados en la inauguración, no dos tarjetas.
+      Los modelos y distribución por nodo descritos en la oferta de
+      adquisición no constituyen un inventario físico de aceleradores
+      vigente. Tampoco se suman los nodos de visualización como tarjetas.
+incertidumbres:
+  - campo: ubicacion
+    descripcion: "Se registra un emplazamiento institucional a nivel municipal; no se confirma la ubicación independiente del segundo CPD."
+    fuentes: [src-campus, src-lab]
+  - campo: computo
+    descripcion: "No consta recuento literal total de GPU instaladas ni verificación individual actual de modelos."
+    fuentes: [src-galerna, src-oferta]
+  - campo: potencia
+    descripcion: "No se ha verificado potencia IT, de acceso o eficiencia medida."
+    fuentes: [src-galerna]
+confianza: alta
+ultima_verificacion: "2027-01-02"
+fuentes:
+  - id: src-campus
+    url: "https://ihcantabria.com/instalaciones-experimentales/nuestro-campus/"
+    titulo: "IHCantabria — Nuestro campus"
+    editor: "IHCantabria"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Laboratorio de supercomputación y tecnologías de la información en el campus PCTCAN."
+  - id: src-lab
+    url: "https://ihcantabria.com/instalaciones-experimentales/laboratorio-de-tecnologias-de-la-informacion/"
+    titulo: "IHCantabria — Laboratorio de tecnologías de la información y supercomputación"
+    editor: "IHCantabria"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "El laboratorio gestiona dos centros de procesamiento de datos."
+  - id: src-galerna
+    url: "https://ihcantabria.com/en/ihcantabria-inaugurates-galerna-its-new-more-efficient-and-sustainable-supercomputing-infrastructure/"
+    titulo: "IHCantabria — Inauguración de Galerna"
+    editor: "IHCantabria"
+    tipo: oficial
+    fecha_publicacion: "2026-06-02"
+    fecha_consulta: "2027-01-02"
+    cita: "32 nodos, dos acelerados por GPU, dos de visualización, más de 6.000 núcleos, unos 30 TB de RAM y 3 PB."
+  - id: src-neptuno
+    url: "https://ihcantabria.com/instalaciones-experimentales/laboratorio-de-tecnologias-de-la-informacion/supercomputacion/"
+    titulo: "IHCantabria — Supercomputación"
+    editor: "IHCantabria"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Poseidón y Neptuno son generaciones anteriores del clúster institucional."
+  - id: src-oferta
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=RUnkjGSp3CwPDZ2BJ1jKVCzR5iVwkzPfy9lBSVYUk%2BsfUPj9bzZ81Pw0G7cfvqdmX%2FMhFC1vEgmxAb8laiZaUvXqxCSNONY2PTDq3IeDmUjVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4"
+    titulo: "IHCantabria — Evaluación técnica LIC/2025/0002, oferta de Atos"
+    editor: "Fundación Instituto de Hidráulica Ambiental de Cantabria"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Oferta con dos nodos GPU, cada uno con dos L40S, y dos nodos de visualización con una A16 cada uno."

@@ -1,0 +1,49 @@
+id: diputacion-jaen-cpd
+nombre: "Diputación Provincial de Jaén — CPD corporativo"
+alias: []
+tipo: edificio
+operador: "Diputación Provincial de Jaén"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Jaén"
+  provincia: "Jaén"
+  ccaa: "Andalucía"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-ppt534, src-dir]
+
+estado: operativo
+estado_detalle: "El PPT CO-2026/534 firmado el 24/06/2026 confirma dos centros físicos de proceso de datos existentes en sedes distintas de Diputación, con infraestructura dedicada de soporte y mantenimiento. Una de esas sedes está acreditada en el municipio de Jaén mediante el propio PPT y directorio institucional. Se registra únicamente este emplazamiento, sin atribuir municipio o identidad separada al otro centro. No se asigna al nuevo contrato una puesta en servicio."
+estado_fuentes: [src-ppt534, src-dir]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-ppt534, src-dir]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-ppt534, src-dir]
+
+confianza: alta
+ultima_verificacion: "2027-01-02"
+
+fuentes:
+  - id: src-ppt534
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=aao75%2FPEruOCT%2Bvf8HFe6DfqFUilHmMAtk%2FVXjtLksKuLWqaLX5A69MNNpKrzYZvhkcuAPfOdSnP1AnL%2FTCBlVNT4WOloZjDdpPw487QI1n3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=5"
+    titulo: "Diputación de Jaén — PPT CO-2026/534, firmado 24/06/2026, pp. 5–6"
+    editor: "Diputación Provincial de Jaén / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Dos CPDs existentes en sedes distintas con infraestructura física de soporte; una sede identificada en la tabla de la página 6."
+  - id: src-dir
+    url: "https://www.dipujaen.es/conoce-diputacion/areas-organismos-empresas/recaudacion/conoce-el-area/sedes.html"
+    titulo: "Diputación de Jaén — directorio institucional de sedes"
+    editor: "Diputación Provincial de Jaén"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "El directorio acredita el municipio de Jaén para la sede identificada en el PPT."

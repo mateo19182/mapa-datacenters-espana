@@ -33,9 +33,12 @@ estado_detalle: >-
   cimentación). El 16 de octubre de 2025 se concedió la licencia ambiental (decreto 4593,
   expediente 320/2024/0004); la Junta de Gobierno Local del 22 de diciembre otorgó la licencia
   de obras de fase 1 (138/2023/036), condicionada al proyecto ejecutivo y demás requisitos.
+  El 29 de octubre de 2026 la contratista Promael confirmó su participación en ingeniería y
+  ejecución de la infraestructura eléctrica, con previsión de servicio en 2027, primera fase
+  modular de unos 4 MW y 8 MW totales. No confirma la entrega o energización.
   Los plazos de inicio y finalización (uno y tres años desde el día siguiente a la
   notificación) no son fechas de comienzo o recepción: no consta cuándo se notificó.
-estado_fuentes: [src-1, src-2, src-3, src-5, src-adam-historia-20261017, src-jgl-20250908, src-jgl-20251222]
+estado_fuentes: [src-1, src-2, src-3, src-5, src-adam-historia-20261017, src-jgl-20250908, src-jgl-20251222, src-promael-20261029]
 
 potencia:
   - tipo: no_especificado
@@ -63,7 +66,7 @@ potencia:
     referencia: "Primera fase, cuatro salas"
     estado_asociado: en_construccion
     fecha_dato: "2025-10"
-    fuentes: [src-2]
+    fuentes: [src-2, src-promael-20261029]
   - tipo: conexion_red
     valor_mw: 5
     ambito: fase
@@ -119,11 +122,13 @@ incertidumbres:
       La ficha actual de Adam da 5 MW eléctricos contratados para la fase 1 y ocho salas, frente a
       cuatro salas y 4 MW publicados en el anuncio inicial. El Ayuntamiento tipifica 8 MW instalados
       para el edificio completo. Se conservan los alcances y las previsiones; los 5 MW contratados
-      no acreditan puesta en servicio ni carga IT.
+      no acreditan puesta en servicio ni carga IT. Promael corrobora 4 MW iniciales y 8 MW
+      totales sin tipificar; no desmiente los 5 MW eléctricos contratados, de otra magnitud.
     fuentes:
       - src-1
       - src-2
       - src-3
+      - src-promael-20261029
   - campo: ubicacion
     descripcion: >-
       Baxtel sitúa este proyecto en Carrer dels Artesans (Parc Tecnològic del
@@ -150,7 +155,7 @@ incertidumbres:
     fuentes: [ src-3, src-adam-historia-20261017 ]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-02"
 
 fuentes:
   - id: src-1
@@ -242,3 +247,12 @@ fuentes:
       Concesión de licencia urbanística de fase 1, parcela PC1-M-02.01, carrer de
       Creu Casas i Sicart; licencia ambiental 320/2024/0004 (16/10/2025). Condiciones de
       suministro a 25 kV en página PDF 84.
+
+  - id: src-promael-20261029
+    url: https://www.promael.com/noticias/promael-participa-en-el-nuevo-data-center-de-adam-en-parc-de-l-alba
+    titulo: Promael participa en el nuevo data center de Adam en Parc de l’Alba
+    editor: Promael
+    tipo: empresa
+    fecha_publicacion: "2026-10-29"
+    fecha_consulta: "2027-01-02"
+    cita: "Primera fase de salas modulares y una potencia inicial de alrededor de 4 MW, dentro de una capacidad total prevista de 8 MW."

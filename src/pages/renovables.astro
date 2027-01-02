@@ -32,7 +32,7 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
   <div class="contenedor">
     <h1>Renovables y almacenamiento</h1>
     <p class="sumario">Contratos de energía, generación asociada y baterías con vínculo documentado al sector.</p>
-    <p class="pequeno silencio">{renovables.length} registros · {renovables.filter((r) => r.tipo_vinculo === 'ppa').length} PPA · Verificación más reciente: {fechaLegible(fechaVerificacion)} · <a href="/datos/renovables.json" download>Descargar JSON</a></p>
+    <p class="pequeno silencio">{renovables.length} registros · {renovables.filter((r) => r.tipo_vinculo === 'ppa').length} registros vinculados a PPA · Verificación más reciente: {fechaLegible(fechaVerificacion)} · <a href="/datos/renovables.json" download>Descargar JSON</a></p>
     <p class="nota pequeno">Un <Termino id="ppa">PPA</Termino> no acredita conexión directa a un CPD. Carteras y contratos pueden solaparse; se consultan por separado.</p>
 
     <h2 id="activos">Consultar activos</h2>
@@ -47,6 +47,9 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
                 <p>Verificado el {fechaLegible(r.ultima_verificacion)}.</p>
                 {r.estado_detalle && <p>{r.estado_detalle}</p>}
                 {r.capacidad_nota && <p>{r.capacidad_nota}</p>}
+                {r.potencia_nota && <p>{r.potencia_nota}</p>}
+                {r.energia_anual_gwh != null && <p>{numero(r.energia_anual_gwh, 3)} GWh/año publicados. {r.energia_anual_nota}</p>}
+                {r.energia_anual_gwh == null && r.energia_anual_nota && <p>{r.energia_anual_nota}</p>}
                 {r.incertidumbres?.length > 0 && <ul>{r.incertidumbres.map((u) => <li>{u.descripcion}</li>)}</ul>}
                 <ul class="fuentes-activo">{r.fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener nofollow">{f.titulo ?? f.medio ?? f.url}</a>{f.fecha_publicacion && ` · ${fechaLegible(f.fecha_publicacion)}`}</li>)}</ul>
               </details>
@@ -67,8 +70,9 @@ const decreto = normativa.find((n) => n.id === 'rd-1032-2026')
       <p class="pequeno"><a href={`/normativa/${decreto.id}`}>{tituloNorma(decreto)}</a> · {ESTADO_NORMA_ETIQUETA[decreto.estado]}. <span class="silencio">Requisitos y plazos en su ficha.</span></p>
     </aside>}
 
-    <details class="bloque"><summary>Contratos por contraparte</summary>
-      <div class="tabla-envoltorio"><table><thead><tr><th>Contraparte</th><th class="num">PPA registrados</th></tr></thead><tbody>{contrapartes.filter((c) => c.contratos > 0).map((c) => <tr><td>{c.nombre}</td><td class="num">{c.contratos}</td></tr>)}</tbody></table></div>
+    <details class="bloque"><summary>Registros por contraparte</summary>
+      <div class="tabla-envoltorio"><table><thead><tr><th>Contraparte</th><th class="num">Registros vinculados a PPA</th></tr></thead><tbody>{contrapartes.filter((c) => c.contratos > 0).map((c) => <tr><td>{c.nombre}</td><td class="num">{c.contratos}</td></tr>)}</tbody></table></div>
+      <p class="pequeno silencio">Cada registro puede agrupar varios acuerdos o formar parte de otra cartera. No es un recuento de contratos únicos.</p>
     </details>
     <section id="contratos" class="lectura">
       <h2>Cómo leer los contratos</h2>
