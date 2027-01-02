@@ -1,0 +1,49 @@
+id: base-tarragona-cpd
+nombre: "BASE-Gestió d’Ingressos — CPD corporativo de Tarragona"
+alias: []
+tipo: edificio
+operador: "BASE-Gestió d’Ingressos (Diputació de Tarragona)"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Tarragona"
+  provincia: "Tarragona"
+  ccaa: "Cataluña"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-clima20, src-ppt86]
+
+estado: operativo
+estado_detalle: "El documento de mantenimiento de instalaciones de 2020 acredita la infraestructura física dedicada al CPD corporativo en Tarragona. El PPT 1-2026/0086-GEC aprobado el 23/10/2026 identifica el CPD de los servicios centrales en Tarragona y distingue el alojamiento externo. Sólo se registra el centro físico propio: el alojamiento externo en un centro de un tercero no constituye otro CPD propio. No se asigna al nuevo contrato puesta en servicio ni recepción."
+estado_fuentes: [src-clima20, src-ppt86]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-clima20, src-ppt86]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-clima20, src-ppt86]
+
+confianza: alta
+ultima_verificacion: "2027-01-02"
+
+fuentes:
+  - id: src-clima20
+    url: "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=ea99365d-be42-429d-a8d9-91492d69ff7c&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=61"
+    titulo: "Diputació de Tarragona — inventario de instalaciones de climatización 2020, p. 61"
+    editor: "Diputació de Tarragona / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Inventario de instalaciones existentes de climatización dedicada al CPD en el edificio de Tarragona."
+  - id: src-ppt86
+    url: "https://contractaciopublica.cat/portal-api/descarrega-document/302762775/BECDCF65A3D77ADC6D1485A8EC787F61#page=2"
+    titulo: "BASE — PPT 1-2026/0086-GEC aprobado 23/10/2026, pp. 2 y 6"
+    editor: "BASE-Gestió d’Ingressos / Generalitat de Catalunya"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Se diferencia el CPD propio de los servicios centrales de Tarragona del alojamiento en un CPD de un tercero."

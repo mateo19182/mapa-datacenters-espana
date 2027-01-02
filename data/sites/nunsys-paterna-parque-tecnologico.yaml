@@ -21,13 +21,18 @@ ubicacion:
 estado: operativo
 estado_detalle: >-
   Inaugurado el 07/07/2026 tras siete meses de renovación de la instalación existente.
-  El operador declara conformidad con estándares Tier III; la prensa de julio de 2026 atribuye certificación Tier III y ENS categoría Alta, sin acreditar el alcance de premio Uptime en la fuente primaria consultada. No es una construcción nueva: se trata de la
+  El operador declara conformidad con estándares Tier III; la prensa de julio de 2026 atribuye
+  certificación Tier III, sin acreditar el alcance de premio Uptime en la fuente primaria consultada.
+  El certificado IVAC 1724-ENS/2026 de categoría alta identifica el CPD de Paterna y sistemas de
+  información que soportan, entre otros, servicios de data center de Nunsys, Sothis e Inycom.
+  Concedido el 29 de julio de 2026, rectificado con emisión de 19 de octubre y expiración el 29
+  de julio de 2028. No es una certificación Tier o de eficiencia del edificio. No es una construcción nueva: se trata de la
   ampliación del CPD que Nunsys adquirió en 2018 y que en su día perteneció a Tissat,
   empresa creada por la Generalitat, Iberdrola y Telefónica y vendida después a Wahala. El
   plan de la compañía prevé inyecciones económicas adicionales durante los cinco años
   siguientes; el centro presta servicio a 1.500 clientes y factura cerca de 3 millones de
   euros anuales, con el objetivo de llegar a 10 millones en un lustro.
-estado_fuentes: [src-1, src-2, src-3, src-nunsys-dc, src-nunsys-ampliacion, src-nunsys-apagon]
+estado_fuentes: [src-1, src-2, src-3, src-nunsys-dc, src-nunsys-ampliacion, src-nunsys-apagon, src-ivac-ens-2026]
 fecha_puesta_en_servicio: "2026-07"
 
 potencia:
@@ -82,7 +87,7 @@ incertidumbres:
     fuentes: [src-2, src-3]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-02"
 
 fuentes:
   - id: src-1
@@ -139,3 +144,12 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "5.000 metros cuadrados distribuidos en dos edificios contiguos [...] una capacidad de TI de 1.200 metros cuadrados"
+
+  - id: src-ivac-ens-2026
+    url: https://www.nunsys.com/wp-content/uploads/2026/11/ENS.1724-4R-CERTIFICADO-ENS-ALTA-Bilingue_firmado.pdf
+    titulo: IVAC 1724-ENS/2026, certificado de conformidad ENS categoría alta
+    editor: IVAC — Instituto de Certificación
+    tipo: empresa
+    fecha_publicacion: "2026-10-19"
+    fecha_consulta: "2027-01-02"
+    cita: "Ubicación del CPD: Paterna – España. Fecha de concesión 29/07/2026; fecha de expiración 29/07/2028."

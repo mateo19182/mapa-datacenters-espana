@@ -199,6 +199,41 @@ try {
     assert.equal(await pagina.locator('#fuentes').evaluate((e) => e.open), true)
     assert.equal(await pagina.locator('#fuente-src-catalogo').isVisible(), true)
   })
+  await comprobar('Renovables: registros, potencia y GWh mantienen su ámbito documental', async () => {
+    await ir('/renovables/')
+    const activos = await (await fetch(origen + '/datos/renovables.json')).json()
+    const vinculados = activos.filter((r) => r.tipo_vinculo === 'ppa').length
+    assert((await pagina.locator('body').innerText()).includes(`${vinculados} registros vinculados a PPA`))
+    const registro = activos.find((r) => r.id === 'ppa-amazon-grenergy-espana')
+    assert(registro)
+    await pagina.locator('#explorador-renovables input[name=q]').fill('Grenergy')
+    const fila = pagina.locator('#activo-ppa-amazon-grenergy-espana')
+    await fila.waitFor({ state: 'visible' })
+    await fila.locator('summary').click()
+    const detalle = await fila.locator('details').innerText()
+    assert(detalle.includes(registro.potencia_nota))
+    assert(detalle.includes('665 GWh/año publicados'))
+    assert(detalle.includes(registro.energia_anual_nota))
+  })
+  await comprobar('Operadores: capacidad prevista sin operador se mantiene fuera de su suma', async () => {
+    await ir('/companias/')
+    const sitios = await (await fetch(origen + '/datos/sitios.json')).json()
+    const sinOperador = sitios.filter((s) => !s.operador)
+    const previstos = sinOperador.filter((s) => s.estado !== 'cancelado' && s.potencia_por_etapa?.prevista?.it?.valor_mw != null)
+    if (!sinOperador.length) {
+      assert.equal(await pagina.locator('#sin-operador').count(), 0)
+      return
+    }
+    const aviso = pagina.locator('#sin-operador')
+    assert(await aviso.isVisible())
+    assert((await aviso.innerText()).includes(`${sinOperador.length} emplazamientos sin operador asignado`))
+    assert.equal(await aviso.locator('a').count(), previstos.length)
+    for (const s of previstos) assert.equal(await aviso.locator(`a[href="/proyecto/${s.id}"]`).count(), 1)
+    if (previstos.length) {
+      const total = previstos.reduce((v, s) => v + s.potencia_por_etapa.prevista.it.valor_mw, 0)
+      assert((await aviso.innerText()).includes(`${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 3 }).format(total)} MW IT previstos`))
+    }
+  })
   await comprobar('Cronología: los hitos administrativos no son aperturas', async () => {
     await ir('/proyecto/meta-talavera-de-la-reina-torrehierro/')
     const cronologia = await pagina.locator('.cronologia-proyecto').innerText()

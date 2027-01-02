@@ -1,0 +1,163 @@
+id: ignis-arganda-del-rey-cpd-morata
+nombre: "IGNIS / B2B Nexus — CPD Morata (Arganda del Rey)"
+alias: ["CPD Morata", "PEI CPD Morata", "B2B Nexus"]
+tipo: campus
+operador: null
+propietario: null
+modelo: desconocido
+
+ubicacion:
+  municipio: "Arganda del Rey"
+  provincia: "Madrid"
+  ccaa: "Comunidad de Madrid"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-pei-resumen, src-die-parcela]
+
+estado: en_tramitacion
+estado_detalle: >-
+  B2B Nexus, S.L. promueve el PEI CPD Morata (SIA 26/176), cuyo borrador de noviembre de 2026
+  está en consultas a administraciones afectadas y personas interesadas en el procedimiento
+  de evaluación ambiental estratégica. El complejo previsto está íntegramente en Arganda del Rey
+  y reúne dos edificios CPD y dos edificios logísticos; Morata de Tajuña corresponde a parte
+  de los servicios exteriores, no a otro CPD. El BORME publicó el cambio de socio único de
+  B2B Nexus a IGNIS Energy Holdings el 9 de septiembre de 2026. La memoria económica estima
+  preliminarmente 675.652.625 euros de presupuesto de ejecución material para el complejo y un
+  plazo de ejecución y puesta en funcionamiento de la infraestructura de unos 25 meses, sin
+  fijar fecha firme de comienzo. No acredita aprobación del plan, licencia, obras, AAI ni operación.
+estado_fuentes: [src-consulta, src-pei-resumen, src-pei-economia, src-borme]
+
+potencia:
+  - tipo: conexion_red
+    valor_mw: 77
+    ambito: campus
+    referencia: "Demanda de acceso y conexión declarada en el borrador PEI/DIE (Morata 400 kV)"
+    estado_asociado: en_tramitacion
+    fecha_dato: "2026-11"
+    fuentes: [src-pei-resumen, src-die-intro]
+    nota: >-
+      El promotor declara 77 MW de capacidad de demanda ya otorgada en modalidad de autoconsumo
+      asociada a generación fotovoltaica. El permiso original y su vigencia no se han comprobado
+      independientemente. Es acceso de demanda documentado, no carga IT, suministro efectivo ni
+      potencia instalada de generación. No se asigna a cada edificio por separado.
+
+conexion_electrica:
+  subestacion: "Morata 400 kV (Red Eléctrica)"
+  tension_kv: 400
+  titular_red: "Red Eléctrica"
+  mw_concedidos: 77
+  nota: >-
+    Declaración documental de la promotora; no acredita resolución original, vigencia de acceso,
+    ejecución ni energización. El plan contiene una mención aislada a Ardoz 220 kV en el análisis
+    de alternativas, mientras el objeto y el DIE identifican Morata 400 kV; no se atribuye otro
+    permiso ni se duplica con Data Beta II/Henares.
+  fuentes: [src-pei-resumen, src-die-intro, src-die-alternativas]
+
+superficie_parcela_m2: 136798.27
+superficie_construida_m2: null
+
+agua:
+  circuito: desconocido
+  origen: "Red municipal proyectada de Morata de Tajuña / Canal de Isabel II"
+  nota: >-
+    Abastecimiento previsto para usos sanitarios y generales más otros servicios del complejo,
+    saneamiento autónomo y drenaje sostenible en diseño. No se registra consumo de agua,
+    refrigeración medida, WUE ni autorización efectiva.
+  fuentes: [src-die-agua]
+
+incertidumbres:
+  - campo: potencia
+    descripcion: >-
+      No se publica potencia IT cuantificada, reparto entre edificios, inventario de GPU ni
+      capacidad actualmente operativa. La cifra de 77 MW corresponde exclusivamente a demanda
+      declarada en el PEI/DIE, no a las plantas generadoras. La mención de Ardoz en alternativas
+      no se trata como segunda conexión. El borrador puede cambiar antes de su aprobación.
+    fuentes: [src-pei-resumen, src-die-intro, src-die-alternativas]
+  - campo: superficie_parcela_m2
+    descripcion: >-
+      El DIE cifra 136.798,27 m² de ámbito del recinto previsto compuesto por nueve parcelas;
+      las tablas lo redondean a 13,68 ha, incluidos elementos interiores. El PEI global de
+      38,63 ha incluye infraestructuras exteriores y no equivale a la parcela del CPD. Se
+      proyectan superficies de edificios, sin acreditar obra ejecutada. Sin pin ni detalle
+      interno publicado en esta ficha.
+    fuentes: [src-pei-resumen, src-die-parcela]
+  - campo: inversion_anunciada_eur
+    descripcion: >-
+      La memoria de viabilidad incluye una valoración preliminar de ejecución material del
+      complejo de 675.652.625 euros; no es una inversión total o desembolso confirmado.
+      El plazo estimado de 25 meses depende de permisos y ejecución. El documento indica
+      financiación privada prevista, no cierre financiero probado.
+    fuentes: [src-pei-economia]
+  - campo: sostenibilidad
+    descripcion: >-
+      El proyecto prevé autoconsumo y suministro con garantías de origen; menciona objetivos
+      de eficiencia y recirculación, sin PUE/WUE numérico medido ni energía entregada. La
+      evaluación ambiental y la autorización del CPD están pendientes.
+    fuentes: [src-die-intro, src-die-agua, src-die-alternativas]
+  - campo: operador
+    descripcion: "La promotora y su socio único están identificados, no el titular de la parcela ni el operador final."
+    fuentes: [src-pei-resumen, src-pei-economia, src-borme]
+
+confianza: alta
+ultima_verificacion: "2027-01-02"
+
+fuentes:
+  - id: src-consulta
+    url: "https://www.comunidad.madrid/transparencia/sia-26176-plan-especial-infraestructuras-pei-cpd-morata-arganda-del-rey-y-morata-tajuna"
+    titulo: "SIA 26/176 — Consulta del PEI CPD Morata"
+    editor: "Comunidad de Madrid"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Evaluación ambiental estratégica, trámite de consultas de 30 días hábiles desde notificación."
+  - id: src-pei-resumen
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_iv._resumen_ejecutivo_.pdf#page=3"
+    titulo: "PEI CPD Morata — Bloque IV Resumen ejecutivo, noviembre 2026, pp. 3–5"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Capacidad declarada de demanda 77 MW en Morata 400 kV; dos edificios CPD en Arganda."
+  - id: src-die-intro
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_ii._documentacion_de_la_propuesta_de_ordenacion.pdf#page=31"
+    titulo: "PEI CPD Morata — Bloque II, Documento Inicial Estratégico p. 3 (PDF p. 31), noviembre 2026"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Promotora B2B Nexus; permisos de demanda declarados; régimen ambiental y AAI aplicable al proyecto."
+  - id: src-die-parcela
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_ii._documentacion_de_la_propuesta_de_ordenacion.pdf#page=35"
+    titulo: "PEI CPD Morata — DIE pp. 6–8 (PDF pp. 34–36), ámbito del recinto"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "136.798,27 m² de ámbito previsto para el complejo CPD en Arganda del Rey."
+  - id: src-pei-economia
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_ii._documentacion_de_la_propuesta_de_ordenacion.pdf#page=26"
+    titulo: "PEI CPD Morata — Bloque II §2, plazos y viabilidad económica, p. 26"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "PEM preliminar 675.652.625 euros, plazo estimado 25 meses, participación del Grupo IGNIS."
+  - id: src-die-agua
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_ii._documentacion_de_la_propuesta_de_ordenacion.pdf#page=37"
+    titulo: "PEI CPD Morata — DIE apartado 2.1.3, previsiones de agua y saneamiento"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Previsión de abastecimiento municipal y tratamiento; no medición."
+  - id: src-die-alternativas
+    url: "https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/bloque_ii._documentacion_de_la_propuesta_de_ordenacion.pdf#page=42"
+    titulo: "PEI CPD Morata — DIE alternativas, referencia discordante a Ardoz y previsiones energéticas"
+    editor: "Comunidad de Madrid / B2B Nexus (IGNIS)"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Mención a Ardoz 220 kV en alternativas; no acreditación de una segunda asignación."
+  - id: src-borme
+    url: "https://www.boe.es/borme/dias/2026/09/09/pdfs/BORME-A-2026-174-28.pdf#page=23"
+    titulo: "BORME 174 de 9 septiembre 2026, acto 408678 B2B Nexus, S.L."
+    editor: "Boletín Oficial del Registro Mercantil"
+    tipo: oficial
+    fecha_publicacion: "2026-09-09"
+    fecha_consulta: "2027-01-02"
+    cita: "Cambio de identidad del socio único: IGNIS ENERGY HOLDINGS SA."

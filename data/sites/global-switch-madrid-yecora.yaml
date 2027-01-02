@@ -25,8 +25,12 @@ estado_detalle: >-
   en agosto de 2026, con 24.000 m² y 56 MW, entrada en funcionamiento prevista en 2029 y plena
   capacidad en 2032, a cargo de la constructora EIGO Construcciones. Con los dos edificios el campus
   declara 70 MW.
+  El informe ESG 2025, p. 8 PDF, declara 21.676 m² de superficie bruta para el campus Madrid
+  con estado existente y ampliación, sin desglose por edificio; la web actual da 10.000 m² totales
+  sin tipificar. A 31/12/2025, el informe indica que el 100 % de clientes de Madrid tenían medición
+  o submedición individual de electricidad de red, no su consumo efectivo.
   La ficha técnica de 2024 de Madrid 1 especifica 21.922 m² brutos, tres plantas de datos, 18 MVA de capacidad eléctrica (aparente), suministro de 15 kV N+N, UPS 2N y refrigeración N+1. El informe anual de 2023 anunciaba para el nuevo edificio adyacente 24.000 m² y 36 MW IT de diseño; es un plan histórico, anterior a los 56 MW sin tipificar que hoy publica el operador. Los informes de 2020/2021 documentan dos suites de 2 MW IT y entrega de 4 MW de alta densidad a un hiperescalar, no el total operativo del emplazamiento.
-estado_fuentes: [src-1, src-4, src-icex-20260909, src-gs-tech-2024, src-gs-ar-2023, src-gs-ar-2020, src-gs-ar-2021]
+estado_fuentes: [src-1, src-4, src-icex-20260909, src-gs-tech-2024, src-gs-ar-2023, src-gs-ar-2020, src-gs-ar-2021, src-gs-esg-2025-gfa, src-gs-esg-2025-metering]
 
 potencia:
   - tipo: no_especificado
@@ -86,11 +90,23 @@ agua:
     de consumo neto. Para 2024 el informe agrupa Madrid, Londres y Frankfurt
     (134.949,80 m³ de captación en zonas de estrés alto o extremo) y no permite
     desagregar Madrid. No se asigna consumo anual ni WUE al centro.
-  fuentes: [src-gs-esg-2024]
+    El informe ESG 2025, p. 51 PDF, confirma 81.845 m³ de captación en Madrid en 2023 como único
+    centro en estrés extremo. Para 2025 registra 192.135 m³ de captación agregada de Madrid,
+    Londres y Fráncfort (estrés alto o extremo), sin desglose. Declara que todas las captaciones del
+    grupo proceden de abastecedores municipales, sin extracción directa. No asigna consumo neto o
+    WUE a Madrid. La p. 37 PDF recoge mejoras de refrigeración en Madrid y París en estudio, curso
+    o planificación, sin confirmar implantación concreta.
+  fuentes: [src-gs-esg-2024, src-gs-esg-2025-water, src-gs-esg-2025-risk]
 enlaces_proyecto:
   - "https://www.globalswitch.com/data-centres/madrid/"
 
 incertidumbres:
+  - campo: superficie_construida_m2
+    descripcion: >-
+      La memoria ESG 2025 identifica 21.676 m² brutos del campus Madrid, existente y en ampliación;
+      la ficha técnica 2024 atribuye 21.922 m² brutos a Madrid 1 y la web comercial actual publica
+      10.000 m² totales sin tipificar. No hay perímetro conciliado ni suma de superficies por fase.
+    fuentes: [src-1, src-gs-tech-2024, src-gs-esg-2025-gfa]
   - campo: potencia
     descripcion: >-
       Global Switch publica 14 MW (Madrid 1) y 56 MW (Madrid 2), 70 MW en conjunto, sin decir si es
@@ -124,7 +140,7 @@ incertidumbres:
     fuentes: [src-gs-tech-2024, src-gs-ar-2023, src-3, src-1]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-02"
 
 fuentes:
   - id: src-1
@@ -218,3 +234,32 @@ fuentes:
       Water withdrawal in extremely high water stress areas: 73,806 m³ (2022),
       81,845 m³ (2023); Madrid was the only location in that category in those
       years. For 2024 the reported scope combines Madrid, London and Frankfurt.
+
+  - id: src-gs-esg-2025-gfa
+    url: https://gswitch-cdn.com/wp-content/uploads/2026/04/02124631/2025-ESG-Report-Web.pdf#page=8
+    titulo: Global Switch ESG Report 2025, p. 8 PDF, mapa de campus
+    editor: Global Switch
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "Campus Madrid; Gross floor area 21,676 m²; Status Existing & expansion."
+  - id: src-gs-esg-2025-metering
+    url: https://gswitch-cdn.com/wp-content/uploads/2026/04/02124631/2025-ESG-Report-Web.pdf#page=46
+    titulo: Global Switch ESG Report 2025, p. 46 PDF, medición de clientes
+    editor: Global Switch
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "As of 31 December 2025: 100% of customers at our Paris, Madrid, Frankfurt, Singapore Woodlands and Hong Kong campuses are separately metered or submetered."
+  - id: src-gs-esg-2025-water
+    url: https://gswitch-cdn.com/wp-content/uploads/2026/04/02124631/2025-ESG-Report-Web.pdf#page=51
+    titulo: Global Switch ESG Report 2025, p. 51 PDF, captación de agua
+    editor: Global Switch
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "Withdrawal in high/extreme stress areas: 2023 81,845; 2024 134,949; 2025 192,135 m³ (grouped since 2024)."
+  - id: src-gs-esg-2025-risk
+    url: https://gswitch-cdn.com/wp-content/uploads/2026/04/02124631/2025-ESG-Report-Web.pdf#page=37
+    titulo: Global Switch ESG Report 2025, p. 37 PDF, riesgos físicos del agua
+    editor: Global Switch
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "Cooling system upgrades under review, in progress or planned at other locations (PAR, MAD)."

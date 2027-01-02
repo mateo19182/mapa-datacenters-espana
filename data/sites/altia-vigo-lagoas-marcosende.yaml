@@ -15,8 +15,17 @@ ubicacion:
   precision: municipio
   fuentes: [src-1]
 estado: operativo
-estado_detalle: "El certificado de calidad de Altia identifica la parcela 32 como su Data Center Vigo y describe el alcance de colocation, housing y hosting. No es el laboratorio universitario VQCC ni la oficina de Altia en la ciudad. El informe de sostenibilidad de 2025 publica un PUE de 1,70 al cierre de 2025; el de 2024 publica 1,83 al cierre de 2024."
-estado_fuentes: [src-1, src-2, src-altia-pue-2025, src-altia-pue-2024]
+estado_detalle: >-
+  El certificado de calidad de Altia identifica la parcela 32 como Data Center Vigo y describe
+  el alcance de colocation, housing y hosting. No es el laboratorio universitario VQCC ni la oficina
+  de Altia en la ciudad. Los certificados Applus EC-10177/24 (ISO 9001) y STI-0059/23 (ISO/IEC
+  20000-1) identifican expresamente el centro y el alcance de servicios, con vigencia del 30 de mayo
+  de 2024 al 29 de mayo de 2027. El certificado ENS-0400/23 de categoría alta, concedido el 30 de
+  abril de 2025 y con expiración el 30 de abril de 2027, identifica también el CPD y los sistemas
+  de información que dan soporte a servicios de centro de datos, no una certificación de diseño de
+  edificio o eficiencia energética. El informe de sostenibilidad de 2025 publica un PUE de 1,70 al
+  cierre de 2025; el de 2024 publica 1,83 al cierre de 2024.
+estado_fuentes: [src-1, src-2, src-altia-pue-2025, src-altia-pue-2024, src-applus-9001, src-applus-20000, src-applus-ens]
 potencia: []
 incertidumbres:
   - campo: refrigeracion
@@ -33,7 +42,7 @@ incertidumbres:
     descripcion: "La dirección está publicada; no se fija una coordenada de edificio sin verificar el punto exacto."
     fuentes: [src-1]
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-02"
 fuentes:
   - id: src-1
     url: "https://www.altia.es/documentos/certificados/2024-05/9001_CAST-ALTIA_CONSULTORES_signed#page=2"
@@ -64,3 +73,26 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "hasta un 1,83 a finales de 2024"
+
+  - id: src-applus-9001
+    url: https://www.altiacompany.com/sites/default/files/2025-10/9001_CAST-ALTIA_CONSULTORES_signed.pdf#page=2
+    titulo: Applus EC-10177/24, UNE-EN ISO 9001:2015 — anexo, Data Center Vigo
+    editor: Applus Certification
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "Data Center Vigo [...] Servicios de Centro de Proceso de Datos (colocation, housing, hosting)."
+  - id: src-applus-20000
+    url: https://www.altiacompany.com/sites/default/files/2025-10/20000_CAST-ALTIA_CONSULTORES_signed.pdf
+    titulo: Applus STI-0059/23, UNE-ISO/IEC 20000-1:2018 — Data Center Vigo
+    editor: Applus Certification
+    tipo: empresa
+    fecha_consulta: "2027-01-02"
+    cita: "Vigencia desde 30/05/2024; caducidad 29/05/2027."
+  - id: src-applus-ens
+    url: https://www.altiacompany.com/sites/default/files/2025-10/ENS-ALTIA_CONSULTORES_ALTA_REN_signed.pdf
+    titulo: Applus ENS-0400/23 — categoría alta, Altia Consultores, CPD Vigo
+    editor: Applus Certification
+    tipo: empresa
+    fecha_publicacion: "2025-04-30"
+    fecha_consulta: "2027-01-02"
+    cita: "Lagoas, Marcosende, Parcela 32, Campus Universitario de Vigo - CPD [...] Fecha de expiración: 30/04/2027."

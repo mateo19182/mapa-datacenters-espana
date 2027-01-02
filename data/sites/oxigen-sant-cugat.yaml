@@ -26,7 +26,10 @@ estado_detalle: >-
   eléctricas propias, según el fundador de la compañía.
   Oxigen identifica este emplazamiento como ODC1. Uptime Institute registra
   certificación Tier III de documentos de diseño, no de instalación construida ni de operación.
-estado_fuentes: [src-1, src-3, src-4, src-5, src-vertiv, src-uptime-es-20261225, src-oxigen-odc1]
+  El pliego técnico público 1-2026/0086-GEC de BASE-Gestió d’Ingressos identifica expresamente
+  Oxigen Datacenter Sant Cugat del Vallès como ubicación de su CPD externo de respaldo, un servicio
+  alojado y no otra instalación física de BASE; no cuantifica capacidad contratada.
+estado_fuentes: [src-1, src-3, src-4, src-5, src-vertiv, src-uptime-es-20261225, src-oxigen-odc1, src-base-hosting-20261023]
 fecha_puesta_en_servicio: "2023"
 
 potencia:
@@ -89,7 +92,7 @@ incertidumbres:
     fuentes: [src-4, src-6, src-7]
 
 confianza: media
-ultima_verificacion: "2026-12-25"
+ultima_verificacion: "2027-01-02"
 
 fuentes:
   - id: src-1
@@ -186,3 +189,11 @@ fuentes:
     tipo: empresa
     fecha_consulta: "2026-12-25"
     cita: "sumando al TIER III de ODC2, de 22@, la nueva certificación TIER III de ODC1 en Sant Cugat"
+
+  - id: src-base-hosting-20261023
+    url: https://contractaciopublica.cat/portal-api/descarrega-document/302762775/BECDCF65A3D77ADC6D1485A8EC787F61#page=2
+    titulo: BASE-Gestió d’Ingressos, PPT 1-2026/0086-GEC, p. 2 — servicio de red de datos y CPD externo
+    editor: BASE-Gestió d’Ingressos
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "CPD Extern (Oxigen Datacenter Sant Cugat del Vallès)."

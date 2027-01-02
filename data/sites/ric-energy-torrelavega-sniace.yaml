@@ -17,17 +17,16 @@ ubicacion:
   lat: 43.3487303
   lon: -4.0515082
   precision: municipio
-  fuentes: [src-1, src-2, src-osm]
+  fuentes: [ src-1, src-2, src-osm ]
 
 estado: anunciado
-estado_detalle: RIC Energy incluye un centro de datos entre los usos previstos del complejo Besaya
-  Green H2 en los antiguos terrenos de Sniace, entre Torrelavega y Santillana del Mar. La nota
-  corporativa del 26 de febrero de 2026 documenta la declaración estratégica del proyecto de
-  hidrógeno y combustibles sintéticos, sin identificar autorización propia, parcela, operador ni
-  capacidad del centro de datos.
+estado_detalle: "RIC Energy incluye un centro de datos entre los usos previstos del complejo Besaya Green H2 en los antiguos terrenos de Sniace, entre Torrelavega y Santillana del Mar. La nota corporativa del 26 de febrero de 2026 documenta la declaración estratégica del proyecto de hidrógeno y combustibles sintéticos, sin identificar autorización propia, parcela, operador ni capacidad del centro de datos. El Documento V de la revisión del PGOU fue aprobado por el Pleno el 18/09/2026 y remitido a la CROTU, pendiente de aprobación definitiva según el portal municipal. No es una licencia de edificación del CPD. SODERCAN documenta el proyecto estratégico de hidrógeno verde y eSAF: sus cifras económicas, laborales, de agua y calendario corresponden a la planta industrial, no al CPD."
 
 estado_fuentes:
   - src-2
+  - src-pgou-acuerdo-20260918
+  - src-pgou-docv
+  - src-sodercan-20260226
 
 potencia: []
 
@@ -37,30 +36,23 @@ enlaces_proyecto: []
 incertidumbres:
   - campo: potencia
     descripcion: >-
-      No hay ninguna cifra de potencia del centro de datos respaldada por fuente utilizable. Las
-      cifras que circulan en agregadores automáticos (25 MW eléctricos, 100 MW IT, escalable a
-      150 MW) proceden de una web de contenido generado que inventa además referencias
-      normativas inexistentes, y no se recogen aquí.
-    fuentes: [src-1]
+      No hay ninguna cifra de potencia del centro de datos respaldada por fuente utilizable. Las cifras que circulan en agregadores automáticos (25 MW eléctricos, 100 MW IT, escalable a 150 MW) proceden de una web de contenido generado que inventa además referencias normativas inexistentes, y no se recogen aquí.
+    fuentes: [ src-1 ]
   - campo: estado
     descripcion: >-
-      No consta expediente urbanístico ni ambiental del centro de datos. Lo que está declarado
-      estratégico es la planta de hidrógeno y combustibles sintéticos, no el centro de datos.
-    fuentes: [src-1, src-2]
+      No consta expediente urbanístico ni ambiental del centro de datos. Lo que está declarado estratégico es la planta de hidrógeno y combustibles sintéticos, no el centro de datos.
+    fuentes: [ src-1, src-2 ]
   - campo: ubicacion
     descripcion: >-
-      El recinto de Sniace se reparte entre Torrelavega y Santillana del Mar. Las fuentes sitúan
-      el conjunto industrial en Torrelavega, pero no precisan en qué término municipal caería el
-      centro de datos. Las coordenadas son el centroide municipal de Torrelavega.
-    fuentes: [src-1, src-2, src-osm]
+      El recinto de Sniace se reparte entre Torrelavega y Santillana del Mar. Las fuentes sitúan el conjunto industrial en Torrelavega, pero no precisan en qué término municipal caería el centro de datos. Las coordenadas son el centroide municipal de Torrelavega.
+    fuentes: [ src-1, src-2, src-osm ]
   - campo: operador
     descripcion: >-
-      RIC Energy es una promotora de energía (fotovoltaica, almacenamiento, hidrógeno y biogás),
-      no un operador de centros de datos. No se ha identificado operador ni socio tecnológico.
-    fuentes: [src-1, src-4]
+      RIC Energy es una promotora de energía (fotovoltaica, almacenamiento, hidrógeno y biogás), no un operador de centros de datos. No se ha identificado operador ni socio tecnológico.
+    fuentes: [ src-1, src-4 ]
 
 confianza: baja
-ultima_verificacion: 2026-10-17
+ultima_verificacion: 2027-01-02
 
 fuentes:
   - id: src-1
@@ -71,11 +63,7 @@ fuentes:
     fecha_publicacion: "2026-04-04"
     fecha_consulta: "2026-08-31"
     cita: >-
-      RIC Energy proyecta un centro de datos en suelo de Sniace junto a su plan industrial del
-      hidrógeno. La compañía contempla otros usos en superficie sobrante y ya realiza gestiones
-      junto a Viesgo y Consejería para garantizar el punto de conexión. Las administraciones
-      públicas de Cantabria siempre han defendido la necesidad de que los cerca de 500.000 metros
-      cuadrados que ocupan los antiguos terrenos de Sniace [...]
+      RIC Energy proyecta un centro de datos en suelo de Sniace junto a su plan industrial del hidrógeno. La compañía contempla otros usos en superficie sobrante y ya realiza gestiones junto a Viesgo y Consejería para garantizar el punto de conexión. Las administraciones públicas de Cantabria siempre han defendido la necesidad de que los cerca de 500.000 metros cuadrados que ocupan los antiguos terrenos de Sniace [...]
   - id: src-2
     url: "https://ric.energy/ric-energy-besaya-green-h2-proyecto-estrategico-gobierno-cantabria/"
     titulo: "El Gobierno de Cantabria declara estratégico el proyecto Besaya Green H2 en Torrelavega"
@@ -92,10 +80,7 @@ fuentes:
     fecha_publicacion: "2025-09-29"
     fecha_consulta: "2026-08-31"
     cita: >-
-      Dentro de las incertidumbres que rodean el futuro de los terrenos industriales de Sniace,
-      tanto por los retrasos en el desmantelamiento final de la antigua cotizada con complejo
-      fabril en Torrelavega como por los cambios en el sector secundario europeo en los últimos
-      tiempos, RIC Energy trata de avanzar con su proyecto para el corazón del Besaya.
+      Dentro de las incertidumbres que rodean el futuro de los terrenos industriales de Sniace, tanto por los retrasos en el desmantelamiento final de la antigua cotizada con complejo fabril en Torrelavega como por los cambios en el sector secundario europeo en los últimos tiempos, RIC Energy trata de avanzar con su proyecto para el corazón del Besaya.
   - id: src-4
     url: "https://ric.energy/que-hacemos/nuestras-tecnologias/"
     titulo: "Nuestras tecnologías — RIC Energy"
@@ -104,8 +89,7 @@ fuentes:
     fecha_publicacion: "2024-07-31"
     fecha_consulta: "2026-08-31"
     cita: >-
-      Entre ellos destacan Compostilla Green (León) y Besaya Green H2 (Cantabria), con una
-      potencia conjunta de 500 MW y capacidad para producir más de 110 kt/año de e-SAF.
+      Entre ellos destacan Compostilla Green (León) y Besaya Green H2 (Cantabria), con una potencia conjunta de 500 MW y capacidad para producir más de 110 kt/año de e-SAF.
   - id: src-osm
     url: "https://nominatim.openstreetmap.org/search?q=Torrelavega%2C+Cantabria&format=json&limit=1"
     titulo: "Nominatim — Torrelavega, Cantabria"
@@ -113,3 +97,27 @@ fuentes:
     tipo: otro
     fecha_consulta: "2026-08-31"
     cita: "Torrelavega, Cantabria, España — lat 43.3487303, lon -4.0515082"
+  - id: src-pgou-acuerdo-20260918
+    url: https://www.pgou-torrelavega.es/api/file/206/raw#page=7
+    titulo: Certificación del acuerdo del Pleno de Torrelavega de 18/09/2026, Revisión del PGOU Documento V
+    editor: Ayuntamiento de Torrelavega
+    tipo: oficial
+    fecha_publicacion: 2026-09-23
+    fecha_consulta: 2027-01-02
+    cita: Remitir el expediente de la Revisión del Plan General de Ordenación Urbana de Torrelavega a la Comisión Regional de Ordenación del Territorio y Urbanismo para su aprobación definitiva.
+  - id: src-pgou-docv
+    url: https://www.pgou-torrelavega.es/documentos
+    titulo: Revisión del Plan General de Ordenación Urbana de Torrelavega — Documento V
+    editor: Ayuntamiento de Torrelavega
+    tipo: oficial
+    fecha_publicacion: null
+    fecha_consulta: 2027-01-02
+    cita: Aprobado por el Pleno el 18 de septiembre de 2026 [...] Pendiente de aprobación definitiva por la CROTU
+  - id: src-sodercan-20260226
+    url: https://www.sodercan.es/el-consejo-de-gobierno-declara-como-estrategico-el-proyecto-besaya-green/
+    titulo: El Consejo de Gobierno declara como estratégico el Proyecto Besaya Green
+    editor: SODERCAN / Gobierno de Cantabria
+    tipo: oficial
+    fecha_publicacion: 2026-02-26
+    fecha_consulta: 2027-01-02
+    cita: El proyecto consiste en una planta de combustibles sostenibles de aviación (eSAF)

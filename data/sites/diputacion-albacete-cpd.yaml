@@ -1,0 +1,56 @@
+id: diputacion-albacete-cpd
+nombre: "Diputación Provincial de Albacete — CPD corporativo"
+alias: []
+tipo: edificio
+operador: "Diputación Provincial de Albacete"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Albacete"
+  provincia: "Albacete"
+  ccaa: "Castilla-La Mancha"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-sedipualba, src-ppt1635792, src-pct-plan26]
+
+estado: operativo
+estado_detalle: "El servicio SEDIPUALB@ documenta dos centros físicos de alojamiento, uno en las instalaciones propias de Diputación y otro en el Parque Científico y Tecnológico de Castilla-La Mancha. El PPT 1635792J firmado 14/08/2026 confirma infraestructura instalada en ambos. El convenio de alojamiento del segundo en el PCTCLM fue actualizado en agosto de 2025; ese centro ya se registra como Area Project y no se duplica ni se atribuye al propietario del equipamiento alojado. Se recoge sólo el CPD propio de Diputación; las ampliaciones de equipos licitadas no acreditan recepción o puesta en servicio."
+estado_fuentes: [src-sedipualba, src-ppt1635792, src-pct-plan26]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-sedipualba, src-ppt1635792, src-pct-plan26]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-sedipualba, src-ppt1635792, src-pct-plan26]
+
+confianza: alta
+ultima_verificacion: "2027-01-02"
+
+fuentes:
+  - id: src-sedipualba
+    url: "https://sedipualba.es/wp-content/uploads/2024/10/Definiciones-y-conceptos-en-SEDIPUALB%40.pdf#page=4"
+    titulo: "SEDIPUALB@ — Definiciones y conceptos, p. 4"
+    editor: "Diputación Provincial de Albacete / SEDIPUALB@"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "La plataforma está alojada en dos CPDs, Diputación de Albacete y Parque Científico y Tecnológico de Castilla-La Mancha."
+  - id: src-ppt1635792
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=%2FUenCrt1%2BgxIeomHUgwLAKLyq4W9mhv77BBAxGJ0FgtChM5yZ%2FHBqLxLAIlFUK%2F0%2BY4Bbc2d%2FpULU5Kn58NG6GRtoDCZATSUZQmSbFvhnVJ7QB3HKyQaFUExmUVQCerk&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"
+    titulo: "Diputación Albacete — PPT 1635792J, firmado 14/08/2026, p. 1"
+    editor: "Diputación Provincial de Albacete / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Dos CPDs existentes con infraestructura de procesamiento y almacenamiento; el pliego solicita ampliar la infraestructura. No acredita recepción."
+  - id: src-pct-plan26
+    url: "https://pctclm.com/aprobado-el-plan-de-actuacion-de-la-fundacion-pctclm-para-2026/"
+    titulo: "PCTCLM — Plan de actuación 2026"
+    editor: "Fundación Parque Científico y Tecnológico de Castilla-La Mancha"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Convenio de alojamiento con Diputación de Albacete firmado en agosto de 2021 y actualizado en agosto de 2025; el alojamiento sigue siendo del PCTCLM."

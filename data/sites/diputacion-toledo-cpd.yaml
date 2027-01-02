@@ -1,0 +1,56 @@
+id: diputacion-toledo-cpd
+nombre: "Diputación Provincial de Toledo — CPD corporativo"
+alias: []
+tipo: edificio
+operador: "Diputación Provincial de Toledo"
+modelo: corporativo
+
+ubicacion:
+  municipio: "Toledo"
+  provincia: "Toledo"
+  ccaa: "Castilla-La Mancha"
+  lat: null
+  lon: null
+  precision: municipio
+  no_derivar: true
+  fuentes: [src-acta21, src-ppt062, src-ppt107]
+
+estado: operativo
+estado_detalle: "Centro físico corporativo documentado en acuerdo de Junta de Gobierno de 15/10/2021 (p. 17) y en PPT 062/2026 firmado 27/07/2026 (p. 4), que describe una base instalada y en servicio en las instalaciones propias de Diputación. El PPT corregido de 107/2026, firmado 18/12/2026, confirma la plataforma actual y la modernización prevista, sin acreditación de recepción de los nuevos suministros. Se registra únicamente el emplazamiento de Toledo acreditado, sin contar instalaciones adicionales de ubicación y alcance no determinados."
+estado_fuentes: [src-acta21, src-ppt062, src-ppt107]
+
+potencia: []
+
+incertidumbres:
+  - campo: potencia
+    descripcion: Sin potencia TI ni red, inventario GPU, PUE o WUE por emplazamiento publicados en las fuentes consultadas.
+    fuentes: [src-acta21, src-ppt062, src-ppt107]
+  - campo: ubicacion
+    descripcion: Municipio acreditado; no se asigna dirección, pin ni se detallan instalaciones internas.
+    fuentes: [src-acta21, src-ppt062, src-ppt107]
+
+confianza: alta
+ultima_verificacion: "2027-01-02"
+
+fuentes:
+  - id: src-acta21
+    url: "https://www.diputoledo.es/archivos/transparencia/pdf/73137-2021-10-15_sesjgobord-bis.pdf#page=17"
+    titulo: "Diputación Toledo — acta de Junta de Gobierno 15/10/2021, p. 17"
+    editor: "Diputación Provincial de Toledo"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Adjudicación de actuaciones de infraestructura física del centro de proceso de datos propio en Toledo."
+  - id: src-ppt062
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=NHKfhEI5KjlupDxKl4Fq2jX%2BVnK78B386YHsx4swkrAyka3WuqZJbnwP1qM9EvQRoNW4ftB2j7F8AVVuIb7qN%2FWRNnIEAYsqNaUcOwcXGj1t%2Fo8fNevwsujgRzaBbugn&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4"
+    titulo: "Diputación Toledo — PPT 062/2026 firmado 27/07/2026, p. 4"
+    editor: "Diputación Provincial de Toledo / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Base instalada de servidores y servicios en los CPD propios, incluidas las instalaciones provinciales de Toledo; mantenimiento desde 2022."
+  - id: src-ppt107
+    url: "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=PBWvQOhQic5z%2B%2B%2F3oJJpG08JLohI0yX67cGLK7KNksJ2OcNU%2FNVNc5iOhcz1McYwYdii8M9P%2F2Q9lrgIp%2B2eWlzEZe2RgWUymIVKg3CYxia1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"
+    titulo: "Diputación Toledo — PPT corregido 107/2026 firmado 18/12/2026, pp. 3–5"
+    editor: "Diputación Provincial de Toledo / PLACSP"
+    tipo: oficial
+    fecha_consulta: "2027-01-02"
+    cita: "Modernización y ampliación de la plataforma existente, tres lotes por 499.000 € estimados sin IVA; instalación prevista en el CPD. No acredita recepción."
